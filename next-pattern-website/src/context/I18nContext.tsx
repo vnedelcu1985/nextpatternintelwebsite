@@ -28,7 +28,8 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const translate = (key: string): string => {
     // Import translations dynamically based on current language
     const translations = getTranslations(language)
-    return translations[key] || key
+    const value = (translations as any)[key]
+    return typeof value === 'string' ? value : key
   }
 
   useEffect(() => {
