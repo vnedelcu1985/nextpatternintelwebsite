@@ -1,0 +1,164 @@
+import { useState } from 'react'
+import Header from '../components/Header'
+
+const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    organization: '',
+    message: ''
+  })
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Here you would typically submit the form to a backend service
+    console.log('Form submitted:', formData)
+    // Reset form or show success message
+    setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
+    alert('Thank you for your message! We\'ll get back to you within a day.')
+  }
+
+  return (
+    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">
+      <Header />
+      
+      <main className="flex-grow py-12 md:py-24">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+            {/* Left Section - Contact Info */}
+            <div className="space-y-6">
+              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                We want to hear from you!
+              </h1>
+              <p className="text-lg text-gray-600 dark:text-gray-300">
+                Got a question? Reach out and we'll respond within a day.
+              </p>
+              <div>
+                <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  Email us
+                </h2>
+                <a 
+                  className="text-lg font-medium text-primary hover:text-primary/80 transition-colors" 
+                  href="mailto:info@nextpatternintel.com"
+                >
+                  info@nextpatternintel.com
+                </a>
+              </div>
+            </div>
+
+            {/* Right Section - Contact Form */}
+            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="name">
+                    Name
+                  </label>
+                  <div className="mt-1">
+                    <input
+                      autoComplete="name"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 text-gray-900 dark:text-white"
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="email">
+                    Email
+                  </label>
+                  <div className="mt-1">
+                    <input
+                      autoComplete="email"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 text-gray-900 dark:text-white"
+                      id="email"
+                      name="email"
+                      required
+                      type="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="phone">
+                    Phone
+                  </label>
+                  <div className="mt-1">
+                    <input
+                      autoComplete="tel"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 text-gray-900 dark:text-white"
+                      id="phone"
+                      name="phone"
+                      type="text"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="organization">
+                    Organization
+                  </label>
+                  <div className="mt-1">
+                    <input
+                      autoComplete="organization"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 text-gray-900 dark:text-white"
+                      id="organization"
+                      name="organization"
+                      type="text"
+                      value={formData.organization}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="message">
+                    Message
+                  </label>
+                  <div className="mt-1">
+                    <textarea
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 text-gray-900 dark:text-white"
+                      id="message"
+                      name="message"
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div>
+                  <button
+                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+                    type="submit"
+                  >
+                    Send Message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+export default ContactPage
