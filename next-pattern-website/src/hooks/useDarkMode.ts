@@ -15,7 +15,7 @@ export const useDarkMode = () => {
   })
 
   const toggleDarkMode = () => {
-    setIsDark(prev => !prev)
+    setIsDark((prev: boolean) => !prev)
   }
 
   useEffect(() => {

@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 
 interface DarkModeContextType {
   isDark: boolean
@@ -20,7 +21,7 @@ export const DarkModeProvider = ({ children }: { children: ReactNode }) => {
   })
 
   const toggleDarkMode = () => {
-    setIsDark(prev => {
+    setIsDark((prev: boolean) => {
       const newValue = !prev
       localStorage.setItem('darkMode', JSON.stringify(newValue))
       return newValue

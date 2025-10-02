@@ -1,0 +1,9 @@
+[build]
+  base = "next-pattern-website"
+  publish = "next-pattern-website/dist"
+  command = "npm install && npm run build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
