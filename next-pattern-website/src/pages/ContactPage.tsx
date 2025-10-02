@@ -28,15 +28,16 @@ const ContactPage = () => {
     setSubmitStatus('idle')
 
     try {
+      // Create a FormData object
       const formDataToSubmit = new FormData()
       
-      // Add form fields
-      Object.keys(formData).forEach(key => {
-        formDataToSubmit.append(key, formData[key as keyof typeof formData])
-      })
-      
-      // Add hidden field to specify email recipient for Netlify Forms
-      formDataToSubmit.append('subject', 'New Contact Form Submission')
+      // Add all form fields
+      formDataToSubmit.append('form-name', 'contact')
+      formDataToSubmit.append('name', formData.name.trim())
+      formDataToSubmit.append('email', formData.email.trim())
+      formDataToSubmit.append('phone', formData.phone.trim())
+      formDataToSubmit.append('organization', formData.organization.trim())
+      formDataToSubmit.append('message', formData.message.trim())
       
       // Submit to Netlify Forms
       const response = await fetch('/', {
@@ -45,11 +46,16 @@ const ContactPage = () => {
         body: new URLSearchParams(formDataToSubmit as any).toString()
       })
 
-      if (response.ok) {
+      if (response.ok || response.status === 302) {
         setSubmitStatus('success')
         setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
+        
+        // Redirect to thanks page
+        setTimeout(() => {
+          window.location.href = '/thanks'
+        }, 2000)
       } else {
-        throw new Error('Form submission failed')
+        throw new Error(`Form submission failed with status: ${response.status}`)
       }
     } catch (error) {
       console.error('Form submission error:', error)
@@ -111,6 +117,7 @@ const ContactPage = () => {
                 method="POST" 
                 data-netlify="true" 
                 data-netlify-honeypot="bot-field"
+                action="/thanks"
                 onSubmit={handleSubmit} 
                 className="space-y-6"
               >
