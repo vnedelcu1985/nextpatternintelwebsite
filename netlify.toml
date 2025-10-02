@@ -9,17 +9,6 @@
   to = "/index.html"
   status = 200
   conditions = {Method = "GET"}
-
-# Handle form submission success redirect
-[[redirects]]
-  from = "/contact"
-  to = "/contact"
-  status = 200
-  conditions = {Method = "GET", Query = "submitted=true"}
-
-# Form settings for contact form
-[[forms.settings]]
-  name = "contact"
   
 # Email notifications (configure in Netlify dashboard after deployment)
 # Go to Forms > contact > Email notifications

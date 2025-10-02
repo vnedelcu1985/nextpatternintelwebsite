@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Header from '../components/Header'
 import { useI18n } from '../context/I18nContext'
 
@@ -11,8 +11,6 @@ const ContactPage = () => {
     organization: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -22,18 +20,6 @@ const ContactPage = () => {
     }))
   }
 
-  // Check if we're coming back from a successful form submission
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search)
-    if (urlParams.get('submitted') === 'true') {
-      setSubmitStatus('success')
-      setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
-    }
-  }, [])
-
-  const handleSubmit = () => {
-    setIsSubmitting(true)
-  }
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">
@@ -65,30 +51,12 @@ const ContactPage = () => {
 
             {/* Right Section - Contact Form */}
             <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
-              {/* Status Messages */}
-                  {submitStatus === 'success' && (
-                <div className="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                  <p className="text-sm text-green-800 dark:text-green-200">
-                    ✅ {translateText('contact.form.success')}
-                  </p>
-                </div>
-              )}
-              
-              {submitStatus === 'error' && (
-                <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                  <p className="text-sm text-red-800 dark:text-red-200">
-                    ❌ There was an error submitting the form. Please try again or contact us directly.
-                  </p>
-                </div>
-              )}
 
               <form 
                 name="contact" 
                 method="POST" 
-                action="/contact?submitted=true"
                 data-netlify="true" 
                 data-netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
                 className="space-y-6"
               >
                 {/* Hidden field for Netlify Forms */}
@@ -189,19 +157,11 @@ const ContactPage = () => {
 
                 <div>
                   <button
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
                     type="submit"
-                    disabled={isSubmitting}
                   >
-                    {isSubmitting ? 'Sending...' : translateText('contact.form.submit')}
+                    {translateText('contact.form.submit')}
                   </button>
-                  
-                  {/* Show loading state while form processes */}
-                  {isSubmitting && (
-                    <div className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">
-                      Please wait, your message is being sent...
-                    </div>
-                  )}
                 </div>
               </form>
             </div>
