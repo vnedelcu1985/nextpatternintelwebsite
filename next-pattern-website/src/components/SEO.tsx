@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async'
+import { useEffect } from 'react'
 
 interface SEOProps {
   title?: string
@@ -12,41 +12,50 @@ interface SEOProps {
 const SEO = ({ 
   title = "Next Pattern | Strategy & Design Consulting | Ottawa, Canada",
   description = "Next Pattern is a strategy and design consulting firm based in Ottawa, Canada. We help organizations unlock growth with clear strategies, focused execution, and aligned leadership.",
-  keywords = "strategy consulting, design consulting, business strategy, digital transformation, service design, Ottawa consulting",
-  image = "/logo.png",
-  url = "/",
-  type = "website"
+  url = "/"
 }: SEOProps) => {
   const siteUrl = "https://nextpattern.ca"
   const fullUrl = `${siteUrl}${url}`
-  const fullImage = `${siteUrl}${image}`
 
-  return (
-    <Helmet>
-      {/* Basic Meta Tags */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-      
-      {/* Canonical URL */}
-      <link rel="canonical" href={fullUrl} />
-      
-      {/* Open Graph Meta Tags */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={fullUrl} />
-      <meta property="og:image" content={fullImage} />
-      <meta property="og:site_name" content="Next Pattern" />
-      <meta property="og:locale" content="en_CA" />
-      
-      {/* Twitter Card Meta Tags */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={fullImage} />
-    </Helmet>
-  )
+  useEffect(() => {
+    // Set document title
+    document.title = title
+
+    // Set meta tags
+    const metaDescription = document.querySelector('meta[name="description"]')
+    if (metaDescription) {
+      metaDescription.setAttribute('content', description)
+    } else {
+      const meta = document.createElement('meta')
+      meta.name = 'description'
+      meta.content = description
+      document.head.appendChild(meta)
+    }
+
+    // Set canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      canonical.setAttribute('href', fullUrl)
+    } else {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      canonical.setAttribute('href', fullUrl)
+      document.head.appendChild(canonical)
+    }
+
+    // Set Open Graph tags
+    const ogTitle = document.querySelector('meta[property="og:title"]')
+    if (ogTitle) ogTitle.setAttribute('content', title)
+    
+    const ogDescription = document.querySelector('meta[property="og:description"]')
+    if (ogDescription) ogDescription.setAttribute('content', description)
+    
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) ogUrl.setAttribute('content', fullUrl)
+  }, [title, description, fullUrl])
+
+  // Return null as this component manages DOM directly
+  return null
 }
 
 export default SEO
