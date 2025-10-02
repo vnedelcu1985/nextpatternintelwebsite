@@ -1,6 +1,6 @@
 [build]
   base = "next-pattern-website"
-  publish = "next-pattern-website/dist"
+  publish = "dist"
   command = "npm install && npm run build"
 
 [[redirects]]
