@@ -8,17 +8,17 @@ const TeamPage = () => {
     {
       name: 'Oksana Niedzielski',
       title: 'team.partner.title',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuADthisPJNxSqIFT8fbKqx1VR8rlwcTcPdzbQM-x8F1qW0qm7Wtd8eFGUR8erN7ad5K-1F3H3r92o_0Ry9DFwNawMdukUMCQrD6z08RRi-sq7PPQ7YBiGVPp-xgs1ZteBdeUuXfqsScP5kZuuxLVrBVodq11wGk25LVf1EQAe-pq3wIfhvLW263TjoVmq58NNbHwhYNGP5YktNea_64dODmZ9OnZDeN02h31M-DAEuM068__VOjt3Ufy3ykBMLJrn0c_HNoUH2a94Tf'
+      image: '/oksana-team.png'
     },
     {
       name: 'Louis Dumas',
       title: 'team.partner.title',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAAwOBw2K1_Oc6WfAPOp01jttKSEGZk3j3f_buw9FOMSEA38J_GAuXmGFteBx3kWBSlutAyJHf-1abm9TClNl2ToLHEkAtvkGeJWL9uD3qBKNcsykZQ6JIfMAtbWTyMo37o0ihXqJuAKEToG8hJjZoT0TVHaTgpZSEPoH8mxNaHHa4JBW834ZgMlyAOM4ns18iHaEX-t8KT6qlilp2P7TWO8r_1tWpiDD0o6tl3y9IJBlhFitnAP8D5HksYIkQhxBL8utn0dugEQ9J1'
+      image: '/louis-team.png'
     },
     {
       name: 'Valentin Nedelcu',
       title: 'team.partner.title',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmkHH2H5d9DgrjKnOg-nJEhlQlrFSJhsM6snNxDGjFyN53YQNnFUIR6eQHSC4cOoAO7Pse8g0LvQvjSFhj1sdubSF1EOeeRIzySXApY0McK6_tQIGLukSZ9o40B8QbHYnwdmck_B6agIP5mrqAjLPSUDbpsFng9k48BVqobyBy090mhEira-tLmzTvXdFQEAsqqQ9Nf7igDFuntNX-gvZv3iRqY3fekr9ObxqJtpG2o3JgIyPnUEVIoEbfiG3-cvsDhXBILg6Jilx8'
+      image: '/valentin-team.png'
     }
   ]
 

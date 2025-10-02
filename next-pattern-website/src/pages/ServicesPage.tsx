@@ -80,7 +80,7 @@ const ServicesPage = () => {
                     {translate(service.title)}
                   </h3>
                 </div>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside">
+                <ul className="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-outside ml-4">
                   {(translate(service.items) as unknown as string[]).map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}
