@@ -4,7 +4,7 @@ import HeroDesktop from './HeroDesktop'
 const Hero = () => {
   return (
     <>
-      {/* Mobile Hero */}Contact
+      {/* Mobile Hero */}
       <div className="block md:hidden">
         <HeroMobile />
       </div>

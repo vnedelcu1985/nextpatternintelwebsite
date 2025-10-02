@@ -9,13 +9,13 @@
   to = "/index.html"
   status = 200
   conditions = {Method = "GET"}
-  
-# Handle form submission redirects
+
+# Handle form submission success redirect
 [[redirects]]
   from = "/contact"
   to = "/contact"
   status = 200
-  conditions = {Method = "POST"}
+  conditions = {Method = "GET", Query = "submitted=true"}
 
 # Form settings for contact form
 [[forms.settings]]

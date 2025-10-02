@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Header from '../components/Header'
 import { useI18n } from '../context/I18nContext'
 
@@ -22,45 +22,17 @@ const ContactPage = () => {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  // Check if we're coming back from a successful form submission
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('submitted') === 'true') {
+      setSubmitStatus('success')
+      setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
+    }
+  }, [])
+
+  const handleSubmit = () => {
     setIsSubmitting(true)
-    setSubmitStatus('idle')
-
-    // Simulate form submission timing for better UX
-    setTimeout(async () => {
-      try {
-        // Create FormData and submit to Netlify Forms
-        const payload = new FormData()
-    
-        // Add Netlify form fields
-        payload.append('form-name', 'contact')
-        payload.append('name', formData.name.trim())
-        payload.append('email', formData.email.trim())
-        payload.append('phone', formData.phone.trim())
-        payload.append('organization', formData.organization.trim())
-        payload.append('message', formData.message.trim())
-
-        const response = await fetch(`${window.location.pathname}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(payload as any).toString(),
-        })
-
-        // Check if submission was successful (Netlify Forms returns 200 or 302)
-        if (response.ok || response.type === 'opaqueredirect') {
-          setSubmitStatus('success')
-          setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
-        } else {
-          throw new Error('Form submission failed')
-        }
-      } catch (error) {
-        console.error('Form submission error:', error)
-        setSubmitStatus('error')
-      } finally {
-        setIsSubmitting(false)
-      }
-    }, 1000) // 1 second delay to show "sending" state
   }
 
   return (
@@ -113,9 +85,10 @@ const ContactPage = () => {
               <form 
                 name="contact" 
                 method="POST" 
+                action="/contact?submitted=true"
                 data-netlify="true" 
                 data-netlify-honeypot="bot-field"
-                onSubmit={handleSubmit} 
+                onSubmit={handleSubmit}
                 className="space-y-6"
               >
                 {/* Hidden field for Netlify Forms */}
