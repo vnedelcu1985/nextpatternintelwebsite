@@ -12,6 +12,7 @@ const ContactPage = () => {
     message: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -21,12 +22,45 @@ const ContactPage = () => {
     }))
   }
 
-  const handleSubmit = () => {
-    // Don't prevent default - let Netlify Forms handle the submission
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus('idle')
+
+    // Simulate form submission timing for better UX
+    setTimeout(async () => {
+      try {
+        // Create FormData and submit to Netlify Forms
+        const payload = new FormData()
     
-    // Remove the preventDefault() so the form submits naturally
-    // This allows Netlify Forms to process the submission correctly
+        // Add Netlify form fields
+        payload.append('form-name', 'contact')
+        payload.append('name', formData.name.trim())
+        payload.append('email', formData.email.trim())
+        payload.append('phone', formData.phone.trim())
+        payload.append('organization', formData.organization.trim())
+        payload.append('message', formData.message.trim())
+
+        const response = await fetch(`${window.location.pathname}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(payload as any).toString(),
+        })
+
+        // Check if submission was successful (Netlify Forms returns 200 or 302)
+        if (response.ok || response.type === 'opaqueredirect') {
+          setSubmitStatus('success')
+          setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
+        } else {
+          throw new Error('Form submission failed')
+        }
+      } catch (error) {
+        console.error('Form submission error:', error)
+        setSubmitStatus('error')
+      } finally {
+        setIsSubmitting(false)
+      }
+    }, 1000) // 1 second delay to show "sending" state
   }
 
   return (
@@ -59,6 +93,22 @@ const ContactPage = () => {
 
             {/* Right Section - Contact Form */}
             <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+              {/* Status Messages */}
+                  {submitStatus === 'success' && (
+                <div className="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                  <p className="text-sm text-green-800 dark:text-green-200">
+                    ✅ {translateText('contact.form.success')}
+                  </p>
+                </div>
+              )}
+              
+              {submitStatus === 'error' && (
+                <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+                  <p className="text-sm text-red-800 dark:text-red-200">
+                    ❌ There was an error submitting the form. Please try again or contact us directly.
+                  </p>
+                </div>
+              )}
 
               <form 
                 name="contact" 

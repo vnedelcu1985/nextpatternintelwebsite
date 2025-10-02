@@ -10,12 +10,12 @@
   status = 200
   conditions = {Method = "GET"}
   
-# Specific redirect for form submission success page  
+# Handle form submission redirects
 [[redirects]]
-  from = "/thanks"
-  to = "/thanks.html"
+  from = "/contact"
+  to = "/contact"
   status = 200
-  conditions = {Method = "GET"}
+  conditions = {Method = "POST"}
 
 # Form settings for contact form
 [[forms.settings]]
