@@ -3,10 +3,19 @@
   publish = "dist"
   command = "npm install && npm run build"
 
+# Catch-all redirect for SPA routing (excludes POST requests and specific files)
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+  conditions = {Method = "GET"}
+  
+# Specific redirect for form submission success page  
+[[redirects]]
+  from = "/thanks"
+  to = "/thanks.html"
+  status = 200
+  conditions = {Method = "GET"}
 
 # Form settings for contact form
 [[forms.settings]]

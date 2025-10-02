@@ -12,7 +12,6 @@ const ContactPage = () => {
     message: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -22,47 +21,12 @@ const ContactPage = () => {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = () => {
+    // Don't prevent default - let Netlify Forms handle the submission
     setIsSubmitting(true)
-    setSubmitStatus('idle')
-
-    try {
-      // Create a FormData object
-      const formDataToSubmit = new FormData()
-      
-      // Add all form fields
-      formDataToSubmit.append('form-name', 'contact')
-      formDataToSubmit.append('name', formData.name.trim())
-      formDataToSubmit.append('email', formData.email.trim())
-      formDataToSubmit.append('phone', formData.phone.trim())
-      formDataToSubmit.append('organization', formData.organization.trim())
-      formDataToSubmit.append('message', formData.message.trim())
-      
-      // Submit to Netlify Forms
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formDataToSubmit as any).toString()
-      })
-
-      if (response.ok || response.status === 302) {
-        setSubmitStatus('success')
-        setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
-        
-        // Redirect to thanks page
-        setTimeout(() => {
-          window.location.href = '/thanks'
-        }, 2000)
-      } else {
-        throw new Error(`Form submission failed with status: ${response.status}`)
-      }
-    } catch (error) {
-      console.error('Form submission error:', error)
-      setSubmitStatus('error')
-    } finally {
-      setIsSubmitting(false)
-    }
+    
+    // Remove the preventDefault() so the form submits naturally
+    // This allows Netlify Forms to process the submission correctly
   }
 
   return (
@@ -95,29 +59,12 @@ const ContactPage = () => {
 
             {/* Right Section - Contact Form */}
             <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
-              {/* Status Messages */}
-              {submitStatus === 'success' && (
-                <div className="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                  <p className="text-sm text-green-800 dark:text-green-200">
-                    {translateText('contact.form.success')}
-                  </p>
-                </div>
-              )}
-              
-              {submitStatus === 'error' && (
-                <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                  <p className="text-sm text-red-800 dark:text-red-200">
-                    There was an error submitting the form. Please try again or contact us directly.
-                  </p>
-                </div>
-              )}
 
               <form 
                 name="contact" 
                 method="POST" 
                 data-netlify="true" 
                 data-netlify-honeypot="bot-field"
-                action="/thanks"
                 onSubmit={handleSubmit} 
                 className="space-y-6"
               >
@@ -225,6 +172,13 @@ const ContactPage = () => {
                   >
                     {isSubmitting ? 'Sending...' : translateText('contact.form.submit')}
                   </button>
+                  
+                  {/* Show loading state while form processes */}
+                  {isSubmitting && (
+                    <div className="text-center text-sm text-gray-600 dark:text-gray-400 mt-2">
+                      Please wait, your message is being sent...
+                    </div>
+                  )}
                 </div>
               </form>
             </div>
