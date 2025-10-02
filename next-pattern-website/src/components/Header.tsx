@@ -75,7 +75,9 @@ const Header = () => {
           <div className="hidden md:flex items-center gap-4">
             <LanguageToggle />
             <DarkModeToggle />
-            <Button className="shadow-lg transition-transform hover:scale-105">{translate('nav.contact-us')}</Button>
+            <Link to={getLocalizedPath('/contact')}>
+              <Button className="shadow-lg transition-transform hover:scale-105">{translate('nav.contact-us')}</Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -127,8 +129,8 @@ const Header = () => {
               <div className="flex items-center gap-3 mt-2">
                 <LanguageToggle />
                 <DarkModeToggle />
-                <Link to={getLocalizedPath('/services')}>
-                  <Button className="flex-1">{translate('home.hero.cta.primary')}</Button>
+                <Link to={getLocalizedPath('/contact')}>
+                  <Button className="flex-1">{translate('nav.contact-us')}</Button>
                 </Link>
               </div>
             </nav>
