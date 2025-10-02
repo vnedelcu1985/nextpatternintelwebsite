@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
 
 const ServicesPage = () => {
-  const { translate, language } = useI18n()
+  const { translate, translateText, language } = useI18n()
 
   const services = [
     {
@@ -58,10 +58,10 @@ const ServicesPage = () => {
           {/* Services Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-              {translate('services.title')}
+              {translateText('services.title')}
             </h2>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              {translate('services.subtitle')}
+              {translateText('services.subtitle')}
             </p>
           </div>
 
@@ -77,11 +77,11 @@ const ServicesPage = () => {
                     <span className="material-symbols-outlined">{service.icon}</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                    {translate(service.title)}
+                    {translateText(service.title)}
                   </h3>
                 </div>
                 <ul className="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-outside ml-4">
-                  {(translate(service.items) as unknown as string[]).map((item, index) => (
+                  {(translate(service.items) as string[]).map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}
                 </ul>
@@ -93,7 +93,7 @@ const ServicesPage = () => {
           <div className="text-center mt-16">
             <Link to={getLocalizedPath('/approach')}>
               <Button size="large" className="shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                {translate('services.cta')}
+                {translateText('services.cta')}
               </Button>
             </Link>
           </div>

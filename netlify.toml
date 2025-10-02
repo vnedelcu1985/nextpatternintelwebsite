@@ -7,3 +7,11 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Form settings for contact form
+[[forms.settings]]
+  name = "contact"
+  
+# Email notifications (configure in Netlify dashboard after deployment)
+# Go to Forms > contact > Email notifications
+# Set recipient to: ombasic@gmail.com

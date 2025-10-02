@@ -4,14 +4,14 @@ import SEO from '../components/SEO'
 import { useI18n } from '../context/I18nContext'
 
 const HomePage = () => {
-  const { translate } = useI18n()
+  const { translateText } = useI18n()
 
   return (
     <>
       <SEO 
-        title={translate('meta.title')}
-        description={translate('meta.description')}
-        keywords={translate('meta.keywords')}
+        title={translateText('meta.title')}
+        description={translateText('meta.description')}
+        keywords={translateText('meta.keywords')}
         url="/"
       />
       <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">

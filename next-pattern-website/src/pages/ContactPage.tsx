@@ -3,7 +3,7 @@ import Header from '../components/Header'
 import { useI18n } from '../context/I18nContext'
 
 const ContactPage = () => {
-  const { translate } = useI18n()
+  const { translateText } = useI18n()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -11,6 +11,8 @@ const ContactPage = () => {
     organization: '',
     message: ''
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -20,13 +22,41 @@ const ContactPage = () => {
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically submit the form to a backend service
-    console.log('Form submitted:', formData)
-    // Reset form or show success message
-    setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
-    alert(translate('contact.form.success'))
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
+
+    try {
+      const formDataToSubmit = new FormData()
+      
+      // Add form fields
+      Object.keys(formData).forEach(key => {
+        formDataToSubmit.append(key, formData[key as keyof typeof formData])
+      })
+      
+      // Add hidden field to specify email recipient for Netlify Forms
+      formDataToSubmit.append('subject', 'New Contact Form Submission')
+      
+      // Submit to Netlify Forms
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formDataToSubmit as any).toString()
+      })
+
+      if (response.ok) {
+        setSubmitStatus('success')
+        setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
+      } else {
+        throw new Error('Form submission failed')
+      }
+    } catch (error) {
+      console.error('Form submission error:', error)
+      setSubmitStatus('error')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -39,30 +69,64 @@ const ContactPage = () => {
             {/* Left Section - Contact Info */}
             <div className="space-y-6">
               <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-                {translate('contact.title')}
+                {translateText('contact.title')}
               </h1>
               <p className="text-lg text-gray-600 dark:text-gray-300">
-                {translate('contact.subtitle')}
+                {translateText('contact.subtitle')}
               </p>
               <div>
                 <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  {translate('contact.email.label')}
+                  {translateText('contact.email.label')}
                 </h2>
                 <a 
                   className="text-lg font-medium text-primary hover:text-primary/80 transition-colors" 
                   href="mailto:info@nextpatternintel.com"
                 >
-                  {translate('contact.email.address')}
+                  {translateText('contact.email.address')}
                 </a>
               </div>
             </div>
 
             {/* Right Section - Contact Form */}
             <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
-              <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Status Messages */}
+              {submitStatus === 'success' && (
+                <div className="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                  <p className="text-sm text-green-800 dark:text-green-200">
+                    {translateText('contact.form.success')}
+                  </p>
+                </div>
+              )}
+              
+              {submitStatus === 'error' && (
+                <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+                  <p className="text-sm text-red-800 dark:text-red-200">
+                    There was an error submitting the form. Please try again or contact us directly.
+                  </p>
+                </div>
+              )}
+
+              <form 
+                name="contact" 
+                method="POST" 
+                data-netlify="true" 
+                data-netlify-honeypot="bot-field"
+                onSubmit={handleSubmit} 
+                className="space-y-6"
+              >
+                {/* Hidden field for Netlify Forms */}
+                <input type="hidden" name="form-name" value="contact" />
+                
+                {/* Honeypot field for spam protection */}
+                <div style={{ display: 'none' }}>
+                  <label>
+                    Don't fill this out if you're human: 
+                    <input name="bot-field" />
+                  </label>
+                </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="name">
-                    {translate('contact.form.name')}
+                    {translateText('contact.form.name')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -79,7 +143,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="email">
-                    {translate('contact.form.email')}
+                    {translateText('contact.form.email')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -97,7 +161,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="phone">
-                    {translate('contact.form.phone')}
+                    {translateText('contact.form.phone')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -114,7 +178,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="organization">
-                    {translate('contact.form.organization')}
+                    {translateText('contact.form.organization')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -131,7 +195,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="message">
-                    {translate('contact.form.message')}
+                    {translateText('contact.form.message')}
                   </label>
                   <div className="mt-1">
                     <textarea
@@ -148,10 +212,11 @@ const ContactPage = () => {
 
                 <div>
                   <button
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     type="submit"
+                    disabled={isSubmitting}
                   >
-                    {translate('contact.form.submit')}
+                    {isSubmitting ? 'Sending...' : translateText('contact.form.submit')}
                   </button>
                 </div>
               </form>

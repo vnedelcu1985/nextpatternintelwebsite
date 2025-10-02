@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
 
 const ApproachPage = () => {
-  const { translate, language } = useI18n()
+  const { translateText, language } = useI18n()
 
   const growthLevels = [
     {
@@ -49,10 +49,10 @@ const ApproachPage = () => {
             {/* Header Section */}
             <div className="text-center mb-12">
               <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                {translate('approach.title')}
+                {translateText('approach.title')}
               </h2>
               <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-                {translate('approach.subtitle')}
+                {translateText('approach.subtitle')}
               </p>
             </div>
 
@@ -65,13 +65,13 @@ const ApproachPage = () => {
                   style={{ animationDelay: `${0.1 + index * 0.1}s` }}
                 >
                   <div className="text-primary font-bold text-sm mb-2">
-                    {translate('approach.levels.level')} {level.level}
+                    {translateText('approach.levels.level')} {level.level}
                   </div>
                   <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white">
-                    {translate(level.title)}
+                    {translateText(level.title)}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    {translate(level.description)}
+                    {translateText(level.description)}
                   </p>
                 </div>
               ))}
@@ -84,7 +84,7 @@ const ApproachPage = () => {
                   size="large" 
                   className="shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50"
                 >
-                  {translate('approach.cta')}
+                  {translateText('approach.cta')}
                 </Button>
               </Link>
             </div>

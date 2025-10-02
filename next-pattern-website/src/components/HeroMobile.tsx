@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
 
 const HeroMobile = () => {
-  const { translate, language } = useI18n()
+  const { translateText, language } = useI18n()
 
   const getLocalizedPath = (englishPath: string): string => {
     if (language === 'fr') {
@@ -52,13 +52,13 @@ const HeroMobile = () => {
         <div className="flex-1 flex flex-col justify-start">
           <div className="max-w-xl text-white animate-fade-in">
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight mb-4">
-              {translate('home.hero.title')}
+              {translateText('home.hero.title')}
             </h1>
             <p className="text-base font-light mb-8">
-              {translate('home.hero.subtitle')}
+              {translateText('home.hero.subtitle')}
             </p>
             <Link to={getLocalizedPath('/services')}>
-              <Button size="large">{translate('home.hero.cta.primary')}</Button>
+              <Button size="large">{translateText('home.hero.cta.primary')}</Button>
             </Link>
           </div>
         </div>

@@ -2,7 +2,7 @@ import Header from '../components/Header'
 import { useI18n } from '../context/I18nContext'
 
 const TeamPage = () => {
-  const { translate } = useI18n()
+  const { translateText } = useI18n()
   
   const teamMembers = [
     {
@@ -31,10 +31,10 @@ const TeamPage = () => {
           {/* Header Section */}
           <div className="mb-12 text-center">
             <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
-              {translate('team.title')}
+              {translateText('team.title')}
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300">
-              {translate('team.subtitle')}
+              {translateText('team.subtitle')}
             </p>
           </div>
 
@@ -51,7 +51,7 @@ const TeamPage = () => {
                     {member.name}
                   </h3>
                   <p className="text-primary font-medium">
-                    {translate(member.title)}
+                    {translateText(member.title)}
                   </p>
                 </div>
               </div>
@@ -61,7 +61,7 @@ const TeamPage = () => {
           {/* Bottom Description */}
           <div className="mt-16 border-t border-gray-200 dark:border-gray-800 pt-12">
             <p className="max-w-3xl mx-auto text-center text-lg text-gray-600 dark:text-gray-300">
-              {translate('team.description')}
+              {translateText('team.description')}
             </p>
           </div>
         </div>

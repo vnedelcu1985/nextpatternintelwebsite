@@ -6,7 +6,8 @@ export type Language = 'en' | 'fr'
 interface I18nContextType {
   language: Language
   setLanguage: (lang: Language) => void
-  translate: (key: string) => string
+  translate: (key: string) => string | string[]
+  translateText: (key: string) => string
 }
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined)
@@ -25,7 +26,14 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
     return 'en'
   })
 
-  const translate = (key: string): string => {
+  const translate = (key: string): string | string[] => {
+    // Import translations dynamically based on current language
+    const translations = getTranslations(language)
+    const value = (translations as any)[key]
+    return value !== undefined ? value : key
+  }
+
+  const translateText = (key: string): string => {
     // Import translations dynamically based on current language
     const translations = getTranslations(language)
     const value = (translations as any)[key]
@@ -39,7 +47,7 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   }, [language])
 
   return (
-    <I18nContext.Provider value={{ language, setLanguage, translate }}>
+    <I18nContext.Provider value={{ language, setLanguage, translate, translateText }}>
       {children}
     </I18nContext.Provider>
   )

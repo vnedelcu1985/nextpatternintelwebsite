@@ -9,7 +9,7 @@ import { useI18n } from '../context/I18nContext'
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
-  const { language, translate } = useI18n()
+  const { language, translateText } = useI18n()
 
   // Function to get localized paths
   const getLocalizedPath = (englishPath: string): string => {
@@ -65,7 +65,7 @@ const Header = () => {
                   }`}
                   to={localizedPath}
                 >
-                  {translate(link.key)}
+                  {translateText(link.key)}
                 </Link>
               )
             })}
@@ -76,7 +76,7 @@ const Header = () => {
             <LanguageToggle />
             <DarkModeToggle />
             <Link to={getLocalizedPath('/contact')}>
-              <Button className="shadow-lg transition-transform hover:scale-105">{translate('nav.contact-us')}</Button>
+              <Button className="shadow-lg transition-transform hover:scale-105">{translateText('nav.contact-us')}</Button>
             </Link>
           </div>
 
@@ -122,7 +122,7 @@ const Header = () => {
                     to={localizedPath}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    {translate(link.key)}
+                    {translateText(link.key)}
                   </Link>
                 )
               })}
@@ -130,7 +130,7 @@ const Header = () => {
                 <LanguageToggle />
                 <DarkModeToggle />
                 <Link to={getLocalizedPath('/contact')}>
-                  <Button className="flex-1">{translate('nav.contact-us')}</Button>
+                  <Button className="flex-1">{translateText('nav.contact-us')}</Button>
                 </Link>
               </div>
             </nav>

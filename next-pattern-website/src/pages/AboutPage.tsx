@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
 
 const AboutPage = () => {
-  const { translate, language } = useI18n()
+  const { translateText, language } = useI18n()
 
   const coreValues = [
     {
@@ -48,17 +48,17 @@ const AboutPage = () => {
           {/* About Us Section */}
           <div className="text-center">
             <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
-              {translate('about.title')}
+              {translateText('about.title')}
             </h2>
             <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-300">
-              {translate('about.subtitle')}
+              {translateText('about.subtitle')}
             </p>
           </div>
 
           {/* Core Values Section */}
           <div className="mt-20">
             <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white text-center">
-              {translate('about.values.title')}
+              {translateText('about.values.title')}
             </h3>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {coreValues.map((value) => (
@@ -70,10 +70,10 @@ const AboutPage = () => {
                     <span className="material-symbols-outlined">{value.icon}</span>
                   </div>
                   <h4 className="mt-4 text-lg font-bold text-gray-900 dark:text-white">
-                    {translate(value.title)}
+                    {translateText(value.title)}
                   </h4>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    {translate(value.description)}
+                    {translateText(value.description)}
                   </p>
                 </div>
               ))}
@@ -87,7 +87,7 @@ const AboutPage = () => {
                 size="large" 
                 className="shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50"
               >
-                {translate('about.cta')}
+                {translateText('about.cta')}
               </Button>
             </Link>
           </div>

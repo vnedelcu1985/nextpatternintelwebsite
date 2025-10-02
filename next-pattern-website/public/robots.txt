@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://nextpattern.ca/sitemap.xml
+Sitemap: https://nextpatternintel.com/sitemap.xml
 
 # Disallow certain paths
 Disallow: /admin/
