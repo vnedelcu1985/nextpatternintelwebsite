@@ -1,20 +1,23 @@
 import Header from '../components/Header'
+import { useI18n } from '../context/I18nContext'
 
 const TeamPage = () => {
+  const { translate } = useI18n()
+  
   const teamMembers = [
     {
       name: 'Oksana Niedzielski',
-      title: 'Partner',
+      title: 'team.partner.title',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuADthisPJNxSqIFT8fbKqx1VR8rlwcTcPdzbQM-x8F1qW0qm7Wtd8eFGUR8erN7ad5K-1F3H3r92o_0Ry9DFwNawMdukUMCQrD6z08RRi-sq7PPQ7YBiGVPp-xgs1ZteBdeUuXfqsScP5kZuuxLVrBVodq11wGk25LVf1EQAe-pq3wIfhvLW263TjoVmq58NNbHwhYNGP5YktNea_64dODmZ9OnZDeN02h31M-DAEuM068__VOjt3Ufy3ykBMLJrn0c_HNoUH2a94Tf'
     },
     {
       name: 'Louis Dumas',
-      title: 'Partner',
+      title: 'team.partner.title',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAAwOBw2K1_Oc6WfAPOp01jttKSEGZk3j3f_buw9FOMSEA38J_GAuXmGFteBx3kWBSlutAyJHf-1abm9TClNl2ToLHEkAtvkGeJWL9uD3qBKNcsykZQ6JIfMAtbWTyMo37o0ihXqJuAKEToG8hJjZoT0TVHaTgpZSEPoH8mxNaHHa4JBW834ZgMlyAOM4ns18iHaEX-t8KT6qlilp2P7TWO8r_1tWpiDD0o6tl3y9IJBlhFitnAP8D5HksYIkQhxBL8utn0dugEQ9J1'
     },
     {
       name: 'Valentin Nedelcu',
-      title: 'Partner',
+      title: 'team.partner.title',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmkHH2H5d9DgrjKnOg-nJEhlQlrFSJhsM6snNxDGjFyN53YQNnFUIR6eQHSC4cOoAO7Pse8g0LvQvjSFhj1sdubSF1EOeeRIzySXApY0McK6_tQIGLukSZ9o40B8QbHYnwdmck_B6agIP5mrqAjLPSUDbpsFng9k48BVqobyBy090mhEira-tLmzTvXdFQEAsqqQ9Nf7igDFuntNX-gvZv3iRqY3fekr9ObxqJtpG2o3JgIyPnUEVIoEbfiG3-cvsDhXBILg6Jilx8'
     }
   ]
@@ -28,10 +31,10 @@ const TeamPage = () => {
           {/* Header Section */}
           <div className="mb-12 text-center">
             <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
-              Meet Our Team
+              {translate('team.title')}
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300">
-              Our team of strategists, designers, and technologists are passionate about creating innovative solutions for our clients.
+              {translate('team.subtitle')}
             </p>
           </div>
 
@@ -48,7 +51,7 @@ const TeamPage = () => {
                     {member.name}
                   </h3>
                   <p className="text-primary font-medium">
-                    {member.title}
+                    {translate(member.title)}
                   </p>
                 </div>
               </div>
@@ -58,9 +61,7 @@ const TeamPage = () => {
           {/* Bottom Description */}
           <div className="mt-16 border-t border-gray-200 dark:border-gray-800 pt-12">
             <p className="max-w-3xl mx-auto text-center text-lg text-gray-600 dark:text-gray-300">
-              We are a team of experienced professionals with a passion for helping businesses succeed. Our diverse backgrounds and expertise allow us to approach challenges from 
-              multiple perspectives and develop creative, effective solutions. We are committed to building long-term relationships with our clients and delivering exceptional 
-              results.
+              {translate('team.description')}
             </p>
           </div>
         </div>

@@ -4,6 +4,8 @@
   --color-primary: #e98973;
   --font-display: "Manrope", sans-serif;
   --color-border-dark: #e08b75;
+  --radius-lg: 1.4rem;
+  --radius-xl: 1.4rem;
 }
 
 @variant dark (.dark &);

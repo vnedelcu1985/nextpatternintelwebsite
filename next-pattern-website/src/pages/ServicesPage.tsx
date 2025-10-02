@@ -1,64 +1,53 @@
 import Header from '../components/Header'
 import Button from '../components/Button'
 import { Link } from 'react-router-dom'
+import { useI18n } from '../context/I18nContext'
 
 const ServicesPage = () => {
+  const { translate, language } = useI18n()
+
   const services = [
     {
-      title: 'Business Strategy',
+      title: 'services.business-strategy.title',
       icon: 'trending_up',
-      items: [
-        'Market analysis and competitive intelligence',
-        'Strategic planning and roadmap development',
-        'Business model innovation'
-      ]
+      items: 'services.business-strategy.items'
     },
     {
-      title: 'Digital Transformation',
+      title: 'services.digital-transformation.title',
       icon: 'transform',
-      items: [
-        'Digital strategy and roadmap development',
-        'Technology selection and implementation',
-        'Change management and adoption'
-      ]
+      items: 'services.digital-transformation.items'
     },
     {
-      title: 'Service Design',
+      title: 'services.service-design.title',
       icon: 'design_services',
-      items: [
-        'Customer journey mapping & service blueprinting',
-        'Service concept development and prototyping',
-        'Service optimization and improvement'
-      ]
+      items: 'services.service-design.items'
     },
     {
-      title: 'Data & Analytics',
+      title: 'services.data-analytics.title',
       icon: 'analytics',
-      items: [
-        'Data strategy and governance',
-        'Data analysis and visualization',
-        'Predictive modeling and machine learning'
-      ]
+      items: 'services.data-analytics.items'
     },
     {
-      title: 'Foresight & Innovation',
+      title: 'services.foresight-innovation.title',
       icon: 'lightbulb',
-      items: [
-        'Trend analysis and scenario planning',
-        'Innovation strategy and roadmap development',
-        'Design thinking and ideation workshops'
-      ]
+      items: 'services.foresight-innovation.items'
     },
     {
-      title: 'Research & Evaluation',
+      title: 'services.research-evaluation.title',
       icon: 'search',
-      items: [
-        'User research and needs assessment',
-        'Program evaluation and impact measurement',
-        'Market research and competitive analysis'
-      ]
+      items: 'services.research-evaluation.items'
     }
   ]
+
+  const getLocalizedPath = (englishPath: string): string => {
+    if (language === 'fr') {
+      const pathMapping: Record<string, string> = {
+        '/approach': '/approche'
+      }
+      return pathMapping[englishPath] || englishPath
+    }
+    return englishPath
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">
@@ -69,10 +58,10 @@ const ServicesPage = () => {
           {/* Services Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-              Our Services
+              {translate('services.title')}
             </h2>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              We offer a comprehensive suite of services designed to help businesses thrive in today's dynamic landscape. Our approach combines strategic thinking with creative design to deliver impactful solutions.
+              {translate('services.subtitle')}
             </p>
           </div>
 
@@ -88,11 +77,11 @@ const ServicesPage = () => {
                     <span className="material-symbols-outlined">{service.icon}</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                    {service.title}
+                    {translate(service.title)}
                   </h3>
                 </div>
                 <ul className="space-y-2 text-gray-600 dark:text-gray-400 list-disc list-inside">
-                  {service.items.map((item, index) => (
+                  {(translate(service.items) as unknown as string[]).map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}
                 </ul>
@@ -102,9 +91,9 @@ const ServicesPage = () => {
 
           {/* Call to Action */}
           <div className="text-center mt-16">
-            <Link to="/approach">
+            <Link to={getLocalizedPath('/approach')}>
               <Button size="large" className="shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                See Our Approach
+                {translate('services.cta')}
               </Button>
             </Link>
           </div>

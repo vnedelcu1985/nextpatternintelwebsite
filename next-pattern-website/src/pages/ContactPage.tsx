@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import Header from '../components/Header'
+import { useI18n } from '../context/I18nContext'
 
 const ContactPage = () => {
+  const { translate } = useI18n()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,7 +26,7 @@ const ContactPage = () => {
     console.log('Form submitted:', formData)
     // Reset form or show success message
     setFormData({ name: '', email: '', phone: '', organization: '', message: '' })
-    alert('Thank you for your message! We\'ll get back to you within a day.')
+    alert(translate('contact.form.success'))
   }
 
   return (
@@ -37,20 +39,20 @@ const ContactPage = () => {
             {/* Left Section - Contact Info */}
             <div className="space-y-6">
               <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-                We want to hear from you!
+                {translate('contact.title')}
               </h1>
               <p className="text-lg text-gray-600 dark:text-gray-300">
-                Got a question? Reach out and we'll respond within a day.
+                {translate('contact.subtitle')}
               </p>
               <div>
                 <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Email us
+                  {translate('contact.email.label')}
                 </h2>
                 <a 
                   className="text-lg font-medium text-primary hover:text-primary/80 transition-colors" 
                   href="mailto:info@nextpatternintel.com"
                 >
-                  info@nextpatternintel.com
+                  {translate('contact.email.address')}
                 </a>
               </div>
             </div>
@@ -60,7 +62,7 @@ const ContactPage = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="name">
-                    Name
+                    {translate('contact.form.name')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -77,7 +79,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="email">
-                    Email
+                    {translate('contact.form.email')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -95,7 +97,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="phone">
-                    Phone
+                    {translate('contact.form.phone')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -112,7 +114,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="organization">
-                    Organization
+                    {translate('contact.form.organization')}
                   </label>
                   <div className="mt-1">
                     <input
@@ -129,7 +131,7 @@ const ContactPage = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor="message">
-                    Message
+                    {translate('contact.form.message')}
                   </label>
                   <div className="mt-1">
                     <textarea
@@ -149,7 +151,7 @@ const ContactPage = () => {
                     className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
                     type="submit"
                   >
-                    Send Message
+                    {translate('contact.form.submit')}
                   </button>
                 </div>
               </form>

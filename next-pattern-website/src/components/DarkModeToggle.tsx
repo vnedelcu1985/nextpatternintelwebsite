@@ -12,7 +12,8 @@ const DarkModeToggle = () => {
       {isDark ? (
         // Sun icon
         <svg
-          className="h-5 w-5 text-yellow-500"
+          className="h-5 w-5"
+          style={{ color: '#e08b75' }}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

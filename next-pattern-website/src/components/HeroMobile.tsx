@@ -1,7 +1,20 @@
 import Button from './Button'
 import { Link } from 'react-router-dom'
+import { useI18n } from '../context/I18nContext'
 
 const HeroMobile = () => {
+  const { translate, language } = useI18n()
+
+  const getLocalizedPath = (englishPath: string): string => {
+    if (language === 'fr') {
+      const pathMapping: Record<string, string> = {
+        '/services': '/services'
+      }
+      return pathMapping[englishPath] || englishPath
+    }
+    return englishPath
+  }
+
   return (
     <div className="relative rounded-0 overflow-hidden h-screen">
       {/* Background Image with Overlay */}
@@ -39,14 +52,13 @@ const HeroMobile = () => {
         <div className="flex-1 flex flex-col justify-start">
           <div className="max-w-xl text-white animate-fade-in">
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight mb-4">
-              Discover Your Next Pattern
+              {translate('home.hero.title')}
             </h1>
             <p className="text-base font-light mb-8">
-              We help organizations <span className="font-bold">unlock growth</span> with clear strategies, focused execution, and
-              aligned leadership。
+              {translate('home.hero.subtitle')}
             </p>
-            <Link to="/services">
-              <Button size="large">Get Started</Button>
+            <Link to={getLocalizedPath('/services')}>
+              <Button size="large">{translate('home.hero.cta.primary')}</Button>
             </Link>
           </div>
         </div>

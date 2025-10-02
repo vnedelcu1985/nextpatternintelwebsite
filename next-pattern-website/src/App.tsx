@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { DarkModeProvider } from './context/DarkModeContext'
+import { I18nProvider } from './context/I18nContext'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
@@ -12,18 +13,26 @@ import BlogPostPage from './pages/BlogPostPage'
 function App() {
   return (
     <DarkModeProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/approach" element={<ApproachPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-        </Routes>
-      </Router>
+      <I18nProvider>
+        <Router>
+          <Routes>
+            {/* English Routes */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/approach" element={<ApproachPage />} />
+            <Route path="/team" element={<TeamPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            
+            {/* French Routes */}
+            <Route path="/a-propos" element={<AboutPage />} />
+            <Route path="/approche" element={<ApproachPage />} />
+            <Route path="/equipe" element={<TeamPage />} />
+          </Routes>
+        </Router>
+      </I18nProvider>
     </DarkModeProvider>
   )
 }

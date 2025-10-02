@@ -1,14 +1,17 @@
 import Header from '../components/Header'
 import Hero from '../components/Hero'
 import SEO from '../components/SEO'
+import { useI18n } from '../context/I18nContext'
 
 const HomePage = () => {
+  const { translate } = useI18n()
+
   return (
     <>
       <SEO 
-        title="Next Pattern | Strategy & Design Consulting | Ottawa, Canada"
-        description="Discover your next pattern with Next Pattern. We help organizations unlock growth through clear strategies, focused execution, and aligned leadership. Based in Ottawa, serving Canada and internationally."
-        keywords="strategy consulting, design consulting, business strategy, digital transformation, Ottawa, Canada, organizational development"
+        title={translate('meta.title')}
+        description={translate('meta.description')}
+        keywords={translate('meta.keywords')}
         url="/"
       />
       <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">

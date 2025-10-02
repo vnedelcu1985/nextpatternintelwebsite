@@ -3,19 +3,39 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import Button from './Button'
 import DarkModeToggle from './DarkModeToggle'
+import LanguageToggle from './LanguageToggle'
+import { useI18n } from '../context/I18nContext'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
+  const { language, translate } = useI18n()
+
+  // Function to get localized paths
+  const getLocalizedPath = (englishPath: string): string => {
+    if (language === 'fr') {
+      const pathMapping: Record<string, string> = {
+        '/': '/',
+        '/about': '/a-propos',
+        '/services': '/services',
+        '/approach': '/approche',
+        '/team': '/equipe',
+        '/blog': '/blog',
+        '/contact': '/contact'
+      }
+      return pathMapping[englishPath] || englishPath
+    }
+    return englishPath
+  }
 
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Services', href: '/services' },
-    { label: 'Approach', href: '/approach' },
-    { label: 'Team', href: '/team' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
+    { key: 'nav.home', href: '/' },
+    { key: 'nav.about', href: '/about' },
+    { key: 'nav.services', href: '/services' },
+    { key: 'nav.approach', href: '/approach' },
+    { key: 'nav.team', href: '/team' },
+    { key: 'nav.blog', href: '/blog' },
+    { key: 'nav.contact', href: '/contact' },
   ]
 
   return (
@@ -33,27 +53,29 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.href
+              const localizedPath = getLocalizedPath(link.href)
+              const isActive = location.pathname === localizedPath
               return (
                 <Link
-                  key={link.label}
+                  key={link.key}
                   className={`text-base font-medium transition-colors ${
                     isActive
                       ? 'text-primary'
                       : 'text-gray-600 dark:text-gray-300 hover:text-primary'
                   }`}
-                  to={link.href}
+                  to={localizedPath}
                 >
-                  {link.label}
+                  {translate(link.key)}
                 </Link>
               )
             })}
           </nav>
 
-          {/* Dark Mode Toggle & CTA Button */}
+          {/* Language Toggle, Dark Mode Toggle & CTA Button */}
           <div className="hidden md:flex items-center gap-4">
+            <LanguageToggle />
             <DarkModeToggle />
-            <Button className="shadow-lg transition-transform hover:scale-105">Contact Us</Button>
+            <Button className="shadow-lg transition-transform hover:scale-105">{translate('nav.contact-us')}</Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -85,26 +107,28 @@ const Header = () => {
           <div className="md:hidden mt-4 pb-4 animate-fade-in">
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => {
-                const isActive = location.pathname === link.href
+                const localizedPath = getLocalizedPath(link.href)
+                const isActive = location.pathname === localizedPath
                 return (
                   <Link
-                    key={link.label}
+                    key={link.key}
                     className={`text-base font-medium transition-colors ${
                       isActive
                         ? 'text-primary'
                         : 'text-gray-600 dark:text-gray-300 hover:text-primary'
                     }`}
-                    to={link.href}
+                    to={localizedPath}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    {link.label}
+                    {translate(link.key)}
                   </Link>
                 )
               })}
               <div className="flex items-center gap-3 mt-2">
+                <LanguageToggle />
                 <DarkModeToggle />
-                <Link to="/services">
-                  <Button className="flex-1">Get Started</Button>
+                <Link to={getLocalizedPath('/services')}>
+                  <Button className="flex-1">{translate('home.hero.cta.primary')}</Button>
                 </Link>
               </div>
             </nav>
