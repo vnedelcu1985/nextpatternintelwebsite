@@ -194,51 +194,51 @@ const getTranslations = (lang: Language) => {
       // About page
       'about.title': 'À propos de nous',
       'about.subtitle': 'Next Pattern est une firme de conseil en stratégie et design basée à Ottawa, au Canada, avec une portée qui s\'étend à l\'échelle nationale et internationale. Nous nous spécialisons dans le service aux petites et moyennes entreprises, aux organisations du secteur public et aux entités à but non lucratif. Notre approche est ancrée dans l\'agilité, la collaboration et les pratiques éthiques, garantissant que nos designs sont non seulement innovants mais aussi durables et responsables.',
-      'about.values.title': 'Nos Valeurs Fondamentales',
+      'about.values.title': 'Nos valeurs fondamentales',
       'about.values.agility.title': 'Agilité',
       'about.values.agility.description': 'Nous nous adaptons rapidement aux besoins et environnements changeants, garantissant que nos stratégies restent efficaces.',
       'about.values.collaboration.title': 'Collaboration',
       'about.values.collaboration.description': 'Nous travaillons étroitement avec nos clients, favorisant un partenariat qui génère le succès.',
       'about.values.ethics.title': 'Éthique',
       'about.values.ethics.description': 'Nous maintenons les plus hauts standards éthiques dans tout notre travail, garantissant l\'intégrité et la confiance.',
-      'about.values.future.title': 'Orientation Future',
+      'about.values.future.title': 'Orientation future',
       'about.values.future.description': 'Nous concevons en pensant à l\'avenir, créant des solutions à la fois innovantes et durables.',
-      'about.cta': 'Rencontrez Notre Équipe',
+      'about.cta': 'Rencontrez notre équipe',
       
       // Services page
-      'services.title': 'Nos Services',
+      'services.title': 'Nos services',
       'services.subtitle': 'Nous offrons une suite complète de services conçus pour aider les entreprises à prospérer dans le paysage dynamique d\'aujourd\'hui. Notre approche combine la pensée stratégique avec le design créatif pour livrer des solutions impactantes.',
-      'services.business-strategy.title': 'Stratégie d\'Entreprise',
+      'services.business-strategy.title': 'Stratégie d\'entreprise',
       'services.business-strategy.items': [
         'Analyse de marché et intelligence concurrentielle',
         'Planification stratégique et développement de feuille de route',
         'Innovation du modèle commercial'
       ],
-      'services.digital-transformation.title': 'Transformation Numérique',
+      'services.digital-transformation.title': 'Transformation numérique',
       'services.digital-transformation.items': [
         'Stratégie numérique et développement de feuille de route',
         'Sélection et mise en œuvre de technologies',
         'Gestion du changement et adoption'
       ],
-      'services.service-design.title': 'Design de Service',
+      'services.service-design.title': 'Design de service',
       'services.service-design.items': [
         'Cartographie du parcours client et création de blueprint de service',
         'Développement de concept de service et prototypage',
         'Optimisation et amélioration des services'
       ],
-      'services.data-analytics.title': 'Données et Analytique',
+      'services.data-analytics.title': 'Données et analytique',
       'services.data-analytics.items': [
         'Stratégie de données et gouvernance',
         'Analyse et visualisation de données',
         'Modélisation prédictive et apprentissage automatique'
       ],
-      'services.foresight-innovation.title': 'Prospective et Innovation',
+      'services.foresight-innovation.title': 'Prospective et innovation',
       'services.foresight-innovation.items': [
         'Analyse de tendances et planification de scénarios',
         'Stratégie d\'innovation et développement de feuille de route',
         'Design thinking et ateliers d\'idéation'
       ],
-      'services.research-evaluation.title': 'Recherche et Évaluation',
+      'services.research-evaluation.title': 'Recherche et évaluation',
       'services.research-evaluation.items': [
         'Recherche utilisateur et évaluation des besoins',
         'Évaluation de programme et mesure d\'impact',
@@ -247,21 +247,21 @@ const getTranslations = (lang: Language) => {
       'services.cta': 'Voir Notre Approche',
       
       // Approach page
-      'approach.title': 'Notre Approche de la Croissance',
+      'approach.title': 'Notre approche de la croissance',
       'approach.subtitle': 'Chez Next Pattern, nous croyons en une approche holistique de la croissance, comprenant que les organisations opèrent à plusieurs niveaux. Notre cadre intègre quatre niveaux clés de croissance pour assurer l\'adaptabilité et le succès dans le paysage dynamique d\'aujourd\'hui.',
       'approach.levels.level': 'NIVEAU',
-      'approach.strategic.title': 'Croissance Stratégique',
+      'approach.strategic.title': 'Croissance stratégique',
       'approach.strategic.description': 'Se concentre sur la vision et la direction à long terme. Nous aidons les organisations à définir leur objectif principal, identifier les opportunités de marché et développer des stratégies pour atteindre un avantage concurrentiel durable.',
-      'approach.tactical.title': 'Croissance Tactique',
+      'approach.tactical.title': 'Croissance tactique',
       'approach.tactical.description': 'Traduit les objectifs stratégiques en plans d\'action. Nous aidons à concevoir les initiatives, allouer les ressources et établir des indicateurs clairs pour suivre les progrès et assurer l\'alignement avec la stratégie globale.',
-      'approach.operational.title': 'Croissance Opérationnelle',
+      'approach.operational.title': 'Croissance opérationnelle',
       'approach.operational.description': 'Optimise les activités et processus quotidiens. Nous travaillons à améliorer l\'efficacité, la qualité et rationaliser les opérations pour soutenir l\'exécution des plans tactiques et atteindre l\'excellence opérationnelle.',
-      'approach.emergent.title': 'Croissance Émergente',
+      'approach.emergent.title': 'Croissance émergente',
       'approach.emergent.description': 'Embrasse l\'innovation et l\'adaptabilité. Nous favorisons une culture d\'expérimentation, d\'apprentissage et d\'amélioration continue, permettant aux organisations de répondre efficacement aux défis imprévus.',
       'approach.cta': 'Contactez-nous pour en savoir plus',
       
       // Team page
-      'team.title': 'Rencontrez Notre Équipe',
+      'team.title': 'Rencontrez notre équipe',
       'team.subtitle': 'Notre équipe de stratèges, designers et technologues est passionnée par la création de solutions innovantes pour nos clients.',
       'team.partner.title': 'Partenaire',
       'team.description': 'Nous sommes une équipe de professionnels expérimentés avec une passion pour aider les entreprises à réussir. Nos antécédents et expertise divers nous permettent d\'approcher les défis sous plusieurs perspectives et développer des solutions créatives et efficaces. Nous nous engageons à construire des relations à long terme avec nos clients et livrer des résultats exceptionnels.',
