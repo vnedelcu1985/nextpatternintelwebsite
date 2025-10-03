@@ -51,7 +51,7 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-8">
             {navLinks.map((link) => {
               const localizedPath = getLocalizedPath(link.href)
               const isActive = location.pathname === localizedPath
@@ -72,7 +72,7 @@ const Header = () => {
           </nav>
 
           {/* Language Toggle, Dark Mode Toggle & CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <LanguageToggle />
             <DarkModeToggle />
             <Link to={getLocalizedPath('/contact')}>
@@ -82,7 +82,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-900 dark:text-white"
+            className="xl:hidden text-gray-900 dark:text-white"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -106,8 +106,8 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in">
-            <nav className="flex flex-col gap-4">
+          <div className="xl:hidden mt-4 pb-4 animate-fade-in">
+            <nav className="flex flex-col gap-4 items-center text-center">
               {navLinks.map((link) => {
                 const localizedPath = getLocalizedPath(link.href)
                 const isActive = location.pathname === localizedPath
@@ -126,7 +126,7 @@ const Header = () => {
                   </Link>
                 )
               })}
-              <div className="flex items-center gap-3 mt-2">
+              <div className="flex items-center justify-center gap-3 mt-2">
                 <LanguageToggle />
                 <DarkModeToggle />
                 <Link to={getLocalizedPath('/contact')}>
