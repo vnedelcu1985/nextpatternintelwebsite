@@ -76,17 +76,17 @@ const getTranslations = (lang: Language) => {
       'nav.contact-us': 'Contact Us',
       
       // Home page
-      'home.hero.title': 'Discover Your Next Pattern',
+      'home.hero.title': 'Discover Your Next Step',
       'home.hero.subtitle': 'We help organizations unlock growth through clear strategies, focused execution, and aligned leadership.',
       'home.hero.cta.primary': 'Get Started',
       'home.hero.cta.secondary': 'Learn More',
       
       // About page
       'about.title': 'About Us',
-      'about.subtitle': 'Next Pattern is a strategy and design consulting firm based in Ottawa, Canada, with a reach that extends nationally and internationally. We specialize in serving small and medium-sized enterprises, public sector organizations, and non-profit entities. Our approach is rooted in agility, collaboration, and ethical practices, ensuring that our designs are not only innovative but also sustainable and responsible.',
+      'about.subtitle': 'Next Pattern Intel is a business strategy and strategic design firm based in the greater Ottawa-Gatineau area with national and international reach. We deliver research, business management and development strategies while shaping community conversations. We activate meaningful engagements and partner with public sector, non-profit, and private sector clients, particularly small and medium-sized enterprises, to de-risk decision points and drive success.',
       'about.values.title': 'Our Core Values',
       'about.values.agility.title': 'Agility',
-      'about.values.agility.description': 'We adapt quickly to changing needs and environments, ensuring our strategies remain effective.',
+      'about.values.agility.description': 'We are committed to rapid adaptation, continuous learning and empowered collaboration, to respond quickly to market changes and evolving client needs.',
       'about.values.collaboration.title': 'Collaboration',
       'about.values.collaboration.description': 'We work closely with our clients, fostering a partnership that drives success.',
       'about.values.ethics.title': 'Ethics',
@@ -96,58 +96,77 @@ const getTranslations = (lang: Language) => {
       'about.cta': 'Meet Our Team',
       
       // Services page
+      'services.multi-level.title': 'A Multi-Level View',
+      'services.multi-level.subtitle': 'We tailor our services and design solutions to any or all four levels of your organization to ensure full vertical and horizontal view.',
       'services.title': 'Our Services',
-      'services.subtitle': 'We offer a comprehensive suite of services designed to help businesses thrive in today\'s dynamic landscape. Our approach combines strategic thinking with creative design to deliver impactful solutions.',
+      'services.subtitle': 'We offer a comprehensive suite of services designed to help businesses thrive today. Using Next Pattern Intel Framework, we provide clear actionable strategies for defining and navigating your next strategic and directional steps towards impactful solutions.',
+      'services.leadership-coaching.title': 'Leadership Coaching',
+      'services.leadership-coaching.items': [
+        'Executive coaching for influence and impact',
+        'Leading through change (crises and global shifts)',
+        'Operational Optimization Coaching',
+        'Ethical and Purposeful Leadership'
+      ],
       'services.business-strategy.title': 'Business Strategy',
       'services.business-strategy.items': [
-        'Market analysis and competitive intelligence',
-        'Strategic planning and roadmap development',
-        'Business model innovation'
+        'Strategic planning and analysis',
+        'Data strategies and programs of work',
+        'Business cases and cost-benefit analyses',
+        'Target operating models'
       ],
-      'services.digital-transformation.title': 'Digital Transformation',
-      'services.digital-transformation.items': [
-        'Digital strategy and roadmap development',
-        'Technology selection and implementation',
-        'Change management and adoption'
+      'services.modernization-optimization.title': 'Modernization & Optimisation of Programs and Services',
+      'services.modernization-optimization.items': [
+        'Optimization of processes and programs',
+        'Consultation on digital modernization strategies',
+        'Project Management for Digital Modernization Initiatives',
+        'Change Navigation'
       ],
       'services.service-design.title': 'Service Design',
       'services.service-design.items': [
-        'Customer journey mapping & service blueprinting',
-        'Service concept development and prototyping',
-        'Service optimization and improvement'
+        'Service design principles and methodologies',
+        'Customer journey mapping and analysis',
+        'Process maps and documentation'
       ],
-      'services.data-analytics.title': 'Data & Analytics',
+      'services.data-analytics.title': 'Data Analytics and Reporting',
       'services.data-analytics.items': [
-        'Data strategy and governance',
-        'Data analysis and visualization',
-        'Predictive modeling and machine learning'
+        'Data strategies and analytics solutions',
+        'Data visualization and modeling',
+        'Metrics and reporting tools',
+        'End-to-end data analysis'
       ],
-      'services.foresight-innovation.title': 'Foresight & Innovation',
-      'services.foresight-innovation.items': [
-        'Trend analysis and scenario planning',
-        'Innovation strategy and roadmap development',
-        'Design thinking and ideation workshops'
+      'services.strategic-foresight.title': 'Strategic Foresight and Innovation',
+      'services.strategic-foresight.items': [
+        'Applying strategic foresight and innovation methodologies',
+        'Identifying future trends and scenarios',
+        'Developing social innovation frameworks'
       ],
-      'services.research-evaluation.title': 'Research & Evaluation',
+      'services.research-evaluation.title': 'Research and Evaluation',
       'services.research-evaluation.items': [
-        'User research and needs assessment',
-        'Program evaluation and impact measurement',
-        'Market research and competitive analysis'
+        'Conducting qualitative and quantitative research',
+        'Research methodologies and tools',
+        'Performing program reviews and evaluations',
+        'Analyzing data and synthesizing findings',
+        'Policy review and innovation'
       ],
+      'services.levels.strategic.title': 'Strategic',
+      'services.levels.strategic.description': 'Focuses on long-term vision and direction. We help organizations define their core purpose, identify market opportunities, and develop strategies to achieve sustainable competitive advantage.',
+      'services.levels.tactical.title': 'Tactical',
+      'services.levels.tactical.description': 'Translates strategic goals into actionable plans. We assist in designing initiatives, allocating resources, and establishing clear metrics to track progress and ensure alignment with the overall strategy.',
+      'services.levels.operational.title': 'Operational',
+      'services.levels.operational.description': 'Optimizes day-to-day activities and processes. We work to enhance efficiency, improve quality, and streamline operations to support the execution of tactical plans and achieve operational excellence.',
+      'services.levels.emergent.title': 'Emergent',
+      'services.levels.emergent.description': 'Embraces innovation and adaptability. We foster a culture of experimentation, learning, and continuous improvement, enabling organizations to respond effectively to unforeseen challenges.',
       'services.cta': 'See Our Approach',
       
       // Approach page
-      'approach.title': 'Our Approach to Growth',
-      'approach.subtitle': 'At Next Pattern, we believe in a holistic approach to growth, understanding that organizations operate on multiple levels. Our framework integrates four key levels of growth to ensure adaptability and success in today\'s dynamic landscape.',
-      'approach.levels.level': 'LEVEL',
-      'approach.strategic.title': 'Strategic Growth',
-      'approach.strategic.description': 'Focuses on long-term vision and direction. We help organizations define their core purpose, identify market opportunities, and develop strategies to achieve sustainable competitive advantage.',
-      'approach.tactical.title': 'Tactical Growth',
-      'approach.tactical.description': 'Translates strategic goals into actionable plans. We assist in designing initiatives, allocating resources, and establishing clear metrics to track progress and ensure alignment with the overall strategy.',
-      'approach.operational.title': 'Operational Growth',
-      'approach.operational.description': 'Optimizes day-to-day activities and processes. We work to enhance efficiency, improve quality, and streamline operations to support the execution of tactical plans and achieve operational excellence.',
-      'approach.emergent.title': 'Emergent Growth',
-      'approach.emergent.description': 'Embraces innovation and adaptability. We foster a culture of experimentation, learning, and continuous improvement, enabling organizations to respond effectively to unforeseen challenges.',
+      'approach.title': 'Our Approach',
+      'approach.subtitle': 'We tailor services and design solutions to guide your next steps. We apply design thinking methods and tools with a human centric focus to sustain a solution fit. Your directional Next Step assessment focuses on:',
+      'approach.movement.title': 'Movement',
+      'approach.movement.description': 'Guides decisions on expansion and diversification of service offerings. Determines when to consolidate efforts around core competencies and foundational operations to strengthen the business.',
+      'approach.scalability.title': 'Scalability',
+      'approach.scalability.description': 'Assess the appropriate operational capacity, determining whether your organization should increase its market reach and production or strategically reduce its operational scope to enhance efficiency.',
+      'approach.execution.title': 'Execution',
+      'approach.execution.description': 'Determine the scale of execution, ranging from significant organizational transformations like major restructuring down to incremental adjustments and controlled pilot initiatives.',
       'approach.cta': 'Contact Us to Learn More',
       
       // Team page
@@ -158,7 +177,7 @@ const getTranslations = (lang: Language) => {
       
       // Contact page
       'contact.title': 'We want to hear from you!',
-      'contact.subtitle': 'Got a question? Reach out and we\'ll respond within a day.',
+      'contact.subtitle': 'Reach out and we\'ll respond within a day.',
       'contact.email.label': 'Email us',
       'contact.email.address': 'info@nextpatternintel.com',
       'contact.form.name': 'Name',
@@ -186,17 +205,17 @@ const getTranslations = (lang: Language) => {
       'nav.contact-us': 'Contactez-nous',
       
       // Home page
-      'home.hero.title': 'Découvrez Votre Prochain Motif',
+      'home.hero.title': 'Découvrez votre prochaine étape',
       'home.hero.subtitle': 'Nous aidons les organisations à libérer leur potentiel de croissance grâce à des stratégies claires, une exécution ciblée et un leadership aligné.',
       'home.hero.cta.primary': 'Commencer',
       'home.hero.cta.secondary': 'En savoir plus',
       
       // About page
       'about.title': 'À propos de nous',
-      'about.subtitle': 'Next Pattern est une firme de conseil en stratégie et design basée à Ottawa, au Canada, avec une portée qui s\'étend à l\'échelle nationale et internationale. Nous nous spécialisons dans le service aux petites et moyennes entreprises, aux organisations du secteur public et aux entités à but non lucratif. Notre approche est ancrée dans l\'agilité, la collaboration et les pratiques éthiques, garantissant que nos designs sont non seulement innovants mais aussi durables et responsables.',
+      'about.subtitle': 'Next Pattern Intel est un cabinet de stratégie d\'entreprise et de design stratégique basé dans la grande région d\'Ottawa-Gatineau, d\'envergure nationale et internationale. Nous proposons des stratégies de recherche, de gestion et de développement d\'affaires, tout en contribuant à façonner les conversations communautaires. Nous créons des engagements significatifs et travaillons en partenariat avec des clients des secteurs public, privé et à but non lucratif, en particulier les petites et moyennes entreprises (PME), afin de réduire les risques liés à la prise de décision et de favoriser leur succès.',
       'about.values.title': 'Nos valeurs fondamentales',
       'about.values.agility.title': 'Agilité',
-      'about.values.agility.description': 'Nous nous adaptons rapidement aux besoins et environnements changeants, garantissant que nos stratégies restent efficaces.',
+      'about.values.agility.description': 'Nous nous engageons à une adaptation rapide, un apprentissage continu et une collaboration responsabilisée, pour répondre rapidement aux changements du marché et à l\'évolution des besoins des clients.',
       'about.values.collaboration.title': 'Collaboration',
       'about.values.collaboration.description': 'Nous travaillons étroitement avec nos clients, favorisant un partenariat qui génère le succès.',
       'about.values.ethics.title': 'Éthique',
@@ -206,58 +225,77 @@ const getTranslations = (lang: Language) => {
       'about.cta': 'Rencontrez notre équipe',
       
       // Services page
+      'services.multi-level.title': 'Une vue à plusieurs niveaux',
+      'services.multi-level.subtitle': 'Nous adaptons nos services et nos solutions de design pour qu\'ils s\'adressent à un ou à l\'ensemble des quatre niveaux de votre organisation, afin de garantir une vue d\'ensemble complète, tant verticale qu\'horizontale.',
       'services.title': 'Nos services',
-      'services.subtitle': 'Nous offrons une suite complète de services conçus pour aider les entreprises à prospérer dans le paysage dynamique d\'aujourd\'hui. Notre approche combine la pensée stratégique avec le design créatif pour livrer des solutions impactantes.',
-      'services.business-strategy.title': 'Stratégie d\'entreprise',
+      'services.subtitle': 'Nous offrons une gamme complète de services conçus pour aider les entreprises à prospérer aujourd\'hui. En nous appuyant sur le cadre Next Pattern Intel, nous fournissons des stratégies claires et actionnables pour définir et orienter vos prochaines étapes stratégiques vers des solutions à fort impact.',
+      'services.leadership-coaching.title': 'Coaching en leadership',
+      'services.leadership-coaching.items': [
+        'Coaching de dirigeants axé sur l\'influence et l\'impact',
+        'Leadership en période de changement (crises et transformations mondiales)',
+        'Coaching en optimisation opérationnelle',
+        'Leadership éthique et porteur de sens'
+      ],
+      'services.business-strategy.title': 'Stratégie d\'affaires',
       'services.business-strategy.items': [
-        'Analyse de marché et intelligence concurrentielle',
-        'Planification stratégique et développement de feuille de route',
-        'Innovation du modèle commercial'
+        'Planification et analyse stratégiques',
+        'Stratégies de données et programmes de travail',
+        'Analyses de rentabilisation et analyses coûts-avantages',
+        'Modèles opérationnels cibles'
       ],
-      'services.digital-transformation.title': 'Transformation numérique',
-      'services.digital-transformation.items': [
-        'Stratégie numérique et développement de feuille de route',
-        'Sélection et mise en œuvre de technologies',
-        'Gestion du changement et adoption'
+      'services.modernization-optimization.title': 'Modernisation et optimisation des programmes et services',
+      'services.modernization-optimization.items': [
+        'Optimisation des processus et des programmes',
+        'Services-conseils en stratégies de modernisation numérique',
+        'Gestion de projet pour les initiatives de modernisation numérique',
+        'Accompagnement au changement'
       ],
-      'services.service-design.title': 'Design de service',
+      'services.service-design.title': 'Design de services',
       'services.service-design.items': [
-        'Cartographie du parcours client et création de blueprint de service',
-        'Développement de concept de service et prototypage',
-        'Optimisation et amélioration des services'
+        'Principes et méthodologies du design de services',
+        'Cartographie et analyse du parcours client',
+        'Cartographie et documentation des processus'
       ],
-      'services.data-analytics.title': 'Données et analytique',
+      'services.data-analytics.title': 'Analyse de données et production de rapports',
       'services.data-analytics.items': [
-        'Stratégie de données et gouvernance',
-        'Analyse et visualisation de données',
-        'Modélisation prédictive et apprentissage automatique'
+        'Stratégies de données et solutions d\'analyse',
+        'Visualisation et modélisation des données',
+        'Indicateurs et outils de production de rapports',
+        'Analyse de données de bout en bout'
       ],
-      'services.foresight-innovation.title': 'Prospective et innovation',
-      'services.foresight-innovation.items': [
-        'Analyse de tendances et planification de scénarios',
-        'Stratégie d\'innovation et développement de feuille de route',
-        'Design thinking et ateliers d\'idéation'
+      'services.strategic-foresight.title': 'Prospective stratégique et innovation',
+      'services.strategic-foresight.items': [
+        'Application de méthodologies de prospective stratégique et d\'innovation',
+        'Identification des tendances et des scénarios futurs',
+        'Élaboration de cadres d\'innovation sociale'
       ],
       'services.research-evaluation.title': 'Recherche et évaluation',
       'services.research-evaluation.items': [
-        'Recherche utilisateur et évaluation des besoins',
-        'Évaluation de programme et mesure d\'impact',
-        'Recherche de marché et analyse concurrentielle'
+        'Réalisation de recherches qualitatives et quantitatives',
+        'Méthodologies et outils de recherche',
+        'Réalisation d\'examens et d\'évaluations de programmes',
+        'Analyse des données et synthèse des résultats',
+        'Examen et innovation en matière de politiques'
       ],
+      'services.levels.strategic.title': 'Stratégique',
+      'services.levels.strategic.description': 'Se concentre sur la vision et la direction à long terme. Nous aidons les organisations à définir leur objectif principal, identifier les opportunités de marché et développer des stratégies pour atteindre un avantage concurrentiel durable.',
+      'services.levels.tactical.title': 'Tactique',
+      'services.levels.tactical.description': 'Traduit les objectifs stratégiques en plans d\'action. Nous aidons à concevoir les initiatives, allouer les ressources et établir des indicateurs clairs pour suivre les progrès et assurer l\'alignement avec la stratégie globale.',
+      'services.levels.operational.title': 'Opérationnel',
+      'services.levels.operational.description': 'Optimise les activités et processus quotidiens. Nous travaillons à améliorer l\'efficacité, la qualité et rationaliser les opérations pour soutenir l\'exécution des plans tactiques et atteindre l\'excellence opérationnelle.',
+      'services.levels.emergent.title': 'Émergent',
+      'services.levels.emergent.description': 'Embrasse l\'innovation et l\'adaptabilité. Nous favorisons une culture d\'expérimentation, d\'apprentissage et d\'amélioration continue, permettant aux organisations de répondre efficacement aux défis imprévus.',
       'services.cta': 'Voir Notre Approche',
       
       // Approach page
-      'approach.title': 'Notre approche de la croissance',
-      'approach.subtitle': 'Chez Next Pattern, nous croyons en une approche holistique de la croissance, comprenant que les organisations opèrent à plusieurs niveaux. Notre cadre intègre quatre niveaux clés de croissance pour assurer l\'adaptabilité et le succès dans le paysage dynamique d\'aujourd\'hui.',
-      'approach.levels.level': 'NIVEAU',
-      'approach.strategic.title': 'Croissance stratégique',
-      'approach.strategic.description': 'Se concentre sur la vision et la direction à long terme. Nous aidons les organisations à définir leur objectif principal, identifier les opportunités de marché et développer des stratégies pour atteindre un avantage concurrentiel durable.',
-      'approach.tactical.title': 'Croissance tactique',
-      'approach.tactical.description': 'Traduit les objectifs stratégiques en plans d\'action. Nous aidons à concevoir les initiatives, allouer les ressources et établir des indicateurs clairs pour suivre les progrès et assurer l\'alignement avec la stratégie globale.',
-      'approach.operational.title': 'Croissance opérationnelle',
-      'approach.operational.description': 'Optimise les activités et processus quotidiens. Nous travaillons à améliorer l\'efficacité, la qualité et rationaliser les opérations pour soutenir l\'exécution des plans tactiques et atteindre l\'excellence opérationnelle.',
-      'approach.emergent.title': 'Croissance émergente',
-      'approach.emergent.description': 'Embrasse l\'innovation et l\'adaptabilité. Nous favorisons une culture d\'expérimentation, d\'apprentissage et d\'amélioration continue, permettant aux organisations de répondre efficacement aux défis imprévus.',
+      'approach.title': 'Notre approche',
+      'approach.subtitle': 'Nous adaptons nos services et nos solutions de design pour guider vos prochaines étapes. Nous appliquons les méthodes et outils du « design thinking » avec une approche centrée sur l\'humain afin de garantir une solution durable et adaptée. Votre évaluation d\'orientation « Next Step » porte sur les points suivants :',
+      'approach.movement.title': 'Mouvement',
+      'approach.movement.description': 'Oriente les décisions concernant l\'expansion et la diversification de l\'offre de services. Détermine le moment opportun pour consolider les efforts autour des compétences clés et des opérations fondamentales afin de renforcer l\'entreprise.',
+      'approach.scalability.title': 'Scalabilité',
+      'approach.scalability.description': 'Évalue la capacité opérationnelle appropriée, en déterminant si votre organisation devrait accroître sa portée sur le marché et sa production, ou réduire stratégiquement son envergure opérationnelle pour améliorer son efficacité.',
+      'approach.execution.title': 'Exécution',
+      'approach.execution.description': 'Détermine l\'échelle de la mise en œuvre, allant de transformations organisationnelles majeures comme une restructuration d\'envergure, jusqu\'à des ajustements progressifs et des initiatives pilotes contrôlées.',
       'approach.cta': 'Contactez-nous pour en savoir plus',
       
       // Team page
@@ -268,7 +306,7 @@ const getTranslations = (lang: Language) => {
       
       // Contact page
       'contact.title': 'Nous voulons vous entendre !',
-      'contact.subtitle': 'Vous avez une question ? Contactez-nous et nous répondrons dans la journée.',
+      'contact.subtitle': 'Contactez-nous et nous répondrons dans la journée.',
       'contact.email.label': 'Envoyez-nous un email',
       'contact.email.address': 'info@nextpatternintel.com',
       'contact.form.name': 'Nom',

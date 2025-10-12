@@ -6,16 +6,48 @@ import { useI18n } from '../context/I18nContext'
 const ServicesPage = () => {
   const { translate, translateText, language } = useI18n()
 
+  const levels = [
+    {
+      level: '01',
+      title: 'services.levels.strategic.title',
+      description: 'services.levels.strategic.description',
+      image: '/strategic.jpg'
+    },
+    {
+      level: '02',
+      title: 'services.levels.tactical.title',
+      description: 'services.levels.tactical.description',
+      image: '/tactical.jpg'
+    },
+    {
+      level: '03',
+      title: 'services.levels.operational.title',
+      description: 'services.levels.operational.description',
+      image: '/operational.jpg'
+    },
+    {
+      level: '04',
+      title: 'services.levels.emergent.title',
+      description: 'services.levels.emergent.description',
+      image: '/emergent.jpg'
+    }
+  ]
+
   const services = [
+    {
+      title: 'services.leadership-coaching.title',
+      icon: 'psychology',
+      items: 'services.leadership-coaching.items'
+    },
     {
       title: 'services.business-strategy.title',
       icon: 'trending_up',
       items: 'services.business-strategy.items'
     },
     {
-      title: 'services.digital-transformation.title',
-      icon: 'transform',
-      items: 'services.digital-transformation.items'
+      title: 'services.modernization-optimization.title',
+      icon: 'settings',
+      items: 'services.modernization-optimization.items'
     },
     {
       title: 'services.service-design.title',
@@ -28,9 +60,9 @@ const ServicesPage = () => {
       items: 'services.data-analytics.items'
     },
     {
-      title: 'services.foresight-innovation.title',
+      title: 'services.strategic-foresight.title',
       icon: 'lightbulb',
-      items: 'services.foresight-innovation.items'
+      items: 'services.strategic-foresight.items'
     },
     {
       title: 'services.research-evaluation.title',
@@ -55,6 +87,46 @@ const ServicesPage = () => {
       
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
+          {/* Multi-Level View Section */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+              {translateText('services.multi-level.title')}
+            </h2>
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+              {translateText('services.multi-level.subtitle')}
+            </p>
+          </div>
+
+          {/* Levels Grid */}
+          <div className="grid md:grid-cols-2 gap-8 mb-16">
+            {levels.map((level, index) => (
+              <div
+                key={level.level}
+                className="stagger-in bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow"
+                style={{ animationDelay: `${0.1 + index * 0.1}s` }}
+              >
+                <div className="text-primary font-bold text-lg mb-4">
+                  LEVEL {level.level}
+                </div>
+                <div className="flex items-center gap-10 mb-8">
+                  <div className="h-40 w-40 rounded-full overflow-hidden">
+                    <img 
+                      src={level.image} 
+                      alt={translateText(level.title)}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    {translateText(level.title)}
+                  </h3>
+                </div>
+                <p className="text-gray-600 dark:text-gray-400">
+                  {translateText(level.description)}
+                </p>
+              </div>
+            ))}
+          </div>
+
           {/* Services Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
@@ -67,10 +139,11 @@ const ServicesPage = () => {
 
           {/* Services Grid */}
           <div className="grid md:grid-cols-2 gap-8">
-            {services.map((service) => (
+            {services.map((service, index) => (
               <div
                 key={service.title}
-                className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow"
+                className="stagger-in bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow"
+                style={{ animationDelay: `${0.1 + index * 0.1}s` }}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">

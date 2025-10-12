@@ -61,10 +61,11 @@ const AboutPage = () => {
               {translateText('about.values.title')}
             </h3>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {coreValues.map((value) => (
+              {coreValues.map((value, index) => (
                 <div
                   key={value.title}
-                  className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow"
+                  className="stagger-in flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow"
+                  style={{ animationDelay: `${0.1 + index * 0.1}s` }}
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <span className="material-symbols-outlined">{value.icon}</span>

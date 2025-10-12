@@ -2,30 +2,46 @@ import Header from '../components/Header'
 import Button from '../components/Button'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
+import { BiExpand } from "react-icons/bi"
 
 const ApproachPage = () => {
   const { translateText, language } = useI18n()
 
-  const growthLevels = [
+  const approachSections = [
     {
-      level: '01',
-      title: 'approach.strategic.title',
-      description: 'approach.strategic.description'
+      id: 'movement',
+      title: 'approach.movement.title',
+      description: 'approach.movement.description',
+      icon: (
+        <svg className="w-16 h-16 text-primary" fill="none" stroke="currentColor" strokeWidth="4" viewBox="-24 0 108 24">
+          <path d="M24 18l-12-12 12-12"/>
+          <path d="M9 18l-12-12 12-12"/>
+          <path d="M-6 18l-12-12 12-12"/>
+          <path d="M33 18l12-12-12-12"/>
+          <path d="M48 18l12-12-12-12"/>
+          <path d="M63 18l12-12-12-12"/>
+        </svg>
+      )
     },
     {
-      level: '02',
-      title: 'approach.tactical.title',
-      description: 'approach.tactical.description'
+      id: 'scalability',
+      title: 'approach.scalability.title',
+      description: 'approach.scalability.description',
+      icon: (
+        <BiExpand className="w-8 h-8 text-primary" />
+      )
     },
     {
-      level: '03',
-      title: 'approach.operational.title',
-      description: 'approach.operational.description'
-    },
-    {
-      level: '04',
-      title: 'approach.emergent.title',
-      description: 'approach.emergent.description'
+      id: 'execution',
+      title: 'approach.execution.title',
+      description: 'approach.execution.description',
+      icon: (
+        <svg className="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none"/>
+          <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          <circle cx="12" cy="12" r="1" fill="currentColor"/>
+        </svg>
+      )
     }
   ]
 
@@ -56,22 +72,22 @@ const ApproachPage = () => {
               </p>
             </div>
 
-            {/* Growth Levels Grid */}
-            <div className="grid md:grid-cols-2 gap-8">
-              {growthLevels.map((level, index) => (
+            {/* Approach Sections Grid */}
+            <div className="grid md:grid-cols-3 gap-8">
+              {approachSections.map((section, index) => (
                 <div
-                  key={level.level}
+                  key={section.id}
                   className="stagger-in bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-200 dark:border-gray-700 transition-shadow hover:shadow-xl dark:hover:shadow-primary/10"
                   style={{ animationDelay: `${0.1 + index * 0.1}s` }}
                 >
-                  <div className="text-primary font-bold text-sm mb-2">
-                    {translateText('approach.levels.level')} {level.level}
+                  <div className="flex justify-center mb-4 h-16 items-center">
+                    {section.icon}
                   </div>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white">
-                    {translateText(level.title)}
+                  <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white text-center">
+                    {translateText(section.title)}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    {translateText(level.description)}
+                  <p className="text-gray-600 dark:text-gray-400 text-center">
+                    {translateText(section.description)}
                   </p>
                 </div>
               ))}

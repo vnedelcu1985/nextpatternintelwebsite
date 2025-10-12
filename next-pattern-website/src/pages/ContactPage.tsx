@@ -30,13 +30,13 @@ const ContactPage = () => {
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             {/* Left Section - Contact Info */}
             <div className="space-y-6">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+              <h1 className="stagger-in text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight" style={{ animationDelay: '0.1s' }}>
                 {translateText('contact.title')}
               </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
+              <p className="stagger-in text-lg text-gray-600 dark:text-gray-300" style={{ animationDelay: '0.2s' }}>
                 {translateText('contact.subtitle')}
               </p>
-              <div>
+              <div className="stagger-in" style={{ animationDelay: '0.3s' }}>
                 <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                   {translateText('contact.email.label')}
                 </h2>
@@ -50,7 +50,7 @@ const ContactPage = () => {
             </div>
 
             {/* Right Section - Contact Form */}
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+            <div className="stagger-in bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg" style={{ animationDelay: '0.4s' }}>
 
               <form 
                 name="contact" 
