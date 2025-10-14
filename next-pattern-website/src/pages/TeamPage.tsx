@@ -22,6 +22,10 @@ const TeamPage = () => {
       image: '/oksana-team.png'
     },
     {
+      name: 'Louis Dumas',
+      image: '/louis-team.png'
+    },
+    {
       name: 'Valentin Nedelcu',
       image: '/valentin-team.png'
     }
