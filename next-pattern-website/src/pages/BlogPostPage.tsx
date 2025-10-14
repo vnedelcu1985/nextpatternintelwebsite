@@ -1,3 +1,4 @@
+import React from 'react'
 import { useParams, Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Button from '../components/Button'
@@ -49,7 +50,7 @@ const BlogPostPage = () => {
 
   const formatContent = (content: string) => {
     const paragraphs = content.split('\n\n')
-    const elements: JSX.Element[] = []
+    const elements: React.JSX.Element[] = []
     
     paragraphs.forEach((paragraph, index) => {
       // Check if this paragraph contains bullet points
