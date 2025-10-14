@@ -67,7 +67,7 @@ const ApproachPage = () => {
               <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                 {translateText('approach.title')}
               </h2>
-              <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+              <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-justify">
                 {translateText('approach.subtitle')}
               </p>
             </div>

@@ -54,7 +54,7 @@ const HeroMobile = () => {
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight mb-4">
               {translateText('home.hero.title')}
             </h1>
-            <p className="text-base font-light mb-8">
+            <p className="text-base font-light mb-8 text-justify">
               {translateText('home.hero.subtitle')}
             </p>
             <Link to={getLocalizedPath('/services')}>

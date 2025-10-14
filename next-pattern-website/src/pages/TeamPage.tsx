@@ -38,7 +38,7 @@ const TeamPage = () => {
             <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
               {translateText('team.title')}
             </h2>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300">
+            <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300 text-justify">
               {translateText('team.subtitle')}
             </p>
           </div>

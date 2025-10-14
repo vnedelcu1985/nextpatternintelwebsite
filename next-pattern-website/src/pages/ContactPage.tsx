@@ -33,7 +33,7 @@ const ContactPage = () => {
               <h1 className="stagger-in text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight" style={{ animationDelay: '0.1s' }}>
                 {translateText('contact.title')}
               </h1>
-              <p className="stagger-in text-lg text-gray-600 dark:text-gray-300" style={{ animationDelay: '0.2s' }}>
+              <p className="stagger-in text-lg text-gray-600 dark:text-gray-300 text-justify" style={{ animationDelay: '0.2s' }}>
                 {translateText('contact.subtitle')}
               </p>
               <div className="stagger-in" style={{ animationDelay: '0.3s' }}>

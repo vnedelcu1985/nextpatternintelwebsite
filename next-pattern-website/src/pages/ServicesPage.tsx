@@ -92,7 +92,7 @@ const ServicesPage = () => {
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               {translateText('services.multi-level.title')}
             </h2>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-justify">
               {translateText('services.multi-level.subtitle')}
             </p>
           </div>
@@ -131,7 +131,7 @@ const ServicesPage = () => {
             <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               {translateText('services.title')}
             </h2>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-justify">
               {translateText('services.subtitle')}
             </p>
           </div>

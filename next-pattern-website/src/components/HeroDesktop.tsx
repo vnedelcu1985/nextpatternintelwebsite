@@ -49,7 +49,7 @@ const HeroDesktop = () => {
           <h1 className="text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 whitespace-nowrap">
             {translateText('home.hero.title')}
           </h1>
-          <p className="text-xl font-light mb-8">
+          <p className="text-xl font-light mb-8 text-justify">
             {translateText('home.hero.subtitle')}
           </p>
           <Link to={getLocalizedPath('/services')}>

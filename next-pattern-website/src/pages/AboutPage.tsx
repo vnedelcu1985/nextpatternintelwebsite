@@ -50,7 +50,7 @@ const AboutPage = () => {
             <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
               {translateText('about.title')}
             </h2>
-            <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-300">
+            <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-300 text-justify">
               {translateText('about.subtitle')}
             </p>
           </div>
