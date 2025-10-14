@@ -10,8 +10,8 @@ interface SEOProps {
 }
 
 const SEO = ({ 
-  title = "Next Pattern | Strategy & Design Consulting | Ottawa, Canada",
-  description = "Next Pattern is a strategy and design consulting firm based in Ottawa, Canada. We help organizations unlock growth with clear strategies, focused execution, and aligned leadership.",
+  title = "Next Pattern Intel | Strategy & Design Consulting | Ottawa, Canada",
+  description = "Next Pattern Intel is a strategy and design consulting firm based in Ottawa, Canada. We help organizations unlock growth with clear strategies, focused execution, and aligned leadership.",
   url = "/"
 }: SEOProps) => {
   const siteUrl = "https://nextpatternintel.com"

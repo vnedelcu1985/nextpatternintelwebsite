@@ -105,22 +105,21 @@ const ServicesPage = () => {
                 className="stagger-in bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow"
                 style={{ animationDelay: `${0.1 + index * 0.1}s` }}
               >
-                <div className="text-primary font-bold text-lg mb-4">
-                  LEVEL {level.level}
-                </div>
-                <div className="flex items-center gap-10 mb-8">
-                  <div className="h-40 w-40 rounded-full overflow-hidden">
+                <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 mb-8 text-center md:text-left">
+                  <div className="h-40 w-40 rounded-full overflow-hidden mx-auto md:mx-0">
                     <img 
                       src={level.image} 
                       alt={translateText(level.title)}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                    {translateText(level.title)}
-                  </h3>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                      {translateText(level.title)}
+                    </h3>
+                  </div>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-gray-600 dark:text-gray-400 text-center md:text-left">
                   {translateText(level.description)}
                 </p>
               </div>
@@ -145,8 +144,8 @@ const ServicesPage = () => {
                 className="stagger-in bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow"
                 style={{ animationDelay: `${0.1 + index * 0.1}s` }}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4 text-center sm:text-left">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary mx-auto sm:mx-0">
                     <span className="material-symbols-outlined">{service.icon}</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">

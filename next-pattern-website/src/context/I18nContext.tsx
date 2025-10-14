@@ -84,6 +84,18 @@ const getTranslations = (lang: Language) => {
       // About page
       'about.title': 'About Us',
       'about.subtitle': 'Next Pattern Intel is a business strategy and strategic design firm based in the greater Ottawa-Gatineau area with national and international reach. We deliver research, business management and development strategies while shaping community conversations. We activate meaningful engagements and partner with public sector, non-profit, and private sector clients, particularly small and medium-sized enterprises, to de-risk decision points and drive success.',
+      'about.what-we-do.title': 'What We Do',
+      'about.what-we-do.research.title': 'Strategic Research & Analysis',
+      'about.what-we-do.research.description': 'We uncover deep insights to inform your path forward.',
+      'about.what-we-do.business.title': 'Business Management & Development',
+      'about.what-we-do.business.description': 'We design actionable strategies for growth and resilience.',
+      'about.what-we-do.community.title': 'Community Engagement & Dialogue',
+      'about.what-we-do.community.description': 'We build bridges and foster meaningful conversations.',
+      'about.who-we-serve.title': 'Who We Serve',
+      'about.who-we-serve.description': 'We are proud to partner with a diverse range of clients, including:',
+      'about.who-we-serve.public': 'Public Sector & Government Agencies',
+      'about.who-we-serve.nonprofit': 'Non-Profit & Community Organizations',
+      'about.who-we-serve.private': 'Private Sector Enterprises, specializing in Small and Medium-Sized Enterprises (SMEs)',
       'about.values.title': 'Our Core Values',
       'about.values.agility.title': 'Agility',
       'about.values.agility.description': 'We are committed to rapid adaptation, continuous learning and empowered collaboration, to respond quickly to market changes and evolving client needs.',
@@ -155,7 +167,7 @@ const getTranslations = (lang: Language) => {
       'services.levels.operational.title': 'Operational',
       'services.levels.operational.description': 'Optimizes day-to-day activities and processes. We work to enhance efficiency, improve quality, and streamline operations to support the execution of tactical plans and achieve operational excellence.',
       'services.levels.emergent.title': 'Emergent',
-      'services.levels.emergent.description': 'Embraces innovation and adaptability. We foster a culture of experimentation, learning, and continuous improvement, enabling organizations to respond effectively to unforeseen challenges.',
+      'services.levels.emergent.description': 'Embraces innovation and anticipatory action. We cultivate a culture of experimentation, continuous learning and horizon scanning- equipping organizations to adapt rapidly and remain future-fit amid emerging risks.',
       'services.cta': 'See Our Approach',
       
       // Approach page
@@ -174,6 +186,7 @@ const getTranslations = (lang: Language) => {
       'team.subtitle': 'Our team of strategists, designers, and technologists are passionate about creating innovative solutions for our clients.',
       'team.partner.title': 'Partner',
       'team.description': 'We are a team of experienced professionals with a passion for helping businesses succeed. Our diverse backgrounds and expertise allow us to approach challenges from multiple perspectives and develop creative, effective solutions. We are committed to building long-term relationships with our clients and delivering exceptional results.',
+      'team.cta': 'Work With Us',
       
       // Contact page
       'contact.title': 'We want to hear from you!',
@@ -189,8 +202,8 @@ const getTranslations = (lang: Language) => {
       'contact.form.success': 'Thank you for your message! We\'ll get back to you within a day.',
       
       // Meta
-      'meta.title': 'Next Pattern | Strategy & Design Consulting | Ottawa, Canada',
-      'meta.description': 'Discover your next pattern with Next Pattern. We help organizations unlock growth through clear strategies, focused execution and aligned leadership. Based in Ottawa, serving Canada and internationally.',
+      'meta.title': 'Next Pattern Intel | Strategy & Design Consulting | Ottawa, Canada',
+      'meta.description': 'Discover your next pattern with Next Pattern Intel. We help organizations unlock growth through clear strategies, focused execution and aligned leadership. Based in Ottawa, serving Canada and internationally.',
       'meta.keywords': 'strategy consulting, design consulting, business strategy, digital transformation, Ottawa, Canada, organizational development'
     },
     fr: {
@@ -213,6 +226,18 @@ const getTranslations = (lang: Language) => {
       // About page
       'about.title': 'À propos de nous',
       'about.subtitle': 'Next Pattern Intel est un cabinet de stratégie d\'entreprise et de design stratégique basé dans la grande région d\'Ottawa-Gatineau, d\'envergure nationale et internationale. Nous proposons des stratégies de recherche, de gestion et de développement d\'affaires, tout en contribuant à façonner les conversations communautaires. Nous créons des engagements significatifs et travaillons en partenariat avec des clients des secteurs public, privé et à but non lucratif, en particulier les petites et moyennes entreprises (PME), afin de réduire les risques liés à la prise de décision et de favoriser leur succès.',
+      'about.what-we-do.title': 'Ce que nous faisons',
+      'about.what-we-do.research.title': 'Recherche et analyse stratégiques',
+      'about.what-we-do.research.description': 'Nous découvrons des perspectives approfondies pour éclairer votre cheminement.',
+      'about.what-we-do.business.title': 'Gestion et développement d\'entreprise',
+      'about.what-we-do.business.description': 'Nous concevons des stratégies concrètes pour la croissance et la résilience.',
+      'about.what-we-do.community.title': 'Engagement communautaire et dialogue',
+      'about.what-we-do.community.description': 'Nous construisons des ponts et favorisons des conversations significatives.',
+      'about.who-we-serve.title': 'Qui nous servons',
+      'about.who-we-serve.description': 'Nous sommes fiers de nous associer à une gamme diversifiée de clients, notamment :',
+      'about.who-we-serve.public': 'Secteur public et agences gouvernementales',
+      'about.who-we-serve.nonprofit': 'Organisations à but non lucratif et communautaires',
+      'about.who-we-serve.private': 'Entreprises du secteur privé, spécialisées dans les petites et moyennes entreprises (PME)',
       'about.values.title': 'Nos valeurs fondamentales',
       'about.values.agility.title': 'Agilité',
       'about.values.agility.description': 'Nous nous engageons à une adaptation rapide, un apprentissage continu et une collaboration responsabilisée, pour répondre rapidement aux changements du marché et à l\'évolution des besoins des clients.',
@@ -284,7 +309,7 @@ const getTranslations = (lang: Language) => {
       'services.levels.operational.title': 'Opérationnel',
       'services.levels.operational.description': 'Optimise les activités et processus quotidiens. Nous travaillons à améliorer l\'efficacité, la qualité et rationaliser les opérations pour soutenir l\'exécution des plans tactiques et atteindre l\'excellence opérationnelle.',
       'services.levels.emergent.title': 'Émergent',
-      'services.levels.emergent.description': 'Embrasse l\'innovation et l\'adaptabilité. Nous favorisons une culture d\'expérimentation, d\'apprentissage et d\'amélioration continue, permettant aux organisations de répondre efficacement aux défis imprévus.',
+      'services.levels.emergent.description': 'Nous adoptons l\'innovation et l\'action anticipative. Nous cultivons une culture d\'expérimentation, d\'apprentissage continu et de veille prospective, permettant ainsi aux organisations de s\'adapter rapidement et de rester parées pour l\'avenir face aux risques émergents.',
       'services.cta': 'Voir Notre Approche',
       
       // Approach page
@@ -303,6 +328,7 @@ const getTranslations = (lang: Language) => {
       'team.subtitle': 'Notre équipe de stratèges, designers et technologues est passionnée par la création de solutions innovantes pour nos clients.',
       'team.partner.title': 'Partenaire',
       'team.description': 'Nous sommes une équipe de professionnels expérimentés avec une passion pour aider les entreprises à réussir. Nos antécédents et expertise divers nous permettent d\'approcher les défis sous plusieurs perspectives et développer des solutions créatives et efficaces. Nous nous engageons à construire des relations à long terme avec nos clients et livrer des résultats exceptionnels.',
+      'team.cta': 'Travailler avec nous',
       
       // Contact page
       'contact.title': 'Nous voulons vous entendre !',
@@ -318,8 +344,8 @@ const getTranslations = (lang: Language) => {
       'contact.form.success': 'Merci pour votre message ! Nous vous répondrons dans la journée.',
       
       // Meta
-      'meta.title': 'Next Pattern | Conseil en Stratégie et Design | Ottawa, Canada',
-      'meta.description': 'Découvrez votre prochain motif avec Next Pattern. Nous aidons les organisations à libérer leur potentiel de croissance grâce à des stratégies claires, une exécution ciblée et un leadership aligné. Basés à Ottawa, desservant le Canada et internationalement.',
+      'meta.title': 'Next Pattern Intel | Conseil en Stratégie et Design | Ottawa, Canada',
+      'meta.description': 'Découvrez votre prochain motif avec Next Pattern Intel. Nous aidons les organisations à libérer leur potentiel de croissance grâce à des stratégies claires, une exécution ciblée et un leadership aligné. Basés à Ottawa, desservant le Canada et internationalement.',
       'meta.keywords': 'conseil en stratégie, conseil en design, stratégie d\'entreprise, transformation numérique, Ottawa, Canada, développement organisationnel'
     }
   }

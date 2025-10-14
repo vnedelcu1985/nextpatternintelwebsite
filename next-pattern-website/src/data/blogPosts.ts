@@ -52,38 +52,30 @@ adding complexity, but about bridging coherence across different
 perspectives. It ensures the solution has the integrity to travel and scale,
 rather than break down at the seams.
 
-In each of these situations, the double click becomes a necessity.
-Ask:
-● Are we seeing any triggering factors?
-● Are any change drivers creating new pressure or opportunity?
-● What might be the cost of not going deeper here?
+In each of these situations, the double click becomes a necessity. Ask:
+
+* Are we seeing any triggering factors?
+* Are any change drivers creating new pressure or opportunity?
+* What might be the cost of not going deeper here?
 
 If you answer yes to two or more—it's time to double click.
 
 **The Role of Judgment: Not Every Situation Needs a Double Click**
 
 Knowing when not to dive deep is just as important. If something is:
-● Highly constrained by time or scope
-● Clearly bounded and low-risk
-● Reversible and easily testable
-● Based on validated patterns
+
+* Highly constrained by time or scope
+* Clearly bounded and low-risk
+* Reversible and easily testable
+* Based on validated patterns
 
 …then a surface-level scan or rapid cycle may be enough.
 
-Here are some practical strategies to help you determine if a situation
-calls for a higher resolution view:
-● Consider the complexity of the issue. If it's a simple matter, a high-
-level overview may be sufficient. But if it's complex or multifaceted, a
-deeper dive is likely necessary to fully understand the implications.
-● Assess the potential impact of the decision. If the decision could
-have significant consequences, it's worth taking the time to fully
-explore the issue. But if the stakes are low, a quicker overview may be
-enough.
-● Think about the client's needs and priorities. What information do
-they truly need to make an informed decision? What level of detail
-are they comfortable with? Tailoring your approach to their specific
-needs will help ensure they get the right information without feeling
-overwhelmed.
+Here are some practical strategies to help you determine if a situation calls for a higher resolution view:
+
+* Consider the complexity of the issue. If it's a simple matter, a high- level overview may be sufficient. But if it's complex or multifaceted, a deeper dive is likely necessary to fully understand the implications.
+* Assess the potential impact of the decision. If the decision could have significant consequences, it's worth taking the time to fully explore the issue. But if the stakes are low, a quicker overview may be enough.
+* Think about the client's needs and priorities. What information do they truly need to make an informed decision? What level of detail are they comfortable with? Tailoring your approach to their specific needs will help ensure they get the right information without feeling overwhelmed.
 
 **Core Guiding Principles for the Double Click**
 
@@ -232,7 +224,7 @@ learning, and intentional responsiveness across the system.
 
 This kind of design doesn't just help organizations navigate change. This
 design helps them learn through it.`,
-    author: 'Louis Dumas',
+    author: 'Oksana Niedzielski',
     date: '2025-01-10',
     readTime: '6 min read',
     category: 'Operations',
@@ -355,7 +347,7 @@ Leadership is an iterative art. You're never really done. But when you
 design your organization to act like a good café, including with sensors on
 the counter, quiet expertise behind the bar, and constant small
 adjustments, then strategy doesn't just live in a binder.`,
-    author: 'Louis Dumas',
+    author: 'Oksana Niedzielski',
     date: '2025-01-01',
     readTime: '4 min read',
     category: 'Leadership',

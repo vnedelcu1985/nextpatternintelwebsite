@@ -48,28 +48,70 @@ const BlogPostPage = () => {
   }
 
   const formatContent = (content: string) => {
-    return content.split('\n\n').map((paragraph, index) => {
-      // Handle bold text within paragraphs
-      const parts = paragraph.split(/(\*\*[\w\s:,&\-—?!"']+\*\*)/g)
-      
-      return (
-        <p key={index} className="mb-4 leading-relaxed">
-          {parts.map((part, i) => {
-            if (part.startsWith('**') && part.endsWith('**')) {
-              return (
-                <strong key={i} className="font-semibold text-gray-900 dark:text-white">
-                  {part.slice(2, -2)}
-                </strong>
-              )
+    const paragraphs = content.split('\n\n')
+    const elements: JSX.Element[] = []
+    
+    paragraphs.forEach((paragraph, index) => {
+      // Check if this paragraph contains bullet points
+      if (paragraph.includes('* ') && paragraph.split('\n').some(line => line.trim().startsWith('* '))) {
+        // Handle bullet points
+        const lines = paragraph.split('\n')
+        const bulletItems: string[] = []
+        let currentText = ''
+        
+        lines.forEach(line => {
+          const trimmedLine = line.trim()
+          if (trimmedLine.startsWith('* ')) {
+            if (currentText) {
+              bulletItems.push(currentText)
             }
-            return (
-              <span key={i} className="text-gray-700 dark:text-gray-300">
-                {part}
-              </span>
-            )
-          })}
-        </p>
-      )
+            currentText = trimmedLine.substring(2) // Remove '* ' prefix
+          } else if (trimmedLine) {
+            // This is a continuation of the previous bullet point
+            currentText += ' ' + trimmedLine
+          }
+        })
+        
+        if (currentText) {
+          bulletItems.push(currentText)
+        }
+        
+        if (bulletItems.length > 0) {
+          elements.push(
+            <ul key={index} className="mb-4 list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+              {bulletItems.map((item, i) => (
+                <li key={i} className="leading-relaxed">
+                  {formatBoldText(item)}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      } else {
+        // Handle regular paragraphs with bold text
+        elements.push(
+          <p key={index} className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
+            {formatBoldText(paragraph)}
+          </p>
+        )
+      }
+    })
+    
+    return elements
+  }
+
+  const formatBoldText = (text: string) => {
+    const parts = text.split(/(\*\*[\w\s:,&\-—?!"']+\*\*)/g)
+    
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return (
+          <strong key={i} className="font-semibold text-gray-900 dark:text-white">
+            {part.slice(2, -2)}
+          </strong>
+        )
+      }
+      return part
     })
   }
 

@@ -46,7 +46,7 @@ const Header = () => {
           <div className="flex items-center gap-3">
             <Logo />
             <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              Next Pattern
+              Next Pattern Intel
             </h1>
           </div>
 

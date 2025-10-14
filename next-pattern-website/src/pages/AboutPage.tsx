@@ -55,6 +55,84 @@ const AboutPage = () => {
             </p>
           </div>
 
+          {/* What We Do Section */}
+          <div className="mt-20">
+            <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white text-center">
+              {translateText('about.what-we-do.title')}
+            </h3>
+            <div className="mt-12 grid gap-8 sm:grid-cols-1 lg:grid-cols-3">
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">analytics</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.what-we-do.research.title')}
+                </h4>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  {translateText('about.what-we-do.research.description')}
+                </p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">trending_up</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.what-we-do.business.title')}
+                </h4>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  {translateText('about.what-we-do.business.description')}
+                </p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">forum</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.what-we-do.community.title')}
+                </h4>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  {translateText('about.what-we-do.community.description')}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Who We Serve Section */}
+          <div className="mt-20">
+            <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white text-center">
+              {translateText('about.who-we-serve.title')}
+            </h3>
+            <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-300 text-center">
+              {translateText('about.who-we-serve.description')}
+            </p>
+            <div className="mt-12 grid gap-6 sm:grid-cols-1 lg:grid-cols-3">
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">account_balance</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.who-we-serve.public')}
+                </h4>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">volunteer_activism</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.who-we-serve.nonprofit')}
+                </h4>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-4">
+                  <span className="material-symbols-outlined">business</span>
+                </div>
+                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {translateText('about.who-we-serve.private')}
+                </h4>
+              </div>
+            </div>
+          </div>
+
           {/* Core Values Section */}
           <div className="mt-20">
             <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white text-center">

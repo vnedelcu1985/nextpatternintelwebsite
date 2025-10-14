@@ -1,23 +1,28 @@
 import Header from '../components/Header'
+import Button from '../components/Button'
+import { Link } from 'react-router-dom'
 import { useI18n } from '../context/I18nContext'
 
 const TeamPage = () => {
-  const { translateText } = useI18n()
+  const { translateText, language } = useI18n()
+  
+  const getLocalizedPath = (englishPath: string): string => {
+    if (language === 'fr') {
+      const pathMapping: Record<string, string> = {
+        '/services': '/services'
+      }
+      return pathMapping[englishPath] || englishPath
+    }
+    return englishPath
+  }
   
   const teamMembers = [
     {
       name: 'Oksana Niedzielski',
-      title: 'team.partner.title',
       image: '/oksana-team.png'
     },
     {
-      name: 'Louis Dumas',
-      title: 'team.partner.title',
-      image: '/louis-team.png'
-    },
-    {
       name: 'Valentin Nedelcu',
-      title: 'team.partner.title',
       image: '/valentin-team.png'
     }
   ]
@@ -50,9 +55,6 @@ const TeamPage = () => {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     {member.name}
                   </h3>
-                  <p className="text-primary font-medium">
-                    {translateText(member.title)}
-                  </p>
                 </div>
               </div>
             ))}
@@ -63,6 +65,18 @@ const TeamPage = () => {
             <p className="max-w-3xl mx-auto text-center text-lg text-gray-600 dark:text-gray-300">
               {translateText('team.description')}
             </p>
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center mt-12">
+            <Link to={getLocalizedPath('/services')}>
+              <Button 
+                size="large" 
+                className="shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50"
+              >
+                {translateText('team.cta')}
+              </Button>
+            </Link>
           </div>
         </div>
       </main>
