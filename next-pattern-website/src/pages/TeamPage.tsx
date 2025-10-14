@@ -34,8 +34,8 @@ const TeamPage = () => {
       <main className="py-16 sm:py-24">
         <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {/* Header Section */}
-          <div className="mb-12 text-center">
-            <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+          <div className="mb-12">
+            <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl text-center">
               {translateText('team.title')}
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300 text-justify">
@@ -62,7 +62,7 @@ const TeamPage = () => {
 
           {/* Bottom Description */}
           <div className="mt-16 border-t border-gray-200 dark:border-gray-800 pt-12">
-            <p className="max-w-3xl mx-auto text-center text-lg text-gray-600 dark:text-gray-300">
+            <p className="max-w-3xl mx-auto text-justify text-lg text-gray-600 dark:text-gray-300">
               {translateText('team.description')}
             </p>
           </div>
