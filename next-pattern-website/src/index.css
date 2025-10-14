@@ -76,14 +76,7 @@ body {
   }
 }
   
-/* Mobile-specific div sizing to ensure identical overlay */
-@media (max-width: 767px) {
-  .animate-fade-mobile,
-  .animate-fade-alt-mobile {
-    background-position: center center !important;
-    background-size: cover !important;
-  }
-}
+/* Mobile-specific styles removed - now using static background image */
 
 /* Desktop hero background - ORIGINAL WORKING APPROACH */
 @media (min-width: 768px) {
@@ -93,47 +86,7 @@ body {
   }
 }
 
-/* Mobile animations - Image 1 always visible, Image 2 fades on top */
-@keyframes fade-mobile {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-alt-mobile {
-  0% {
-    opacity: 0;
-  }
-  20% {
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-fade-mobile {
-  animation: fade-mobile 10s linear infinite;
-}
-
-.animate-fade-alt-mobile {
-  animation: fade-alt-mobile 10s linear infinite;
-}
+/* Mobile animations removed - now using static background image */
 
 /* Animation utilities */
 @keyframes fadeIn {
@@ -165,72 +118,27 @@ body {
   }
 }
 
-/* Horizontal scroll animation */
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-75%);
-  }
+/* Desktop scroll animations removed - now using background video */
+
+/* Video background styling - specific to hero section */
+.hero-video-container video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  object-position: center;
 }
 
-/* Combined scroll and fade animations */
-@keyframes scroll-fade {
-  0% {
-    background-position: 0% 50%;
-    opacity: 1;
-  }
-  25% {
-    background-position: -25% 50%;
-    opacity: 1;
-  }
-  50% {
-    background-position: -50% 50%;
-    opacity: 1;
-  }
-  75% {
-    background-position: -75% 50%;
-    opacity: 1;
-  }
-  100% {
-    background-position: -100% 50%;
-    opacity: 1;
-  }
-}
-
-@keyframes scroll-fade-alt {
-  0% {
-    background-position: 0% 50%;
-    opacity: 0;
-  }
-  40% {
-    background-position: -40% 50%;
-    opacity: 0;
-  }
-  50% {
-    background-position: -50% 50%;
-    opacity: 1;
-  }
-  75% {
-    background-position: -75% 50%;
-    opacity: 1;
-  }
-  85% {
-    background-position: -85% 50%;
-    opacity: 0;
-  }
-  100% {
-    background-position: -100% 50%;
-    opacity: 0;
-  }
-}
-
-.animate-scroll-fade {
-  animation: scroll-fade 20s linear infinite;
-}
-
-.animate-scroll-fade-alt {
-  animation: scroll-fade-alt 20s linear infinite;
+/* Ensure video container fills properly */
+.hero-video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 

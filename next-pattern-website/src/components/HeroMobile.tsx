@@ -20,21 +20,10 @@ const HeroMobile = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-0 animate-fade-mobile hero-bg-mobile"
+          className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/hero4.png")`,
-            backgroundPosition: 'center center',
-            backgroundSize: 'cover',
-            backgroundRepeat: 'no-repeat',
-            width: '100%',
-            height: '100%',
-          }}
-        ></div>
-        <div
-          className="absolute inset-0 animate-fade-alt-mobile hero-bg-mobile"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/hero3.png")`,
-            backgroundPosition: 'center center',
+            backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/next-pattern-intel-bg.jpg")`,
+            backgroundPosition: 'right center',
             backgroundSize: 'cover',
             backgroundRepeat: 'no-repeat',
             width: '100%',
@@ -54,7 +43,7 @@ const HeroMobile = () => {
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight mb-4">
               {translateText('home.hero.title')}
             </h1>
-            <p className="text-base font-light mb-8 text-justify">
+            <p className="text-base font-light mb-8 text-left">
               {translateText('home.hero.subtitle')}
             </p>
             <Link to={getLocalizedPath('/services')}>

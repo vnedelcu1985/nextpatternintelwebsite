@@ -17,30 +17,37 @@ const HeroDesktop = () => {
 
   return (
     <div className="relative rounded-xl overflow-hidden h-auto pb-[50%]">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-0 animate-scroll-fade hero-bg-desktop"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/hero4.png")`,
-            backgroundSize: 'contain',
-            backgroundRepeat: 'repeat-x',
-            backgroundPosition: '0% 50%',
-            width: '100%',
-            height: '100%',
+      {/* Background Image - Always visible */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/next-pattern-intel-bg.jpg")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
+          backgroundRepeat: 'no-repeat',
+          width: '100%',
+          height: '100%',
+        }}
+      ></div>
+      
+      {/* Background Video - Overlay on top */}
+      <div className="absolute inset-0 hero-video-container">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          onError={(e) => {
+            console.error('Video failed to load:', e)
+            e.currentTarget.style.display = 'none'
           }}
-        ></div>
-        <div
-          className="absolute inset-0 animate-scroll-fade-alt hero-bg-desktop"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.3)), url("/hero3.png")`,
-            backgroundSize: 'contain',
-            backgroundRepeat: 'repeat-x',
-            backgroundPosition: '0% 50%',
-            width: '100%',
-            height: '100%',
-          }}
-        ></div>
+          onLoadStart={() => console.log('Video started loading')}
+          onCanPlay={() => console.log('Video can play')}
+        >
+          <source src="/next-pattern-intel-bg.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       {/* Content Overlay */}
