@@ -17,7 +17,7 @@ const HeroDesktop = () => {
 
   return (
     <div className="relative rounded-xl overflow-hidden h-auto pb-[50%]">
-      {/* Background Image - Always visible */}
+      {/* Background Image */}
       <div 
         className="absolute inset-0"
         style={{
@@ -29,26 +29,6 @@ const HeroDesktop = () => {
           height: '100%',
         }}
       ></div>
-      
-      {/* Background Video - Overlay on top */}
-      <div className="absolute inset-0 hero-video-container">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          onError={(e) => {
-            console.error('Video failed to load:', e)
-            e.currentTarget.style.display = 'none'
-          }}
-          onLoadStart={() => console.log('Video started loading')}
-          onCanPlay={() => console.log('Video can play')}
-        >
-          <source src="/next-pattern-intel-bg.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
 
       {/* Content Overlay */}
       <div className="absolute inset-0 flex flex-col justify-end items-start p-12 lg:p-16">
