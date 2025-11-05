@@ -148,7 +148,7 @@ save time, and model collaborative design.
 By internalizing these principles, you move from reactive decision-making
 to intentional engagement. You sharpen your ability to read the
 landscape, weigh what matters, and apply your energy where it counts.`,
-    author: 'Oksana Niedzielski',
+    author: 'Valentin Nedelcu',
     date: '2025-01-15',
     readTime: '8 min read',
     category: 'Strategy',
@@ -224,7 +224,7 @@ learning, and intentional responsiveness across the system.
 
 This kind of design doesn't just help organizations navigate change. This
 design helps them learn through it.`,
-    author: 'Oksana Niedzielski',
+    author: 'Valentin Nedelcu',
     date: '2025-01-10',
     readTime: '6 min read',
     category: 'Operations',
@@ -347,7 +347,7 @@ Leadership is an iterative art. You're never really done. But when you
 design your organization to act like a good café, including with sensors on
 the counter, quiet expertise behind the bar, and constant small
 adjustments, then strategy doesn't just live in a binder.`,
-    author: 'Oksana Niedzielski',
+    author: 'Valentin Nedelcu',
     date: '2025-01-01',
     readTime: '4 min read',
     category: 'Leadership',

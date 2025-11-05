@@ -22,10 +22,6 @@ const TeamPage = () => {
       image: '/oksana-team.png'
     },
     {
-      name: 'Louis Dumas',
-      image: '/louis-team.png'
-    },
-    {
       name: 'Valentin Nedelcu',
       image: '/valentin-team.png'
     }
@@ -48,7 +44,7 @@ const TeamPage = () => {
           </div>
 
           {/* Team Members Grid */}
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-wrap justify-center gap-12">
             {teamMembers.map((member, index) => (
               <div key={member.name} className="space-y-4 text-center stagger-in" style={{ animationDelay: `${0.1 + index * 0.1}s` }}>
                 <div
