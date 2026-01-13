@@ -19,11 +19,13 @@ const TeamPage = () => {
   const teamMembers = [
     {
       name: 'Oksana Niedzielski',
-      image: '/oksana-team.png'
+      image: '/oksana-team.png',
+      link: null
     },
     {
       name: 'Valentin Nedelcu',
-      image: '/valentin-team.png'
+      image: '/valentin-team.png',
+      link: '/valentin'
     }
   ]
 
@@ -45,19 +47,35 @@ const TeamPage = () => {
 
           {/* Team Members Grid */}
           <div className="flex flex-wrap justify-center gap-12">
-            {teamMembers.map((member, index) => (
-              <div key={member.name} className="space-y-4 text-center stagger-in" style={{ animationDelay: `${0.1 + index * 0.1}s` }}>
-                <div
-                  className="mx-auto h-40 w-40 rounded-full bg-cover bg-center shadow-lg"
-                  style={{ backgroundImage: `url("${member.image}")` }}
-                ></div>
-                <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                    {member.name}
-                  </h3>
+            {teamMembers.map((member, index) => {
+              const ProfileContent = (
+                <div className="space-y-4 text-center stagger-in" style={{ animationDelay: `${0.1 + index * 0.1}s` }}>
+                  <div
+                    className={`mx-auto h-40 w-40 rounded-full bg-cover bg-center shadow-lg transition-all ${
+                      member.link ? 'hover:shadow-xl hover:scale-105 cursor-pointer' : ''
+                    }`}
+                    style={{ backgroundImage: `url("${member.image}")` }}
+                  ></div>
+                  <div className="space-y-1">
+                    <h3 className={`text-xl font-bold text-gray-900 dark:text-white ${
+                      member.link ? 'hover:text-primary transition-colors' : ''
+                    }`}>
+                      {member.name}
+                    </h3>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+
+              return member.link ? (
+                <Link key={member.name} to={member.link} className="block">
+                  {ProfileContent}
+                </Link>
+              ) : (
+                <div key={member.name}>
+                  {ProfileContent}
+                </div>
+              )
+            })}
           </div>
 
           {/* Bottom Description */}
