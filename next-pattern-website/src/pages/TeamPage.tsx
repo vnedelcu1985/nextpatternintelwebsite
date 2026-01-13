@@ -20,7 +20,7 @@ const TeamPage = () => {
     {
       name: 'Oksana Niedzielski',
       image: '/oksana-team.png',
-      link: null
+      link: '/oksana'
     },
     {
       name: 'Valentin Nedelcu',
