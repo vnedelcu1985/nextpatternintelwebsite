@@ -46,33 +46,41 @@ const TeamPage = () => {
           </div>
 
           {/* Team Members Grid */}
-          <div className="flex flex-wrap justify-center gap-12">
+          <div className="flex flex-wrap justify-center gap-8">
             {teamMembers.map((member, index) => {
-              const ProfileContent = (
-                <div className="space-y-4 text-center stagger-in" style={{ animationDelay: `${0.1 + index * 0.1}s` }}>
+              const CardContent = (
+                <div
+                  className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-8 space-y-4 text-center stagger-in hover:shadow-xl transition-all ${
+                    member.link ? 'hover:scale-105 cursor-pointer' : ''
+                  }`}
+                  style={{ animationDelay: `${0.1 + index * 0.1}s` }}
+                >
                   <div
-                    className={`mx-auto h-40 w-40 rounded-full bg-cover bg-center shadow-lg transition-all ${
-                      member.link ? 'hover:shadow-xl hover:scale-105 cursor-pointer' : ''
-                    }`}
+                    className="mx-auto h-40 w-40 rounded-full bg-cover bg-center shadow-lg"
                     style={{ backgroundImage: `url("${member.image}")` }}
                   ></div>
-                  <div className="space-y-1">
-                    <h3 className={`text-xl font-bold text-gray-900 dark:text-white ${
-                      member.link ? 'hover:text-primary transition-colors' : ''
-                    }`}>
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                       {member.name}
                     </h3>
+                    <Button
+                      size="small"
+                      className="shadow-md hover:shadow-lg transition-all"
+                      disabled={!member.link}
+                    >
+                      Contact
+                    </Button>
                   </div>
                 </div>
               )
 
               return member.link ? (
                 <Link key={member.name} to={member.link} className="block">
-                  {ProfileContent}
+                  {CardContent}
                 </Link>
               ) : (
                 <div key={member.name}>
-                  {ProfileContent}
+                  {CardContent}
                 </div>
               )
             })}
