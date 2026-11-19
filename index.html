@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#F9F7F0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-elem 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-elem 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://formsubmit.co;">
 <link rel="icon" type="image/png" href="assets/img/npi-logo.png">
 <link rel="preload" as="image" href="assets/img/npi-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,12 +31,13 @@
 <div class="np-headwrap" style="{{headWrap}}">
 <header style="{{headStyle}}">
 <a href="#top" class="npi-logo" aria-label="Next Pattern Intel, home" style="{{logoStyle}}"></a>
-<div class="np-dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 36px">
+<div class="np-dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
 <div role="tablist" aria-label="Pages" class="tabbar" style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 32px)">
 <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
 <button type="button" role="tab" id="{{tb.id}}" aria-controls="panel" aria-selected="{{tb.sel}}" onClick="{{tb.go}}" style="{{tb.style}}">{{tb.label}}</button>
 </sc-for>
 </div>
+<button type="button" class="np-theme" onClick="{{toggleTheme}}" aria-pressed="{{themePressed}}" aria-label="Dark theme" title="{{themeTitle}}"><sc-if value="{{themeIsLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{themeIsDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if></button>
 </div>
 </header>
 </div>
@@ -46,6 +47,7 @@
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
 <div class="np-mback" aria-hidden="true" onClick="{{closeMenu}}"></div>
 <nav id="np-mcard" class="np-mcard" aria-label="Pages">
+<button type="button" class="np-mtheme" role="switch" aria-checked="{{themePressed}}" onClick="{{toggleTheme}}"><span><sc-if value="{{themeIsLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{themeIsDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>Dark theme</span><span class="np-sw" aria-hidden="true"><i></i></span></button>
 <sc-for list="{{mtabs}}" as="mt" hint-placeholder-count="3">
 <button type="button" onClick="{{mt.go}}" aria-current="{{mt.cur}}" style="{{mt.style}}">{{mt.label}}</button>
 </sc-for>
@@ -123,8 +125,10 @@
 </div>
 </section>
 
-<section id="gap" style="background: #F9F7F0">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
+<section id="gap" lang="en" class="gx-sec" data-i="0" data-open="0" aria-label="Why growth is hard">
+<div class="lv-track gx-track" ref="{{gxRef}}" tabindex="-1">
+<div class="lv-panel" data-k="pick">
+<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
 <h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
 <p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Leaders and organizations grow at different speeds. When one gets ahead of the other, the strategy stops showing up in the work and the weight builds. We work in the gap, on both sides.</p>
@@ -148,29 +152,58 @@
 </div>
 <p style="margin: 0; font-size: 16px; font-weight: 700; color: #278048">How the organization operates</p>
 </div>
-<div aria-live="polite" style="{{mxPanel}}">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; font-weight: 650; letter-spacing: -0.015em">{{mxTitle}}</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5B57">{{mxDefs}}</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px 32px">
-<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #9E5139">What the leader feels</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxFeels}}</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #278048">What the organization senses</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxSenses}}</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #454545">The challenge</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxChallenge}}</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-top: 18px; border-top: 1px solid #E2DCD0">
-<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5"><span style="font-weight: 700">Where we’d start: </span>{{mxStart}}</p>
-<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 48px; padding: 12px 22px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-top: 8px; border-top: 1px solid #E2DCD0">
-<p style="margin: 0; font-size: 18px; font-weight: 600; color: #454545">We work both sides of the gap, in our services and in the room.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px 22px">
-<button type="button" class="np-pill" onClick="{{toDialogue}}" style="min-height: 44px; padding: 8px 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #9E5139; text-decoration: underline; text-underline-offset: 7px; cursor: pointer">The Dialogue Series, for leaders</button>
-<button type="button" class="np-pill" onClick="{{toWorkshops}}" style="min-height: 44px; padding: 8px 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #278048; text-decoration: underline; text-underline-offset: 7px; cursor: pointer">The Sensing &amp; Shaping Series, for teams</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<button type="button" class="np-pill" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
+<p aria-live="polite" style="margin: 0; font-size: 16px; color: #6B6762">{{mxTitle}}</p>
 </div>
 </div>
 </div>
+<div class="lv-panel gx-p" data-k="over" role="group" aria-label="Your gap, 1 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #454545">Your gap<span>1 of 5</span></p>
+<p class="gx-big">{{mxTitle}}</p>
+<p class="gx-def">{{mxDefs}}</p>
+<p class="gx-tag" style="{{gxTagStyle}}">{{mxGapLabel}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="lead" role="group" aria-label="What the leader feels, 2 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #9E5139">What the leader feels<span>2 of 5</span></p>
+<p class="gx-big">{{mxFeels}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="org" role="group" aria-label="What the organization senses, 3 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #278048">What the organization senses<span>3 of 5</span></p>
+<p class="gx-big">{{mxSenses}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="gap" role="group" aria-label="The challenge, 4 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #454545">The challenge<span>4 of 5</span></p>
+<p class="gx-big">{{mxChallenge}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="start" role="group" aria-label="Where we come in, 5 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #F0A794">Where we come in<span>5 of 5</span></p>
+<p class="gx-big">{{gxStart}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+<div class="gx-acts">
+<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 14px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
+<button type="button" class="np-pill" onClick="{{gxRestart}}" style="min-height: 52px; padding: 14px 26px; border: 1.5px solid rgba(249,247,240,0.45); background: transparent; color: #F9F7F0; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Start over</button>
+</div>
+</div>
+</div>
+</div>
+<div class="gx-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<button type="button" class="gx-spine" onClick="{{gxNext}}" aria-label="Next card" data-gx-spine="">
+<span class="lv-spine-t"><span class="gx-l gx-l0">Feel the gap</span><span class="gx-l gx-lm">Next</span><span class="gx-l gx-l4">Start over</span></span>
+<svg class="lv-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
+</button>
 </section>
 
 <section id="who" style="background: #EFEBE2">
@@ -317,72 +350,42 @@
 </button>
 </section>
 
-<section id="signals" style="background: #EFEBE2">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 6vw">
-<div style="flex: 1 1 420px; max-width: 680px; display: flex; flex-direction: column; gap: 18px">
-<h2 class="np-h" data-speed="0.07" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What’s happening isn’t what reaches the top.</h2>
-<p style="margin: 0; max-width: 52ch; font-size: 19px; line-height: 1.55; color: #5E5B57">Signals happen every day, where the work is. Each level up hears a different version: the weekly update, then the quarterly briefing, each one retold. So good leaders make sound decisions on the wrong picture. Our work is <strong style="color: #454545; font-weight: 650">sensing and shaping</strong>: we sense the signals where they start, as they happen, and shape them into what the organization needs to do next.</p>
+<section id="signals" class="sg" aria-labelledby="sg-h" style="background: #EFEBE2">
+<div class="sg-wrap">
+<div class="sg-head">
+<h2 class="sg-h np-h" data-speed="0.07" id="sg-h">What’s happening isn’t what reaches the top.</h2>
+<p class="sg-intro">Signals start where the work is. On the way up they soften, and they slow down. Follow one.</p>
+</div>
+<div class="sg-stage" ref="{{sgStageRef}}" tabindex="0" aria-label="Follow one signal from the work to the leader">
+<div class="sg-ladder" aria-hidden="true">
+<sc-for list="{{sgRungs}}" as="r" hint-placeholder-count="4">
+<div class="sg-rung">
+<div class="sg-lbl"><b>{{r.name}}</b><span>{{r.who}}</span></div>
+<div class="sg-slot">
+<div class="sg-note" style="{{r.noteStyle}}">
+<span class="sg-stamp" style="{{r.stampStyle}}">{{r.stamp}}</span>
+<sc-if value="{{r.hasChip}}" hint-placeholder-val="{{false}}"><span class="sg-chip" style="{{r.chipStyle}}">{{r.chip}}</span><br></sc-if>
+{{r.text}}
 </div>
 </div>
-<div role="tablist" aria-label="Explore the signal in three steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
-<sc-for list="{{sigSteps}}" as="ss" hint-placeholder-count="3">
-<button type="button" role="tab" aria-selected="{{ss.sel}}" onClick="{{ss.go}}" class="{{ss.cls}}" style="{{ss.style}}">
-<span aria-hidden="true" style="{{ss.numStyle}}">{{ss.n}}</span>
-<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 18px; font-weight: 650">{{ss.title}}</span><span style="{{ss.nextStyle}}">{{ss.nextTag}}</span></span>
-<span style="{{ss.subStyle}}">{{ss.sub}}</span>
-</span>
-</button>
+</div>
 </sc-for>
+<div class="sg-line" style="{{sgLineStyle}}"></div>
+<div class="sg-brace" style="{{sgBraceStyle}}"></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: -8px">
-<p aria-live="polite" style="margin: 0; font-size: 17px; font-weight: 600; color: #454545">{{viewLead}}</p>
-<sc-if value="{{showViewSwitch}}" hint-placeholder-val="{{false}}">
-<div role="group" aria-label="Show" style="display: flex; align-items: baseline; gap: 4px 20px">
-<span style="font-size: 15px; color: #6B6762">Show:</span>
-<button type="button" aria-pressed="{{distPressed}}" onClick="{{showDistanceKeep}}" style="{{vsDist}}">Distance</button>
-<button type="button" aria-pressed="{{speedPressed}}" onClick="{{showSpeedKeep}}" style="{{vsSpeed}}">Speed</button>
+<div class="sg-text" aria-live="polite">
+<div class="sg-fade" style="display: flex; flex-direction: column; gap: inherit" ref="{{sgTextRef}}">
+<p class="sg-k">{{sgStepLabel}}</p>
+<p class="sg-t">{{sgTitle}}</p>
+<p class="sg-p">{{sgBody}}</p>
+<sc-if value="{{sgHasResult}}" hint-placeholder-val="{{false}}"><p class="sg-res" style="{{sgResStyle}}">{{sgResult}}</p></sc-if>
 </div>
-</sc-if>
+<div class="sg-ctl">
+<button type="button" class="sg-btn" onClick="{{sgNext}}" style="{{sgNextStyle}}">{{sgNextLabel}}<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="{{sgNextIcon}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
+<sc-if value="{{sgShowBack}}" hint-placeholder-val="{{false}}"><button type="button" class="sg-back" onClick="{{sgBack}}">{{sgBackLabel}}</button></sc-if>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin-top: -8px">
-<span style="font-size: 15px; font-weight: 600; color: #6B6762">Example:</span>
-<span aria-live="polite" style="font-size: 15px; color: #6B6762">{{caseNote}}</span>
+<div class="sg-prog" aria-hidden="true"><sc-for list="{{sgProg}}" as="p" hint-placeholder-count="6"><i style="{{p.s}}"></i></sc-for></div>
 </div>
-<sc-if value="{{isDistance}}" hint-placeholder-val="{{true}}">
-<sc-if value="{{bothViews}}" hint-placeholder-val="{{false}}"><h3 style="margin: 8px 0 -4px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 650; color: #454545">Distance: how it’s seen at each level</h3></sc-if>
-<ol aria-label="One situation, told at each level" class="np-s" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
-<sc-for list="{{climb}}" as="cl" hint-placeholder-count="4">
-<li style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center">
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 17px; font-weight: 700; color: #454545">{{cl.stage}}</span>
-<span style="font-size: 14px; color: #6B6762">{{cl.who}}</span>
-<span style="{{cl.distStyle}}">{{cl.dist}}</span>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="{{cl.card}}">
-<span style="{{cl.chipStyle}}">{{cl.chip}}</span>
-<p style="{{cl.textStyle}}">{{cl.text}}</p>
-<p style="{{cl.noteStyle}}">{{cl.note}}</p>
-</div>
-</div>
-</li>
-</sc-for>
-</ol>
-</sc-if>
-<sc-if value="{{isSpeed}}" hint-placeholder-val="{{false}}">
-<sc-if value="{{bothViews}}" hint-placeholder-val="{{false}}"><h3 style="margin: 36px 0 -8px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 650; color: #454545">Speed: when each level feels it</h3></sc-if>
-<div ref="{{netWrapRef}}" style="position: relative; height: clamp(480px, 66vh, 660px); min-width: 0">
-<canvas ref="{{netRef}}" role="img" aria-label="{{netAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
-<sc-for list="{{bands}}" as="bd" hint-placeholder-count="4">
-<div aria-hidden="true" style="{{bd.style}}"><span style="font-size: 15px; font-weight: 700; color: #454545">{{bd.name}}</span><span style="font-size: 13px; color: #6B6762">{{bd.speed}}</span><span class="bd-say" style="{{bd.sayStyle}}">{{bd.say}}</span></div>
-</sc-for>
-</div>
-<p class="np-cap" aria-live="polite" style="margin: 4px 0 0; padding-left: 124px; max-width: 70ch; font-size: 16px; line-height: 1.5; font-weight: 600; color: #5E5B57">{{chartCaption}}</p>
-</sc-if>
-<div style="display: flex; justify-content: flex-end; padding-top: 8px">
-<button type="button" class="np-pill" onClick="{{sigNext}}" style="{{sigNextStyle}}">{{sigNextLabel}}</button>
 </div>
 </div>
 </section>
@@ -539,8 +542,8 @@
 <p style="margin: 0; font-size: 15px; font-weight: 700; color: #6B6762">Hosted by</p>
 <ul class="ev-hosts">
 <li><strong>Louis Dumas</strong><span>Ethics and leadership coaching, former Canadian Ambassador</span><a href="https://www.louisdumas.com" target="_blank" rel="noopener noreferrer" style="margin-top: 4px; font-size: 15px; font-weight: 600; color: #9E5139; text-decoration: underline; text-decoration-color: #E98973; text-underline-offset: 4px">www.louisdumas.com</a></li>
-<li><strong>Oksana Niedzielski</strong><span>Strategic design and foresight, Next Pattern Intel</span></li>
-<li><strong>Valentin Nedelcu</strong><span>Operations and execution, Next Pattern Intel</span></li>
+<li><strong>Oksana Niedzielski</strong><span>Co-founder, Next Pattern Intel. Strategic design and foresight</span></li>
+<li><strong>Valentin Nedelcu</strong><span>Co-founder, Next Pattern Intel. Systems architect</span></li>
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 18px; border-top: 1px solid #E2DCD0">
@@ -649,6 +652,15 @@
 </div>
 </template>
 <div id="app"></div>
+<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input type="text" name="bot-field">
+<input type="text" name="reason">
+<input type="text" name="name">
+<input type="email" name="email">
+<input type="text" name="org">
+<input type="text" name="role">
+<textarea name="message"></textarea>
+</form>
 <noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript turned on. Write to info@nextpatternintel.com.</p></noscript>
 <script src="assets/js/runtime.js"></script>
 <script src="assets/js/site.js"></script>
