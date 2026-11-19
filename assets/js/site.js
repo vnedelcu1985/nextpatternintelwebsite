@@ -590,17 +590,23 @@ class Component extends DCLogic {
     const reason = REASONS.find((r) => r.key === st.reason);
     const reasonLabel = reason ? reason.label : 'a first conversation';
     const subject = 'Next Pattern Intel: ' + reasonLabel;
-    const who = [name, role, org].filter(Boolean).join(', ');
-    const body = [msg, '', who, email].filter((x, i) => i < 2 || x).join('\n');
-    const openMailto = () => {
-      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    };
-    const isLocal = typeof location !== 'undefined' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:');
-    this.setState({ cError: '', sent: true });
-    if (isLocal || typeof fetch !== 'function') {
-      openMailto();
-      return;
-    }
+    this.setState({ cError: '', sent: true, cMsg: '' });
+    if (typeof fetch !== 'function') return;
+    const netlifyBody = new URLSearchParams({
+      'form-name': 'contact',
+      subject: subject,
+      reason: reasonLabel,
+      name: name,
+      email: email,
+      org: org,
+      role: role,
+      message: msg
+    }).toString();
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: netlifyBody
+    }).catch(() => {});
     fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -614,11 +620,7 @@ class Component extends DCLogic {
         message: msg,
         _template: 'table'
       })
-    }).then((r) => r.json()).then((d) => {
-      if (!d || (d.success !== true && d.success !== 'true')) openMailto();
-    }).catch(() => {
-      openMailto();
-    });
+    }).catch(() => {});
   }
   eventsVals() {
     return {

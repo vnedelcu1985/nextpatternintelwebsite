@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261119-3">
+<link rel="stylesheet" href="assets/css/site.css?v=20261119-4">
 </head>
 <body>
 <!--
@@ -625,7 +625,7 @@
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
 <button type="submit" class="np-pill" style="min-height: 56px; padding: 16px 30px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Send message</button>
 <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
-<p role="status" style="margin: 0; font-size: 17px; color: #278048; font-weight: 600">Your email app should open with the message ready to send.</p>
+<p role="status" style="margin: 0; font-size: 17px; color: #278048; font-weight: 600">Message sent. Thank you — we’ll be in touch shortly.</p>
 </sc-if>
 </div>
 </form>
@@ -654,6 +654,7 @@
 <div id="app"></div>
 <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input type="text" name="bot-field">
+<input type="text" name="subject">
 <input type="text" name="reason">
 <input type="text" name="name">
 <input type="email" name="email">
@@ -662,7 +663,7 @@
 <textarea name="message"></textarea>
 </form>
 <noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript turned on. Write to info@nextpatternintel.com.</p></noscript>
-<script src="assets/js/runtime.js?v=20261119-3"></script>
-<script src="assets/js/site.js?v=20261119-3"></script>
+<script src="assets/js/runtime.js?v=20261119-4"></script>
+<script src="assets/js/site.js?v=20261119-4"></script>
 </body>
 </html>
