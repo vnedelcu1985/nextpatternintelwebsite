@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Pattern Intel</title>
+<meta name="description" content="Next Pattern Intel helps leaders and organizations sense and shape the signals that matter, cut the waste that stalls growth, and build the capacity to grow.">
+<meta property="og:title" content="Next Pattern Intel">
+<meta property="og:description" content="Sensing and shaping: we help organizations put down the weight they carry and build the capacity to grow.">
+<meta property="og:image" content="assets/img/service-assessment.jpg">
+<meta name="theme-color" content="#F9F7F0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-elem 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+<link rel="icon" type="image/png" href="assets/img/npi-logo.png">
+<link rel="preload" as="image" href="assets/img/npi-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<!--
+  The page markup lives in the <template> below. {{holes}}, <sc-if> and <sc-for>
+  are filled in by assets/js/runtime.js using the values from assets/js/site.js.
+  Edit text and layout here; edit behaviour and data (services, quotes, events) in site.js.
+-->
+<template id="app-template">
+<div ref="{{rootRef}}" style="{{rootStyle}}">
+
+<div class="np-headwrap" style="{{headWrap}}">
+<header style="{{headStyle}}">
+<a href="#top" class="npi-logo" aria-label="Next Pattern Intel, home" style="{{logoStyle}}"></a>
+<div class="np-dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 36px">
+<div role="tablist" aria-label="Pages" class="tabbar" style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 32px)">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<button type="button" role="tab" id="{{tb.id}}" aria-controls="panel" aria-selected="{{tb.sel}}" onClick="{{tb.go}}" style="{{tb.style}}">{{tb.label}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+</div>
+<div class="np-mfab">
+<button type="button" class="np-mfab-btn" aria-expanded="{{menuExpanded}}" aria-controls="np-mcard" aria-label="{{menuAria}}" onClick="{{toggleMenu}}"><span class="npi-logo" aria-hidden="true"></span><span class="np-mfab-lbl" aria-hidden="true">Explore</span></button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div class="np-mback" aria-hidden="true" onClick="{{closeMenu}}"></div>
+<nav id="np-mcard" class="np-mcard" aria-label="Pages">
+<sc-for list="{{mtabs}}" as="mt" hint-placeholder-count="3">
+<button type="button" onClick="{{mt.go}}" aria-current="{{mt.cur}}" style="{{mt.style}}">{{mt.label}}</button>
+</sc-for>
+<button type="button" class="np-mcta" onClick="{{toContact}}">Let’s talk</button>
+</nav>
+</sc-if>
+<sc-if value="{{posterOpen}}" hint-placeholder-val="{{false}}">
+<div class="ev-lb" role="dialog" aria-modal="true" aria-label="The Architecture of Leadership, event poster">
+<div class="ev-lb-bar">
+<p style="margin: 0; font-size: 16px; font-weight: 700">The Architecture of Leadership</p>
+<div style="display: flex; align-items: center; gap: 18px">
+<a href="assets/docs/the-architecture-of-leadership.pdf" download="The-Architecture-of-Leadership.pdf" target="_blank" rel="noopener noreferrer" style="font-size: 15px; font-weight: 600; color: #F9F7F0; text-decoration: underline; text-underline-offset: 5px">Download the PDF</a>
+<button type="button" class="ev-lb-x" onClick="{{closePoster}}" aria-label="Close the poster">Close</button>
+</div>
+</div>
+<div class="ev-lb-pages" onClick="{{closePosterBg}}">
+<img src="assets/img/forum-page-1.jpg" loading="lazy" decoding="async" alt="Poster page 1: The Architecture of Leadership. Strategic decisions under pressure. Eight seats, Toronto, February 2027. Hosted by Next Pattern Intel in collaboration with Louis Dumas." width="1440" height="1920">
+<img src="assets/img/forum-page-2.jpg" loading="lazy" decoding="async" alt="Poster page 2: Experience the Socratic difference. Every good decision begins with a conversation. Questions, conversation, reflection, decisions." width="1440" height="1920">
+<img src="assets/img/forum-page-3.jpg" loading="lazy" decoding="async" alt="Poster page 3: Who is hosting the table? Louis Dumas, Oksana Niedzielski and Valentin Nedelcu. Two practices, one forum." width="1440" height="1920">
+</div>
+</div>
+</sc-if>
+
+<div id="panel" role="tabpanel" aria-labelledby="{{panelLabel}}">
+<sc-if value="{{isWhat}}" hint-placeholder-val="{{true}}">
+<section id="top" style="position: relative; border-top: 1px solid #E2DCD0; overflow: hidden">
+<div aria-hidden="true" class="np-hero-notes" style="position: absolute; right: max(4vw, calc((100vw - 1320px) / 2 + 4vw)); top: clamp(28px, 4vw, 56px); width: min(36vw, 540px); height: 50%; pointer-events: none">
+<sc-if value="{{lensStuck}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{heroNotesStuck}}" as="hn" hint-placeholder-count="5">
+<div data-speed="{{hn.speed}}" data-depth="{{hn.depth}}" style="{{hn.wrap}}"><div class="np-note" style="{{hn.style}}">{{hn.t}}</div></div>
+</sc-for>
+</sc-if>
+<sc-if value="{{lensGrow}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{heroNotesGrow}}" as="hn" hint-placeholder-count="5">
+<div data-speed="{{hn.speed}}" data-depth="{{hn.depth}}" style="{{hn.wrap}}"><div class="np-note" style="{{hn.style}}">{{hn.t}}</div></div>
+</sc-for>
+</sc-if>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 110px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 36px)">
+<h1 style="margin: 0; font-weight: 400">
+<span style="display: block; font-size: clamp(22px, 2.5vw, 36px); font-weight: 500; letter-spacing: -0.005em; color: #5E5B57">Leaders call us when the organization is</span>
+<span ref="{{heroBoxRef}}" style="position: relative; display: grid; margin-top: clamp(8px, 1vw, 16px); min-height: clamp(150px, 22vw, 320px); align-items: end">
+<span aria-hidden="true" style="{{wallL}}"></span>
+<span aria-hidden="true" style="{{wallR}}"></span>
+<span ref="{{stuckWrapRef}}" aria-hidden="{{growShown}}" style="{{stuckWrap}}">
+<span style="{{stuckWord}}" data-sq="{{sqState}}"><span class="sr-only">stuck.</span><span aria-hidden="true"><span class="sq" style="--i: 0">s</span><span class="sq" style="--i: 1">t</span><span class="sq" style="--i: 2">u</span><span class="sq" style="--i: 3">c</span><span class="sq" style="--i: 4">k</span><span class="sq" style="--i: 5">.</span></span></span>
+</span>
+<span aria-hidden="{{stuckShown}}" style="{{growWord}}">ready to <span ref="{{growLiftRef}}" style="{{growLift}}">grow.</span></span>
+</span>
+</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 6vw">
+<p aria-live="polite" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">{{lensText}}</p>
+<div role="group" aria-label="Which one sounds like you?" style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 4px; font-size: 15px; color: #6B6762">Which one sounds like you?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px">
+<button type="button" class="np-pill" aria-pressed="{{stuckPressed}}" onClick="{{setStuck}}" style="{{btnStuck}}">We’re stuck</button>
+<button type="button" class="np-pill" aria-pressed="{{growPressed}}" onClick="{{setGrow}}" style="{{btnGrow}}">We’re ready to grow</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="hear-h" style="background: #D8D2C2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 6vw; align-items: flex-start">
+<div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="np-h" data-speed="0.07" id="hear-h" style="margin: 0; font-size: clamp(29px, 2.86vw, 44px); line-height: 1; font-weight: 650; letter-spacing: -0.015em">What we hear on the first call</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #454545">{{hearIntro}}</p>
+</div>
+<ul class="np-s" style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(18px, 2vw, 28px)">
+<sc-for list="{{quotes}}" as="q" hint-placeholder-count="6">
+<li style="{{q.style}}">{{q.t}}</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="gap" style="background: #F9F7F0">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
+<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Leaders and organizations grow at different speeds. When one gets ahead of the other, the strategy stops showing up in the work and the weight builds. We work in the gap, on both sides.</p>
+</div>
+<p style="margin: -12px 0 0; font-size: 17px; font-weight: 600; color: #454545">Try it: choose a level for leadership and one for the organization, and see how the gap feels from each side.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #9E5139">How the leader leads</p>
+<div role="radiogroup" aria-label="How the leader leads" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<sc-for list="{{mxLead}}" as="o" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span></button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: relative; height: clamp(58px, 6vw, 84px)">
+<div style="{{mxBand}}"></div>
+<p style="{{mxBandLabel}}">{{mxGapLabel}}</p>
+</div>
+<div role="radiogroup" aria-label="How the organization operates" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<sc-for list="{{mxOrg}}" as="o" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span><span class="mx-tag" style="{{o.tagStyle}}">{{o.tag}}</span></button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #278048">How the organization operates</p>
+</div>
+<div aria-live="polite" style="{{mxPanel}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; font-weight: 650; letter-spacing: -0.015em">{{mxTitle}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5B57">{{mxDefs}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #9E5139">What the leader feels</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxFeels}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #278048">What the organization senses</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxSenses}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 700; color: #454545">The challenge</p><p style="margin: 0; font-size: 17px; line-height: 1.5">{{mxChallenge}}</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-top: 18px; border-top: 1px solid #E2DCD0">
+<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5"><span style="font-weight: 700">Where we’d start: </span>{{mxStart}}</p>
+<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 48px; padding: 12px 22px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-top: 8px; border-top: 1px solid #E2DCD0">
+<p style="margin: 0; font-size: 18px; font-weight: 600; color: #454545">We work both sides of the gap, in our services and in the room.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 22px">
+<button type="button" class="np-pill" onClick="{{toDialogue}}" style="min-height: 44px; padding: 8px 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #9E5139; text-decoration: underline; text-underline-offset: 7px; cursor: pointer">The Dialogue Series, for leaders</button>
+<button type="button" class="np-pill" onClick="{{toWorkshops}}" style="min-height: 44px; padding: 8px 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #278048; text-decoration: underline; text-underline-offset: 7px; cursor: pointer">The Sensing &amp; Shaping Series, for teams</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="who" style="background: #EFEBE2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Who we work with</h2>
+<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 40px 5vw">
+<sc-for list="{{who}}" as="w" hint-placeholder-count="3">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="{{w.bar}}"></div>
+<h3 style="margin: 0; font-size: clamp(22px, 1.93vw, 28px); line-height: 1.1; font-weight: 700; ">{{w.title}}</h3>
+<p style="margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: #5E5B57">{{w.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="what" data-hs="" data-hs-tint="" style="background: #D8D2C2; position: relative">
+<div class="hs-sticky">
+<div class="hs-head" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
+<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What we do</h2>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #454545">It’s rarely a revenue problem. It’s the weight the organization is carrying.</p>
+</div>
+<div data-track="" class="hs-track">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<article class="hs-panel" data-bg="{{s.tint}}" style="background: #FFFDF8; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<span style="{{s.sideStyle}}">{{s.side}}</span>
+<h3 style="{{s.hStyle}}">{{s.title}}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #5E5B57">{{s.text}}</p>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.45"><span style="font-weight: 700">You get: </span>{{s.get}}</p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel" data-bg="#F5E2D9" style="background: #454545; color: #F9F7F0; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 420px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? Most of our clients weren’t either.</p>
+<div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
+</article>
+</div>
+<div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
+<div aria-hidden="true" class="hs-barwrap" style="flex: 1; height: 3px; background: rgba(69,69,69,0.15); position: relative; overflow: hidden"><div data-hs-bar="" style="position: absolute; inset: 0; background: #9E5139; transform-origin: left center; transform: scaleX(0)"></div></div>
+<p class="hs-hint" style="margin: 0; font-size: 15px; color: #5E5B57">Keep scrolling</p>
+<p class="hs-hint-swipe" style="margin: 0; font-size: 15px; color: #5E5B57">Swipe to see more</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="ways-h" style="background: #EFEBE2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
+<h2 class="np-h" data-speed="0.07" id="ways-h" style="margin: 0; max-width: 22ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Two ways to work with us</h2>
+<p style="margin: -16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: #5E5B57">Both start the same way: a clear picture of where you are today, the organization and its leadership.</p>
+<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 48px 6vw">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #278048; padding-left: clamp(18px, 2vw, 28px)">
+<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">We lead the change</h3>
+<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5E5B57">When the organization needs hands-on help, we deliver the value with your team, then coach your executives to own it, so it lasts after we leave.</p>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #9E5139; padding-left: clamp(18px, 2vw, 28px)">
+<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">We back your lead</h3>
+<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5E5B57">When the leader is ready, we work alongside them, bringing the assessment, the method and an outside eye to clear the path.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 8px">
+<p style="margin: 0; font-size: 18px; color: #5E5B57">Want to see what working together looks like?</p>
+<button type="button" class="np-pill" onClick="{{toHow}}" style="min-height: 48px; padding: 12px 24px; border: 2px solid #454545; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #454545; cursor: pointer">See how we work</button>
+</div>
+</div>
+</section>
+
+<footer id="talk" style="background: #454545; color: #F9F7F0">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 10vw, 150px) 5vw 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(56px, 7vw, 110px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.54vw, 87px); line-height: 0.95; font-weight: 650; letter-spacing: -0.02em">{{footHead}}</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 56px; padding: 18px 30px; border: none; background: #F9F7F0; color: #454545; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Book a first conversation</button>
+<p style="margin: 0; font-size: 17px; color: #E4DED2">or write to <a href="mailto:info@nextpatternintel.com" style="color: #F9F7F0; font-weight: 600; text-decoration: underline; text-decoration-color: #E98973; text-decoration-thickness: 2px; text-underline-offset: 5px">info@nextpatternintel.com</a></p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; border-top: 1px solid rgba(249,247,240,0.25); padding-top: 26px; font-size: 15px; color: #E4DED2">
+<span style="font-weight: 700; color: #F9F7F0">Next Pattern Intel</span>
+<span>© 2026 Next Pattern Intel</span>
+</div>
+</div>
+</footer>
+</sc-if>
+<sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
+<section id="top" style="position: relative; border-top: 1px solid #E2DCD0; background-color: #F9F7F0; background-image: radial-gradient(#D8D2C2 1.2px, transparent 1.6px); background-size: 26px 26px; overflow: hidden">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) 5vw clamp(48px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<h1 aria-label="We don’t hand you answers. We build them with you." style="margin: 0; width: 100%; font-weight: 400">
+<div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(480px, 64vh, 660px); --nw: clamp(96px, 12vw, 172px)">
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="6">
+<div aria-hidden="true" style="{{sl.style}}"></div>
+</sc-for>
+<sc-for list="{{notes6}}" as="pc" hint-placeholder-count="6">
+<button type="button" onClick="{{pc.place}}" onPointerDown="{{pc.down}}" aria-label="{{pc.aria}}" style="{{pc.style}}"><span style="{{pc.textStyle}}">{{pc.t}}</span></button>
+</sc-for>
+</div>
+</h1>
+<div style="position: relative; min-height: 112px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<p aria-live="polite" style="margin: 0; font-size: 18px; color: #5E5B57">{{hint}}</p>
+<button type="button" class="np-pill" onClick="{{placeAll}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Do it for me</button>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5">That’s how we work. We put the problem on the wall with you, take it apart, and build it back together with the people who live it.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; align-items: center">
+<a href="#signals" style="display: inline-block; padding: 16px 26px; background: #454545; color: #F9F7F0; font-size: 17px; font-weight: 600; text-decoration: none">Follow a signal</a>
+<button type="button" class="np-pill" onClick="{{scatter}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Take it apart again</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="people-h" class="lv-sec" data-i="0">
+<div class="lv-track" ref="{{lvRef}}" tabindex="0" role="region" aria-label="Living system and the principles we live by">
+<div class="lv-panel lv-intro">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) 4vw clamp(72px, 8vw, 120px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 5vw">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px">
+<h2 class="np-h" data-speed="0.07" id="people-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 4vw, 62px); line-height: 1; font-weight: 650; letter-spacing: -0.025em; color: #1E5F3B">We treat your organization as a living system.</h2>
+<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545">Living systems adapt, until they’re carrying too much. And something unexpected always arrives: a market shift, a new technology like AI, a pandemic. When COVID hit, the organizations that adapted were the ones with room to spare.</p>
+<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545; font-weight: 600">So we don’t just fix processes. We design for the people in it, and we take the weight off, so there’s room to grow and to respond to what emerges. It starts with listening to the signals.</p>
+</div>
+<div role="img" aria-label="A full room working together at the whiteboard" data-speed="-0.06" class="np-photo-ph" style="flex: 1.2 1 420px; position: relative; aspect-ratio: 16 / 11; background: #D2E6D8 url(assets/img/living-system.jpg) center / cover no-repeat"></div>
+</div>
+</div>
+<sc-for list="{{principles}}" as="pr" hint-placeholder-count="5">
+<div class="lv-panel" role="group" aria-label="{{pr.label}}">
+<div class="lv-pbox">
+<div class="lv-icon"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="{{pr.icon}}" fill="none" stroke="{{pr.color}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div class="lv-ptext">
+<p style="margin: 0; font-size: clamp(15px, 1.2vw, 17px); font-weight: 600; color: #278048">The principles we live by, too <span style="color: #6B6762; font-weight: 500">{{pr.n}}</span></p>
+<h3 style="margin: 0; max-width: 16ch; font-size: clamp(32px, 4vw, 62px); line-height: 1; font-weight: 650; letter-spacing: -0.025em; color: #1E5F3B">{{pr.title}}</h3>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545">{{pr.text}}</p>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="lv-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button type="button" class="lv-spine" onClick="{{lvNext}}" aria-label="Show our principles" data-lv-spine="">
+<span class="lv-spine-t"><span class="lv-l lv-l0"><span class="lv-scroll">Scroll for our principles</span><span class="lv-swipe">Swipe for our principles</span></span><span class="lv-l lv-lm">Next principle</span><span class="lv-l lv-l5">Back to the start</span></span>
+<svg class="lv-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
+</button>
+</section>
+
+<section id="signals" style="background: #EFEBE2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 6vw">
+<div style="flex: 1 1 420px; max-width: 680px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What’s happening isn’t what reaches the top.</h2>
+<p style="margin: 0; max-width: 52ch; font-size: 19px; line-height: 1.55; color: #5E5B57">Signals happen every day, where the work is. Each level up hears a different version: the weekly update, then the quarterly briefing, each one retold. So good leaders make sound decisions on the wrong picture. Our work is <strong style="color: #454545; font-weight: 650">sensing and shaping</strong>: we sense the signals where they start, as they happen, and shape them into what the organization needs to do next.</p>
+</div>
+</div>
+<div role="tablist" aria-label="Explore the signal in three steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
+<sc-for list="{{sigSteps}}" as="ss" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ss.sel}}" onClick="{{ss.go}}" class="{{ss.cls}}" style="{{ss.style}}">
+<span aria-hidden="true" style="{{ss.numStyle}}">{{ss.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 18px; font-weight: 650">{{ss.title}}</span><span style="{{ss.nextStyle}}">{{ss.nextTag}}</span></span>
+<span style="{{ss.subStyle}}">{{ss.sub}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: -8px">
+<p aria-live="polite" style="margin: 0; font-size: 17px; font-weight: 600; color: #454545">{{viewLead}}</p>
+<sc-if value="{{showViewSwitch}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="Show" style="display: flex; align-items: baseline; gap: 4px 20px">
+<span style="font-size: 15px; color: #6B6762">Show:</span>
+<button type="button" aria-pressed="{{distPressed}}" onClick="{{showDistanceKeep}}" style="{{vsDist}}">Distance</button>
+<button type="button" aria-pressed="{{speedPressed}}" onClick="{{showSpeedKeep}}" style="{{vsSpeed}}">Speed</button>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin-top: -8px">
+<span style="font-size: 15px; font-weight: 600; color: #6B6762">Example:</span>
+<span aria-live="polite" style="font-size: 15px; color: #6B6762">{{caseNote}}</span>
+</div>
+<sc-if value="{{isDistance}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{bothViews}}" hint-placeholder-val="{{false}}"><h3 style="margin: 8px 0 -4px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 650; color: #454545">Distance: how it’s seen at each level</h3></sc-if>
+<ol aria-label="One situation, told at each level" class="np-s" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{climb}}" as="cl" hint-placeholder-count="4">
+<li style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center">
+<div style="flex: 0 0 210px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 17px; font-weight: 700; color: #454545">{{cl.stage}}</span>
+<span style="font-size: 14px; color: #6B6762">{{cl.who}}</span>
+<span style="{{cl.distStyle}}">{{cl.dist}}</span>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="{{cl.card}}">
+<span style="{{cl.chipStyle}}">{{cl.chip}}</span>
+<p style="{{cl.textStyle}}">{{cl.text}}</p>
+<p style="{{cl.noteStyle}}">{{cl.note}}</p>
+</div>
+</div>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{isSpeed}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{bothViews}}" hint-placeholder-val="{{false}}"><h3 style="margin: 36px 0 -8px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 650; color: #454545">Speed: when each level feels it</h3></sc-if>
+<div ref="{{netWrapRef}}" style="position: relative; height: clamp(480px, 66vh, 660px); min-width: 0">
+<canvas ref="{{netRef}}" role="img" aria-label="{{netAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<sc-for list="{{bands}}" as="bd" hint-placeholder-count="4">
+<div aria-hidden="true" style="{{bd.style}}"><span style="font-size: 15px; font-weight: 700; color: #454545">{{bd.name}}</span><span style="font-size: 13px; color: #6B6762">{{bd.speed}}</span><span class="bd-say" style="{{bd.sayStyle}}">{{bd.say}}</span></div>
+</sc-for>
+</div>
+<p class="np-cap" aria-live="polite" style="margin: 4px 0 0; padding-left: 124px; max-width: 70ch; font-size: 16px; line-height: 1.5; font-weight: 600; color: #5E5B57">{{chartCaption}}</p>
+</sc-if>
+<div style="display: flex; justify-content: flex-end; padding-top: 8px">
+<button type="button" class="np-pill" onClick="{{sigNext}}" style="{{sigNextStyle}}">{{sigNextLabel}}</button>
+</div>
+</div>
+</section>
+
+<section id="method" ref="{{methodRef}}" style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 7vw; align-items: flex-start">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">One wall, together.</h2>
+<p style="margin: 0; max-width: 40ch; font-size: 19px; line-height: 1.55; color: #5E5B57">Every engagement starts at a whiteboard. We map the conversation, take the problem apart, then rebuild it with the people who live it, as many times as it takes to find the right approach.</p>
+</div>
+<ol class="np-s" style="flex: 1 1 520px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+<li style="display: flex; gap: 22px">
+<div style="flex: none; width: 60px; display: flex; flex-direction: column; align-items: center">
+<div style="position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 650; ">
+<svg aria-hidden="true" viewBox="0 0 60 60" style="position: absolute; inset: 0; width: 60px; height: 60px; overflow: visible"><path d="M 30 6 C 46 5, 55 18, 54 31 C 53 46, 40 55, 27 54 C 12 53, 4 41, 6 27 C 8 14, 18 6, 34 8" pathLength="1" fill="none" stroke="{{s.color}}" stroke-width="3.5" stroke-linecap="round" style="{{s.draw}}"></path></svg>
+<span style="position: relative">{{s.n}}</span>
+</div>
+<sc-if value="{{s.notLast}}" hint-placeholder-val="{{true}}">
+<svg aria-hidden="true" viewBox="0 0 20 100" preserveAspectRatio="none" style="flex: 1; width: 20px; min-height: 40px"><path d="M 10 2 C 7 30, 13 60, 10 98" pathLength="1" fill="none" stroke="#454545" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="{{s.drawLine}}"></path></svg>
+</sc-if>
+</div>
+<div style="padding: 12px 0 36px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">{{s.title}}</h3>
+<p style="margin: 0; max-width: 46ch; font-size: 18px; line-height: 1.5; color: #5E5B57">{{s.text}}</p>
+<sc-if value="{{s.rethink}}" hint-placeholder-val="{{false}}">
+<p style="margin: 4px 0 0; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; color: #6A6E73">
+<span style="position: relative">Our first idea<svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none" style="position: absolute; left: -4px; right: -4px; top: 30%; width: calc(100% + 8px); height: 12px"><path d="M 2 12 C 30 6, 60 14, 98 6" fill="none" stroke="#9E5139" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></span>
+<svg aria-hidden="true" width="34" height="14" viewBox="0 0 34 14"><path d="M 2 8 C 12 5, 20 9, 30 7 M 24 2 L 31 7 L 24 12" fill="none" stroke="#454545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="color: #278048">a better one, built together</span>
+</p>
+</sc-if>
+</div>
+</li>
+</sc-for>
+<li style="display: flex; gap: 22px; align-items: center">
+<svg aria-hidden="true" width="60" height="70" viewBox="0 0 60 70"><path d="M 30 4 C 6 20, 8 52, 30 62 C 44 68, 56 56, 52 42 M 44 46 L 52 40 L 56 50" fill="none" stroke="#9E5139" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<p style="margin: 0; font-size: 18px; font-weight: 600">Then back to the map, until it holds.</p>
+</li>
+</ol>
+</section>
+
+
+
+<footer id="talk" style="background: #454545; color: #F9F7F0">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 10vw, 150px) 5vw 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(56px, 7vw, 110px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 11ch; font-size: clamp(40px, 5.54vw, 87px); line-height: 0.95; font-weight: 650; letter-spacing: -0.02em">Let’s put it back together.</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 56px; padding: 18px 30px; border: none; background: #F9F7F0; color: #454545; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Book a working session</button>
+<p style="margin: 0; font-size: 17px; color: #E4DED2">or write to <a href="mailto:info@nextpatternintel.com" style="color: #F9F7F0; font-weight: 600; text-decoration: underline; text-decoration-color: #E98973; text-decoration-thickness: 2px; text-underline-offset: 5px">info@nextpatternintel.com</a></p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; border-top: 1px solid rgba(249,247,240,0.25); padding-top: 26px; font-size: 15px; color: #E4DED2">
+<span style="font-weight: 700; color: #F9F7F0">Next Pattern Intel</span>
+<span>© 2026 Next Pattern Intel</span>
+</div>
+</div>
+</footer>
+</sc-if>
+<sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
+<section id="top" style="border-top: 1px solid #E2DCD0; overflow: hidden">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 100px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
+<h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">We bring people into the same room. Leaders reflect on how they decide. Teams look honestly at how their organization works. Next Pattern Intel drives the loop between the two, and that’s where change takes hold.</p>
+</div>
+<div style="position: relative; width: 100%; max-width: 1180px; margin: 0 auto 48px; aspect-ratio: 1000 / 420">
+<svg aria-hidden="true" viewBox="0 0 1000 420" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path d="M 500.0 210.0 L 492.1 200.2 L 484.3 190.4 L 476.4 180.6 L 468.4 170.9 L 460.3 161.2 L 452.2 151.5 L 443.9 142.0 L 435.5 132.5 L 427.0 123.2 L 418.3 114.0 L 409.4 104.9 L 400.2 96.1 L 390.9 87.4 L 381.3 79.0 L 371.4 70.8 L 361.3 63.0 L 350.9 55.5 L 340.1 48.3 L 329.1 41.6 L 317.7 35.5 L 306.0 29.8 L 294.0 24.8 L 281.7 20.4 L 269.0 16.8 L 256.1 14.0 L 242.9 12.1 L 229.4 11.2 L 215.8 11.3 L 202.0 12.6 L 188.2 15.1 L 174.4 18.9 L 160.7 24.1 L 147.3 30.7 L 134.1 38.7 L 121.4 48.1 L 109.3 59.1 L 98.0 71.5 L 87.5 85.3 L 78.1 100.3 L 69.8 116.6 L 62.8 134.0 L 57.3 152.2 L 53.3 171.0 L 50.8 190.4 L 50.0 210.0 L 50.8 229.6 L 53.3 249.0 L 57.3 267.8 L 62.8 286.0 L 69.8 303.4 L 78.1 319.7 L 87.5 334.7 L 98.0 348.5 L 109.3 360.9 L 121.4 371.9 L 134.1 381.3 L 147.3 389.3 L 160.7 395.9 L 174.4 401.1 L 188.2 404.9 L 202.0 407.4 L 215.8 408.7 L 229.4 408.8 L 242.9 407.9 L 256.1 406.0 L 269.0 403.2 L 281.7 399.6 L 294.0 395.2 L 306.0 390.2 L 317.7 384.5 L 329.1 378.4 L 340.1 371.7 L 350.9 364.5 L 361.3 357.0 L 371.4 349.2 L 381.3 341.0 L 390.9 332.6 L 400.2 323.9 L 409.4 315.1 L 418.3 306.0 L 427.0 296.8 L 435.5 287.5 L 443.9 278.0 L 452.2 268.5 L 460.3 258.8 L 468.4 249.1 L 476.4 239.4 L 484.3 229.6 L 492.1 219.8 L 500.0 210.0" fill="none" stroke="#E98973" stroke-width="10" stroke-linecap="round"></path>
+<path d="M 500.0 210.0 L 507.9 200.2 L 515.7 190.4 L 523.6 180.6 L 531.6 170.9 L 539.7 161.2 L 547.8 151.5 L 556.1 142.0 L 564.5 132.5 L 573.0 123.2 L 581.7 114.0 L 590.6 104.9 L 599.8 96.1 L 609.1 87.4 L 618.7 79.0 L 628.6 70.8 L 638.7 63.0 L 649.1 55.5 L 659.9 48.3 L 670.9 41.6 L 682.3 35.5 L 694.0 29.8 L 706.0 24.8 L 718.3 20.4 L 731.0 16.8 L 743.9 14.0 L 757.1 12.1 L 770.6 11.2 L 784.2 11.3 L 798.0 12.6 L 811.8 15.1 L 825.6 18.9 L 839.3 24.1 L 852.7 30.7 L 865.9 38.7 L 878.6 48.1 L 890.7 59.1 L 902.0 71.5 L 912.5 85.3 L 921.9 100.3 L 930.2 116.6 L 937.2 134.0 L 942.7 152.2 L 946.7 171.0 L 949.2 190.4 L 950.0 210.0 L 949.2 229.6 L 946.7 249.0 L 942.7 267.8 L 937.2 286.0 L 930.2 303.4 L 921.9 319.7 L 912.5 334.7 L 902.0 348.5 L 890.7 360.9 L 878.6 371.9 L 865.9 381.3 L 852.7 389.3 L 839.3 395.9 L 825.6 401.1 L 811.8 404.9 L 798.0 407.4 L 784.2 408.7 L 770.6 408.8 L 757.1 407.9 L 743.9 406.0 L 731.0 403.2 L 718.3 399.6 L 706.0 395.2 L 694.0 390.2 L 682.3 384.5 L 670.9 378.4 L 659.9 371.7 L 649.1 364.5 L 638.7 357.0 L 628.6 349.2 L 618.7 341.0 L 609.1 332.6 L 599.8 323.9 L 590.6 315.1 L 581.7 306.0 L 573.0 296.8 L 564.5 287.5 L 556.1 278.0 L 547.8 268.5 L 539.7 258.8 L 531.6 249.1 L 523.6 239.4 L 515.7 229.6 L 507.9 219.8 L 500.0 210.0" fill="none" stroke="#3F9462" stroke-width="10" stroke-linecap="round"></path>
+<path d="M 500 228 L 500 428" fill="none" stroke="#454545" stroke-width="2.5" stroke-dasharray="6 7"></path>
+<circle cx="500" cy="210" r="13" fill="#F9F7F0" stroke="#454545" stroke-width="5"></circle>
+<sc-if value="{{moving}}" hint-placeholder-val="{{false}}">
+<circle r="11" fill="#454545"><animateMotion dur="9s" repeatCount="indefinite" path="M 950.0 210.0 L 949.2 229.6 L 946.7 249.0 L 942.7 267.8 L 937.2 286.0 L 930.2 303.4 L 921.9 319.7 L 912.5 334.7 L 902.0 348.5 L 890.7 360.9 L 878.6 371.9 L 865.9 381.3 L 852.7 389.3 L 839.3 395.9 L 825.6 401.1 L 811.8 404.9 L 798.0 407.4 L 784.2 408.7 L 770.6 408.8 L 757.1 407.9 L 743.9 406.0 L 731.0 403.2 L 718.3 399.6 L 706.0 395.2 L 694.0 390.2 L 682.3 384.5 L 670.9 378.4 L 659.9 371.7 L 649.1 364.5 L 638.7 357.0 L 628.6 349.2 L 618.7 341.0 L 609.1 332.6 L 599.8 323.9 L 590.6 315.1 L 581.7 306.0 L 573.0 296.8 L 564.5 287.5 L 556.1 278.0 L 547.8 268.5 L 539.7 258.8 L 531.6 249.1 L 523.6 239.4 L 515.7 229.6 L 507.9 219.8 L 500.0 210.0 L 492.1 200.2 L 484.3 190.4 L 476.4 180.6 L 468.4 170.9 L 460.3 161.2 L 452.2 151.5 L 443.9 142.0 L 435.5 132.5 L 427.0 123.2 L 418.3 114.0 L 409.4 104.9 L 400.2 96.1 L 390.9 87.4 L 381.3 79.0 L 371.4 70.8 L 361.3 63.0 L 350.9 55.5 L 340.1 48.3 L 329.1 41.6 L 317.7 35.5 L 306.0 29.8 L 294.0 24.8 L 281.7 20.4 L 269.0 16.8 L 256.1 14.0 L 242.9 12.1 L 229.4 11.2 L 215.8 11.3 L 202.0 12.6 L 188.2 15.1 L 174.4 18.9 L 160.7 24.1 L 147.3 30.7 L 134.1 38.7 L 121.4 48.1 L 109.3 59.1 L 98.0 71.5 L 87.5 85.3 L 78.1 100.3 L 69.8 116.6 L 62.8 134.0 L 57.3 152.2 L 53.3 171.0 L 50.8 190.4 L 50.0 210.0 L 50.8 229.6 L 53.3 249.0 L 57.3 267.8 L 62.8 286.0 L 69.8 303.4 L 78.1 319.7 L 87.5 334.7 L 98.0 348.5 L 109.3 360.9 L 121.4 371.9 L 134.1 381.3 L 147.3 389.3 L 160.7 395.9 L 174.4 401.1 L 188.2 404.9 L 202.0 407.4 L 215.8 408.7 L 229.4 408.8 L 242.9 407.9 L 256.1 406.0 L 269.0 403.2 L 281.7 399.6 L 294.0 395.2 L 306.0 390.2 L 317.7 384.5 L 329.1 378.4 L 340.1 371.7 L 350.9 364.5 L 361.3 357.0 L 371.4 349.2 L 381.3 341.0 L 390.9 332.6 L 400.2 323.9 L 409.4 315.1 L 418.3 306.0 L 427.0 296.8 L 435.5 287.5 L 443.9 278.0 L 452.2 268.5 L 460.3 258.8 L 468.4 249.1 L 476.4 239.4 L 484.3 229.6 L 492.1 219.8 L 500.0 210.0 L 507.9 200.2 L 515.7 190.4 L 523.6 180.6 L 531.6 170.9 L 539.7 161.2 L 547.8 151.5 L 556.1 142.0 L 564.5 132.5 L 573.0 123.2 L 581.7 114.0 L 590.6 104.9 L 599.8 96.1 L 609.1 87.4 L 618.7 79.0 L 628.6 70.8 L 638.7 63.0 L 649.1 55.5 L 659.9 48.3 L 670.9 41.6 L 682.3 35.5 L 694.0 29.8 L 706.0 24.8 L 718.3 20.4 L 731.0 16.8 L 743.9 14.0 L 757.1 12.1 L 770.6 11.2 L 784.2 11.3 L 798.0 12.6 L 811.8 15.1 L 825.6 18.9 L 839.3 24.1 L 852.7 30.7 L 865.9 38.7 L 878.6 48.1 L 890.7 59.1 L 902.0 71.5 L 912.5 85.3 L 921.9 100.3 L 930.2 116.6 L 937.2 134.0 L 942.7 152.2 L 946.7 171.0 L 949.2 190.4 L 950.0 210.0 Z"></animateMotion></circle>
+</sc-if>
+</svg>
+<a href="#dialogue" style="position: absolute; left: 25%; top: 50%; transform: translate(-50%, -50%); text-align: center; text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 8px">
+<span class="dlg-mark" style="font-size: clamp(30px, 4.2vw, 60px); color: #9E5139"><span class="br-dlg">dialogue</span><svg viewBox="0 0 70 26"><path d="M0 14 C 20 18, 45 14, 68 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="wm-s">series</span></span>
+<span class="ev-sub" style="font-size: clamp(13px, 1.2vw, 17px); color: #5E5B57">Leaders reflect</span>
+</a>
+<a href="#workshops" style="position: absolute; left: 75%; top: 50%; transform: translate(-50%, -50%); text-align: center; text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 8px">
+<span class="ss-mark loop-ss" style="font-size: clamp(15px, 2.4vw, 34px); justify-content: center"><span class="br-ss">sensing &amp; shaping</span><span class="wm-s">series</span></span>
+<span class="ev-sub" style="font-size: clamp(13px, 1.2vw, 17px); color: #5E5B57">Teams sense and shape</span>
+</a>
+<p style="position: absolute; left: 50%; top: 100%; transform: translate(-50%, 14px); margin: 0; white-space: nowrap; font-size: clamp(14px, 1.3vw, 18px); font-weight: 700">Next Pattern Intel drives the loop</p>
+</div>
+</div>
+</section>
+
+<section id="dialogue" style="background: #F5E2D9">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 7vw; align-items: flex-start">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
+<div aria-hidden="true" style="width: 56px; height: 6px; background: #9E5139"></div>
+<h2 class="np-h" data-speed="0.07" style="margin: 0; font-weight: 400; color: #9E5139"><span class="sr-only">The Dialogue Series</span><span aria-hidden="true"><span class="dlg-mark" style="font-size: clamp(84px, 10vw, 156px)"><span class="br-dlg">dialogue</span><svg viewBox="0 0 70 26"><path d="M0 14 C 20 18, 45 14, 68 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="wm-s">series</span></span></span></h2>
+<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Leaders, reflecting on the decisions that shape everything else.</p>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">A small circle of leaders, in the Socratic tradition: questions, not presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through and the vision it serves.</p>
+<dl class="np-s" style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
+<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Executives and senior leaders who carry the weight of the call.</dd></div>
+<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">A clearer view of how you decide, and peers who think hard about it too.</dd></div>
+</dl>
+<div><button type="button" class="np-pill" onClick="{{askDialogue}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #9E5139; color: #F9F7F0; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Request an invitation</button></div>
+</div>
+</div>
+</section>
+
+<section id="workshops" style="background: #DDEBE0">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 7vw; align-items: flex-start">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
+<div aria-hidden="true" style="width: 56px; height: 6px; background: #278048"></div>
+<h2 class="np-h" data-speed="0.07" style="margin: 0; font-weight: 400"><span class="sr-only">The Sensing and Shaping Series</span><span aria-hidden="true"><span class="ss-mark" style="font-size: clamp(32px, 5.6vw, 88px)"><span class="br-ss">sensing &amp; shaping</span><span class="wm-s">series</span></span></span></h2>
+<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Teams, sensing the signals in their own work and shaping what to do about them.</p>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical and operational layers, then shape what to change: where waste builds up, and where the opportunities are.</p>
+<dl class="np-s" style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
+<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Leadership teams and the people who run the work, in the same room.</dd></div>
+<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">A shared map of where things stall, and the first moves to make.</dd></div>
+</dl>
+<div><button type="button" class="np-pill" onClick="{{askWorkshop}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #278048; color: #F9F7F0; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Bring the Sensing &amp; Shaping Series to your team</button></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="upcoming-h" style="background: #EFEBE2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
+<h2 class="np-h" data-speed="0.07" id="upcoming-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Coming up</h2>
+<p style="margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: #5E5B57">Seats are limited so the conversation stays real.</p>
+</div>
+<div class="np-s" style="display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px)">
+<article style="background: #FFFDF8; border-top: 6px solid #9E5139; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(24px, 3.4vw, 52px); padding: clamp(22px, 3vw, 44px); box-sizing: border-box">
+<button type="button" class="ev-cover" onClick="{{openPoster}}" aria-label="View the event poster, three pages">
+<img src="assets/img/forum-cover.jpg" loading="lazy" decoding="async" alt="" width="600" height="800" style="display: block; width: 100%; height: auto">
+<span class="ev-cover-tag">View the poster</span>
+</button>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<span class="dlg-mark" style="font-size: 46px; color: #9E5139"><span class="br-dlg">dialogue</span><svg viewBox="0 0 70 26"><path d="M0 14 C 20 18, 45 14, 68 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="wm-s">series</span></span>
+<span style="padding: 5px 10px; background: #F5E2D9; font-size: 14px; font-weight: 700; color: #9E5139">Our first forum</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: clamp(30px, 3vw, 46px); line-height: 1; font-weight: 650; letter-spacing: -0.02em">The Architecture of Leadership</h3>
+<p style="margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; color: #5E5B57">Strategic decisions under pressure</p>
+</div>
+<dl class="ev-facts">
+<div><dt>When</dt><dd>February 2027</dd></div>
+<div><dt>Where</dt><dd>Toronto</dd></div>
+<div><dt>Seats</dt><dd>Eight</dd></div>
+</dl>
+<p style="margin: 0; max-width: 54ch; font-size: 18px; line-height: 1.55; color: #454545">An open and structured Socratic forum among peers and senior leaders, convened around the high stakes, daily realities and pressures of leadership, held in absolute confidence.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #6B6762">Hosted by</p>
+<ul class="ev-hosts">
+<li><strong>Louis Dumas</strong><span>Ethics and leadership coaching, former Canadian Ambassador</span><a href="https://www.louisdumas.com" target="_blank" rel="noopener noreferrer" style="margin-top: 4px; font-size: 15px; font-weight: 600; color: #9E5139; text-decoration: underline; text-decoration-color: #E98973; text-underline-offset: 4px">www.louisdumas.com</a></li>
+<li><strong>Oksana Niedzielski</strong><span>Strategic design and foresight, Next Pattern Intel</span></li>
+<li><strong>Valentin Nedelcu</strong><span>Operations and execution, Next Pattern Intel</span></li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 18px; border-top: 1px solid #E2DCD0">
+<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #454545"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #E98973"></span>Registration opens soon</span>
+<button type="button" class="np-pill" onClick="{{openPoster}}" style="min-height: 48px; padding: 12px 22px; border: 2px solid #454545; background: none; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; cursor: pointer">View the poster</button>
+<a href="assets/docs/the-architecture-of-leadership.pdf" download="The-Architecture-of-Leadership.pdf" target="_blank" rel="noopener noreferrer" style="font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px">Download the PDF</a>
+</div>
+</div>
+</article>
+<article style="background: #DDEBE0; border-top: 6px solid #278048; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: clamp(22px, 3vw, 36px) clamp(22px, 3vw, 44px); box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<h3 style="margin: 0; font-weight: 400"><span class="sr-only">The Sensing and Shaping Series</span><span aria-hidden="true"><span class="ss-mark" style="font-size: clamp(28px, 2.8vw, 40px)"><span class="br-ss">sensing &amp; shaping</span><span class="wm-s">series</span></span></span></h3>
+<span style="padding: 5px 10px; background: #F9F7F0; font-size: 14px; font-weight: 700; color: #278048">Coming soon</span>
+</div>
+<p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.5; color: #454545">Teams, sensing the signals in their own work and shaping what to do next. Dates to be announced.</p>
+</div>
+<button type="button" class="np-pill" onClick="{{askWorkshop}}" style="min-height: 48px; padding: 10px 0; border: none; background: none; font-family: inherit; font-size: 17px; font-weight: 600; color: #1E5F3B; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Tell me when it’s announced</button>
+</article>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isContact}}" hint-placeholder-val="{{false}}">
+<section id="top" style="background: #454545; color: #F9F7F0; border-bottom: 1px solid rgba(249,247,240,0.12)">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(80px, 9vw, 130px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 6vw; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-size: clamp(54px, 6.4vw, 104px); line-height: 0.88; font-weight: 650; letter-spacing: -0.03em; color: #F9F7F0">Let’s talk.</h1>
+<p style="margin: 0; max-width: 38ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #D8D2C2">Tell us a little about where you are. The first conversation is about understanding your situation, not selling you a program.</p>
+<figure class="wb">
+<figcaption class="wb-head"><span class="wb-write" style="--d: 0.2s">How we engage</span><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><path class="wb-draw" pathLength="1" style="--d: 0.75s" d="M 2 5 C 30 2, 60 7, 98 3" fill="none" stroke="#278048" stroke-width="2.4" stroke-linecap="round"></path></svg></figcaption>
+<ol class="wb-list">
+<sc-for list="{{nextSteps}}" as="ns" hint-placeholder-count="3">
+<li class="wb-step">
+<div class="wb-numcol">
+<div class="wb-num"><svg aria-hidden="true" viewBox="0 0 52 52"><path class="wb-draw" pathLength="1" style="{{ns.dCircle}}" d="M 27 4 C 42 3, 49 15, 48 27 C 47 41, 36 49, 24 48 C 11 47, 3 37, 5 24 C 7 12, 16 4, 31 6" fill="none" stroke="#E98973" stroke-width="2.6" stroke-linecap="round"></path></svg><span class="wb-fade" style="{{ns.dNum}}">{{ns.num}}</span></div>
+<sc-if value="{{ns.notLast}}" hint-placeholder-val="{{true}}">
+<svg class="wb-arrow" aria-hidden="true" viewBox="0 0 22 100" preserveAspectRatio="none"><path class="wb-draw" pathLength="1" style="{{ns.dArrow}}" d="M 11 4 C 7 30, 15 60, 11 92" fill="none" stroke="#454545" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"></path><path class="wb-draw" pathLength="1" style="{{ns.dHead}}" d="M 4 82 L 11 94 L 18 82" fill="none" stroke="#454545" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</sc-if>
+</div>
+<div class="wb-body">
+<h3><span class="wb-write" style="{{ns.dTitle}}">{{ns.t}}</span></h3>
+<sc-if value="{{ns.last}}" hint-placeholder-val="{{false}}"><svg class="wb-ul" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path class="wb-draw" pathLength="1" style="{{ns.dUl}}" d="M 2 6 C 25 2, 55 9, 98 4" fill="none" stroke="#E98973" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
+<p class="wb-fade" style="{{ns.dText}}">{{ns.d}}</p>
+</div>
+</li>
+</sc-for>
+</ol>
+</figure>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 0; margin-top: 12px; border-top: 1px solid rgba(249,247,240,0.16); border-bottom: 1px solid rgba(249,247,240,0.16)">
+<span style="font-size: 15px; font-weight: 700; color: #CFC8BA">Prefer email?</span>
+<a href="{{mailHref}}" style="font-size: clamp(18px, 1.5vw, 20px); font-weight: 600; color: #F9F7F0; text-decoration: underline; text-decoration-color: #E98973; text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere">{{email}}</a>
+<button type="button" onClick="{{copyEmail}}" style="{{copyStyle}}"><span aria-live="polite">{{copyLabel}}</span></button>
+</div>
+<p style="margin: -10px 0 0; font-size: 15px; font-weight: 500; color: #CFC8BA">Ottawa &amp; across Canada · Virtual or in the room.</p>
+</div>
+<form onSubmit="{{send}}" novalidate="" class="ct-card" style="flex: 1.25 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px; background: #FFFDF8; border: 1px solid #E2DCD0; border-radius: 20px; padding: clamp(24px, 3.5vw, 44px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); box-sizing: border-box; color: #454545">
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 12px">
+<legend style="padding: 0; margin-bottom: 12px; font-size: 18px; font-weight: 700">What brings you here?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="{{r.style}}"><span aria-hidden="true" style="{{r.markStyle}}">{{r.mark}}</span>{{r.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 28px">
+<sc-for list="{{fields}}" as="fd" hint-placeholder-count="4">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; font-weight: 600">{{fd.label}}
+<input type="{{fd.type}}" name="{{fd.name}}" autocomplete="{{fd.auto}}" maxlength="200" value="{{fd.value}}" onChange="{{fd.change}}" aria-invalid="{{fd.invalid}}" style="{{fd.style}}">
+</label>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 600">What’s going on?
+<textarea rows="5" maxlength="4000" value="{{cMsg}}" onChange="{{onMsg}}" aria-invalid="{{msgInvalid}}" placeholder="{{msgPlaceholder}}" style="{{msgStyle}}"></textarea>
+</label>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{false}}">
+<p role="alert" style="margin: 0; font-size: 17px; font-weight: 600; color: #9E5139">{{errorText}}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<button type="submit" class="np-pill" style="min-height: 56px; padding: 16px 30px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Send message</button>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<p role="status" style="margin: 0; font-size: 17px; color: #278048; font-weight: 600">Your email app should open with the message ready to send.</p>
+</sc-if>
+</div>
+</form>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{showMiniFooter}}" hint-placeholder-val="{{false}}">
+<footer style="background: #454545; color: #F9F7F0">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(64px, 8vw, 110px) 5vw 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 88px)">
+<sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 12ch; font-size: clamp(37px, 5.04vw, 81px); line-height: 0.95; font-weight: 650; letter-spacing: -0.02em">Pull up a chair.</h2>
+<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 56px; padding: 18px 30px; border: none; background: #F9F7F0; color: #454545; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Get in touch</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; border-top: 1px solid rgba(249,247,240,0.25); padding-top: 26px; font-size: 15px; color: #E4DED2">
+<span style="font-weight: 700; color: #F9F7F0">Next Pattern Intel</span>
+<span>© 2026 Next Pattern Intel</span>
+</div>
+</div>
+</footer>
+</sc-if>
+</div>
+</div>
+</template>
+<div id="app"></div>
+<noscript><p style="font-family:sans-serif;padding:24px">This site needs JavaScript turned on. Write to info@nextpatternintel.com.</p></noscript>
+<script src="assets/js/runtime.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
