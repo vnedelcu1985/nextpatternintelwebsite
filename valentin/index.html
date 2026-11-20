@@ -92,24 +92,11 @@ a.row:hover span{color:#E98973}
 
   <div class="save">
     <a class="pill coral" href="/valentin/valentin-nedelcu.vcf" download="valentin-nedelcu.vcf"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Download vCard</a>
-    <button class="pill ghost" type="button" id="share"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 12.5v7h14v-7"/></svg><span>Share this page</span></button>
+    <button class="pill ghost" type="button" id="share" data-url="https://www.nextpatternintel.com/valentin" data-title="Valentin Nedelcu | Next Pattern Intel"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 12.5v7h14v-7"/></svg><span>Share this page</span></button>
   </div>
 
   <div class="foot"><span>strategy<i class="dot"></i>design<i class="dot"></i>growth</span><a href="/">nextpatternintel.com</a></div>
 </div>
-<script>
-(function(){
-  var url = 'https://www.nextpatternintel.com/valentin';
-  var btn = document.getElementById('share'), label = btn.querySelector('span');
-  function done(t){ label.textContent = t; setTimeout(function(){ label.textContent = 'Share this page'; }, 2200); }
-  btn.addEventListener('click', function(){
-    if (navigator.share) {
-      navigator.share({ title: 'Valentin Nedelcu | Next Pattern Intel', url: url }).catch(function(){});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(function(){ done('Link copied'); }, function(){ done(url); });
-    } else { done(url); }
-  });
-})();
-</script>
+<script src="/assets/js/card-share.js"></script>
 </body>
 </html>

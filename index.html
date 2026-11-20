@@ -20,15 +20,15 @@
 <meta name="theme-color" content="#F9F7F0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://formsubmit.co;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 <link rel="icon" type="image/png" href="assets/img/npi-logo.png">
 <link rel="preload" as="image" href="assets/img/npi-logo.png">
 <link rel="help" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261120-6">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261120-7">
+<script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
 {
@@ -272,7 +272,7 @@
 <div style="display: flex; flex-direction: column; gap: clamp(18px, 2vw, 26px)">
 <div class="wa-logo" role="img" aria-label="Next Pattern Intel logo" style="background: url(assets/img/npi-logo-light.png) left center / contain no-repeat"></div>
 <h2 class="np-h" id="whoare-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em; color: #F9F7F0">Who we are</h2>
-<p style="margin: 0; max-width: 48ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 500; color: #F9F7F0">We’re a strategy, design, and execution firm. We help organizations grow by finding and removing the bottlenecks in how they run: the rework, the slow handoffs, and the decisions that keep coming back to the top. That frees the time and money stuck there. If you’re stuck, we clear the space to move again. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start by finding where your leaders, teams, and systems work against each other.</p>
+<p style="margin: 0; max-width: 48ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 500; color: #F9F7F0">We’re a strategy, design, and execution firm. We help organizations grow by finding and removing the bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start by finding where your leaders, teams, and systems are misaligned.</p>
 </div>
 <div class="wa-hear" aria-labelledby="hear-h" role="group" style="display: flex; flex-direction: column; gap: 14px">
 <h2 id="hear-h" style="margin: 0; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.1; font-weight: 650; letter-spacing: -0.01em; color: #F9F7F0">What we keep hearing</h2>
@@ -344,7 +344,7 @@
 <p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Leaders and organizations grow at different speeds. When one gets ahead of the other, the strategy stops showing up in the work, and the load builds. We work in the gap, on both sides.</p>
 </div>
 <div class="mx-try">
-<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it: Pick what sounds most like today, not where you want to be. There’s no score. It’s a mirror. The real assessment is what we do with you.</p>
+<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it. Pick what sounds most like today, not where you want to be. There’s no score. It’s a mirror. The real assessment is what we do with you.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{gapListen}}" aria-pressed="{{gapPlaying}}" title="{{gapListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{gapListenIcon}}" fill="currentColor"></path></svg><span>{{gapListenLabel}}</span></button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -424,7 +424,7 @@
 <section aria-labelledby="ways-h" style="background: #D8D2C2">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
 <h2 class="np-h" data-speed="0.07" id="ways-h" style="margin: 0; max-width: 22ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Two ways to close the gap</h2>
-<p style="margin: -16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: #5E5B57">Growth is hard, and getting stuck is easy. Here’s how we help you move forward. Both ways start the same: a clear picture of where your organization and its leadership are today.</p>
+<p style="margin: -16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: #5E5B57">Growth is hard, and getting stuck is easy. Here’s how we help you move forward, starting with a clear picture of where your organization and leadership are today.</p>
 <div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 48px 6vw">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #278048; padding-left: clamp(18px, 2vw, 28px)">
 <h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">We lead the change</h3>
@@ -493,7 +493,7 @@
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) 4vw clamp(72px, 8vw, 120px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 5vw">
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px">
 <h2 class="np-h" data-speed="0.07" id="people-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 4vw, 62px); line-height: 1; font-weight: 650; letter-spacing: -0.025em; color: #1E5F3B">We treat your organization as a living system.</h2>
-<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545">Living systems adapt, until they’re carrying too much. And something unexpected always arrives: a market shift, a new technology like AI, a pandemic. When COVID hit, the organizations that adapted were the ones with room to spare.</p>
+<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545">Living systems adapt, until they’re carrying too much. And something unexpected always arrives, whether it’s a market shift, a new technology like AI, or a pandemic. When COVID hit, the organizations that adapted were the ones with room to spare.</p>
 <p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545; font-weight: 600">So we don’t just fix processes. We design for the people who run them, and we reduce the load, so there’s room to grow and to respond to what emerges. It starts with listening to the signals.</p>
 </div>
 </div>
@@ -622,7 +622,7 @@
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
 <h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
 <div class="np-introcol">
-<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Two kinds of conversation, one loop. In one, leaders question how they decide and how they act. In the other, teams get hands-on with how the organization is set up to succeed: the signals in their work and how to shape them. We bring the two together, and that’s where growth takes hold.</p>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Two kinds of conversation, one loop. In one, leaders question how they decide and how they act. In the other, teams get hands-on with how the organization is set up to succeed, reading the signals in their work and shaping them. We bring the two together, and that’s where growth takes hold.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{evListen}}" aria-pressed="{{evPlaying}}" title="{{evListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{evListenIcon}}" fill="currentColor"></path></svg><span>{{evListenLabel}}</span></button>
 </div>
 </div>
@@ -657,7 +657,7 @@
 <p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Leaders at every stage, questioning how they decide and how they act.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">A small circle of leaders, in the Socratic tradition: questions, not presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through, and the vision it serves.</p>
+<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">A small circle of leaders in the Socratic tradition, built on questions rather than presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through, and the vision it serves.</p>
 <dl class="np-s" style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
 <div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Executives, senior leaders, and future leaders.</dd></div>
 <div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">A clearer view of how you decide, and peers who think hard about it too.</dd></div>
@@ -675,7 +675,7 @@
 <p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Teams, getting hands-on with the signals in their work and shaping the conditions for success.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical, and operational layers, then shape what to change: where waste builds up and where the opportunities are.</p>
+<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical, and operational layers, then shape what to change, from where waste builds up to where the opportunities are.</p>
 <dl class="np-s" style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
 <div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Leadership teams and the people who run the work, in the same room.</dd></div>
 <div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">A shared map of where things stall, and the first moves to make.</dd></div>
@@ -828,11 +828,11 @@
 </template>
 <main id="np-static">
   <h1>Next Pattern Intel — We help leaders and their organizations find their next step.</h1>
-  <p>Revenue can grow while profit stalls. When the strategic, tactical, operational, and foundational layers of an organization stop lining up, the organization carries load: rework, workarounds, and steps nobody standardized. The load is the cost. We align the layers, reduce the load, and standardize what’s left, so there is room to grow and to adapt to what’s coming.</p>
+  <p>Revenue can grow while profit stalls. When the strategic, tactical, operational, and foundational layers of an organization stop lining up, the organization carries load, like rework, workarounds, and steps nobody standardized. The load is the cost. We align the layers, reduce the load, and standardize what’s left, so there is room to grow and to adapt to what’s coming.</p>
 
   <section>
     <h2>Who we are</h2>
-    <p>We’re a strategy, design, and execution firm. We help organizations grow by finding and removing the bottlenecks in how they run: the rework, the slow handoffs, and the decisions that keep coming back to the top. That frees the time and money stuck there. If you’re stuck, we clear the space to move again. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start by finding where your leaders, teams, and systems work against each other.</p>
+    <p>We’re a strategy, design, and execution firm. We help organizations grow by finding and removing the bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start by finding where your leaders, teams, and systems are misaligned.</p>
     <h3>What we keep hearing</h3>
     <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
   </section>
@@ -841,11 +841,11 @@
     <h2>What we do</h2>
     <p>Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. Strategy sees where the layers are out of line and where to go next. Design reworks the work, and how leaders lead, so the load goes down and stays down. Execution puts it into practice with your team.</p>
     <ul>
-      <li><strong>Organizational alignment (Strategy):</strong> We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership. You get: A clear assessment of what’s working and what’s breaking: where your organization is misaligned, where the bottlenecks and waste are, and where you can cut costs.</li>
-      <li><strong>Leadership alignment (Design):</strong> Our core work. One-on-one coaching for the leaders who set the direction. You get: A leadership team that agrees on the priorities, makes decisions faster, and hands more of them to the people closest to the work.</li>
-      <li><strong>Optimization and waste reduction (Design and execution):</strong> We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. You get: On average 20 to 30% less waste in the processes we work on. That gives you time and money back to put into the work that moves you forward.</li>
-      <li><strong>Focused delivery (Execution):</strong> Short cycles with your team, guided by a few clear principles tied to the value your business delivers. You get: The fixes actually put in place, step by step with your team, so they work in practice and keep working after we leave.</li>
-      <li><strong>Strategic foresight (Strategy):</strong> We read the early signals and explore what could unfold, while things are still going well. You get: A plain read on where your market is heading: the trends and signals to watch, how likely each one is, and what it could mean for your business, so you know where to put the time and money you’ve freed up.</li>
+      <li><strong>Organizational alignment (Strategy):</strong> We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership. You get: A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.</li>
+      <li><strong>Leadership alignment (Design):</strong> Our core work. One-on-one coaching for the leaders who set the direction. You get: A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.</li>
+      <li><strong>Optimization and waste reduction (Design and execution):</strong> We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. You get: The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.</li>
+      <li><strong>Focused delivery (Execution):</strong> Short cycles with your team, guided by a few clear principles tied to the value your business delivers. You get: The fixes put in place, step by step with your team, with performance you can measure and changes that keep working after we leave.</li>
+      <li><strong>Strategic foresight (Strategy):</strong> We read the early signals and explore what could unfold, while things are still going well. You get: A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.</li>
     </ul>
   </section>
 
@@ -854,14 +854,14 @@
     <p>Businesses with over $5 million in revenue and the leaders who run them:</p>
     <ul>
       <li><strong>Founders and executives:</strong> You own the outcome, and you feel the gap between the plan and the work.</li>
-      <li><strong>Organizations ready to grow:</strong> You know where you want to go. We make sure the way you work can carry you there.</li>
-      <li><strong>Organizations that feel stuck:</strong> You’re working harder for the same result. We find what’s holding you back and reduce the load.</li>
+      <li><strong>Organizations ready to grow:</strong> You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.</li>
+      <li><strong>Organizations that feel stuck:</strong> You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.</li>
     </ul>
   </section>
 
   <section>
     <h2>Two ways to close the gap</h2>
-    <p>Growth is hard, and getting stuck is easy. Both ways start the same: a clear picture of where your organization and its leadership are today.</p>
+    <p>Growth is hard, and getting stuck is easy. Here’s how we help you move forward, starting with a clear picture of where your organization and leadership are today.</p>
     <ul>
       <li><strong>We lead the change:</strong> When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</li>
       <li><strong>You lead the change:</strong> When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</li>
@@ -870,16 +870,16 @@
 
   <section>
     <h2>How we work: one wall, together</h2>
-    <p>We treat your organization as a living system. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it: Baseline, Principles, Map the process, Deconstruct, Reconstruct, Deliver, and Reflect.</p>
+    <p>We treat your organization as a living system. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it: Baseline, Principles, Mapping, Deconstruct, Reconstruct, Deliver, and Reflect.</p>
     <p>Our living-system principles: Everything is connected; Listen to the signals; Close the loop; Create conditions, not control; Leave room for what emerges.</p>
     <h3>Good decisions, made on the wrong signals</h3>
-    <p>Signals start where the work is. By the time a signal reaches the top, it has changed: Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
+    <p>Signals start where the work is. By the time a signal reaches the top, it has changed. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
   </section>
 
   <section>
     <h2>Events</h2>
-    <p><strong>The Dialogue Series:</strong> Leaders at every stage, questioning how they decide and how they act: executives, senior leaders, and future leaders, including <em>The Architecture of Leadership</em> hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
-    <p><strong>The Sensing and Shaping Series:</strong> Teams, getting hands-on with the signals in their work and shaping the conditions for success across the strategic, tactical, and operational layers and where the opportunities are.</p>
+    <p><strong>The Dialogue Series:</strong> Leaders at every stage, including executives, senior leaders, and future leaders, questioning how they decide and how they act. A small circle in the Socratic tradition, built on questions rather than presentations, including <em>The Architecture of Leadership</em> hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
+    <p><strong>The Sensing and Shaping Series:</strong> Teams, getting hands-on with the signals in their work and shaping the conditions for success, from where waste builds up across the strategic, tactical, and operational layers to where the opportunities are.</p>
   </section>
 
   <section>
@@ -908,7 +908,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="assets/js/runtime.js?v=20261120-6"></script>
-<script src="assets/js/site.js?v=20261120-6"></script>
+<script src="assets/js/runtime.js?v=20261120-7"></script>
+<script src="assets/js/site.js?v=20261120-7"></script>
 </body>
 </html>

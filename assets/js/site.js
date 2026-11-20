@@ -12,9 +12,9 @@ const SCAT_NARROW = [[50, 87], [18, 12], [82, 88], [82, 12], [50, 14], [18, 86]]
 const ROT_FREE = [-6, 5, -3, 7, -5, 4];
 const ROT_HOME = [-1.2, 0.8, -0.6, 1, -0.8, 1.4];
 const STEPS = [
-  { title: 'Baseline', text: 'Understand where you are today: the current state, in your words and in the data.', color: '#454545' },
+  { title: 'Baseline', text: 'Understand where you are today, in your words and in the data.', color: '#454545' },
   { title: 'Principles', text: 'Agree on the principles that will guide every decision, and tie them to the value your business delivers.', color: '#454545' },
-  { title: 'Map the process', text: 'Map how the work, the information, and the value flow: every step, handoff, and decision. Not a value stream map, but a shared picture everyone can see themselves in.', color: '#278048' },
+  { title: 'Mapping', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision. It becomes one shared picture that everyone can see themselves in.', color: '#278048' },
   { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste, and the load.', color: '#9E5139' },
   { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#278048', rethink: true },
   { title: 'Deliver', text: 'Deliver in short, focused sprints, with your team doing the work alongside us.', color: '#454545' },
@@ -37,8 +37,8 @@ const SG_LEVELS = [
 const SG_STEPS = [
   { title: 'It starts in the work.', body: 'Day one, the people closest to the systems feel it first. The same information lives in five places, and nothing quite matches.' },
   { title: 'One level up, it’s a feeling.', body: 'The teams don’t report scattered information. They report being stretched. The cause has already dropped out of the message.' },
-  { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy: new AI tools.' },
-  { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits: We’re going all in on AI. The original signal never made the trip.' },
+  { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy, like new AI tools.' },
+  { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits to going all in on AI. The original signal never made the trip.' },
   { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework, and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardize the foundations first.' },
   { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'When every layer sees the same signal, the load drops. We align the layers and standardize the systems and information first, in weeks, not months. Then AI goes in where it pays off and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that reduces the load.' }
 ];
@@ -85,15 +85,15 @@ const LENS = {
 };
 const WHO = [
   { title: 'Founders and executives', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
-  { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there.', color: '#9E5139' },
-  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find what’s holding you back and reduce the load.', color: '#278048' }
+  { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
+  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#278048' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of what’s working and what’s breaking: where your organization is misaligned, where the bottlenecks and waste are, and where you can cut costs.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
-  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team that agrees on the priorities, makes decisions faster, and hands more of them to the people closest to the work.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
-  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'On average 20 to 30% less waste in the processes we work on. That gives you time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
-  { title: 'Focused delivery', text: 'Short cycles with your team, guided by a few clear principles tied to the value your business delivers.', get: 'The fixes actually put in place, step by step with your team, so they work in practice and keep working after we leave.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
-  { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading: the trends and signals to watch, how likely each one is, and what it could mean for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
+  { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
+  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
+  { title: 'Focused delivery', text: 'Short cycles with your team, guided by a few clear principles tied to the value your business delivers.', get: 'The fixes put in place, step by step with your team, with performance you can measure and changes that keep working after we leave.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
+  { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
   { t: 'Request comes in', v: true },
@@ -136,13 +136,13 @@ const NARRATION = {
   events: { src: 'assets/audio/events-narration.mp3', len: 'about 45 sec', title: 'Listen to a short walk-through of our events' }
 };
 const MX_TEXT = {
-  leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills, and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up: Map the work, take out the waste, and set a pace the system can hold.' },
-  leadNear: { feels: 'Impatient, but hopeful. Progress is real, just slower than they’d like.', senses: 'Stretched. Willing, but asked to move a little faster than their tools and habits allow.', challenge: 'A healthy tension that turns into strain if the leader adds the next change before the last one has settled.', start: 'focus the next step: fewer priorities, finished properly, so the organization levels up and the gap closes.' },
-  alignedLow: { feels: 'In control, because everything goes through them.', senses: 'Safe, but dependent. Decisions wait for the top.', challenge: 'Stable, but stuck. Nothing grows beyond what the leader can personally carry.', start: 'grow both together: Build shared ownership in the organization while the leader learns to let go.' },
+  leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills, and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up. Map the work, take out the waste, and set a pace the system can hold.' },
+  leadNear: { feels: 'Impatient, but hopeful. Progress is real, just slower than they’d like.', senses: 'Stretched. Willing, but asked to move a little faster than their tools and habits allow.', challenge: 'A healthy tension that turns into strain if the leader adds the next change before the last one has settled.', start: 'focus the next step, with fewer priorities finished properly, so the organization levels up and the gap closes.' },
+  alignedLow: { feels: 'In control, because everything goes through them.', senses: 'Safe, but dependent. Decisions wait for the top.', challenge: 'Stable, but stuck. Nothing grows beyond what the leader can personally carry.', start: 'grow both together. Build shared ownership in the organization while the leader learns to let go.' },
   alignedMid: { feels: 'Connected. The team is engaged and working together.', senses: 'Involved and trusted.', challenge: 'Good alignment that can quietly plateau. Growth needs both sides to take the next step together.', start: 'pick one stretch move for the leader and one for the organization, and pace them together.' },
   alignedHigh: { feels: 'Free to look ahead instead of managing the day-to-day.', senses: 'Trusted to own the work and improve it as they go.', challenge: 'Success can hide new signals. Staying here takes deliberate attention, especially when something unexpected arrives.', start: 'keep the signals flowing and the load light, so there’s room for what emerges.' },
   orgNear: { feels: 'A little behind. Sometimes surprised by what the team has already decided.', senses: 'Ready for more trust than they’re getting. Some decisions take longer than they need to.', challenge: 'Good people start working around the leader, and approval becomes the bottleneck.', start: 'coach the leader to step up a level, and hand over the decisions the organization is ready to own.' },
-  orgFar: { feels: 'Out of step. Managing what used to need managing, and controlling what no longer needs it.', senses: 'Held back. Capable teams wait for permission, and the best people start to leave.', challenge: 'The leader becomes the ceiling. Capacity the organization has built goes unused, and that waste is invisible from the top.', start: 'leadership alignment first: one-on-one coaching so the leader can lead the organization they actually have.' }
+  orgFar: { feels: 'Out of step. Managing what used to need managing, and controlling what no longer needs it.', senses: 'Held back. Capable teams wait for permission, and the best people start to leave.', challenge: 'The leader becomes the ceiling. Capacity the organization has built goes unused, and that waste is invisible from the top.', start: 'leadership alignment first, through one-on-one coaching, so the leader can lead the organization they actually have.' }
 };
 const LEAD = ['Directing', 'Managing', 'Engaging', 'Empowering', 'Inspiring'];
 const ORG = ['Controlled', 'Structured', 'Collaborative', 'Empowered', 'Self-improving'];
@@ -160,10 +160,10 @@ const NEXT_STEPS = [
   { n: '03', t: 'A clear first move', d: 'You leave with an honest read on whether an alignment assessment, the Sensing and Shaping Series, or the Dialogue Series fits.', links: true }
 ];
 const MSG_HINT = {
-  stuck: 'For example: Revenue is up, but decisions stall between layers and margins keep shrinking.',
-  grow: 'For example: We’re scaling fast and want to clear operational bottlenecks before we add headcount.',
-  dialogue: 'For example: I’d like to hear about upcoming executive Dialogue Series dates.',
-  workshop: 'For example: We’re planning a leadership offsite and want to map how our teams work together.'
+  stuck: 'For example, revenue is up, but decisions stall between layers and margins keep shrinking.',
+  grow: 'For example, we’re scaling fast and want to clear operational bottlenecks before we add headcount.',
+  dialogue: 'For example, I’d like to hear about upcoming executive Dialogue Series dates.',
+  workshop: 'For example, we’re planning a leadership offsite and want to map how our teams work together.'
 };
 
 const UPCOMING = [
@@ -792,7 +792,7 @@ class Component extends DCLogic {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
         return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, plain: !x.links, links: !!x.links, goAssess: this._gAs || (this._gAs = () => this.goAnchor('what', 'what')), goSS: this._gSS || (this._gSS = () => this.goEvents('workshops')), goDlg: this._gDl || (this._gDl = () => this.goEvents('dialogue')), dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
       }),
-      msgPlaceholder: MSG_HINT[st.reason] || 'For example: Revenue is up, but margins keep shrinking.',
+      msgPlaceholder: MSG_HINT[st.reason] || 'For example, revenue is up, but margins keep shrinking.',
       cMsg: st.cMsg || '',
       onMsg: this._om || (this._om = (e) => this.setState({ cMsg: e.target.value, cError: '' })),
       msgInvalid: err && err.indexOf('going on') >= 0 ? 'true' : 'false',

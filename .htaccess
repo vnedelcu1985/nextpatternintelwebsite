@@ -1,55 +1,26 @@
-# Next Pattern Intel: Production Security & Performance Configuration
+# Next Pattern Intel: server settings for SiteGround (Apache)
 
-# 1. MIME Types & Encoding
-AddDefaultCharset UTF-8
+# Phones open .vcf files as contacts when they are served with this type.
 AddType text/vcard .vcf
+AddType audio/mpeg .mp3
 
-# 2. Prevent Directory Listing
+# Don't list folder contents.
 Options -Indexes
 
-# 3. Block Public Access to Hidden Dot-Files & Dev/Config Scripts
-<FilesMatch "(^\.|^serve\.py$|^README\.md$|^netlify\.toml$)">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-  <IfModule !mod_authz_core.c>
-    Order allow,deny
-    Deny from all
-  </IfModule>
+# Keep project notes and hidden files private (README.md, .git, .env and similar).
+<FilesMatch "^(README\.md|serve\.py|netlify\.toml|\..+)$">
+  Require all denied
 </FilesMatch>
+RedirectMatch 404 /\.git
 
-# 4. Security Headers
+# Standard security headers.
 <IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
-  Header unset X-Powered-By
-
-  # Keep vCard downloads & QR business-card pages out of search engine indexes
-  <FilesMatch "\.vcf$">
-    Header set X-Robots-Tag "noindex, nofollow, noarchive"
-  </FilesMatch>
-</IfModule>
-
-# 5. Gzip / Deflate Compression
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/vcard application/javascript text/javascript image/svg+xml
-</IfModule>
-
-# 6. Static Asset Caching
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresDefault "access plus 1 hour"
-  ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 0 seconds"
-  ExpiresByType application/javascript "access plus 0 seconds"
-  ExpiresByType text/javascript "access plus 0 seconds"
-  ExpiresByType image/png "access plus 30 days"
-  ExpiresByType image/jpeg "access plus 30 days"
-  ExpiresByType image/svg+xml "access plus 30 days"
-  ExpiresByType application/pdf "access plus 7 days"
-  ExpiresByType text/vcard "access plus 1 day"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
 </IfModule>
