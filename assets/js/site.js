@@ -39,8 +39,8 @@ const SG_STEPS = [
   { title: 'One level up, it’s a feeling.', body: 'The teams don’t report scattered information. They report being stretched. The cause has already dropped out of the message.' },
   { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy: new AI tools.' },
   { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits: we’re going all in on AI. The original signal never made the trip.' },
-  { title: 'AI lands on the same workflows.', body: 'The decision at the top and the cause at the bottom are months apart, and say different things. Nothing underneath was fixed, so the investment can’t pay off.', result: 'No cost savings, nothing moves faster, and the same problems are still there, with new ones on top.' },
-  { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'We sense it where it starts and shape what happens next, in weeks, not months. AI still goes in: first we re-optimize the workflows and cut the waste, so once AI is embedded it brings the cost savings and the speed.', result: 'Lower costs, faster work, and AI that takes weight off.' }
+  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The leader went looking for options. The answer was to align the layers and standardize the foundations first.' },
+  { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'When every layer sees the same signal, the load drops. We align the layers and standardize the systems and information first, in weeks, not months. Then AI goes in where it pays off, and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that takes weight off.' }
 ];
 const SG_ARROW_R = 'M5 12h13M13 6l6 6-6 6';
 const SG_ARROW_U = 'M12 19V6M6 12l6-6 6 6';
@@ -61,7 +61,7 @@ const HERO_LAYOUT_GROW = [
 ];
 const LENS = {
   stuck: {
-    text: 'Work is slowing down, costs keep climbing, and every fix adds another layer. We find the waste and misalignment holding you in place, then clear a focused path forward.',
+    text: 'Work is slowing down, costs keep climbing, and every fix adds another layer. That’s organizational load. It builds up where the layers stop lining up: rework, workarounds and steps nobody standardized. We take it off and standardize what’s left, so you can move again.',
     hear: 'Stuck rarely looks like one big problem. It sounds like this.',
     foot: 'Stuck? Let’s find out why.',
     quotes: [
@@ -72,7 +72,7 @@ const LENS = {
     ]
   },
   grow: {
-    text: 'You’re ready for the next stage, but the next step isn’t clear. We help you find it and take it, without scaling the waste, so your processes, your people and your leadership can carry the growth.',
+    text: 'You’re ready for the next stage, but the next step isn’t clear. We help you find it and take it, without scaling the load. We standardize how the work flows first, so your processes, your people and your leadership can carry the growth.',
     hear: 'Ready to grow sounds different. It’s ambition, with a question underneath.',
     foot: 'Ready to grow? Let’s find the way.',
     quotes: [
@@ -85,15 +85,15 @@ const LENS = {
 };
 const WHO = [
   { title: 'Founders and CEOs', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
-  { title: 'Growing companies', text: 'Typically $3–10M, growing faster than the systems underneath. Past the early stage, before the cracks become structural.', color: '#9E5139' },
+  { title: 'Growing companies', text: 'Over $5 million in revenue and growing faster than the systems underneath. Past the early stage, before the cracks become structural.', color: '#9E5139' },
   { title: 'Organizations facing change', text: 'A new technology like AI, a merger, new regulation. When the ground shifts, you need room to adapt.', color: '#278048' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment assessment', text: 'We look across your strategic, tactical, operational and foundational layers and the value they deliver, along with your people and your leadership, to find where alignment breaks down.', get: 'one clear picture, and what to fix first.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Both sides of the gap', sideC: '#454545' },
-  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching that aligns how leaders lead with where the organization is going.', get: 'leaders who can carry the change.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'The leader’s side', sideC: '#9E5139' },
-  { title: 'Process mapping and waste reduction', text: 'We map how the work, the information and the value really flow, with the people who do it, and cut the steps that add nothing.', get: 'capacity freed up and money recovered.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'The organization’s side', sideC: '#278048' },
-  { title: 'Focused delivery', text: 'A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team.', get: 'change that shows up in the work.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'The organization’s side', sideC: '#278048' },
-  { title: 'Strategic foresight', text: 'When things are going well is the time to look ahead. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives.', get: 'options ready before you need them.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Looking ahead', sideC: '#8A6A2F' }
+  { title: 'Organizational alignment assessment', text: 'We look across your strategic, tactical, operational and foundational layers and the value they deliver, along with your people and your leadership, to find where alignment breaks down.', get: 'one clear picture, and what to fix first.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'Waste reduction and standardization', text: 'We map how the work, the information and the value really flow, with the people who do it, cut the steps that add nothing, and standardize what works so it stays fixed.', get: 'on average 20 to 30% less load, with capacity freed and money recovered.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design', sideC: '#278048' },
+  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching that aligns how leaders lead with where the organization is going.', get: 'leaders who can carry the change.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
+  { title: 'Focused delivery', text: 'A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team.', get: 'change that shows up in the work.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
+  { title: 'Strategic foresight', text: 'When things are going well is the time to look ahead. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives.', get: 'options ready before you need them.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
   { t: 'Request comes in', v: true },
@@ -166,7 +166,7 @@ const UPCOMING = [
 ];
 const REASONS = [
   { key: 'stuck', label: 'We’re stuck' },
-  { key: 'grow', label: 'We’re ready to grow' },
+  { key: 'grow', label: 'We want to grow' },
   { key: 'dialogue', label: 'The Dialogue Series' },
   { key: 'workshop', label: 'The Sensing & Shaping Series' },
   { key: 'other', label: 'Something else' }
@@ -179,6 +179,7 @@ const FIELDS = [
 ];
 class Component extends DCLogic {
   componentDidMount() {
+    this._t0 = performance.now();
     let th = 'light';
     try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
     document.documentElement.setAttribute('data-theme', th);
@@ -187,7 +188,11 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.measureSoon(); this.measureHero(); });
     this.setState({ tab: 'what', lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th });
-    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), 350);
+    const im = this.introMode();
+    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6550 : im === 'd' ? 4350 : 350);
+    this._t0 = performance.now();
+    if (im) this._introT = setTimeout(() => this.setState({ introDone: true }), im === 'm' ? 6250 : 4050);
+    if (im === 'd') { this.introPlace(); requestAnimationFrame(() => this.introPlace()); }
     this._onScroll = () => {
       const y = window.scrollY, dy = y - (this._lastY || 0); this._lastY = y;
       const st = this.state || {};
@@ -380,7 +385,31 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); if (this._io) this._io.disconnect(); clearTimeout(this._intro); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+
+  introMode() {
+    if (this._intro === undefined) {
+      this._intro = false;
+      if (typeof window !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        if (window.innerWidth <= 760) this._intro = 'm';
+        else {
+          let seen = false;
+          try { seen = sessionStorage.getItem('npi-intro-d') === '1'; sessionStorage.setItem('npi-intro-d', '1'); } catch (e) {}
+          if (!seen) this._intro = 'd';
+        }
+      }
+    }
+    return this._intro;
+  }
+  introIs() { return this.introMode() === 'm'; }
+  introPlace() {
+    const ov = document.querySelector('.np-intro'), lg = document.querySelector('header .npi-logo');
+    if (!ov || !lg) return;
+    const r = lg.getBoundingClientRect();
+    ov.style.setProperty('--tx', Math.round(r.left + r.width / 2) + 'px');
+    ov.style.setProperty('--ty', Math.round(r.top + r.height / 2) + 'px');
+    ov.style.setProperty('--tw', Math.round(r.width) + 'px');
+  }
 
   isDark() { return typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'; }
   tc(v) {
@@ -745,8 +774,10 @@ class Component extends DCLogic {
       sqState: shut ? 'on' : stuck ? 'pre' : 'off',
       wallL: wall('left'),
       wallR: wall('right'),
+      leadMid: stuck ? 'their ' : 'they want their ',
+      leadEnd: stuck ? ' is' : '\u00A0to',
       growLift: `display:inline-block; transform-origin:0% 85%; transform:translateY(${stuck ? '0.22em' : '-0.06em'}) scale(${stuck ? 0.5 : (typeof window !== 'undefined' && window.innerWidth >= 760 ? 1.4 : 1.3)}); letter-spacing:${stuck ? -0.12 : 0.06}em; transition:transform 1.6s cubic-bezier(0.3, 1.35, 0.45, 1) ${stuck ? '0s' : '0.35s'}, letter-spacing 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${stuck ? '0s' : '0.35s'}`,
-      growWord: `grid-area:1 / 1; position:relative; z-index:1; align-self:end; display:block; font-size:clamp(34px, 10.4vw, 146px); line-height:0.9; padding-bottom:0.14em; font-weight:600; letter-spacing:${stuck ? -0.08 : -0.02}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.1s ${ease}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
+      growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); white-space:nowrap; font-size:clamp(104px, 18vw, 260px); line-height:0.82; padding-bottom:0.2em; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
       lensStuck: stuck,
       lensGrow: !stuck,
       heroNotesStuck: HERO_NOTES.stuck.map((t, i) => this.heroNote(t, i)),
@@ -896,7 +927,7 @@ class Component extends DCLogic {
       notes6: notes,
       slots: slots,
       hint: count === 0 ? 'Drag or tap each note onto the wall.' : `${count} of 6 on the wall. Keep going.`,
-      boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); if (!this._introSet) { this._introSet = true; this._intro = setTimeout(() => this.setState({ placed: [false, false, false, false, false, false], started: true }), 1400); } }),
+      boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); if (!this._introSet) { this._introSet = true; this._boardIntroT = setTimeout(() => this.setState({ placed: [false, false, false, false, false, false], started: true }), 1400); } }),
       done: done,
       notDone: !done && !intro,
       placeAll: () => this.setState({ placed: [true, true, true, true, true, true], started: true }),
@@ -940,6 +971,12 @@ class Component extends DCLogic {
       themePressed: dark ? 'true' : 'false',
       themeTitle: dark ? 'Switch to light theme' : 'Switch to dark theme',
       toggleTheme: this._tth || (this._tth = () => this.setTheme(this.isDark() ? 'light' : 'dark')),
+      introOn: !!this.introMode() && !(this.state || {}).introDone,
+      introModeAttr: this.introMode() || 'off',
+      fabIntro: this.introIs() && !(this.state || {}).introDone ? 'on' : 'off',
+      fabIp: this.introIs() ? '1' : '0',
+      fabDelay: (this.state || {}).introSkipAt ? `--fd:${((this.state.introSkipAt + 2100) / 1000).toFixed(2)}s; --fp:${((this.state.introSkipAt + 5450) / 1000).toFixed(2)}s` : '',
+      skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); const at = Math.round(performance.now() - (this._t0 || 0)); this.setState({ introDone: true, closed: true, introSkipAt: at }); }),
       mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, cur: tab === t.key ? 'page' : 'false', go: () => { this.setState({ menuOpen: false }); this.setTab(t.key); }, style: `padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
       rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#F9F7F0')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headWrap: `position:sticky; top:0; z-index:50; padding:${(st.scrolled || tab === 'contact') ? '10px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
