@@ -121,6 +121,7 @@ const MX_LEAD = [
   ['Empowering', 'develops others and gives them room to lead'],
   ['Inspiring', 'leads through purpose and example']
 ];
+const MX_LEAD_SAYS = ['“Most decisions come back to me.”', '“I built the process, and I make sure it’s followed.”', '“I bring people into the big decisions.”', '“My people make the calls. I coach.”', '“People act on the purpose without me in the room.”'];
 const MX_ORG = [
   ['Controlled', 'runs top-down on rules, and people wait to be told', 'Compliance'],
   ['Structured', 'runs on clear roles, processes and standards', 'Consistency'],
@@ -128,6 +129,12 @@ const MX_ORG = [
   ['Empowered', 'makes decisions close to the work, and teams own the results', 'Performance'],
   ['Self-improving', 'builds improvement into how the work gets done', 'Culture of excellence']
 ];
+const MX_ORG_SAYS = ['“We wait to be told.”', '“We follow the process.”', '“We work across teams to get it done.”', '“Teams decide and own the results.”', '“We fix how we work, all the time.”'];
+const NARRATION = {
+  gap: { src: 'assets/audio/gap-narration.mp3', len: 'about 30 sec', title: 'Listen to a short walk-through of the gap' },
+  signals: { src: 'assets/audio/signals-narration.mp3', len: 'about 35 sec', title: 'Listen to a short walk-through of the signals' },
+  events: { src: 'assets/audio/events-narration.mp3', len: 'about 35 sec', title: 'Listen to a short walk-through of our events' }
+};
 const MX_TEXT = {
   leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up: map the work, take out the waste, and set a pace the system can hold.' },
   leadNear: { feels: 'Impatient, but hopeful. Progress is real, just slower than they’d like.', senses: 'Stretched. Willing, but asked to move a little faster than their tools and habits allow.', challenge: 'A healthy tension that turns into strain if the leader adds the next change before the last one has settled.', start: 'focus the next step: fewer priorities, finished properly, so the organization levels up and the gap closes.' },
@@ -236,6 +243,37 @@ class Component extends DCLogic {
     const what = document.getElementById('what');
     if (page === 'what' && what && what.offsetParent !== null) { const r = what.getBoundingClientRect(); if (r.top < vh * 0.6 && r.bottom > 0) flip('what'); }
     if (y + vh > document.documentElement.scrollHeight - vh * 1.2 && y > vh) flip('end');
+  }
+  audioToggle(key) {
+    const st = this.state || {};
+    this._auds = this._auds || {};
+    let a = this._auds[key];
+    if (st.audioOn === key && a) { a.pause(); return; }
+    Object.keys(this._auds).forEach((k) => { if (k !== key) { try { this._auds[k].pause(); } catch (e) {} } });
+    if (!a) {
+      a = this._auds[key] = new Audio(NARRATION[key].src);
+      a.preload = 'auto';
+      const off = () => { if ((this.state || {}).audioOn === key) this.setState({ audioOn: null }); };
+      a.addEventListener('ended', () => { a.currentTime = 0; off(); });
+      a.addEventListener('pause', off);
+      a.addEventListener('play', () => this.setState({ audioOn: key }));
+      a.addEventListener('error', () => { off(); this.setState({ audioMissing: Object.assign({}, (this.state || {}).audioMissing, { [key]: true }) }); });
+    }
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch((err) => { if (!err || err.name !== 'AbortError') this.setState({ audioMissing: Object.assign({}, (this.state || {}).audioMissing, { [key]: true }) }); });
+  }
+  audioStop() { Object.values(this._auds || {}).forEach((a) => { try { a.pause(); } catch (e) {} }); }
+  listenVals(key, px) {
+    const st = this.state || {};
+    const on = st.audioOn === key, missing = !!(st.audioMissing || {})[key];
+    this._lfn = this._lfn || {};
+    return {
+      [px + 'Playing']: on ? 'true' : 'false',
+      [px + 'ListenLabel']: missing ? 'Narration coming soon' : on ? 'Pause' : 'Listen, ' + NARRATION[key].len,
+      [px + 'ListenTitle']: NARRATION[key].title,
+      [px + 'ListenIcon']: on ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 5.5v13l11-6.5z',
+      [px + 'Listen']: this._lfn[key] || (this._lfn[key] = () => this.audioToggle(key))
+    };
   }
   lvIdx() { const t = this._lv; return t && t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
   lvGo(i) {
@@ -411,7 +449,7 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
 
   introMode() {
     if (this._intro === undefined) {
@@ -540,7 +578,7 @@ class Component extends DCLogic {
     el.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', fit);
     this._gxRO = ('ResizeObserver' in window) ? new ResizeObserver(fit) : null;
-    if (this._gxRO) Array.prototype.forEach.call(el.children, (c, i) => this._gxRO.observe(i > 0 && c.firstElementChild ? c.firstElementChild : c));
+    if (this._gxRO) Array.prototype.forEach.call(el.children, (c) => this._gxRO.observe(c.firstElementChild || c));
     sync(); setTimeout(fit, 50);
     this._gxOff = () => { el.removeEventListener('wheel', wheel); el.removeEventListener('scroll', sync); window.removeEventListener('resize', fit); if (this._gxRO) this._gxRO.disconnect(); };
   }
@@ -631,6 +669,7 @@ class Component extends DCLogic {
   }
   setTab(t, extra) {
     if ((this.state || {}).tab === t) { if (extra) this.setState(extra); return; }
+    this.audioStop();
     const go = () => {
       const r = this._root;
       const top = r && r.isConnected ? r.getBoundingClientRect().top + window.scrollY : 0;
@@ -884,6 +923,8 @@ class Component extends DCLogic {
     return {
       mxLead: opt(MX_LEAD, li, 'lead'),
       mxOrg: opt(MX_ORG, oi, 'org'),
+      mxLeadSays: MX_LEAD_SAYS[li],
+      mxOrgSays: MX_ORG_SAYS[oi],
       mxBand: diff === 0
         ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:${dark ? '#ECE8E1' : '#454545'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
         : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; border-right:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
@@ -987,7 +1028,7 @@ class Component extends DCLogic {
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = () => this.setTab(t.key); });
     const sc = !!st.scrolled || tab === 'contact';
     const ctaStyle = (on) => `min-height:44px; padding:10px 20px; border:none; border-radius:${sc ? '9999px' : '0px'}; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
-    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), {
+    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       menuOpen: !!st.menuOpen,
       menuExpanded: st.menuOpen ? 'true' : 'false',

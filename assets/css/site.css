@@ -191,6 +191,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 @media (max-width: 700px){#gap [role="radio"] > span:nth-child(2){font-size:12.5px !important}
 .gx-sec{--sp:40px}.gx-box{min-height:0;padding:72px 6vw 84px 5vw}.gx-big{font-size:clamp(27px, 7.6vw, 34px)}}
 @media (prefers-reduced-motion: reduce){.gx-sec, .gx-track, .gx-spine{transition:none}}
+.mx-try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:-12px}
+.mx-listen{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px 9px 14px;border:1.5px solid rgba(69,69,69,0.3);background:transparent;color:#454545;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color 0.2s, background 0.2s}
+.mx-listen:hover{border-color:#454545}
+.mx-listen[aria-pressed="true"]{background:#454545;color:#F9F7F0;border-color:#454545}
+.np-introcol{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.mx-says{margin:2px 0 0;min-height:1.4em;font-size:clamp(16px, 1.3vw, 18px);line-height:1.35;font-weight:600}
 
 .np-theme{flex:none;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:9999px;border:1.5px solid rgba(69,69,69,0.28);background:transparent;color:#454545;cursor:pointer;transition:background 0.2s, border-color 0.2s}
 .np-theme:hover{background:rgba(69,69,69,0.06);border-color:#454545}
@@ -278,6 +284,9 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 :root[data-theme="dark"] .np-mfab-btn[aria-expanded=true]{box-shadow:0 0 0 2px #ECE8E1, 0 12px 28px -10px rgba(0,0,0,0.35)}
 :root[data-theme="dark"] .np-mfab-lbl{color:#ECE8E1}
 :root[data-theme="dark"] .np-mfab-burger i{background:#ECE8E1}
+:root[data-theme="dark"] .mx-listen{border-color:rgba(236,232,225,0.3);color:#ECE8E1}
+:root[data-theme="dark"] .mx-listen:hover{border-color:#ECE8E1}
+:root[data-theme="dark"] .mx-listen[aria-pressed="true"]{background:#4D4D4D;color:#F4F1EA;border-color:#4D4D4D}
 :root[data-theme="dark"] .np-mcard{background:rgba(38,38,38,0.96);box-shadow:0 24px 48px -16px rgba(0,0,0,0.35)}
 :root[data-theme="dark"] .np-mcta{background:#4D4D4D;color:#F4F1EA}
 .sg-wrap{max-width:1320px;margin:0 auto;padding:clamp(80px, 9vw, 140px) 5vw;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(36px, 4vw, 56px)}

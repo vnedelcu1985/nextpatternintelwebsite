@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261120-1">
+<link rel="stylesheet" href="assets/css/site.css?v=20261120-2">
 <script>document.documentElement.classList.add('js')</script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -281,7 +281,10 @@
 <h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
 <p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Leaders and organizations grow at different speeds. When one gets ahead of the other, the strategy stops showing up in the work and the weight builds. We work in the gap, on both sides.</p>
 </div>
-<p style="margin: -12px 0 0; font-size: 17px; font-weight: 600; color: #454545">Try it: choose a level for leadership and one for the organization, and see how the gap feels from each side.</p>
+<div class="mx-try">
+<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it: pick what sounds most like today, not where you want to be. There’s no score. It’s a mirror. The real assessment is what we do with you.</p>
+<button type="button" class="np-pill mx-listen" onClick="{{gapListen}}" aria-pressed="{{gapPlaying}}" title="{{gapListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{gapListenIcon}}" fill="currentColor"></path></svg><span>{{gapListenLabel}}</span></button>
+</div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 16px; font-weight: 700; color: #9E5139">How the leader leads</p>
 <div role="radiogroup" aria-label="How the leader leads" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
@@ -289,6 +292,7 @@
 <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span></button>
 </sc-for>
 </div>
+<p class="mx-says" aria-live="polite" style="color: #9E5139">{{mxLeadSays}}</p>
 <div aria-hidden="true" style="position: relative; height: clamp(58px, 6vw, 84px)">
 <div style="{{mxBand}}"></div>
 <p style="{{mxBandLabel}}">{{mxGapLabel}}</p>
@@ -299,6 +303,7 @@
 </sc-for>
 </div>
 <p style="margin: 0; font-size: 16px; font-weight: 700; color: #278048">How the organization operates</p>
+<p class="mx-says" aria-live="polite" style="color: #278048">{{mxOrgSays}}</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
 <button type="button" class="np-pill" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
@@ -507,7 +512,10 @@
 <div class="sg-wrap">
 <div class="sg-head">
 <h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions, made on the wrong signals.</h2>
+<div class="np-introcol">
 <p class="sg-intro">By the time a signal reaches the top, it has changed. Every layer hears a different version of the same problem, and that misalignment creates the load. Follow one signal.</p>
+<button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
+</div>
 </div>
 <div class="sg-stage" ref="{{sgStageRef}}" tabindex="0" aria-label="Follow one signal from the work to the leader">
 <div class="sg-ladder" aria-hidden="true">
@@ -603,7 +611,10 @@
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 100px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
 <h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
+<div class="np-introcol">
 <p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">We bring people into the same room. Leaders reflect on how they decide. Teams look honestly at how their organization works. Next Pattern Intel drives the loop between the two, and that’s where change takes hold.</p>
+<button type="button" class="np-pill mx-listen" onClick="{{evListen}}" aria-pressed="{{evPlaying}}" title="{{evListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{evListenIcon}}" fill="currentColor"></path></svg><span>{{evListenLabel}}</span></button>
+</div>
 </div>
 <div style="position: relative; width: 100%; max-width: 1180px; margin: 0 auto 48px; aspect-ratio: 1000 / 420">
 <svg aria-hidden="true" viewBox="0 0 1000 420" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
@@ -867,7 +878,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="assets/js/runtime.js?v=20261120-1"></script>
-<script src="assets/js/site.js?v=20261120-1"></script>
+<script src="assets/js/runtime.js?v=20261120-2"></script>
+<script src="assets/js/site.js?v=20261120-2"></script>
 </body>
 </html>
