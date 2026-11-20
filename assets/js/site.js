@@ -1031,7 +1031,7 @@ class Component extends DCLogic {
     if (!this._go) this._go = {};
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = () => this.setTab(t.key); });
     const sc = !!st.scrolled || tab === 'contact';
-    const ctaStyle = (on) => `min-height:44px; padding:10px 20px; border:none; border-radius:${sc ? '9999px' : '0px'}; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
+    const ctaStyle = (on) => `min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       menuOpen: !!st.menuOpen,
