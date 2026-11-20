@@ -13,12 +13,12 @@ const ROT_FREE = [-6, 5, -3, 7, -5, 4];
 const ROT_HOME = [-1.2, 0.8, -0.6, 1, -0.8, 1.4];
 const STEPS = [
   { title: 'Baseline', text: 'Understand where you are today: the current state, in your words and in the data.', color: '#454545' },
-  { title: 'Principles', text: 'Agree the principles that will guide every decision, and tie them to the value your business delivers.', color: '#454545' },
-  { title: 'Map the process', text: 'Map how the work, the information and the value flow: every step, handoff and decision. Not a value stream map, but a shared picture everyone can see themselves in.', color: '#278048' },
-  { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste and the load.', color: '#9E5139' },
+  { title: 'Principles', text: 'Agree on the principles that will guide every decision, and tie them to the value your business delivers.', color: '#454545' },
+  { title: 'Map the process', text: 'Map how the work, the information, and the value flow: every step, handoff, and decision. Not a value stream map, but a shared picture everyone can see themselves in.', color: '#278048' },
+  { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste, and the load.', color: '#9E5139' },
   { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#278048', rethink: true },
-  { title: 'Deliver', text: 'Focused delivery in short, agile sprints, with your team doing the work alongside us.', color: '#454545' },
-  { title: 'Reflect', text: 'Measure what changed against the baseline, check the principles still hold, and decide what to take apart next.', color: '#454545' }
+  { title: 'Deliver', text: 'Deliver in short, focused sprints, with your team doing the work alongside us.', color: '#454545' },
+  { title: 'Reflect', text: 'Measure what changed against the baseline, check that the principles still hold, and decide what to take apart next.', color: '#454545' }
 ];
 const SG_LEVELS = [
   { name: 'Strategic', who: 'The executive leader', rot: 1.5,
@@ -29,7 +29,7 @@ const SG_LEVELS = [
     npi: 'It isn’t the tools. It’s how the work flows.', npiStamp: 'Week 1', npiChip: 'A workflow problem' },
   { name: 'Operational', who: 'The teams doing the work', rot: 1,
     usual: 'Everyone is stretched. Things take too long.', stamp: 'Week 2',
-    npi: 'Handoffs stall between teams and work gets redone.', npiStamp: 'Week 1' },
+    npi: 'Handoffs stall between teams, and work gets redone.', npiStamp: 'Week 1' },
   { name: 'Foundational', who: 'Systems and information', rot: -1.8,
     usual: 'The same information lives in five places and never quite matches.', stamp: 'Day 1',
     npi: 'The same information lives in five places and never quite matches.', npiStamp: 'Day 1' }
@@ -38,9 +38,9 @@ const SG_STEPS = [
   { title: 'It starts in the work.', body: 'Day one, the people closest to the systems feel it first. The same information lives in five places, and nothing quite matches.' },
   { title: 'One level up, it’s a feeling.', body: 'The teams don’t report scattered information. They report being stretched. The cause has already dropped out of the message.' },
   { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy: new AI tools.' },
-  { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits: we’re going all in on AI. The original signal never made the trip.' },
-  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardize the foundations first.' },
-  { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'When every layer sees the same signal, the load drops. We align the layers and standardize the systems and information first, in weeks, not months. Then AI goes in where it pays off, and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that takes weight off.' }
+  { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits: We’re going all in on AI. The original signal never made the trip.' },
+  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework, and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardize the foundations first.' },
+  { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'When every layer sees the same signal, the load drops. We align the layers and standardize the systems and information first, in weeks, not months. Then AI goes in where it pays off and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that reduces the load.' }
 ];
 const SG_ARROW_R = 'M5 12h13M13 6l6 6-6 6';
 const SG_ARROW_U = 'M12 19V6M6 12l6-6 6 6';
@@ -61,7 +61,7 @@ const HERO_LAYOUT_GROW = [
 ];
 const LENS = {
   stuck: {
-    text: 'You’re working harder for the same result. Revenue is up, but profit isn’t keeping pace, and no fix ever seems to be the right one. That’s the load your organization carries. We reduce it, so your people get their time back and you have the room to move again.',
+    text: 'You’re working harder for the same result. Revenue is up, but profit isn’t keeping pace, and no fix ever seems to be the right one. That’s the load your organization carries. We reduce it, so your people get their time back, and you have the room to move again.',
     hear: 'Stuck rarely looks like one big problem. It sounds like this.',
     foot: 'Stuck? Let’s find out why.',
     quotes: [
@@ -72,7 +72,7 @@ const LENS = {
     ]
   },
   grow: {
-    text: 'You know where you want to go, but the next step isn’t clear. Growing on top of today’s load only makes it heavier. We reduce the load first, so your people, your processes and your leadership can carry the growth.',
+    text: 'You know where you want to go, but the next step isn’t clear. Growing on top of today’s load only makes it heavier. We reduce the load first, so your people, your processes, and your leadership can carry the growth.',
     hear: 'Ready to grow sounds different. It’s ambition, with a question underneath.',
     foot: 'Ready to grow? Let’s find the way.',
     quotes: [
@@ -84,16 +84,16 @@ const LENS = {
   }
 };
 const WHO = [
-  { title: 'Founders and CEOs', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
-  { title: 'Growing companies', text: 'Over $5 million in revenue and growing faster than the systems underneath. Past the early stage, before the cracks become structural.', color: '#9E5139' },
-  { title: 'Organizations facing change', text: 'A new technology like AI, a merger, new regulation. When the ground shifts, you need room to adapt.', color: '#278048' }
+  { title: 'Founders and executives', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
+  { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there.', color: '#9E5139' },
+  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find what’s holding you back and reduce the load.', color: '#278048' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment assessment', text: 'We look across your strategic, tactical, operational and foundational layers and the value they deliver, along with your people and your leadership, to find where alignment breaks down.', get: 'one clear picture, and what to fix first.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
-  { title: 'Waste reduction and standardization', text: 'We map how the work, the information and the value really flow, with the people who do it, cut the steps that add nothing, and standardize what works so it stays fixed.', get: 'on average 20 to 30% less load, with capacity freed and money recovered.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design', sideC: '#278048' },
+  { title: 'Organizational alignment assessment', text: 'We look at your strategic, tactical, operational, and foundational layers, the value they deliver, and your people and leadership to find where alignment breaks down.', get: 'one clear picture and what to fix first.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'Waste reduction and standardization', text: 'We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed.', get: 'on average 20 to 30% less load, with capacity freed and money recovered.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design', sideC: '#278048' },
   { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching that aligns how leaders lead with where the organization is going.', get: 'leaders who can carry the change.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
   { title: 'Focused delivery', text: 'A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team.', get: 'change that shows up in the work.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
-  { title: 'Strategic foresight', text: 'When things are going well is the time to look ahead. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives.', get: 'options ready before you need them.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
+  { title: 'Strategic foresight', text: 'The best time to look ahead is when things are going well. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives.', get: 'options ready before you need them.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
   { t: 'Request comes in', v: true },
@@ -108,15 +108,15 @@ const FLOW = [
   { t: 'Delivered', v: true }
 ];
 const PRINCIPLES = [
-  { title: 'Everything is connected', text: 'A change in one layer moves every other. We map the connections before we touch the parts.', icon: 'M14 18 L46 14 L32 46 Z M18 18 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M50 14 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M36 46 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0', color: '#E98973' },
+  { title: 'Everything is connected', text: 'A change in one layer moves all the others. We map the connections before we touch the parts.', icon: 'M14 18 L46 14 L32 46 Z M18 18 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M50 14 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M36 46 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0', color: '#E98973' },
   { title: 'Listen to the signals', text: 'Living systems sense before they respond. We start with what the people closest to the work already know.', icon: 'M4 38 C12 38 14 20 22 20 C30 20 30 48 38 48 C46 48 48 30 60 30', color: '#278048' },
   { title: 'Close the loop', text: 'Every change gets feedback from the people it touches, soon enough to adjust.', icon: 'M50 34 A18 18 0 1 1 40 17 M38 8 L41 17 L32 20', color: '#E98973' },
-  { title: 'Create conditions, not control', text: 'You can’t command a living system to grow. We build clarity, capacity and trust, and let people take it from there.', icon: 'M32 56 L32 30 M32 36 C23 36 17 30 17 21 C26 21 32 27 32 36 M32 30 C32 21 38 15 47 15 C47 24 41 30 32 30', color: '#278048' },
+  { title: 'Create conditions, not control', text: 'You can’t command a living system to grow. We build clarity, capacity, and trust, then let people take it from there.', icon: 'M32 56 L32 30 M32 36 C23 36 17 30 17 21 C26 21 32 27 32 36 M32 30 C32 21 38 15 47 15 C47 24 41 30 32 30', color: '#278048' },
   { title: 'Leave room for what emerges', text: 'Slack isn’t waste. The capacity you protect today is how you adapt tomorrow.', icon: 'M26 32 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M16 32 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M6 32 a26 26 0 1 0 52 0', color: '#E98973' }
 ];
 const MX_LEAD = [
   ['Directing', 'tells people what to do and keeps control of decisions'],
-  ['Managing', 'builds structure, process and routines so work runs reliably'],
+  ['Managing', 'builds structure, process, and routines so work runs reliably'],
   ['Engaging', 'involves people in decisions and in setting direction'],
   ['Empowering', 'develops others and gives them room to lead'],
   ['Inspiring', 'leads through purpose and example']
@@ -124,7 +124,7 @@ const MX_LEAD = [
 const MX_LEAD_SAYS = ['“Most decisions come back to me.”', '“I built the process, and I make sure it’s followed.”', '“I bring people into the big decisions.”', '“My people make the calls. I coach.”', '“People act on the purpose without me in the room.”'];
 const MX_ORG = [
   ['Controlled', 'runs top-down on rules, and people wait to be told', 'Compliance'],
-  ['Structured', 'runs on clear roles, processes and standards', 'Consistency'],
+  ['Structured', 'runs on clear roles, processes, and standards', 'Consistency'],
   ['Collaborative', 'works across silos toward shared goals', 'Ownership'],
   ['Empowered', 'makes decisions close to the work, and teams own the results', 'Performance'],
   ['Self-improving', 'builds improvement into how the work gets done', 'Culture of excellence']
@@ -136,11 +136,11 @@ const NARRATION = {
   events: { src: 'assets/audio/events-narration.mp3', len: 'about 35 sec', title: 'Listen to a short walk-through of our events' }
 };
 const MX_TEXT = {
-  leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up: map the work, take out the waste, and set a pace the system can hold.' },
+  leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills, and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up: Map the work, take out the waste, and set a pace the system can hold.' },
   leadNear: { feels: 'Impatient, but hopeful. Progress is real, just slower than they’d like.', senses: 'Stretched. Willing, but asked to move a little faster than their tools and habits allow.', challenge: 'A healthy tension that turns into strain if the leader adds the next change before the last one has settled.', start: 'focus the next step: fewer priorities, finished properly, so the organization levels up and the gap closes.' },
-  alignedLow: { feels: 'In control, because everything goes through them.', senses: 'Safe, but dependent. Decisions wait for the top.', challenge: 'Stable, but stuck. Nothing grows beyond what the leader can personally carry.', start: 'grow both together: build shared ownership in the organization while the leader learns to let go.' },
+  alignedLow: { feels: 'In control, because everything goes through them.', senses: 'Safe, but dependent. Decisions wait for the top.', challenge: 'Stable, but stuck. Nothing grows beyond what the leader can personally carry.', start: 'grow both together: Build shared ownership in the organization while the leader learns to let go.' },
   alignedMid: { feels: 'Connected. The team is engaged and working together.', senses: 'Involved and trusted.', challenge: 'Good alignment that can quietly plateau. Growth needs both sides to take the next step together.', start: 'pick one stretch move for the leader and one for the organization, and pace them together.' },
-  alignedHigh: { feels: 'Free to look ahead instead of managing the day to day.', senses: 'Trusted to own the work and improve it as they go.', challenge: 'Success can hide new signals. Staying here takes deliberate attention, especially when something unexpected arrives.', start: 'keep the signals flowing and the load light, so there’s room for what emerges.' },
+  alignedHigh: { feels: 'Free to look ahead instead of managing the day-to-day.', senses: 'Trusted to own the work and improve it as they go.', challenge: 'Success can hide new signals. Staying here takes deliberate attention, especially when something unexpected arrives.', start: 'keep the signals flowing and the load light, so there’s room for what emerges.' },
   orgNear: { feels: 'A little behind. Sometimes surprised by what the team has already decided.', senses: 'Ready for more trust than they’re getting. Some decisions take longer than they need to.', challenge: 'Good people start working around the leader, and approval becomes the bottleneck.', start: 'coach the leader to step up a level, and hand over the decisions the organization is ready to own.' },
   orgFar: { feels: 'Out of step. Managing what used to need managing, and controlling what no longer needs it.', senses: 'Held back. Capable teams wait for permission, and the best people start to leave.', challenge: 'The leader becomes the ceiling. Capacity the organization has built goes unused, and that waste is invisible from the top.', start: 'leadership alignment first: one-on-one coaching so the leader can lead the organization they actually have.' }
 };
@@ -148,7 +148,7 @@ const LEAD = ['Directing', 'Managing', 'Engaging', 'Empowering', 'Inspiring'];
 const ORG = ['Controlled', 'Structured', 'Collaborative', 'Empowered', 'Self-improving'];
 
 const TABS = [
-  { key: 'what', label: 'What we do' },
+  { key: 'what', label: 'Home' },
   { key: 'how', label: 'How we work' },
   { key: 'events', label: 'Events' },
   { key: 'contact', label: 'Let’s talk' }
@@ -157,25 +157,25 @@ const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
   { n: '01', t: 'We read your note', d: 'Reviewed directly by our principals, never routed to a sales rep.' },
   { n: '02', t: 'A 30-minute working conversation', d: 'No slide deck. We listen to where the friction or growth bottleneck sits.' },
-  { n: '03', t: 'A clear first move', d: 'You leave with an honest read on whether a diagnostic, the Sensing & Shaping Series or the Dialogue Series fits.' }
+  { n: '03', t: 'A clear first move', d: 'You leave with an honest read on whether an alignment assessment, the Sensing and Shaping Series, or the Dialogue Series fits.', links: true }
 ];
 const MSG_HINT = {
-  stuck: 'For example: revenue is up, but decisions stall between layers and margins keep shrinking.',
-  grow: 'For example: we’re scaling fast and want to clear operational bottlenecks before we add headcount.',
+  stuck: 'For example: Revenue is up, but decisions stall between layers and margins keep shrinking.',
+  grow: 'For example: We’re scaling fast and want to clear operational bottlenecks before we add headcount.',
   dialogue: 'For example: I’d like to hear about upcoming executive Dialogue Series dates.',
-  workshop: 'For example: we’re planning a leadership offsite and want to map how our teams work together.'
+  workshop: 'For example: We’re planning a leadership offsite and want to map how our teams work together.'
 };
 
 const UPCOMING = [
   { date: '[Date]', kind: 'Dialogue Series', topic: '[Topic of the conversation]', place: '[City]', reason: 'dialogue' },
-  { date: '[Date]', kind: 'Sensing & Shaping Series', topic: '[Session theme]', place: '[City]', reason: 'workshop' },
+  { date: '[Date]', kind: 'Sensing and Shaping Series', topic: '[Session theme]', place: '[City]', reason: 'workshop' },
   { date: '[Date]', kind: 'Dialogue Series', topic: '[Topic of the conversation]', place: '[City]', reason: 'dialogue' }
 ];
 const REASONS = [
   { key: 'stuck', label: 'We’re stuck' },
   { key: 'grow', label: 'We want to grow' },
   { key: 'dialogue', label: 'The Dialogue Series' },
-  { key: 'workshop', label: 'The Sensing & Shaping Series' },
+  { key: 'workshop', label: 'The Sensing and Shaping Series' },
   { key: 'other', label: 'Something else' }
 ];
 const FIELDS = [
@@ -679,6 +679,10 @@ class Component extends DCLogic {
     };
     go();
   }
+  goAnchor(tab, anchor) {
+    this.setTab(tab);
+    setTimeout(() => { const el = document.getElementById(anchor); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 160);
+  }
   goEvents(anchor) {
     this.setTab('events');
     setTimeout(() => { const el = document.getElementById(anchor); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 160);
@@ -786,9 +790,9 @@ class Component extends DCLogic {
       copyEmail: this._ce || (this._ce = () => this.copyEmail()),
       nextSteps: NEXT_STEPS.map((x, i) => {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
-        return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
+        return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, plain: !x.links, links: !!x.links, goAssess: this._gAs || (this._gAs = () => this.goAnchor('what', 'what')), goSS: this._gSS || (this._gSS = () => this.goEvents('workshops')), goDlg: this._gDl || (this._gDl = () => this.goEvents('dialogue')), dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
       }),
-      msgPlaceholder: MSG_HINT[st.reason] || 'For example: revenue is up, but margins keep shrinking.',
+      msgPlaceholder: MSG_HINT[st.reason] || 'For example: Revenue is up, but margins keep shrinking.',
       cMsg: st.cMsg || '',
       onMsg: this._om || (this._om = (e) => this.setState({ cMsg: e.target.value, cError: '' })),
       msgInvalid: err && err.indexOf('going on') >= 0 ? 'true' : 'false',
@@ -1015,7 +1019,7 @@ class Component extends DCLogic {
         rethink: !!s.rethink,
         notLast: i < STEPS.length - 1,
         draw: `stroke-dasharray:1; stroke-dashoffset:${drawn ? 0 : 1}; transition:stroke-dashoffset 0.7s ${0.2 + i * 0.35}s ease-out`,
-        drawLine: `stroke-dasharray:1; stroke-dashoffset:${drawn ? 0 : 1}; transition:stroke-dashoffset 0.5s ${0.45 + i * 0.35}s ease-out`
+        drawLine: `flex:1; width:20px; min-height:40px; margin:-6px 0 -5px; overflow:visible; transform-origin:top; transform:scaleY(${drawn ? 1 : 0}); transition:transform 0.5s ${0.45 + i * 0.35}s ease-out`
       }))
     };
   }

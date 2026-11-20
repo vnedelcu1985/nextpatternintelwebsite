@@ -142,6 +142,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .wb-body{padding:10px 0 26px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .wb-body h3{margin:0;font-size:clamp(18px, 1.5vw, 21px);line-height:1.25;font-weight:650;letter-spacing:-0.01em}
 .wb-body p{margin:0;max-width:44ch;font-size:15.5px;line-height:1.5;color:#5E5B57}
+.wb-link{display:inline;padding:0;border:none;background:none;font:inherit;font-weight:600;color:#454545;text-decoration:underline;text-decoration-color:#E98973;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.wb-link:hover{text-decoration-color:#454545}
 .wb-ul{display:block;width:min(100%, 230px);height:10px;overflow:visible}
 .wb-draw{stroke-dasharray:1.05;stroke-dashoffset:1.05;opacity:0;animation:wbDraw 0.5s ease-out forwards;animation-delay:var(--d, 0s)}
 .wb-write{display:inline-block;clip-path:inset(0 100% 0 0);animation:wbWrite 0.8s steps(16, end) forwards;animation-delay:var(--d, 0s)}
@@ -277,7 +279,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 :root[data-theme="dark"] .wb::after{background:#4A4A4A}
 :root[data-theme="dark"] .wb-head{color:#9CCBA4}
 :root[data-theme="dark"] .wb-body p{color:#BDB8B0}
+:root[data-theme="dark"] .wb-link{color:#ECE8E1;text-decoration-color:#EE9A78}
+:root[data-theme="dark"] .wb-link:hover{text-decoration-color:#ECE8E1}
 :root[data-theme="dark"] .wb-arrow path{stroke:#ECE8E1}
+:root[data-theme="dark"] #method path[stroke="#454545"]{stroke:#ECE8E1}
 :root[data-theme="dark"] .ct-card{background:#2F2F2F !important;border-color:#3D3D3D !important;color:#ECE8E1 !important}
 :root[data-theme="dark"] .ct-card textarea{background:#262626 !important;border-color:#5E5E5E !important;color:#ECE8E1 !important}
 :root[data-theme="dark"] .np-mfab-btn{background:rgba(38,38,38,0.92);border-color:rgba(236,232,225,0.14);box-shadow:0 12px 28px -10px rgba(0,0,0,0.35)}

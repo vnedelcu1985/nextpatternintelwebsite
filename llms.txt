@@ -1,47 +1,38 @@
 # Next Pattern Intel
 
-> Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design and execution. We align the layers of an organization, reduce the load through waste reduction and standardization, and help leaders find their next step.
+> We help leaders and their organizations find their next step. Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We align the layers of an organization, reduce the load through waste reduction and standardization, and help leaders find their next step.
 
-## Positioning
+Based in Ottawa, Ontario, Canada.
 
-Revenue can grow while profit stalls. Misalignment between the layers of an organization (Strategic, Tactical, Operational and Foundational) creates organizational load — rework, workarounds, unstandardized steps and tools layered onto broken workflows — and the load is the cost. Next Pattern Intel aligns the layers, reduces the load through waste reduction and standardization, and uses the freed capacity to help organizations find and take their next step without scaling the load.
-
-## Who We Work With
-
-Businesses with over $5 million in revenue, and the leaders who run them — in Ottawa and across Canada, virtually or in the room:
-
-- **Founders and CEOs:** Leaders who own the outcome and feel the gap between the plan and the daily work.
-- **Growing companies:** Businesses with over $5 million in revenue growing faster than the systems underneath, past the early stage and before cracks become structural.
-- **Organizations facing change:** Companies navigating new technology such as AI, mergers, or new regulation that need room to adapt.
+Revenue can grow while profit stalls. When the strategic, tactical, operational, and foundational layers of an organization stop lining up, the organization carries load: rework, workarounds, and steps nobody standardized. The load is the cost. We align the layers, reduce the load, and standardize what’s left, so there is room to grow and to adapt to what’s coming.
 
 ## Services
+- Organizational alignment assessment (Strategy): We look at your strategic, tactical, operational, and foundational layers, the value they deliver, and your people and leadership to find where alignment breaks down. You get: one clear picture and what to fix first.
+- Waste reduction and standardization (Design): We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed. You get: on average 20 to 30% less load, with capacity freed and money recovered.
+- Leadership alignment (Design): One-on-one coaching that aligns how leaders lead with where the organization is going. You get: leaders who can carry the change.
+- Focused delivery (Execution): A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team. You get: change that shows up in the work.
+- Strategic foresight (Strategy): The best time to look ahead is when things are going well. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives. You get: options ready before you need them.
 
-- **Organizational alignment assessment (Strategy):** We look across your strategic, tactical, operational and foundational layers and the value they deliver, along with your people and your leadership, to find where alignment breaks down. *You get:* one clear picture, and what to fix first.
-- **Waste reduction and standardization (Design):** We map how the work, the information and the value really flow, with the people who do it, cut the steps that add nothing, and standardize what works so it stays fixed. *You get:* on average 20 to 30% less load, with capacity freed and money recovered.
-- **Leadership alignment (Design):** One-on-one coaching that aligns how leaders lead with where the organization is going. *You get:* leaders who can carry the change.
-- **Focused delivery (Execution):** A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team. *You get:* change that shows up in the work.
-- **Strategic foresight (Strategy):** Reading early signals, exploring the futures that could unfold, and building the capacity to respond before change arrives. *You get:* options ready before you need them.
+## Who we work with
+Businesses with over $5 million in revenue and the leaders who run them.
+- Founders and executives: You own the outcome, and you feel the gap between the plan and the work.
+- Organizations ready to grow: You know where you want to go. We make sure the way you work can carry you there.
+- Organizations that feel stuck: You’re working harder for the same result. We find what’s holding you back and reduce the load.
 
-## How We Work
-
-We treat every organization as a living system and work alongside your team at a shared whiteboard ("One wall, together"):
-
-1. **Baseline:** Understand the current state in your words and in the data.
-2. **Principles:** Agree the principles that guide decisions and tie them to business value.
-3. **Map the process:** Map how work, information and value flow across every step, handoff and decision.
-4. **Deconstruct:** Take the problem apart together to find misalignment, waste and organizational load.
-5. **Reconstruct:** Rebuild it together on the wall, testing ideas until the right approach holds.
-6. **Deliver:** Focused delivery in short, agile sprints alongside your team.
-7. **Reflect:** Measure what changed against the baseline and decide what to take apart next.
+## How we work
+- One wall, together: Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.
+- Good decisions, made on the wrong signals: Signals start where the work is. By the time a signal reaches the top, it has changed: Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.
+- AI, after the workflows are fixed: AI on unfixed workflows creates new problems instead of savings. We align the layers and standardize the systems and information first, then bring in AI where it pays off, so it delivers the cost savings and the speed it promised.
 
 ## Events
+- The Dialogue Series: Leaders, reflecting on the decisions that shape everything else. A small circle of leaders, in the Socratic tradition: questions, not presentations.
+- The Sensing and Shaping Series: Teams, sensing the signals in their own work and shaping what to do about them: where waste builds up across the strategic, tactical, and operational layers and where the opportunities are.
+- The Architecture of Leadership: A Dialogue Series forum in Toronto, February 2027, with eight seats. Hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu. Registration opens soon.
 
-- **The Dialogue Series:** Intimate, invitation-only Socratic executive tables (such as *The Architecture of Leadership*, hosted in collaboration with Louis Dumas).
-- **The Sensing & Shaping Series:** Working sessions for teams to sense signals in their own work and shape what to do next.
+## Pages
+- [Home](https://www.nextpatternintel.com/)
+- [About](https://www.nextpatternintel.com/about/)
 
-## Contact & Links
-
-- Website: https://www.nextpatternintel.com/
-- About: https://www.nextpatternintel.com/about/
+## Contact
 - Email: info@nextpatternintel.com
-- Location: Ottawa, Ontario & across Canada (virtual or in the room)
+- Website: https://www.nextpatternintel.com/
