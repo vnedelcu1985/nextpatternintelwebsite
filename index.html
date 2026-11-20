@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261120-3">
+<link rel="stylesheet" href="assets/css/site.css?v=20261120-4">
 <script>document.documentElement.classList.add('js')</script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -82,18 +82,18 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Waste reduction and standardization",
+          "name": "Leadership alignment",
           "category": "Design",
-          "description": "We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed — delivering on average 20 to 30% less load."
+          "description": "One-on-one coaching that aligns how leaders lead with where the organization is going."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Leadership alignment",
-          "category": "Design",
-          "description": "One-on-one coaching that aligns how leaders lead with where the organization is going."
+          "name": "Waste reduction and standardization",
+          "category": "Design and execution",
+          "description": "We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed — delivering on average 20 to 30% less load."
         }
       },
       {
@@ -168,7 +168,7 @@
 <template id="app-template">
 <div ref="{{rootRef}}" style="{{rootStyle}}">
 
-<div class="np-headwrap" style="{{headWrap}}">
+<div class="np-headwrap" data-sc="{{headScrolled}}" style="{{headWrap}}">
 <header style="{{headStyle}}">
 <a href="#top" class="npi-logo" aria-label="Next Pattern Intel, home" style="{{logoStyle}}"></a>
 <div class="np-dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
@@ -485,7 +485,6 @@
 <p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545">Living systems adapt, until they’re carrying too much. And something unexpected always arrives: a market shift, a new technology like AI, a pandemic. When COVID hit, the organizations that adapted were the ones with room to spare.</p>
 <p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #454545; font-weight: 600">So we don’t just fix processes. We design for the people who run them, and we reduce the load, so there’s room to grow and to respond to what emerges. It starts with listening to the signals.</p>
 </div>
-<div role="img" aria-label="A full room working together at the whiteboard" data-speed="-0.06" class="np-photo-ph" style="flex: 1.2 1 420px; position: relative; aspect-ratio: 16 / 11; background: #D2E6D8 url(assets/img/living-system.jpg) center / cover no-repeat"></div>
 </div>
 </div>
 <sc-for list="{{principles}}" as="pr" hint-placeholder-count="5">
@@ -612,7 +611,7 @@
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
 <h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
 <div class="np-introcol">
-<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">We bring people into the same room. Leaders reflect on how they decide. Teams look honestly at how their organization works. Next Pattern Intel drives the loop between the two, and that’s where change takes hold.</p>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Two kinds of conversation, one loop. In one, leaders question how they decide and how they act. In the other, teams get hands-on with how the organization is set up to succeed: the signals in their work and how to shape them. We bring the two together, and that’s where growth takes hold.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{evListen}}" aria-pressed="{{evPlaying}}" title="{{evListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{evListenIcon}}" fill="currentColor"></path></svg><span>{{evListenLabel}}</span></button>
 </div>
 </div>
@@ -628,7 +627,7 @@
 </svg>
 <a href="#dialogue" style="position: absolute; left: 25%; top: 50%; transform: translate(-50%, -50%); text-align: center; text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 8px">
 <span class="dlg-mark" style="font-size: clamp(30px, 4.2vw, 60px); color: #9E5139"><span class="br-dlg">dialogue</span><svg viewBox="0 0 70 26"><path d="M0 14 C 20 18, 45 14, 68 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="wm-s">series</span></span>
-<span class="ev-sub" style="font-size: clamp(13px, 1.2vw, 17px); color: #5E5B57">Leaders reflect</span>
+<span class="ev-sub" style="font-size: clamp(13px, 1.2vw, 17px); color: #5E5B57">Leaders question and reflect</span>
 </a>
 <a href="#workshops" style="position: absolute; left: 75%; top: 50%; transform: translate(-50%, -50%); text-align: center; text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 8px">
 <span class="ss-mark loop-ss" style="font-size: clamp(15px, 2.4vw, 34px); justify-content: center"><span class="br-ss">sensing &amp; shaping</span><span class="wm-s">series</span></span>
@@ -644,12 +643,12 @@
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
 <div aria-hidden="true" style="width: 56px; height: 6px; background: #9E5139"></div>
 <h2 class="np-h" data-speed="0.07" style="margin: 0; font-weight: 400; color: #9E5139"><span class="sr-only">The Dialogue Series</span><span aria-hidden="true"><span class="dlg-mark" style="font-size: clamp(84px, 10vw, 156px)"><span class="br-dlg">dialogue</span><svg viewBox="0 0 70 26"><path d="M0 14 C 20 18, 45 14, 68 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="wm-s">series</span></span></span></h2>
-<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Leaders, reflecting on the decisions that shape everything else.</p>
+<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Leaders at every stage, questioning how they decide and how they act.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
 <p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">A small circle of leaders, in the Socratic tradition: questions, not presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through, and the vision it serves.</p>
 <dl class="np-s" style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
-<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Executives and senior leaders who carry the weight of the call.</dd></div>
+<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">Executives, senior leaders, and future leaders.</dd></div>
 <div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5E5B57">A clearer view of how you decide, and peers who think hard about it too.</dd></div>
 </dl>
 <div><button type="button" class="np-pill" onClick="{{askDialogue}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #9E5139; color: #F9F7F0; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Request an invitation</button></div>
@@ -662,7 +661,7 @@
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
 <div aria-hidden="true" style="width: 56px; height: 6px; background: #278048"></div>
 <h2 class="np-h" data-speed="0.07" style="margin: 0; font-weight: 400"><span class="sr-only">The Sensing and Shaping Series</span><span aria-hidden="true"><span class="ss-mark" style="font-size: clamp(32px, 5.6vw, 88px)"><span class="br-ss">sensing &amp; shaping</span><span class="wm-s">series</span></span></span></h2>
-<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Teams, sensing the signals in their own work and shaping what to do about them.</p>
+<p style="margin: 0; max-width: 34ch; font-size: clamp(20px, 1.84vw, 26px); line-height: 1.3; font-weight: 600; ">Teams, getting hands-on with the signals in their work and shaping the conditions for success.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
 <p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5E5B57">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical, and operational layers, then shape what to change: where waste builds up and where the opportunities are.</p>
@@ -842,8 +841,8 @@
     <h2>What we do: strategy, design, and execution</h2>
     <ul>
       <li><strong>Organizational alignment assessment (Strategy):</strong> We look at your strategic, tactical, operational, and foundational layers, the value they deliver, and your people and leadership to find where alignment breaks down. You get: one clear picture and what to fix first.</li>
-      <li><strong>Waste reduction and standardization (Design):</strong> We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed. You get: on average 20 to 30% less load, with capacity freed and money recovered.</li>
       <li><strong>Leadership alignment (Design):</strong> Our core work. One-on-one coaching that aligns how leaders lead with where the organization is going. You get: leaders who can carry the change.</li>
+      <li><strong>Waste reduction and standardization (Design and execution):</strong> We map how the work, the information, and the value really flow with the people who do it. Then we cut the steps that add nothing and standardize what works, so it stays fixed. You get: on average 20 to 30% less load, with capacity freed and money recovered.</li>
       <li><strong>Focused delivery (Execution):</strong> A few clear principles, tied to the value your business delivers, put into practice in short cycles with your team. You get: change that shows up in the work.</li>
       <li><strong>Strategic foresight (Strategy):</strong> The best time to look ahead is when things are going well. We read the early signals, explore the futures that could unfold, and build the capacity to respond before change arrives. You get: options ready before you need them.</li>
     </ul>
@@ -859,8 +858,8 @@
 
   <section>
     <h2>Events</h2>
-    <p><strong>The Dialogue Series:</strong> Intimate Socratic executive tables, including <em>The Architecture of Leadership</em>, hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
-    <p><strong>The Sensing and Shaping Series:</strong> Working sessions for teams to sense the signals in their own work across the strategic, tactical, and operational layers and where the opportunities are.</p>
+    <p><strong>The Dialogue Series:</strong> Leaders at every stage, questioning how they decide and how they act: executives, senior leaders, and future leaders, including <em>The Architecture of Leadership</em> hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
+    <p><strong>The Sensing and Shaping Series:</strong> Teams, getting hands-on with the signals in their work and shaping the conditions for success across the strategic, tactical, and operational layers and where the opportunities are.</p>
   </section>
 
   <section>
@@ -879,7 +878,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="assets/js/runtime.js?v=20261120-3"></script>
-<script src="assets/js/site.js?v=20261120-3"></script>
+<script src="assets/js/runtime.js?v=20261120-4"></script>
+<script src="assets/js/site.js?v=20261120-4"></script>
 </body>
 </html>
