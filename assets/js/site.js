@@ -61,7 +61,7 @@ const HERO_LAYOUT_GROW = [
 ];
 const LENS = {
   stuck: {
-    text: 'Work is slowing down, costs keep climbing, and every fix adds another layer. That’s organizational load. It builds up where the layers stop lining up: rework, workarounds and steps nobody standardized. We take it off and standardize what’s left, so you can move again.',
+    text: 'You’re working harder for the same result. Revenue is up, but profit isn’t keeping pace, and no fix ever seems to be the right one. That’s the load your organization carries. We reduce it, so your people get their time back and you have the room to move again.',
     hear: 'Stuck rarely looks like one big problem. It sounds like this.',
     foot: 'Stuck? Let’s find out why.',
     quotes: [
@@ -72,7 +72,7 @@ const LENS = {
     ]
   },
   grow: {
-    text: 'You’re ready for the next stage, but the next step isn’t clear. We help you find it and take it, without scaling the load. We standardize how the work flows first, so your processes, your people and your leadership can carry the growth.',
+    text: 'You know where you want to go, but the next step isn’t clear. Growing on top of today’s load only makes it heavier. We reduce the load first, so your people, your processes and your leadership can carry the growth.',
     hear: 'Ready to grow sounds different. It’s ambition, with a question underneath.',
     foot: 'Ready to grow? Let’s find the way.',
     quotes: [
@@ -189,9 +189,9 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.measureSoon(); this.measureHero(); });
     this.setState({ tab: 'what', lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th });
     const im = this.introMode();
-    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6550 : im === 'd' ? 4350 : 350);
+    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 4850 : im === 'd' ? 4350 : 350);
     this._t0 = performance.now();
-    if (im) this._introT = setTimeout(() => this.setState({ introDone: true }), im === 'm' ? 6250 : 4050);
+    if (im) this._introT = setTimeout(() => this.setState({ introDone: true }), im === 'm' ? 4550 : 4050);
     if (im === 'd') { this.introPlace(); requestAnimationFrame(() => this.introPlace()); }
     this._onScroll = () => {
       const y = window.scrollY, dy = y - (this._lastY || 0); this._lastY = y;
