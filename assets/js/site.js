@@ -39,7 +39,7 @@ const SG_STEPS = [
   { title: 'One level up, it’s a feeling.', body: 'The teams don’t report scattered information. They report being stretched. The cause has already dropped out of the message.' },
   { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy: new AI tools.' },
   { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leader commits: we’re going all in on AI. The original signal never made the trip.' },
-  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The leader went looking for options. The answer was to align the layers and standardize the foundations first.' },
+  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardize the foundations first.' },
   { title: 'With Next Pattern Intel, the signal arrives intact.', body: 'When every layer sees the same signal, the load drops. We align the layers and standardize the systems and information first, in weeks, not months. Then AI goes in where it pays off, and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that takes weight off.' }
 ];
 const SG_ARROW_R = 'M5 12h13M13 6l6 6-6 6';
@@ -201,15 +201,41 @@ class Component extends DCLogic {
       if (window.innerWidth < 760 && !st.menuOpen) { if (y > 90 && dy > 4) hide = true; else if (dy < -4 || y <= 90) hide = false; } else hide = false;
       if (sc !== !!st.scrolled || hide !== !!st.hideHead) this.setState({ scrolled: sc, hideHead: hide });
       this.parallaxSoon();
+      this.fabScroll();
     };
     this._onMouse = (e) => { this._mx = (e.clientX / window.innerWidth - 0.5) * 2; this._my = (e.clientY / window.innerHeight - 0.5) * 2; this.parallaxSoon(); };
     if (!this._reduce) window.addEventListener('mousemove', this._onMouse, { passive: true });
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onTrack = this._onTrack || ((e) => { const t = e.target; if (t && t.hasAttribute && t.hasAttribute('data-track')) { const sec = t.closest('[data-hs]'); if (sec) this.hsTint(sec, t, t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth)); } });
     document.addEventListener('scroll', this._onTrack, { passive: true, capture: true });
-    this._onKey = this._onKey || ((e) => { const st = this.state || {}; if (e.key === 'Escape' && (st.menuOpen || st.posterOpen)) this.setState({ menuOpen: false, posterOpen: false }); });
+    this._onKey = this._onKey || ((e) => { const st = this.state || {}; if (e.key === 'Escape' && (st.menuOpen || st.posterOpen)) { this.setState({ menuOpen: false, posterOpen: false }); requestAnimationFrame(() => this.fabScroll()); } });
     document.addEventListener('keydown', this._onKey);
-    setTimeout(() => this.parallaxSoon(), 50);
+    setTimeout(() => { this.parallaxSoon(); this.fabScroll(); }, 50);
+  }
+  fabScroll() {
+    if (window.innerWidth > 760) return;
+    const fab = document.querySelector('.np-mfab'); if (!fab) return;
+    const st = this.state || {}, vh = window.innerHeight, y = window.scrollY;
+    // "Menu" appears once the first two sections of the page are behind you
+    const secs = Array.prototype.filter.call(document.querySelectorAll('section'), (el) => el.offsetParent !== null);
+    const second = secs[1];
+    const past = second ? second.getBoundingClientRect().bottom < vh * 0.5 : y > vh * 1.5;
+    const lbl = past && !st.menuOpen ? '1' : '0';
+    if (fab.getAttribute('data-lbl') !== lbl) fab.setAttribute('data-lbl', lbl);
+    // a reminder flip: logo turns into the menu icon and back
+    if (this._reduce) return;
+    const page = st.tab || 'what';
+    this._flips = this._flips || {};
+    const flip = (key) => {
+      if (this._flips[page + key] || this._flipping) return;
+      this._flips[page + key] = true; this._flipping = true;
+      fab.setAttribute('data-flip', '1');
+      this._flipT1 = setTimeout(() => { fab.setAttribute('data-flip', '0'); }, 1500);
+      this._flipT2 = setTimeout(() => { this._flipping = false; }, 2300);
+    };
+    const what = document.getElementById('what');
+    if (page === 'what' && what && what.offsetParent !== null) { const r = what.getBoundingClientRect(); if (r.top < vh * 0.6 && r.bottom > 0) flip('what'); }
+    if (y + vh > document.documentElement.scrollHeight - vh * 1.2 && y > vh) flip('end');
   }
   lvIdx() { const t = this._lv; return t && t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
   lvGo(i) {
@@ -385,7 +411,7 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
 
   introMode() {
     if (this._intro === undefined) {
@@ -610,6 +636,7 @@ class Component extends DCLogic {
       const top = r && r.isConnected ? r.getBoundingClientRect().top + window.scrollY : 0;
       if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'instant' });
       this.setState(Object.assign({ tab: t, menuOpen: false }, extra || {}));
+      requestAnimationFrame(() => this.fabScroll());
     };
     go();
   }
@@ -965,8 +992,8 @@ class Component extends DCLogic {
       menuOpen: !!st.menuOpen,
       menuExpanded: st.menuOpen ? 'true' : 'false',
       menuAria: st.menuOpen ? 'Close menu' : 'Open menu',
-      closeMenu: this._cm || (this._cm = () => this.setState({ menuOpen: false })),
-      toggleMenu: this._tm || (this._tm = () => this.setState({ menuOpen: !(this.state || {}).menuOpen, hideHead: false })),
+      closeMenu: this._cm || (this._cm = () => { this.setState({ menuOpen: false }); requestAnimationFrame(() => this.fabScroll()); }),
+      toggleMenu: this._tm || (this._tm = () => { this.setState({ menuOpen: !(this.state || {}).menuOpen, hideHead: false }); requestAnimationFrame(() => this.fabScroll()); }),
       themeIsDark: dark,
       themeIsLight: !dark,
       themePressed: dark ? 'true' : 'false',
@@ -975,10 +1002,8 @@ class Component extends DCLogic {
       introOn: !!this.introMode() && !(this.state || {}).introDone,
       introModeAttr: this.introMode() || 'off',
       fabIntro: this.introIs() && !(this.state || {}).introDone ? 'on' : 'off',
-      fabIp: this.introIs() ? '1' : '0',
-      fabDelay: (this.state || {}).introSkipAt ? `--fd:${((this.state.introSkipAt + 2100) / 1000).toFixed(2)}s; --fp:${((this.state.introSkipAt + 5450) / 1000).toFixed(2)}s` : '',
-      skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); const at = Math.round(performance.now() - (this._t0 || 0)); this.setState({ introDone: true, closed: true, introSkipAt: at }); }),
-      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, cur: tab === t.key ? 'page' : 'false', go: () => { this.setState({ menuOpen: false }); this.setTab(t.key); }, style: `padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
+      skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); this.setState({ introDone: true, closed: true }); }),
+      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, cur: tab === t.key ? 'page' : 'false', go: () => { this.setState({ menuOpen: false }); this.setTab(t.key); requestAnimationFrame(() => this.fabScroll()); }, style: `padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
       rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#F9F7F0')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headWrap: `position:sticky; top:0; z-index:50; padding:${sc ? '12px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
       headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(249,247,240,0.86)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(69,69,69,0.45), 0 0 0 1px rgba(69,69,69,0.08)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
