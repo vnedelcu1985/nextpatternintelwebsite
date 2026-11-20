@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 @media (min-width: 761px) and (max-width: 1200px){.np-hero-notes{width:518px !important;height:275px !important;right:3.5vw !important;transform-origin:top right}.np-hero-notes > div{width:118px !important}.np-hero-notes .np-note{padding:13px !important;font-size:16.5px !important}}
 @media (min-width: 961px) and (max-width: 1200px){.np-hero-notes{top:24px !important;transform:scale(0.74)}}
 @media (min-width: 761px) and (max-width: 960px){.np-hero-notes{top:18px !important;transform:scale(0.56)}}
-@media (max-width: 760px){.np-hero-notes{display:none !important}}
+@media (max-width: 760px){.np-hero-notes{display:none !important}.np-hero-kicker{font-size:clamp(12.5px, 4.45vw, 21px) !important;white-space:nowrap !important;letter-spacing:-0.015em !important}}
 .hs-sticky{position:relative;padding:clamp(80px,9vw,140px) 0;display:flex;flex-direction:column;gap:clamp(28px,3vw,44px)}
 .hs-track{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 5vw 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hs-track::-webkit-scrollbar{display:none}
@@ -53,11 +53,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 @media (max-width: 700px){.lv-sec{--sp:40px}.lv-intro .np-photo-ph{display:none}.lv-spine-t{font-size:13px}.lv-scroll{display:none}.lv-swipe{display:inline}
 .lv-pbox{flex-direction:column;align-items:flex-start;gap:24px}.lv-icon{flex:0 0 auto;width:84px}}
 @media (prefers-reduced-motion: reduce){.lv-sec .lv-chev path{animation:none !important}.lv-prog i{transition:none}}
+.hs-view{width:100%}
 .hs-barwrap{visibility:hidden}
 [data-mode=pin] .hs-barwrap{visibility:visible}
 [data-mode=pin] .hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;justify-content:center;padding:92px 0 36px;box-sizing:border-box}
-[data-mode=pin] .hs-track{overflow:visible;scroll-snap-type:none;width:max-content;padding:8px 5vw;will-change:transform}
-[data-mode=pin] .hs-panel{flex-basis:min(40vw,560px)}
+[data-mode=pin] .hs-view{max-width:1320px;width:100%;margin:0 auto;padding:0 5vw;box-sizing:border-box;overflow:hidden}
+[data-mode=pin] .hs-track{overflow:visible;scroll-snap-type:none;width:max-content;padding:8px 0 28px;will-change:transform}
+[data-mode=pin] .hs-panel{flex-basis:clamp(380px, 34vw, 480px)}
 [data-mode=pin] .hs-hint{display:block}
 [data-mode=pin] .hs-hint-swipe{display:none}
 .np-photo-ph{background-image:linear-gradient(135deg,rgba(255,255,255,0.35),rgba(255,255,255,0) 60%),repeating-linear-gradient(90deg,rgba(69,69,69,0.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(69,69,69,0.05) 0 1px,transparent 1px 28px)}
@@ -135,13 +137,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .wb-body h3{margin:0;font-size:clamp(18px, 1.5vw, 21px);line-height:1.25;font-weight:650;letter-spacing:-0.01em}
 .wb-body p{margin:0;max-width:44ch;font-size:15.5px;line-height:1.5;color:#5E5B57}
 .wb-ul{display:block;width:min(100%, 230px);height:10px;overflow:visible}
-.wb-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:wbDraw 0.5s ease-out forwards;animation-delay:var(--d, 0s)}
+.wb-draw{stroke-dasharray:1.05;stroke-dashoffset:1.05;opacity:0;animation:wbDraw 0.5s ease-out forwards;animation-delay:var(--d, 0s)}
 .wb-write{display:inline-block;clip-path:inset(0 100% 0 0);animation:wbWrite 0.8s steps(16, end) forwards;animation-delay:var(--d, 0s)}
 .wb-fade{opacity:0;animation:wbFade 0.5s ease-out forwards;animation-delay:var(--d, 0s)}
-@keyframes wbDraw{to{stroke-dashoffset:0}}
+@keyframes wbDraw{0%{stroke-dashoffset:1.05;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes wbWrite{to{clip-path:inset(0 0 0 0)}}
 @keyframes wbFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.wb-draw{animation:none;stroke-dashoffset:0}.wb-write{animation:none;clip-path:none}.wb-fade{animation:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.wb-draw{animation:none;stroke-dashoffset:0;opacity:1}.wb-write{animation:none;clip-path:none}.wb-fade{animation:none;opacity:1}}
 @media (min-width: 761px){.np-mback,.np-mcard{display:none !important}}
 @media (prefers-reduced-motion: reduce){.np-mback,.np-mcard,.np-mfab-btn,.np-mfab-btn::after,.np-mfab-btn .np-mfab-lbl{animation:none}}
 @media (max-width: 700px){.mx-tag{display:none !important}.bd-say{display:none !important}.np-cap{padding-left:0 !important}}

@@ -285,11 +285,14 @@ class Component extends DCLogic {
     const docH = document.documentElement.scrollHeight;
     root.querySelectorAll('[data-hs]').forEach((sec) => {
       const track = sec.querySelector('[data-track]'); if (!track) return;
-      const pin = !this._reduce && vw >= 900 && vh >= 560 && vh < 1600 && docH > vh + 400;
+      const pin = !this._reduce && vw >= 900 && vh >= 500 && docH > vh + 200;
       const mode = pin ? 'pin' : 'swipe';
       if (sec.getAttribute('data-mode') !== mode) sec.setAttribute('data-mode', mode);
       if (!pin) { if (sec.style.height) sec.style.height = ''; if (track.style.transform) track.style.transform = ''; this.hsTint(sec, track, track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)); return; }
-      const extra = Math.max(0, track.scrollWidth - vw);
+      const view = track.parentElement;
+      const cs = view ? getComputedStyle(view) : null;
+      const viewW = view ? view.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) : Math.min(vw, 1320);
+      const extra = Math.max(0, track.scrollWidth - Math.max(320, viewW));
       const h = (vh + extra) + 'px';
       if (sec.style.height !== h) sec.style.height = h;
       const r = sec.getBoundingClientRect();
@@ -318,8 +321,7 @@ class Component extends DCLogic {
     const root = this._revealRoot; if (!root) return;
     if (!this._parEls || this._parDirty) {
       const list = [];
-      root.querySelectorAll('[data-speed]').forEach((n) => list.push([n, parseFloat(n.getAttribute('data-speed')) || 0, parseFloat(n.getAttribute('data-depth')) || 0]));
-      root.querySelectorAll('[data-par]').forEach((g) => Array.prototype.forEach.call(g.children, (c, i) => list.push([c, [0.06, -0.03, 0.04, -0.05][i % 4], 0])));
+      root.querySelectorAll('.np-hero-notes [data-speed]').forEach((n) => list.push([n, parseFloat(n.getAttribute('data-speed')) || 0, parseFloat(n.getAttribute('data-depth')) || 0]));
       this._parEls = list; this._parDirty = false;
     }
     const vh = window.innerHeight, mx = this._mx || 0, my = this._my || 0;
@@ -395,47 +397,64 @@ class Component extends DCLogic {
     this.setState({ theme: d ? 'dark' : 'light' });
     setTimeout(() => { try { this.hscroll(); } catch (e) {} }, 30);
   }
-  gxIdx() { const t = this._gx; return t && t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
+  gxIdx() {
+    if (this._gxTargetUntil && Date.now() < this._gxTargetUntil && typeof this._gxTarget === 'number') return this._gxTarget;
+    const t = this._gx; return t && t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0;
+  }
   gxCardH() {
     const t = this._gx; if (!t) return 0;
-    let h = 0;
+    const p0 = t.children[0] && t.children[0].firstElementChild;
+    let h = p0 ? p0.offsetHeight : (t.children[0] ? t.children[0].offsetHeight : 0);
     Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0) { const b = p.firstElementChild; if (b) h = Math.max(h, b.offsetHeight); } });
-    Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0 && p.style.minHeight !== h + 'px') p.style.minHeight = h + 'px'; });
+    Array.prototype.forEach.call(t.children, (p) => { if (p.style.minHeight !== h + 'px') p.style.minHeight = h + 'px'; });
     return h;
   }
-  gxH(i) {
-    const t = this._gx; if (!t) return 0;
-    return i > 0 ? this.gxCardH() : (t.children[0] ? t.children[0].offsetHeight : 0);
+  gxH() {
+    return this.gxCardH();
   }
   gxFit() {
     const t = this._gx; if (!t) return;
-    const h = this.gxH(Math.min(t.children.length - 1, this.gxIdx())) + 'px';
+    const h = this.gxH() + 'px';
     if (t.style.height !== h) t.style.height = h;
+  }
+  gxSetIdx(i) {
+    const t = this._gx; if (!t) return;
+    const sec = t.parentElement;
+    if (sec && sec.getAttribute('data-i') !== String(i)) {
+      sec.setAttribute('data-i', String(i));
+      const sp = sec.querySelector('[data-gx-spine]');
+      if (sp) sp.setAttribute('aria-label', i === 0 ? 'Feel the gap' : i === 5 ? 'Start over' : 'Next card');
+    }
   }
   gxGo(i) {
     const t = this._gx; if (!t) return;
-    t.style.height = this.gxH(i) + 'px';
+    this._gxTarget = i;
+    this._gxTargetUntil = Date.now() + (this._reduce ? 50 : 620);
+    this.gxSetIdx(i);
+    t.style.height = this.gxH() + 'px';
     t.scrollTo({ left: i * t.clientWidth, behavior: this._reduce ? 'auto' : 'smooth' });
   }
-  gxTop(off) {
+  gxTop(off, instant) {
     const t = this._gx; if (!t) return;
     const r = t.parentElement.getBoundingClientRect();
-    window.scrollTo({ top: Math.round(window.scrollY + r.top - (off || 0)), behavior: this._reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top: Math.round(window.scrollY + r.top - (off || 0)), behavior: (instant || this._reduce) ? 'instant' : 'smooth' });
   }
   gxShow() {
     const t = this._gx; if (!t) return;
     const sec = t.parentElement;
+    this.gxTop(window.innerWidth < 760 ? 0 : 70, true);
     sec.setAttribute('data-open', '1');
-    requestAnimationFrame(() => { this.gxGo(1); setTimeout(() => this.gxTop(window.innerWidth < 760 ? 0 : 70), this._reduce ? 0 : 120); });
+    void t.offsetWidth;
+    this.gxGo(1);
   }
   gxReset() {
     const t = this._gx; if (!t) return;
     const sec = t.parentElement;
+    this.gxTop(window.innerWidth < 760 ? 0 : 70, true);
     this.gxGo(0);
-    this.gxTop(window.innerWidth < 760 ? 0 : 70);
     const t0 = Date.now();
-    const done = () => { if (t.scrollLeft > 2 && Date.now() - t0 < 2500) { setTimeout(done, 80); return; } sec.setAttribute('data-open', '0'); this.gxFit(); };
-    setTimeout(done, this._reduce ? 0 : 200);
+    const done = () => { if (t.scrollLeft > 2 && Date.now() - t0 < 1200) { setTimeout(done, 60); return; } sec.setAttribute('data-open', '0'); this.gxFit(); };
+    setTimeout(done, this._reduce ? 0 : 220);
   }
   gxAttach(el) {
     if (el === this._gx) return;
@@ -444,12 +463,9 @@ class Component extends DCLogic {
     if (!el) return;
     const last = 5;
     const sync = () => {
-      const i = Math.min(last, this.gxIdx()), sec = el.parentElement;
-      if (sec && sec.getAttribute('data-i') !== String(i)) {
-        sec.setAttribute('data-i', String(i));
-        const sp = sec.querySelector('[data-gx-spine]');
-        if (sp) sp.setAttribute('aria-label', i === 0 ? 'Feel the gap' : i === last ? 'Start over' : 'Next card');
-      }
+      if (this._gxTargetUntil && Date.now() < this._gxTargetUntil) return;
+      const i = Math.min(last, this.gxIdx());
+      this.gxSetIdx(i);
       clearTimeout(this._gxFitT); this._gxFitT = setTimeout(() => this.gxFit(), 140);
     };
     const wheel = (e) => {
