@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="About Next Pattern Intel | Strategy, design, and execution">
 <meta name="twitter:description" content="Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution.">
 <meta name="twitter:image" content="https://www.nextpatternintel.com/assets/img/service-assessment.jpg">
-<meta name="theme-color" content="#F9F7F0">
+<meta name="theme-color" content="#FAFBFC">
 <link rel="icon" type="image/png" href="../assets/img/npi-logo.png">
 <link rel="help" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,16 +74,19 @@
 <script src="/assets/js/boot.js"></script>
 <style>
   :root {
-    --bg: #F9F7F0;
-    --bg-alt: #EFEBE2;
-    --card: #FFFDF8;
+    --bg: #FAFBFC;
+    --bg-alt: #F1F4F7;
+    --card: #FFFFFF;
     --ink: #454545;
-    --muted: #5E5B57;
-    --sub: #6B6762;
-    --rule: #E2DCD0;
+    --muted: #5B6470;
+    --sub: #5B6470;
+    --rule: #E1E6EC;
     --clay: #9E5139;
     --green: #278048;
     --coral: #E98973;
+    --navy: #1F3A5F;
+    --navy-h: #FFFFFF;
+    --focus: #1F3A5F;
   }
   :root[data-theme="dark"] {
     --bg: #262626;
@@ -96,9 +99,13 @@
     --clay: #F2A884;
     --green: #9CCBA4;
     --coral: #EE9A78;
+    --navy: #ECE8E1;
+    --navy-h: #262626;
+    --focus: #F2A884;
     color-scheme: dark;
   }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -134,9 +141,9 @@
   .back {
     font-size: 16px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--navy);
     text-decoration: underline;
-    text-decoration-color: var(--clay);
+    text-decoration-color: var(--navy);
     text-underline-offset: 6px;
   }
   #top.np-hero {
@@ -162,10 +169,10 @@
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--navy);
     border-radius: 9999px;
     background: transparent;
-    color: var(--ink);
+    color: var(--navy);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
@@ -179,7 +186,7 @@
   .np-hero-next[data-hide="1"] { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(8px); }
   @keyframes npNextBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
   .np-hero-next[data-bob="1"] svg { animation: npNextBob 1.2s ease-in-out 2; }
-  @media (hover: hover) and (pointer: fine) { .np-hero-next:hover { background: var(--ink); color: var(--bg); } }
+  @media (hover: hover) and (pointer: fine) { .np-hero-next:hover { background: var(--navy); color: var(--navy-h); } }
   @media (prefers-reduced-motion: reduce) { .np-hero-next[data-bob="1"] svg { animation: none !important; } .np-hero-next { transition: none; } }
   h1 {
     margin: 0 0 24px;
@@ -339,7 +346,7 @@
 
     <section aria-labelledby="contact-h">
       <h2 id="contact-h">Let’s talk</h2>
-      <p>Ottawa and across Canada, online or in the room. Write to <a href="mailto:info@nextpatternintel.com" style="color: var(--ink); font-weight: 600">info@nextpatternintel.com</a> or start a conversation on our main site.</p>
+      <p>Ottawa and across Canada, online or in the room. Write to <a href="mailto:info@nextpatternintel.com" style="color: var(--navy); font-weight: 600">info@nextpatternintel.com</a> or start a conversation on our main site.</p>
       <a href="/" class="cta">Visit nextpatternintel.com</a>
     </section>
   </main>

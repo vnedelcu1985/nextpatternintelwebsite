@@ -4,7 +4,7 @@
  * {{holes}} in index.html (see renderVals). assets/js/runtime.js renders it.
  */
 const PIECES = ['We don’t', 'hand you', 'answers.', 'We build', 'them', 'with you.'];
-const NOTE_COL = [['#E98973', '#2B2B2B'], ['#D8D2C2', '#454545'], ['#454545', '#F9F7F0'], ['#D2E6D8', '#1E5F3B'], ['#FFFDF8', '#454545'], ['#278048', '#F9F7F0']];
+const NOTE_COL = [['#E98973', '#2B2B2B'], ['#DCE3EB', '#454545'], ['#454545', '#FAFBFC'], ['#D2E6D8', '#1E5F3B'], ['#FFFFFF', '#454545'], ['#278048', '#FAFBFC']];
 const NOTE_COL_DARK = [['#EFA27F', '#262626'], ['#E9C97F', '#262626'], ['#A9C9E3', '#262626'], ['#ABCDB1', '#262626'], ['#DDCDB4', '#262626'], ['#F2B98A', '#262626']];
 const SLOT_XY = [[-1, -0.5], [0, -0.5], [1, -0.5], [-1, 0.5], [0, 0.5], [1, 0.5]];
 const SCAT_WIDE = [[87, 52], [11, 18], [90, 84], [13, 52], [89, 17], [10, 85]];
@@ -46,17 +46,35 @@ const SG_ARROW_U = 'M12 19V6M6 12l6-6 6 6';
 
 const HERO_NOTES = {
   stuck: ['Revenue up, profit flat', 'Everyone at full capacity', 'Ten priorities, no focus', 'Workarounds everywhere', 'Decisions wait on one person'],
-  grow: ['Grow without the waste', 'Where do we go next?', 'More output, same team', 'Not sure how to start', 'Growth that holds']
+  grow: ['Profit grows with revenue', 'Room to take on more', 'Clear priorities', 'Work that flows', 'Decisions where the work is']
 };
 const HERO_LAYOUT = [
-  { x: 8, y: 6, r: -4, bg: '#E98973', fg: '#2B2B2B', dbg: '#EFA27F', dfg: '#262626', speed: 0.18, depth: 26 },
-  { x: 38, y: 0, r: 3, bg: '#D8D2C2', fg: '#454545', dbg: '#E9C97F', dfg: '#262626', speed: 0.1, depth: 14 },
-  { x: 72, y: 12, r: -2, bg: '#454545', fg: '#F9F7F0', dbg: '#A9C9E3', dfg: '#262626', speed: 0.26, depth: 34 },
-  { x: 20, y: 50, r: 5, bg: '#D2E6D8', fg: '#1E5F3B', dbg: '#ABCDB1', dfg: '#262626', speed: 0.06, depth: 10 },
-  { x: 54, y: 54, r: -3, bg: '#FFFDF8', fg: '#454545', dbg: '#DDCDB4', dfg: '#262626', speed: 0.22, depth: 22 }
+  { x: 20, y: 16, r: -6, mx: 14, my: 14, mr: -7, bg: '#E98973', fg: '#2B2B2B', dbg: '#EFA27F', dfg: '#262626', speed: 0.14, depth: 20 },
+  { x: 40, y: 8,  r: 5,  mx: 38, my: 6,  mr: 5,  bg: '#DCE3EB', fg: '#454545', dbg: '#E9C97F', dfg: '#262626', speed: 0.08, depth: 12 },
+  { x: 58, y: 20, r: -4, mx: 58, my: 18, mr: -3, bg: '#454545', fg: '#FAFBFC', dbg: '#A9C9E3', dfg: '#262626', speed: 0.2,  depth: 28 },
+  { x: 29, y: 44, r: 7,  mx: 22, my: 46, mr: 6,  bg: '#D2E6D8', fg: '#1E5F3B', dbg: '#ABCDB1', dfg: '#262626', speed: 0.06, depth: 10 },
+  { x: 49, y: 46, r: -5, mx: 46, my: 48, mr: -5, bg: '#FFFFFF', fg: '#454545', dbg: '#DDCDB4', dfg: '#262626', speed: 0.16, depth: 18 }
 ];
 const HERO_LAYOUT_GROW = [
-  { x: 10, y: -13, r: -4 }, { x: 42, y: -15, r: 3 }, { x: 74, y: -13, r: -2 }, { x: 26, y: 27, r: 3 }, { x: 58, y: 27, r: -3 }
+  { x: 10, y: 46,   r: 0, mx: 0,  my: 68, mr: 0 },
+  { x: 27, y: 37.5, r: 0, mx: 35, my: 53, mr: 0 },
+  { x: 44, y: 29,   r: 0, mx: 3,  my: 29, mr: 0 },
+  { x: 61, y: 20.5, r: 0, mx: 37, my: 19, mr: 0 },
+  { x: 78, y: 12,   r: 0, mx: 70, my: 11, mr: 0 }
+];
+const HERO_CHARTS_STUCK = [
+  'M 2 5 C 12 4.5, 22 7.5, 32 9.5 L 42 12',
+  'M 2 8.5 C 11 8, 22 8.8, 32 8.3 L 42 8.6',
+  'M 2 7 C 10 9.5, 20 6, 31 9 L 42 10.5',
+  'M 2 6.5 C 13 6.8, 24 8.2, 33 10.5 L 42 12',
+  'M 2 9 C 12 8.4, 24 9.2, 34 8.8 L 42 9.5'
+];
+const HERO_CHARTS_GROW = [
+  'M 2 13 C 12 12.2, 23 9.5, 33 6 L 42 3',
+  'M 2 13.5 C 11 11.5, 24 9, 34 5.5 L 42 2.5',
+  'M 2 12.5 C 12 10.8, 22 8, 33 5.2 L 42 2.5',
+  'M 2 13.2 C 13 12, 23 8.5, 34 5.8 L 42 3.2',
+  'M 2 13 C 12 11.2, 24 7.8, 33 4.8 L 42 2.2'
 ];
 const LENS = {
   stuck: {
@@ -515,6 +533,10 @@ class Component extends DCLogic {
   hsTint(sec, track, pr) {
     if (!sec.hasAttribute('data-hs-tint')) return;
     const dark = this.isDark();
+    if (!dark) {
+      if (sec.style.backgroundColor && sec.style.backgroundColor !== 'rgb(241, 244, 247)') sec.style.backgroundColor = '#F1F4F7';
+      return;
+    }
     const lightCols = Array.prototype.map.call(track.querySelectorAll('[data-bg]'), (n) => n.getAttribute('data-bg')).filter(Boolean);
     if (!lightCols.length) return;
     const darkCols = ['#303030', '#2B3540', '#3B2F29', '#2E3730', '#2A3631', '#3A3529', '#362E2A'];
@@ -841,15 +863,26 @@ class Component extends DCLogic {
       const bg = dark
         ? (npi ? (top ? '#8FC79B' : '#ABCDB1') : (top ? '#EFA27F' : '#E9C97F'))
         : (npi ? (top ? '#278048' : '#D2E6D8') : (top ? '#E98973' : '#F3E6BF'));
-      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#F9F7F0' : '#1E5F3B') : '#2B2B2B');
+      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#FAFBFC' : '#1E5F3B') : '#2B2B2B');
       const enter = shown ? 'translateY(-50%)' : 'translateY(calc(-50% + 90px))';
+      const activeBars = npi ? 4 : (!shown ? 0 : (L <= 1 ? 4 : L === 2 ? 2 : 1));
+      const distorted = !npi && shown && L === 2;
+      const barOn = dark ? (npi ? '#9CCBA4' : '#8BA9D0') : (npi ? '#278048' : '#1F3A5F');
+      const barOff = dark ? '#47525E' : '#C9D3DE';
+      const delay = npi ? L * 120 : 0;
+      const bars = [6, 10, 14, 18].map((h, bi) => {
+        const on = bi < activeBars;
+        const bh = (distorted && bi === 1) ? 7.5 : h;
+        return { s: `height:${bh}px; background-color:${on ? barOn : barOff}; --sd:${delay}ms` };
+      });
       return {
         name: lv.name, who: lv.who,
+        bars: bars,
         text: npi ? lv.npi : lv.usual,
         stamp: npi ? lv.npiStamp : lv.stamp,
         hasChip: !!(npi ? lv.npiChip : lv.chip) && shown,
         chip: npi ? lv.npiChip : lv.chip,
-        chipStyle: npi ? 'background:#278048; color:#F9F7F0' : 'background:#9E5139; color:#F9F7F0',
+        chipStyle: npi ? 'background:#278048; color:#FAFBFC' : 'background:#9E5139; color:#FAFBFC',
         stampStyle: `background:${npi ? '#1E5F3B' : '#454545'}`,
         noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; z-index:${current ? 2 : 1}`
       };
@@ -864,7 +897,7 @@ class Component extends DCLogic {
       sgNextIcon: s <= 3 ? SG_ARROW_U : SG_ARROW_R,
       sgNextStyle: dark
         ? `background:${s === 5 ? '#7FB08A' : s === 6 ? '#EE9A78' : '#4D4D4D'}; color:${s >= 5 ? '#1F1F1F' : '#F4F1EA'}`
-        : `background:${s === 5 ? '#278048' : s === 6 ? '#E98973' : '#454545'}; color:${s === 6 ? '#2B2B2B' : '#F9F7F0'}`,
+        : `background:${s === 5 ? '#278048' : s === 6 ? '#E98973' : '#454545'}; color:${s === 6 ? '#2B2B2B' : '#FAFBFC'}`,
       sgNext: this._sgn || (this._sgn = () => { const c = (this.state || {}).sgStep || 1; if (c < 6) this.sgGo(c + 1); else this._go.contact(); }),
       sgShowBack: s > 1,
       sgBackLabel: s === 6 ? 'Start again' : 'Back',
@@ -1023,7 +1056,7 @@ class Component extends DCLogic {
           pick: () => this.setState({ reason: on ? null : r.key }),
           mark: on ? '✓' : '+',
           markStyle: `display:inline-block; width:14px; text-align:center; font-weight:700; color:${on ? (dark ? '#262626' : '#E98973') : (dark ? '#F2A884' : '#9E5139')}`,
-          style: `min-height: 46px; padding: 10px 18px 10px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1.5px solid ${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#4D4D4D' : '#CFC8BA')}; background: ${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#262626' : '#F9F7F0')}; color: ${on ? (dark ? '#262626' : '#F9F7F0') : (dark ? '#ECE8E1' : '#454545')}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s`
+          style: `min-height: 46px; padding: 10px 18px 10px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1.5px solid ${on ? (dark ? '#ECE8E1' : '#1F3A5F') : (dark ? '#4D4D4D' : '#CBD3DC')}; background: ${on ? (dark ? '#ECE8E1' : '#1F3A5F') : (dark ? '#262626' : '#FAFBFC')}; color: ${on ? (dark ? '#262626' : '#FAFBFC') : (dark ? '#ECE8E1' : '#454545')}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s`
         };
       }),
       fields: FIELDS.map((f) => {
@@ -1034,7 +1067,7 @@ class Component extends DCLogic {
       email: CONTACT_EMAIL,
       mailHref: 'mailto:' + CONTACT_EMAIL,
       copyLabel: st.copied ? 'Copied' : 'Copy email',
-      copyStyle: `min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid ${st.copied ? '#DDEBE0' : 'rgba(249,247,240,0.4)'}; background: ${st.copied ? '#DDEBE0' : 'transparent'}; color: ${st.copied ? '#1E5F3B' : '#F9F7F0'}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s`,
+      copyStyle: `min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid ${st.copied ? '#DDEBE0' : 'rgba(250,251,252,0.4)'}; background: ${st.copied ? '#DDEBE0' : 'transparent'}; color: ${st.copied ? '#1E5F3B' : '#FAFBFC'}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s`,
       copyEmail: this._ce || (this._ce = () => this.copyEmail()),
       nextSteps: NEXT_STEPS.map((x, i) => {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
@@ -1044,7 +1077,7 @@ class Component extends DCLogic {
       cMsg: st.cMsg || '',
       onMsg: this._om || (this._om = (e) => this.setState({ cMsg: e.target.value, cError: '' })),
       msgInvalid: err && err.indexOf('going on') >= 0 ? 'true' : 'false',
-      msgStyle: `padding: 14px 16px; border: 1.5px solid ${err && err.indexOf('going on') >= 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#4D4D4D' : '#A39E94')}; background: ${dark ? '#262626' : '#F9F7F0'}; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.45; color: ${dark ? '#ECE8E1' : '#454545'}; resize: vertical; border-radius: 12px`,
+      msgStyle: `padding: 14px 16px; border: 1.5px solid ${err && err.indexOf('going on') >= 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#4D4D4D' : '#CBD3DC')}; background: ${dark ? '#262626' : '#FAFBFC'}; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.45; color: ${dark ? '#ECE8E1' : '#454545'}; resize: vertical; border-radius: 12px`,
       hasError: !!err,
       errorText: err,
       sent: !!st.sent && !err
@@ -1078,9 +1111,15 @@ class Component extends DCLogic {
       }
       return `position:absolute; z-index:0; top:6%; bottom:2%; left:${left}; width:clamp(6px, 0.8vw, 12px); background:#E98973; opacity:${op}; transform:translateX(${tx}); transition:left 1.15s ${ease}, opacity 0.6s ease`;
     };
-    const btn = (on) => `min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:clamp(18px, 1.5vw, 21px); font-weight:${on ? 700 : 500}; color:${on ? '#454545' : '#6B6762'}; text-decoration:underline; text-decoration-color:${on ? '#9E5139' : 'transparent'}; text-decoration-thickness:4px; text-underline-offset:10px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
+    const btn = (on) => `min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:clamp(18px, 1.5vw, 21px); font-weight:${on ? 700 : 500}; color:${on ? '#454545' : '#5B6470'}; text-decoration:underline; text-decoration-color:${on ? '#9E5139' : 'transparent'}; text-decoration-thickness:4px; text-underline-offset:10px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     const nWaste = FLOW.filter((f) => !f.v).length;
     const nValue = FLOW.length - nWaste;
+    const isMob = (hm && hm.vw <= 760) || (typeof window !== 'undefined' && window.innerWidth <= 760);
+    const grow = !stuck;
+    const pathView = isMob ? '0 0 352 230' : '0 0 600 250';
+    const pathD = isMob ? 'M 52 192 L 175 158 L 63 103 L 182 80 L 298 61 L 347 8' : 'M 105 158 L 207 137 L 309 116 L 411 94 L 513 73 L 595 8';
+    const dotCx = '347';
+    const dotCy = '8';
     return {
       heroBoxRef: this._hbr || (this._hbr = (el) => { this._heroBox = el; if (el) setTimeout(() => this.measureHero(), 30); }),
       stuckWrapRef: this._swr || (this._swr = (el) => { this._stuckWrapEl = el; if (el) setTimeout(() => this.measureHero(), 30); }),
@@ -1098,8 +1137,14 @@ class Component extends DCLogic {
       growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); margin-bottom:0.12em; white-space:nowrap; font-size:clamp(115px, 19.8vw, 286px); line-height:0.82; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
       lensStuck: stuck,
       lensGrow: !stuck,
-      heroNotesStuck: HERO_NOTES.stuck.map((t, i) => this.heroNote(t, i)),
-      heroNotesGrow: HERO_NOTES.grow.map((t, i) => this.heroNote(t, i, true)),
+      heroNotes: [0, 1, 2, 3, 4].map((i) => this.heroNote(i, grow, isMob)),
+      heroPathView: pathView,
+      heroPathD: pathD,
+      heroDotCx: dotCx,
+      heroDotCy: dotCy,
+      heroPathStyle: `clip-path:${grow ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)'}; opacity:${grow ? 1 : 0}; --pd:${grow ? '0.94s' : '0s'}`,
+      heroHereStyle: `${isMob ? 'left:0; bottom:2%' : 'left:2%; top:64%'}; opacity:${grow ? 0 : 1}; transition:opacity 0.35s ease ${grow ? '0s' : '0.35s'}`,
+      heroThereStyle: `right:0; top:0; opacity:${grow ? 1 : 0}; transition:opacity 0.3s ease ${grow ? '1.35s' : '0s'}`,
       lensText: L.text,
       stuckPressed: stuck ? 'true' : 'false',
       growPressed: stuck ? 'false' : 'true',
@@ -1110,7 +1155,7 @@ class Component extends DCLogic {
       hearIntro: L.hear,
       quotes: L.quotes.map((t, i) => ({
         t: t,
-        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:${i === 0 ? 650 : 700}; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F2A07B' : '#E98973') : '#9CCFAB') : (dark ? '#F4F1EA' : '#F9F7F0')}; transition:color 0.4s`
+        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:${i === 0 ? 650 : 700}; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F2A07B' : '#E98973') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FAFBFC')}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
       services: SERVICES.map((s) => ({ title: s.title, tint: s.tint, text: s.text, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photoLabel: s.photo, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` })),
@@ -1122,9 +1167,9 @@ class Component extends DCLogic {
         return {
           t: f.t,
           li: `display:flex; align-items:center; max-width:${gone ? 0 : 340}px; opacity:${gone ? 0 : 1}; overflow:${gone ? 'hidden' : 'visible'}; white-space:nowrap; transition:max-width 0.8s ${ease} ${gone ? i * 0.04 : 0}s, opacity 0.4s ease`,
-          box: `position:relative; display:inline-block; padding:12px 16px; font-size:clamp(16px, 1.3vw, 19px); font-weight:${f.v ? 700 : 500}; color:${marked ? '#9C978E' : '#F9F7F0'}; border:1.5px solid ${f.v && flow !== 'asis' ? '#A9C6D9' : 'rgba(249,247,240,0.35)'}; background:${f.v && flow !== 'asis' ? 'rgba(169,198,217,0.12)' : 'transparent'}; transition:color 0.4s, border-color 0.4s, background 0.4s`,
+          box: `position:relative; display:inline-block; padding:12px 16px; font-size:clamp(16px, 1.3vw, 19px); font-weight:${f.v ? 700 : 500}; color:${marked ? '#9C978E' : '#FAFBFC'}; border:1.5px solid ${f.v && flow !== 'asis' ? '#A9C6D9' : 'rgba(250,251,252,0.35)'}; background:${f.v && flow !== 'asis' ? 'rgba(169,198,217,0.12)' : 'transparent'}; transition:color 0.4s, border-color 0.4s, background 0.4s`,
           strike: `opacity:${marked ? 1 : 0}; stroke-dasharray:1; stroke-dashoffset:${marked ? 0 : 1}; transition:opacity 0.1s, stroke-dashoffset 0.45s ease-out ${marked && flow === 'mapped' ? i * 0.12 : 0}s`,
-          join: last ? 'display:none' : 'display:inline-block; width:clamp(14px, 1.6vw, 26px); height:1.5px; background:rgba(249,247,240,0.5); flex:none'
+          join: last ? 'display:none' : 'display:inline-block; width:clamp(14px, 1.6vw, 26px); height:1.5px; background:rgba(250,251,252,0.5); flex:none'
         };
       }),
       flowCount: flow === 'asis' ? `${FLOW.length} steps. How many add value?` : flow === 'mapped' ? `${nValue} of ${FLOW.length} steps add value. The rest is waste.` : `${nValue} steps. Same outcome, without the waste.`,
@@ -1134,8 +1179,8 @@ class Component extends DCLogic {
       doMap: () => this.setState({ flow: 'mapped' }),
       doTrim: () => this.setState({ flow: 'lean' }),
       doReset: () => this.setState({ flow: 'asis' }),
-      leadScale: LEAD.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 3 ? 650 : 500}; color:${i === 3 ? '#454545' : '#6B6762'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 3 ? 14 : 4}px; margin-bottom:${i === 3 ? 10 : 20}px; background:${i <= 3 ? (dark ? '#D9895F' : '#9E5139') : (dark ? '#5A4339' : '#EBC9BC')}` })),
-      orgScale: ORG.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 1 ? 650 : 500}; color:${i === 1 ? '#454545' : '#6B6762'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 1 ? 14 : 4}px; margin-bottom:${i === 1 ? 10 : 20}px; background:${i <= 1 ? (dark ? '#7FB08A' : '#278048') : (dark ? '#46544A' : '#BFDCC8')}` })),
+      leadScale: LEAD.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 3 ? 650 : 500}; color:${i === 3 ? '#454545' : '#5B6470'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 3 ? 14 : 4}px; margin-bottom:${i === 3 ? 10 : 20}px; background:${i <= 3 ? (dark ? '#D9895F' : '#9E5139') : (dark ? '#5A4339' : '#EBC9BC')}` })),
+      orgScale: ORG.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 1 ? 650 : 500}; color:${i === 1 ? '#454545' : '#5B6470'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 1 ? 14 : 4}px; margin-bottom:${i === 1 ? 10 : 20}px; background:${i <= 1 ? (dark ? '#7FB08A' : '#278048') : (dark ? '#46544A' : '#BFDCC8')}` })),
       footHead: L.foot
     };
   }
@@ -1164,8 +1209,8 @@ class Component extends DCLogic {
         pick: () => { this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
         btn: `display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:${dark ? '#ECE8E1' : '#454545'}; cursor:pointer`,
         bar: `display:block; height:${on ? 14 : 4}px; margin-bottom:${on ? 0 : 10}px; background:${below ? col : pale}; transition:height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s`,
-        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#A8A39B' : '#5E5B57')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
-        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#5E5B57')}; font-weight:600`
+        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#A8A39B' : '#5B6470')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
+        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#5B6470')}; font-weight:600`
       };
     });
     const lo = Math.min(li, oi), hi = Math.max(li, oi);
@@ -1186,26 +1231,38 @@ class Component extends DCLogic {
       mxSenses: T.senses,
       mxChallenge: T.challenge,
       mxStart: T.start,
-      gxTagStyle: `color:${diff > 0 ? (dark ? '#F3D9CF' : '#9E5139') : diff < 0 ? (dark ? '#B5D9BA' : '#278048') : (dark ? '#E6E0D3' : '#454545')}; background:${diff > 0 ? (dark ? '#3A302B' : '#F3D9CF') : diff < 0 ? (dark ? '#2C342E' : '#DDEBE0') : (dark ? '#333333' : '#E6E0D3')}`,
+      gxTagStyle: `color:${diff > 0 ? (dark ? '#F3D9CF' : '#9E5139') : diff < 0 ? (dark ? '#B5D9BA' : '#278048') : (dark ? '#E6E0D3' : '#454545')}; background:${diff > 0 ? (dark ? '#3A302B' : '#F3D9CF') : diff < 0 ? (dark ? '#2C342E' : '#DDEBE0') : (dark ? '#333333' : '#E8EDF2')}`,
       gxStart: T.start.charAt(0).toUpperCase() + T.start.slice(1),
       gxRef: this._gxr || (this._gxr = (el) => this.gxAttach(el)),
       gxOpen: this._gxo || (this._gxo = () => this.gxShow()),
       gxNext: this._gxn || (this._gxn = () => { const i = this.gxIdx(); if (i < 1) this.gxShow(); else if (i >= 5) this.gxReset(); else this.gxGo(i + 1); }),
       gxRestart: this._gxs || (this._gxs = () => this.gxReset()),
-      mxPanel: `display:flex; flex-direction:column; gap:22px; padding:clamp(22px, 2.6vw, 36px); background:${dark ? '#2F2F2F' : '#FFFDF8'}; border-left:5px solid ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; box-shadow:0 18px 30px -26px rgba(69,69,69,0.5); transition:border-color 0.4s`
+      mxPanel: `display:flex; flex-direction:column; gap:22px; padding:clamp(22px, 2.6vw, 36px); background:${dark ? '#2F2F2F' : '#FFFFFF'}; border-left:5px solid ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; box-shadow:0 18px 30px -26px rgba(69,69,69,0.5); transition:border-color 0.4s`
     };
   }
-  heroNote(t, i, grow) {
-    const L = grow ? Object.assign({}, HERO_LAYOUT[i], HERO_LAYOUT_GROW[i]) : HERO_LAYOUT[i];
+  heroNote(i, grow, isMob) {
+    const base = HERO_LAYOUT[i];
+    const G = grow ? HERO_LAYOUT_GROW[i] : base;
+    const x = isMob ? G.mx : G.x;
+    const y = isMob ? G.my : G.y;
+    const r = isMob ? G.mr : G.r;
     const dark = this.isDark();
-    const bg = dark ? L.dbg : L.bg;
-    const fg = dark ? L.dfg : L.fg;
+    const bg = dark ? base.dbg : base.bg;
+    const fg = dark ? base.dfg : base.fg;
+    const t = (grow ? HERO_NOTES.grow : HERO_NOTES.stuck)[i];
+    const stDelay = `${i * 60}ms`;
+    const stroke = (!dark && base.bg === '#454545') ? '#FAFBFC' : (dark ? '#262626' : '#454545');
     return {
       t: t,
-      speed: String(L.speed),
-      depth: String(L.depth),
-      wrap: `position:absolute; left:${L.x}%; top:${L.y}%; width:${grow ? 'clamp(96px, 8.2vw, 126px)' : 'clamp(112px, 10.2vw, 162px)'}; z-index:${[2, 1, 3, 1, 2][i]}`,
-      style: `--r:${L.r}deg; --d:${(0.15 + i * 0.13).toFixed(2)}s; box-sizing:border-box; aspect-ratio:1 / 0.92; padding:${grow ? '13px' : '16px'}; display:flex; align-items:flex-end; background-color:${bg}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.07), rgba(0,0,0,0) 20%); color:${fg}; box-shadow:0 18px 26px -18px rgba(0,0,0,${dark ? '0.65' : '0.42'}), 0 1px 2px rgba(0,0,0,0.12); font-size:${grow ? 'clamp(13.5px, 1.18vw, 17.5px)' : 'clamp(15px, 1.3vw, 19px)'}; line-height:1.15; font-weight:600; letter-spacing:-0.015em`
+      speed: String(base.speed),
+      depth: String(base.depth),
+      wrap: `position:absolute; left:${x}%; top:${y}%; width:${grow ? '90px' : '116px'}; z-index:${[2, 1, 3, 1, 2][i]}; --st:${stDelay}`,
+      style: `--r:${r}deg; transform:rotate(${r}deg); --st:${stDelay}; box-sizing:border-box; aspect-ratio:1 / 0.94; padding:${grow ? '9px 10px' : '11px 12px'}; display:flex; flex-direction:column; justify-content:space-between; background-color:${bg}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.06), rgba(0,0,0,0) 20%); color:${fg}; box-shadow:0 18px 26px -18px rgba(0,0,0,${dark ? '0.65' : '0.42'}), 0 1px 2px rgba(0,0,0,0.12); font-size:${grow ? '13.5px' : '15px'}; line-height:1.12; font-weight:600; letter-spacing:-0.015em`,
+      stuckD: HERO_CHARTS_STUCK[i],
+      growD: HERO_CHARTS_GROW[i],
+      chartStroke: stroke,
+      stuckChartStyle: `stroke-dasharray:1; stroke-dashoffset:${grow ? 1 : 0}; opacity:${grow ? 0 : 1}; transition:stroke-dashoffset 0.6s ease ${grow ? '0ms' : stDelay}, opacity 0.25s ease`,
+      growChartStyle: `stroke-dasharray:1; stroke-dashoffset:${grow ? 0 : 1}; opacity:${grow ? 1 : 0}; transition:stroke-dashoffset 0.6s ease ${grow ? `${i * 60 + 120}ms` : '0ms'}, opacity 0.25s ease`
     };
   }
   howVals() {
@@ -1275,7 +1332,7 @@ class Component extends DCLogic {
       howDemoLblStyle = `left:${((mx + 20) / bw * 100).toFixed(1)}%; top:${ly}px`;
     }
     const slots = PIECES.map((t, i) => ({
-      style: `position:absolute; ${slotPos(i)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #CFC8BA; opacity:${placed[i] ? 0 : 1}; transition:opacity 0.5s`
+      style: `position:absolute; ${slotPos(i)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #CBD3DC; opacity:${placed[i] ? 0 : 1}; transition:opacity 0.5s`
     }));
     const count = placed.filter(Boolean).length;
     const drawn = !!st.drawn;
@@ -1320,11 +1377,11 @@ class Component extends DCLogic {
     const st = this.state || {};
     const tab = st.tab || 'what';
     const dark = this.isDark();
-    const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#6B6762')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
+    const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#5B6470')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#1F3A5F') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     if (!this._go) this._go = {};
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
     const sc = !!st.scrolled || tab === 'contact';
-    const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
+    const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FAFBFC'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       heroNextHide: st.heroNextHide ? '1' : '0',
@@ -1348,13 +1405,13 @@ class Component extends DCLogic {
       introModeAttr: this.introMode() || 'off',
       fabIntro: this.introIs() && !(this.state || {}).introDone ? 'on' : 'off',
       skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); this.setState({ introDone: true, closed: true }); }),
-      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
+      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E1E6EC'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#1F3A5F') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
       contactCur: tab === 'contact' ? 'page' : 'false',
       goHomeLogo: this._ghl || (this._ghl = (e) => this.goHomeLogo(e)),
-      rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#F9F7F0')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
+      rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#FAFBFC')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headScrolled: sc ? '1' : '0',
       headWrap: `position:sticky; top:0; z-index:50; padding:${sc ? '12px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
-      headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(249,247,240,0.86)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(69,69,69,0.45), 0 0 0 1px rgba(69,69,69,0.08)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
+      headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(255,255,255,0.92)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(31,58,95,0.18), 0 0 0 1px rgba(225,230,236,0.9)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
       logoStyle: `display:block; flex:none; width:${(typeof window !== 'undefined' && window.innerWidth < 760) ? (st.scrolled ? '40px' : '48px') : (st.scrolled ? 'clamp(52px, 4.4vw, 62px)' : 'clamp(66px, 6vw, 84px)')}; aspect-ratio:540 / 417; text-decoration:none; transform:translateZ(0); backface-visibility:hidden; transition:width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`,
       tabs: TABS.map((t) => ({ id: 'tab-' + t.key, href: t.href, label: t.label, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: t.key === 'contact' ? ctaStyle(tab === t.key) : tabStyle(tab === t.key) })),
       isWhat: tab === 'what',
