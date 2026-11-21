@@ -4,7 +4,7 @@
  * {{holes}} in index.html (see renderVals). assets/js/runtime.js renders it.
  */
 const PIECES = ['We don’t', 'hand you', 'answers.', 'We build', 'them', 'with you.'];
-const NOTE_COL = [['#E98973', '#2B2B2B'], ['#DCE3EB', '#454545'], ['#454545', '#FAFBFC'], ['#D2E6D8', '#1E5F3B'], ['#FFFFFF', '#454545'], ['#278048', '#FAFBFC']];
+const NOTE_COL = [['#EE8A71', '#2B2B2B'], ['#F6D77A', '#2B2F36'], ['#1B2A44', '#FFFFFF'], ['#A9CBE8', '#1B2A44'], ['#9FD3CF', '#17363B'], ['#EE8A71', '#2B2B2B']];
 const NOTE_COL_DARK = [['#EFA27F', '#262626'], ['#E9C97F', '#262626'], ['#A9C9E3', '#262626'], ['#ABCDB1', '#262626'], ['#DDCDB4', '#262626'], ['#F2B98A', '#262626']];
 const SLOT_XY = [[-1, -0.5], [0, -0.5], [1, -0.5], [-1, 0.5], [0, 0.5], [1, 0.5]];
 const SCAT_WIDE = [[87, 52], [11, 18], [90, 84], [13, 52], [89, 17], [10, 85]];
@@ -13,9 +13,9 @@ const ROT_FREE = [-6, 5, -3, 7, -5, 4];
 const ROT_HOME = [-1.2, 0.8, -0.6, 1, -0.8, 1.4];
 const STEPS = [
   { title: 'Understand', text: 'Get a clear picture of where things stand, in your words and in the data.', color: '#454545' },
-  { title: 'Map', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision, so we find every signal, not just one. It becomes one shared picture that everyone can see themselves in.', color: '#278048' },
+  { title: 'Map', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision, so we find every signal, not just one. It becomes one shared picture that everyone can see themselves in.', color: '#1F6F78' },
   { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste, and the load.', color: '#9E5139' },
-  { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#278048', rethink: true },
+  { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#1F6F78', rethink: true },
   { title: 'Deliver', text: 'Deliver in short, focused sprints, with your team doing the work alongside us.', color: '#454545' },
   { title: 'Reflect', text: 'Measure what changed against where you started, check that it holds, and decide where to look next.', color: '#454545' }
 ];
@@ -49,11 +49,11 @@ const HERO_NOTES = {
   grow: ['Profit grows with revenue', 'Room to take on more', 'Clear priorities', 'Work that flows', 'Decisions where the work is']
 };
 const HERO_LAYOUT = [
-  { x: 20, y: 16, r: -6, mx: 14, my: 14, mr: -7, bg: '#E98973', fg: '#2B2B2B', dbg: '#EFA27F', dfg: '#262626', speed: 0.14, depth: 20 },
-  { x: 40, y: 8,  r: 5,  mx: 38, my: 6,  mr: 5,  bg: '#DCE3EB', fg: '#454545', dbg: '#E9C97F', dfg: '#262626', speed: 0.08, depth: 12 },
-  { x: 58, y: 20, r: -4, mx: 58, my: 18, mr: -3, bg: '#454545', fg: '#FAFBFC', dbg: '#A9C9E3', dfg: '#262626', speed: 0.2,  depth: 28 },
-  { x: 29, y: 44, r: 7,  mx: 22, my: 46, mr: 6,  bg: '#D2E6D8', fg: '#1E5F3B', dbg: '#ABCDB1', dfg: '#262626', speed: 0.06, depth: 10 },
-  { x: 49, y: 46, r: -5, mx: 46, my: 48, mr: -5, bg: '#FFFFFF', fg: '#454545', dbg: '#DDCDB4', dfg: '#262626', speed: 0.16, depth: 18 }
+  { x: 20, y: 16, r: -6, mx: 14, my: 14, mr: -7, bg: '#EE8A71', fg: '#2B2B2B', dbg: '#EFA27F', dfg: '#262626', speed: 0.14, depth: 20 },
+  { x: 40, y: 8,  r: 5,  mx: 38, my: 6,  mr: 5,  bg: '#F6D77A', fg: '#2B2F36', dbg: '#E9C97F', dfg: '#262626', speed: 0.08, depth: 12 },
+  { x: 58, y: 20, r: -4, mx: 58, my: 18, mr: -3, bg: '#1B2A44', fg: '#FFFFFF', dbg: '#A9C9E3', dfg: '#262626', speed: 0.2,  depth: 28 },
+  { x: 29, y: 44, r: 7,  mx: 22, my: 46, mr: 6,  bg: '#A9CBE8', fg: '#1B2A44', dbg: '#ABCDB1', dfg: '#262626', speed: 0.06, depth: 10 },
+  { x: 49, y: 46, r: -5, mx: 46, my: 48, mr: -5, bg: '#9FD3CF', fg: '#17363B', dbg: '#DDCDB4', dfg: '#262626', speed: 0.16, depth: 18 }
 ];
 const HERO_LAYOUT_GROW = [
   { x: 10, y: 46,   r: 0, mx: 0,  my: 68, mr: 0 },
@@ -103,14 +103,14 @@ const LENS = {
 const WHO = [
   { title: 'Founders and executives', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
   { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
-  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#278048' }
+  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
 const SERVICES = [
   { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
   { title: 'A tailored plan', text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.', get: 'Your next step, built on what the assessment found, with clear priorities and the order to tackle them, whether you’re stuck or growing.', color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545' },
   { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
-  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
-  { title: 'Focused delivery', text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.', get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
+  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78' },
+  { title: 'Focused delivery', text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.', get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78' },
   { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
@@ -127,9 +127,9 @@ const FLOW = [
 ];
 const PRINCIPLES = [
   { title: 'Everything is connected', text: 'A change in one layer moves all the others. We map the connections before we touch the parts.', icon: 'M14 18 L46 14 L32 46 Z M18 18 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M50 14 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0 M36 46 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0', color: '#E98973' },
-  { title: 'Listen to the signals', text: 'Living systems sense before they respond. We start with what the people closest to the work already know.', icon: 'M4 38 C12 38 14 20 22 20 C30 20 30 48 38 48 C46 48 48 30 60 30', color: '#278048' },
+  { title: 'Listen to the signals', text: 'Living systems sense before they respond. We start with what the people closest to the work already know.', icon: 'M4 38 C12 38 14 20 22 20 C30 20 30 48 38 48 C46 48 48 30 60 30', color: '#1F6F78' },
   { title: 'Close the loop', text: 'Every change gets feedback from the people it touches, soon enough to adjust.', icon: 'M50 34 A18 18 0 1 1 40 17 M38 8 L41 17 L32 20', color: '#E98973' },
-  { title: 'Create conditions, not control', text: 'You can’t command a living system to grow. We build clarity, capacity, and trust, then let people take it from there.', icon: 'M32 56 L32 30 M32 36 C23 36 17 30 17 21 C26 21 32 27 32 36 M32 30 C32 21 38 15 47 15 C47 24 41 30 32 30', color: '#278048' },
+  { title: 'Create conditions, not control', text: 'You can’t command a living system to grow. We build clarity, capacity, and trust, then let people take it from there.', icon: 'M32 56 L32 30 M32 36 C23 36 17 30 17 21 C26 21 32 27 32 36 M32 30 C32 21 38 15 47 15 C47 24 41 30 32 30', color: '#1F6F78' },
   { title: 'Leave room for what emerges', text: 'Slack isn’t waste. The capacity you protect today is how you adapt tomorrow.', icon: 'M26 32 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M16 32 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M6 32 a26 26 0 1 0 52 0', color: '#E98973' }
 ];
 const MX_LEAD = [
@@ -571,43 +571,78 @@ class Component extends DCLogic {
     }
   }
   startDrag(i, e) {
+    if (e && e.button && e.button !== 0) return;
     const st = this.state || {};
-    if ((st.placed || [])[i] || !this._board) return;
+    if (!this._board) return;
     const rect = this._board.getBoundingClientRect();
     const el = e.currentTarget;
     const nw = el ? el.offsetWidth : 160, nh = el ? el.offsetHeight : 140;
     const narrow = rect.width < 760;
     const scat = narrow ? SCAT_NARROW : SCAT_WIDE;
-    const base = (st.free || [])[i] || scat[i];
+    const origPlaced = !!(st.placed || [])[i];
+    const slotMap = (st.slotAt && st.slotAt.length === 6) ? st.slotAt : [0, 1, 2, 3, 4, 5];
+    const origSlot = origPlaced ? slotMap[i] : -1;
+    const base = origPlaced
+      ? [(rect.width / 2 + SLOT_XY[origSlot][0] * (nw + 18)) / rect.width * 100, (rect.height / 2 + SLOT_XY[origSlot][1] * (nh + 18)) / rect.height * 100]
+      : ((st.free || [])[i] || scat[i]);
     const start = { x: e.clientX, y: e.clientY };
     let moved = false;
     const move = (ev) => {
       const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
       if (!moved && Math.hypot(dx, dy) < 6) return;
+      const firstMove = !moved;
       moved = true;
       this.stopHowDemo();
       ev.preventDefault();
-      this.setState({ drag: { i: i, x: base[0] + dx / rect.width * 100, y: base[1] + dy / rect.height * 100 } });
+      const nextDrag = { i: i, x: base[0] + dx / rect.width * 100, y: base[1] + dy / rect.height * 100 };
+      if (firstMove && origPlaced) {
+        const np = ((this.state || {}).placed || [false, false, false, false, false, false]).slice();
+        np[i] = false;
+        this.setState({ placed: np, drag: nextDrag });
+      } else {
+        this.setState({ drag: nextDrag });
+      }
     };
     const up = (ev) => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       if (!moved) return;
       this._dragged = true;
       setTimeout(() => { this._dragged = false; }, 50);
       const px = base[0] / 100 * rect.width + ev.clientX - start.x, py = base[1] / 100 * rect.height + ev.clientY - start.y;
-      const sx = rect.width / 2 + SLOT_XY[i][0] * (nw + 18), sy = rect.height / 2 + SLOT_XY[i][1] * (nh + 18);
+      let bestSlot = -1, bestDist = Math.max(60, nw * 0.6);
+      for (let k = 0; k < SLOT_XY.length; k++) {
+        const sx = rect.width / 2 + SLOT_XY[k][0] * (nw + 18), sy = rect.height / 2 + SLOT_XY[k][1] * (nh + 18);
+        const d = Math.hypot(px - sx, py - sy);
+        if (d < bestDist) { bestDist = d; bestSlot = k; }
+      }
       const s2 = this.state || {};
-      if (Math.hypot(px - sx, py - sy) < Math.max(60, nw * 0.6)) {
-        const n = (s2.placed || []).slice(); n[i] = true;
-        this.setState({ placed: n, drag: null });
+      const np = (s2.placed || [false, false, false, false, false, false]).slice();
+      const nextSlots = (s2.slotAt && s2.slotAt.length === 6) ? s2.slotAt.slice() : [0, 1, 2, 3, 4, 5];
+      const f = (s2.free || []).slice();
+      if (bestSlot >= 0) {
+        const occ = np.findIndex((p, ni) => p && ni !== i && nextSlots[ni] === bestSlot);
+        if (occ >= 0) {
+          if (origSlot >= 0) {
+            nextSlots[occ] = origSlot;
+          } else {
+            np[occ] = false;
+            f[occ] = f[occ] || scat[occ];
+          }
+        }
+        np[i] = true;
+        nextSlots[i] = bestSlot;
+        this.setState({ placed: np, slotAt: nextSlots, free: f, drag: null });
       } else {
-        const f = (s2.free || []).slice(); f[i] = [Math.max(4, Math.min(96, px / rect.width * 100)), Math.max(6, Math.min(94, py / rect.height * 100))];
-        this.setState({ free: f, drag: null });
+        np[i] = false;
+        f[i] = [Math.max(4, Math.min(96, px / rect.width * 100)), Math.max(6, Math.min(94, py / rect.height * 100))];
+        this.setState({ placed: np, free: f, drag: null });
       }
     };
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   }
   componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
   startHeroBob() {
@@ -847,7 +882,6 @@ class Component extends DCLogic {
   sgVals() {
     const s = (this.state || {}).sgStep || 1;
     const npi = s === 6;
-    const dark = this.isDark();
     const S = SG_STEPS[s - 1];
     const rungs = SG_LEVELS.map((lv, r) => {
       const L = 3 - r;
@@ -856,17 +890,13 @@ class Component extends DCLogic {
       const keyNote = s === 5 && (L === 0 || L === 3);
       const faded = !npi && shown && !current && !keyNote;
       const top = L === 3;
-      const bg = dark
-        ? (npi ? (top ? '#8FC79B' : '#ABCDB1') : (top ? '#EFA27F' : '#E9C97F'))
-        : (npi ? (top ? '#7EE0AE' : '#D8EFE7') : (top ? '#E98973' : '#F3E6BF'));
-      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#0E3222' : '#154330') : '#2B2B2B');
+      const bg = npi ? (top ? '#7FC3C8' : '#BFE6E8') : (top ? '#E98973' : '#E9C97F');
+      const fg = npi ? '#17363B' : '#2B2B2B';
       const enter = shown ? 'translateY(-50%)' : 'translateY(calc(-50% + 90px))';
       const activeBars = npi ? 4 : (!shown ? 0 : (L <= 1 ? 4 : L === 2 ? 2 : 1));
       const distorted = !npi && shown && L === 2;
-      const barOn = dark
-        ? (npi ? '#9CCBA4' : (activeBars === 1 ? '#EF6B6B' : activeBars === 2 ? '#F09246' : '#8BA9D0'))
-        : (npi ? '#85E0AB' : (activeBars === 1 ? '#F87171' : activeBars === 2 ? '#F59B42' : '#8FC2F0'));
-      const barOff = dark ? '#47525E' : 'rgba(255,255,255,0.22)';
+      const barOn = npi ? '#7FC3C8' : '#ECE8E1';
+      const barOff = 'rgba(236,232,225,0.22)';
       const delay = npi ? L * 120 : 0;
       const bars = [6, 10, 14, 18].map((h, bi) => {
         const on = bi < activeBars;
@@ -880,9 +910,9 @@ class Component extends DCLogic {
         stamp: npi ? lv.npiStamp : lv.stamp,
         hasChip: !!(npi ? lv.npiChip : lv.chip) && shown,
         chip: npi ? lv.npiChip : lv.chip,
-        chipStyle: npi ? 'background:#1A5B40; color:#FFFFFF' : 'background:#9E5139; color:#FAFBFC',
-        stampStyle: `background:${npi ? '#1A5B40' : '#454545'}`,
-        noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? (dark ? '#F2A884' : '#F5B097') : 'transparent'}; z-index:${current ? 2 : 1}`
+        chipStyle: npi ? 'background:#17565E; color:#FFFFFF' : 'background:#9E5139; color:#FBFBFA',
+        stampStyle: `background:${npi ? '#17565E' : '#2C416A'}; color:#ECE8E1`,
+        noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? '#F2A884' : 'transparent'}; z-index:${current ? 2 : 1}`
       };
     });
     return {
@@ -890,19 +920,17 @@ class Component extends DCLogic {
       sgStepLabel: npi ? '6 of 6, with Next Pattern Intel' : `${s} of 6, following one signal`,
       sgTitle: S.title, sgBody: S.body,
       sgHasResult: !!S.result, sgResult: S.result || '',
-      sgResStyle: `color:${npi ? (dark ? '#9CCBA4' : '#85E0AB') : (dark ? '#F2A884' : '#F5B097')}`,
+      sgResStyle: `color:${npi ? '#9ED6D9' : '#F2A884'}`,
       sgNextLabel: s <= 3 ? 'Next: one level up' : s === 4 ? 'Next: what it costs' : s === 5 ? 'See it with Next Pattern Intel' : 'Talk to us about your signals',
       sgNextIcon: s <= 3 ? SG_ARROW_U : SG_ARROW_R,
-      sgNextStyle: dark
-        ? `background:${s === 5 ? '#7FB08A' : s === 6 ? '#EE9A78' : '#4D4D4D'}; color:${s >= 5 ? '#1F1F1F' : '#F4F1EA'}`
-        : `background:${s === 5 ? '#85E0AB' : s === 6 ? '#E98973' : '#FFFFFF'}; color:${s === 5 ? '#123222' : s === 6 ? '#2B2B2B' : '#1F3A5F'}`,
+      sgNextStyle: `background:${s === 5 ? '#7FC3C8' : s === 6 ? '#E98973' : '#3D547E'}; color:${s === 5 ? '#17363B' : s === 6 ? '#2B2B2B' : '#ECE8E1'}`,
       sgNext: this._sgn || (this._sgn = () => { const c = (this.state || {}).sgStep || 1; if (c < 6) this.sgGo(c + 1); else this._go.contact(); }),
       sgShowBack: s > 1,
       sgBackLabel: s === 6 ? 'Start again' : 'Back',
       sgBack: this._sgb || (this._sgb = () => { const c = (this.state || {}).sgStep || 1; this.sgGo(c === 6 ? 1 : c - 1); }),
       sgLineStyle: `transform:scaleY(${npi ? 1 : 0})`,
       sgBraceStyle: `opacity:${s === 5 ? 1 : 0}`,
-      sgProg: [1, 2, 3, 4, 5, 6].map((k) => ({ s: `background:${k <= s ? (k === 6 ? (dark ? '#9CCBA4' : '#85E0AB') : (dark ? '#ECE8E1' : '#FFFFFF')) : (dark ? 'rgba(236,232,225,0.18)' : 'rgba(255,255,255,0.22)')}` })),
+      sgProg: [1, 2, 3, 4, 5, 6].map((k) => ({ s: `background:${k <= s ? (k === 6 ? '#7FC3C8' : '#ECE8E1') : 'rgba(236,232,225,0.22)'}` })),
       sgStageRef: this._sgr || (this._sgr = (el) => this.sgAttach(el)),
       sgTextRef: this._sgt || (this._sgt = (el) => { this._sgTxt = el; })
     };
@@ -1027,7 +1055,7 @@ class Component extends DCLogic {
       closePosterBg: this._cpb || (this._cpb = (e) => { if (e && e.target === e.currentTarget) this.setState({ posterOpen: false }); }),
       upcoming: UPCOMING.map((u) => ({
         date: u.date, kind: u.kind, topic: u.topic, place: u.place,
-        kindStyle: `flex: 0 0 170px; font-family: ${u.reason === 'dialogue' ? "'Allison', cursive" : "'Josefin Sans', sans-serif"}; font-size: ${u.reason === 'dialogue' ? '42px' : '23px'}; line-height: 1; font-weight: 400; color: ${u.reason === 'dialogue' ? '#9E5139' : '#1E5F3B'}`,
+        kindStyle: `flex: 0 0 170px; font-family: ${u.reason === 'dialogue' ? "'Allison', cursive" : "'Josefin Sans', sans-serif"}; font-size: ${u.reason === 'dialogue' ? '42px' : '23px'}; line-height: 1; font-weight: 400; color: ${u.reason === 'dialogue' ? '#9E5139' : '#17565E'}`,
         ask: () => this.setTab('contact', { reason: u.reason })
       }))
     };
@@ -1042,7 +1070,7 @@ class Component extends DCLogic {
     const dark = this.isDark();
     const c = st.contact || {};
     const err = st.cError || '';
-    const line = (bad) => `padding: 8px 2px 10px; border: none; border-bottom: 2px solid ${bad ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#6B6762' : '#454545')}; background: transparent; font-family: inherit; font-size: 19px; font-weight: 400; color: ${dark ? '#ECE8E1' : '#454545'}; border-radius: 0`;
+    const line = (bad) => `padding: 8px 2px 10px; border: none; border-bottom: 2px solid ${bad ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#5F6672' : '#454545')}; background: transparent; font-family: inherit; font-size: 19px; font-weight: 400; color: ${dark ? '#ECE8E1' : '#454545'}; border-radius: 0`;
     if (!this._fch) this._fch = {};
     return {
       send: this._snd || (this._snd = (e) => this.sendMessage(e)),
@@ -1054,7 +1082,7 @@ class Component extends DCLogic {
           pick: () => this.setState({ reason: on ? null : r.key }),
           mark: on ? '✓' : '+',
           markStyle: `display:inline-block; width:14px; text-align:center; font-weight:700; color:${on ? (dark ? '#262626' : '#E98973') : (dark ? '#F2A884' : '#9E5139')}`,
-          style: `min-height: 46px; padding: 10px 18px 10px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1.5px solid ${on ? (dark ? '#ECE8E1' : '#1F3A5F') : (dark ? '#4D4D4D' : '#CBD3DC')}; background: ${on ? (dark ? '#ECE8E1' : '#1F3A5F') : (dark ? '#262626' : '#FAFBFC')}; color: ${on ? (dark ? '#262626' : '#FAFBFC') : (dark ? '#ECE8E1' : '#454545')}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s`
+          style: `min-height: 46px; padding: 10px 18px 10px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1.5px solid ${on ? (dark ? '#ECE8E1' : '#1B2A44') : (dark ? '#4D4D4D' : '#C3C8D0')}; background: ${on ? (dark ? '#ECE8E1' : '#1B2A44') : (dark ? '#262626' : '#FBFBFA')}; color: ${on ? (dark ? '#262626' : '#FBFBFA') : (dark ? '#ECE8E1' : '#454545')}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s`
         };
       }),
       fields: FIELDS.map((f) => {
@@ -1065,7 +1093,7 @@ class Component extends DCLogic {
       email: CONTACT_EMAIL,
       mailHref: 'mailto:' + CONTACT_EMAIL,
       copyLabel: st.copied ? 'Copied' : 'Copy email',
-      copyStyle: `min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid ${st.copied ? '#DDEBE0' : 'rgba(250,251,252,0.4)'}; background: ${st.copied ? '#DDEBE0' : 'transparent'}; color: ${st.copied ? '#1E5F3B' : '#FAFBFC'}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s`,
+      copyStyle: `min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid ${st.copied ? '#E1EFF0' : 'rgba(251,251,250,0.4)'}; background: ${st.copied ? '#E1EFF0' : 'transparent'}; color: ${st.copied ? '#17565E' : '#FBFBFA'}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s`,
       copyEmail: this._ce || (this._ce = () => this.copyEmail()),
       nextSteps: NEXT_STEPS.map((x, i) => {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
@@ -1075,7 +1103,7 @@ class Component extends DCLogic {
       cMsg: st.cMsg || '',
       onMsg: this._om || (this._om = (e) => this.setState({ cMsg: e.target.value, cError: '' })),
       msgInvalid: err && err.indexOf('going on') >= 0 ? 'true' : 'false',
-      msgStyle: `padding: 14px 16px; border: 1.5px solid ${err && err.indexOf('going on') >= 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#4D4D4D' : '#CBD3DC')}; background: ${dark ? '#262626' : '#FAFBFC'}; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.45; color: ${dark ? '#ECE8E1' : '#454545'}; resize: vertical; border-radius: 12px`,
+      msgStyle: `padding: 14px 16px; border: 1.5px solid ${err && err.indexOf('going on') >= 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#4D4D4D' : '#C3C8D0')}; background: ${dark ? '#262626' : '#FBFBFA'}; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.45; color: ${dark ? '#ECE8E1' : '#454545'}; resize: vertical; border-radius: 12px`,
       hasError: !!err,
       errorText: err,
       sent: !!st.sent && !err
@@ -1113,10 +1141,21 @@ class Component extends DCLogic {
     const nValue = FLOW.length - nWaste;
     const isMob = (hm && hm.vw <= 760) || (typeof window !== 'undefined' && window.innerWidth <= 760);
     const grow = !stuck;
-    const pathView = isMob ? '0 0 352 230' : '0 0 600 250';
-    const pathD = isMob ? 'M 52 192 L 175 158 L 63 103 L 182 80 L 298 61 L 347 8' : 'M 105 158 L 207 137 L 309 116 L 411 94 L 513 73 L 595 8';
-    const dotCx = '347';
-    const dotCy = '8';
+    const interacted = !!(this.state || {}).lensInteracted;
+    const pathView = '0 0 600 250';
+    const stuckPathD = 'M 15 218 C 42 184, 72 132, 92 86 C 108 38, 178 12, 268 10 C 356 8, 434 14, 474 42 C 502 68, 500 132, 470 176 C 442 222, 374 238, 294 236 C 202 234, 118 242, 62 238 C 34 235, 22 228, 15 218';
+    const growPathD = 'M 15 218 L 105 157 L 207 136 L 309 115 L 411 94 L 513 72 L 589 13';
+    const growArrowD = 'M 577 15.5 L 589 13 L 583.5 23.5';
+    const lineDelay = interacted ? '0.94s' : '0s';
+    const stuckPathStyle = !grow
+      ? `opacity:${dark ? 0.6 : 1}; stroke-dasharray:1; stroke-dashoffset:0; transition:opacity 0.15s ease ${lineDelay}, stroke-dashoffset 0.6s ease ${lineDelay}`
+      : 'opacity:0; stroke-dasharray:1; stroke-dashoffset:1; transition:opacity 0.2s ease 0s, stroke-dashoffset 0s linear 0.22s';
+    const growPathStyle = grow
+      ? `opacity:1; stroke-dasharray:1; stroke-dashoffset:0; transition:opacity 0.15s ease ${lineDelay}, stroke-dashoffset 0.6s ease ${lineDelay}`
+      : 'opacity:0; stroke-dasharray:1; stroke-dashoffset:1; transition:opacity 0.2s ease 0s, stroke-dashoffset 0s linear 0.22s';
+    const growArrowStyle = grow
+      ? `opacity:1; transition:opacity 0.2s ease ${interacted ? '1.48s' : '0s'}`
+      : 'opacity:0; transition:opacity 0.2s ease 0s';
     return {
       heroBoxRef: this._hbr || (this._hbr = (el) => { this._heroBox = el; if (el) setTimeout(() => this.measureHero(), 30); }),
       stuckWrapRef: this._swr || (this._swr = (el) => { this._stuckWrapEl = el; if (el) setTimeout(() => this.measureHero(), 30); }),
@@ -1131,27 +1170,28 @@ class Component extends DCLogic {
       leadMid: stuck ? 'their ' : 'they want their ',
       leadEnd: stuck ? ' is' : '\u00A0to',
       growLift: `display:inline-block; transform-origin:0% 85%; transform:translateY(${stuck ? '0.22em' : '-0.06em'}) scale(${stuck ? 0.5 : (typeof window !== 'undefined' && window.innerWidth >= 760 ? 1.4 : 1.3)}); letter-spacing:${stuck ? -0.12 : 0.06}em; transition:transform 1.6s cubic-bezier(0.3, 1.35, 0.45, 1) ${stuck ? '0s' : '0.35s'}, letter-spacing 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${stuck ? '0s' : '0.35s'}`,
-      growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); margin-bottom:0.12em; white-space:nowrap; font-size:clamp(115px, 19.8vw, 286px); line-height:0.82; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
+      growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); margin-bottom:0.12em; white-space:nowrap; font-size:clamp(115px, 19.8vw, 286px); line-height:0.82; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#1F6F78; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
       lensStuck: stuck,
       lensGrow: !stuck,
       heroNotes: [0, 1, 2, 3, 4].map((i) => this.heroNote(i, grow, isMob)),
       heroPathView: pathView,
-      heroPathD: pathD,
-      heroDotCx: dotCx,
-      heroDotCy: dotCy,
-      heroPathStyle: `clip-path:${grow ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)'}; opacity:${grow ? 1 : 0}; --pd:${grow ? '0.94s' : '0s'}`,
-      heroHereStyle: `${isMob ? 'left:0; bottom:2%' : 'left:2%; top:64%'}; opacity:${grow ? 0 : 1}; transition:opacity 0.35s ease ${grow ? '0s' : '0.35s'}`,
-      heroThereStyle: `right:0; top:0; opacity:${grow ? 1 : 0}; transition:opacity 0.3s ease ${grow ? '1.35s' : '0s'}`,
+      heroStuckPathD: stuckPathD,
+      heroStuckPathStyle: stuckPathStyle,
+      heroGrowPathD: growPathD,
+      heroGrowPathStyle: growPathStyle,
+      heroGrowArrowD: growArrowD,
+      heroGrowArrowStyle: growArrowStyle,
+      heroHereStyle: 'left:2%; top:84%; opacity:1',
+      heroThereStyle: `right:0; top:0; opacity:${grow ? 1 : 0}; transition:opacity 0.25s ease ${grow ? (interacted ? '1.48s' : '0s') : '0s'}`,
       lensText: L.text,
       stuckPressed: stuck ? 'true' : 'false',
       growPressed: stuck ? 'false' : 'true',
-      lensNudge: (this.state || {}).lensInteracted ? '0' : '1',
       setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
       setGrow: () => this.setState({ lens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
       quotes: L.quotes.map((t, i) => ({
         t: t,
-        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:${i === 0 ? 650 : 700}; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F2A07B' : '#E98973') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FAFBFC')}; transition:color 0.4s`
+        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F5B097' : '#F0A794') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FBFBFA')}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
       services: SERVICES.map((s) => ({ title: s.title, tint: s.tint, text: s.text, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photoLabel: s.photo, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` })),
@@ -1163,9 +1203,9 @@ class Component extends DCLogic {
         return {
           t: f.t,
           li: `display:flex; align-items:center; max-width:${gone ? 0 : 340}px; opacity:${gone ? 0 : 1}; overflow:${gone ? 'hidden' : 'visible'}; white-space:nowrap; transition:max-width 0.8s ${ease} ${gone ? i * 0.04 : 0}s, opacity 0.4s ease`,
-          box: `position:relative; display:inline-block; padding:12px 16px; font-size:clamp(16px, 1.3vw, 19px); font-weight:${f.v ? 700 : 500}; color:${marked ? '#9C978E' : '#FAFBFC'}; border:1.5px solid ${f.v && flow !== 'asis' ? '#A9C6D9' : 'rgba(250,251,252,0.35)'}; background:${f.v && flow !== 'asis' ? 'rgba(169,198,217,0.12)' : 'transparent'}; transition:color 0.4s, border-color 0.4s, background 0.4s`,
+          box: `position:relative; display:inline-block; padding:12px 16px; font-size:clamp(16px, 1.3vw, 19px); font-weight:${f.v ? 700 : 500}; color:${marked ? '#959CA7' : '#FBFBFA'}; border:1.5px solid ${f.v && flow !== 'asis' ? '#A9C6D9' : 'rgba(251,251,250,0.35)'}; background:${f.v && flow !== 'asis' ? 'rgba(169,198,217,0.12)' : 'transparent'}; transition:color 0.4s, border-color 0.4s, background 0.4s`,
           strike: `opacity:${marked ? 1 : 0}; stroke-dasharray:1; stroke-dashoffset:${marked ? 0 : 1}; transition:opacity 0.1s, stroke-dashoffset 0.45s ease-out ${marked && flow === 'mapped' ? i * 0.12 : 0}s`,
-          join: last ? 'display:none' : 'display:inline-block; width:clamp(14px, 1.6vw, 26px); height:1.5px; background:rgba(250,251,252,0.5); flex:none'
+          join: last ? 'display:none' : 'display:inline-block; width:clamp(14px, 1.6vw, 26px); height:1.5px; background:rgba(251,251,250,0.5); flex:none'
         };
       }),
       flowCount: flow === 'asis' ? `${FLOW.length} steps. How many add value?` : flow === 'mapped' ? `${nValue} of ${FLOW.length} steps add value. The rest is waste.` : `${nValue} steps. Same outcome, without the waste.`,
@@ -1175,14 +1215,13 @@ class Component extends DCLogic {
       doMap: () => this.setState({ flow: 'mapped' }),
       doTrim: () => this.setState({ flow: 'lean' }),
       doReset: () => this.setState({ flow: 'asis' }),
-      leadScale: LEAD.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 3 ? 650 : 500}; color:${i === 3 ? '#454545' : '#5B6470'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 3 ? 14 : 4}px; margin-bottom:${i === 3 ? 10 : 20}px; background:${i <= 3 ? (dark ? '#D9895F' : '#9E5139') : (dark ? '#5A4339' : '#EBC9BC')}` })),
-      orgScale: ORG.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 1 ? 650 : 500}; color:${i === 1 ? '#454545' : '#5B6470'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 1 ? 14 : 4}px; margin-bottom:${i === 1 ? 10 : 20}px; background:${i <= 1 ? (dark ? '#7FB08A' : '#278048') : (dark ? '#46544A' : '#BFDCC8')}` })),
+      leadScale: LEAD.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 3 ? 650 : 500}; color:${i === 3 ? '#454545' : '#5B6270'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 3 ? 14 : 4}px; margin-bottom:${i === 3 ? 10 : 20}px; background:${i <= 3 ? (dark ? '#D9895F' : '#9E5139') : (dark ? '#5A4339' : '#EBC9BC')}` })),
+      orgScale: ORG.map((t, i) => ({ t: t, cell: `font-size:clamp(13px, 1.25vw, 18px); font-weight:${i === 1 ? 650 : 500}; color:${i === 1 ? '#454545' : '#5B6270'}; overflow-wrap:anywhere; line-height:1.2`, bar: `display:block; height:${i === 1 ? 14 : 4}px; margin-bottom:${i === 1 ? 10 : 20}px; background:${i <= 1 ? (dark ? '#7FB08A' : '#1F6F78') : (dark ? '#46544A' : '#C2DEE1')}` })),
       footHead: L.foot
     };
   }
   mxVals() {
     const st = this.state || {};
-    const dark = this.isDark();
     const li = typeof st.mxL === 'number' ? st.mxL : 2;
     const oi = typeof st.mxO === 'number' ? st.mxO : 1;
     const diff = li - oi;
@@ -1195,31 +1234,31 @@ class Component extends DCLogic {
     };
     const opt = (list, idx, side) => list.map((o, i) => {
       const on = i === idx;
-      const col = side === 'lead' ? (dark ? '#D9895F' : '#F2A884') : (dark ? '#7FB08A' : '#8FDAB0');
-      const pale = side === 'lead' ? (dark ? '#5A4339' : 'rgba(242,168,132,0.34)') : (dark ? '#46544A' : 'rgba(143,218,176,0.34)');
+      const col = side === 'lead' ? '#F2A884' : '#7FC3C8';
+      const pale = side === 'lead' ? 'rgba(242,168,132,0.28)' : 'rgba(158,214,217,0.26)';
       const below = i <= idx;
       return {
         t: soft[o[0]] || o[0],
         tag: o[2] || '',
         on: on ? 'true' : 'false',
         pick: () => { this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
-        btn: `display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:${dark ? '#ECE8E1' : '#FFFFFF'}; cursor:pointer`,
+        btn: 'display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:#ECE8E1; cursor:pointer',
         bar: `display:block; height:${on ? 14 : 4}px; margin-bottom:${on ? 0 : 10}px; background:${below ? col : pale}; transition:height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s`,
-        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#FFFFFF') : (dark ? '#A8A39B' : '#C3D4E6')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
-        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#C3D4E6')}; font-weight:600`
+        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? '#ECE8E1' : '#BDB8B0'}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
+        tagStyle: `font-size:13px; color:${on ? col : '#BDB8B0'}; font-weight:600`
       };
     });
     const lo = Math.min(li, oi), hi = Math.max(li, oi);
-    const bandColor = diff > 0 ? (dark ? 'rgba(217,137,95,0.22)' : 'rgba(242,168,132,0.28)') : diff < 0 ? (dark ? 'rgba(127,176,138,0.22)' : 'rgba(143,218,176,0.26)') : 'transparent';
+    const bandColor = diff > 0 ? 'rgba(242,168,132,0.22)' : diff < 0 ? 'rgba(158,214,217,0.22)' : 'transparent';
     return {
       mxLead: opt(MX_LEAD, li, 'lead'),
       mxOrg: opt(MX_ORG, oi, 'org'),
       mxLeadSays: MX_LEAD_SAYS[li],
       mxOrgSays: MX_ORG_SAYS[oi],
       mxBand: diff === 0
-        ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:${dark ? '#ECE8E1' : '#FFFFFF'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
-        : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? '#F2A884' : (dark ? '#9CCBA4' : '#8FDAB0')}; border-right:2px dashed ${diff > 0 ? '#F2A884' : (dark ? '#9CCBA4' : '#8FDAB0')}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:${dark ? '#262626' : '#1F3A5F'}; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? (dark ? '#F2A884' : '#F5B097') : diff < 0 ? (dark ? '#9CCBA4' : '#93DFB0') : '#FFFFFF'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
+        ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:#ECE8E1; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
+        : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; border-right:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
+      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:#1B2A44; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? '#F2A884' : diff < 0 ? '#9ED6D9' : '#ECE8E1'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
       mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Stretched' : diff > 1 ? 'Burning out' : diff === -1 ? 'Untapped potential' : 'Wasted potential',
       mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organization`,
       mxDefs: `The leader ${MX_LEAD[li][1]}. The organization ${MX_ORG[oi][1]}.`,
@@ -1227,13 +1266,13 @@ class Component extends DCLogic {
       mxSenses: T.senses,
       mxChallenge: T.challenge,
       mxStart: T.start,
-      gxTagStyle: `color:${diff > 0 ? (dark ? '#F3D9CF' : '#9E5139') : diff < 0 ? (dark ? '#B5D9BA' : '#1E5F3B') : (dark ? '#E6E0D3' : '#454545')}; background:${diff > 0 ? (dark ? '#3A302B' : '#F3D9CF') : diff < 0 ? (dark ? '#2C342E' : '#DAEBE5') : (dark ? '#333333' : '#E8EDF2')}`,
+      gxTagStyle: `color:${diff > 0 ? '#F3D9CF' : diff < 0 ? '#BFE6E8' : '#E6E8EC'}; background:${diff > 0 ? '#3A302B' : diff < 0 ? '#1E3A4A' : '#283C63'}`,
       gxStart: T.start.charAt(0).toUpperCase() + T.start.slice(1),
       gxRef: this._gxr || (this._gxr = (el) => this.gxAttach(el)),
       gxOpen: this._gxo || (this._gxo = () => this.gxShow()),
       gxNext: this._gxn || (this._gxn = () => { const i = this.gxIdx(); if (i < 1) this.gxShow(); else if (i >= 5) this.gxReset(); else this.gxGo(i + 1); }),
       gxRestart: this._gxs || (this._gxs = () => this.gxReset()),
-      mxPanel: `display:flex; flex-direction:column; gap:22px; padding:clamp(22px, 2.6vw, 36px); background:${dark ? '#2F2F2F' : '#FFFFFF'}; border-left:5px solid ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; box-shadow:0 18px 30px -26px rgba(69,69,69,0.5); transition:border-color 0.4s`
+      mxPanel: `display:flex; flex-direction:column; gap:22px; padding:clamp(22px, 2.6vw, 36px); background:#24375C; border-left:5px solid ${diff > 0 ? '#F2A884' : diff < 0 ? '#7FC3C8' : '#ECE8E1'}; box-shadow:0 18px 30px -26px rgba(0,0,0,0.5); transition:border-color 0.4s`
     };
   }
   heroNote(i, grow, isMob) {
@@ -1247,16 +1286,16 @@ class Component extends DCLogic {
     const fg = dark ? base.dfg : base.fg;
     const t = (grow ? HERO_NOTES.grow : HERO_NOTES.stuck)[i];
     const stDelay = `${i * 60}ms`;
-    const stroke = (!dark && base.bg === '#454545') ? '#FAFBFC' : (dark ? '#262626' : '#454545');
+    const shadow = dark ? '0 18px 26px -18px rgba(0,0,0,0.65), 0 1px 2px rgba(0,0,0,0.12)' : '0 8px 18px rgba(0,0,0,0.14)';
     return {
       t: t,
       speed: String(base.speed),
       depth: String(base.depth),
       wrap: `position:absolute; left:${x}%; top:${y}%; width:${grow ? '90px' : '116px'}; z-index:${[2, 1, 3, 1, 2][i]}; --st:${stDelay}`,
-      style: `--r:${r}deg; transform:rotate(${r}deg); --st:${stDelay}; box-sizing:border-box; aspect-ratio:1 / 0.94; padding:${grow ? '9px 10px' : '11px 12px'}; display:flex; flex-direction:column; justify-content:space-between; background-color:${bg}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.06), rgba(0,0,0,0) 20%); color:${fg}; box-shadow:0 18px 26px -18px rgba(0,0,0,${dark ? '0.65' : '0.42'}), 0 1px 2px rgba(0,0,0,0.12); font-size:${grow ? '13.5px' : '15px'}; line-height:1.12; font-weight:600; letter-spacing:-0.015em`,
+      style: `--r:${r}deg; transform:rotate(${r}deg); --st:${stDelay}; box-sizing:border-box; aspect-ratio:1 / 0.94; padding:${grow ? '9px 10px' : '11px 12px'}; display:flex; flex-direction:column; justify-content:space-between; background-color:${bg}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.06), rgba(0,0,0,0) 20%); color:${fg}; box-shadow:${shadow}; font-size:${grow ? '13.5px' : '15px'}; line-height:1.12; font-weight:600; letter-spacing:-0.015em`,
       stuckD: HERO_CHARTS_STUCK[i],
       growD: HERO_CHARTS_GROW[i],
-      chartStroke: stroke,
+      chartStroke: fg,
       stuckChartStyle: `stroke-dasharray:1; stroke-dashoffset:${grow ? 1 : 0}; opacity:${grow ? 0 : 1}; transition:stroke-dashoffset 0.6s ease ${grow ? '0ms' : stDelay}, opacity 0.25s ease`,
       growChartStyle: `stroke-dasharray:1; stroke-dashoffset:${grow ? 0 : 1}; opacity:${grow ? 1 : 0}; transition:stroke-dashoffset 0.6s ease ${grow ? `${i * 60 + 120}ms` : '0ms'}, opacity 0.25s ease`
     };
@@ -1265,6 +1304,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const dark = this.isDark();
     const placed = st.placed || [true, true, true, true, true, true];
+    const slotAt = (st.slotAt && st.slotAt.length === 6) ? st.slotAt : [0, 1, 2, 3, 4, 5];
     const intro = !st.started;
     const done = placed.every(Boolean) && !intro;
     const narrow = !!st.narrow;
@@ -1273,24 +1313,34 @@ class Component extends DCLogic {
     const demoIdx = typeof st.demoIdx === 'number' ? st.demoIdx : 0;
     const demoGlide = howDemo === 'glide';
     const showHowDemo = howDemo === 'glide' || howDemo === 'hold' || howDemo === 'fade' || howDemo === 'reduced';
-    const slotPos = (i) => `left:calc(50% + ${SLOT_XY[i][0]} * (var(--nw) + 18px)); top:calc(50% + ${SLOT_XY[i][1]} * (var(--nw) * 0.9 + 18px))`;
+    const slotPos = (k) => `left:calc(50% + ${SLOT_XY[k][0]} * (var(--nw) + 18px)); top:calc(50% + ${SLOT_XY[k][1]} * (var(--nw) * 0.9 + 18px))`;
     const notes = PIECES.map((t, i) => {
       const on = placed[i];
+      const sIdx = slotAt[i];
       const free = (st.free || [])[i];
       const dragging = st.drag && st.drag.i === i;
       const isDemoGlide = demoGlide && i === demoIdx;
-      const pos = on ? slotPos(i) : dragging ? `left:${st.drag.x}%; top:${st.drag.y}%` : `left:${(free || scat[i])[0]}%; top:${(free || scat[i])[1]}%`;
+      const pos = on ? slotPos(sIdx) : dragging ? `left:${st.drag.x}%; top:${st.drag.y}%` : `left:${(free || scat[i])[0]}%; top:${(free || scat[i])[1]}%`;
       const c = (dark ? NOTE_COL_DARK : NOTE_COL)[i];
       return {
         t: t,
         aria: on ? t : 'Place the note: ' + t,
         place: () => {
-          if (this._dragged || intro) return;
+          if (this._dragged || intro || placed[i]) return;
           if ((this.state || {}).howDemo !== 'reduced') this.stopHowDemo();
-          const n = placed.slice(); n[i] = true; this.setState({ placed: n });
+          const curPlaced = ((this.state || {}).placed || [false, false, false, false, false, false]).slice();
+          const curSlots = (((this.state || {}).slotAt && this.state.slotAt.length === 6) ? this.state.slotAt : [0, 1, 2, 3, 4, 5]).slice();
+          const isFree = (k) => !curPlaced.some((p, ni) => p && curSlots[ni] === k);
+          let targetSlot = isFree(i) ? i : 0;
+          if (!isFree(targetSlot)) {
+            for (let k = 0; k < 6; k++) { if (isFree(k)) { targetSlot = k; break; } }
+          }
+          curPlaced[i] = true;
+          curSlots[i] = targetSlot;
+          this.setState({ placed: curPlaced, slotAt: curSlots });
         },
         down: (e) => { if (!intro) this.startDrag(i, e); },
-        style: `position:absolute; ${pos}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; margin:0; padding:calc(var(--nw) * 0.1); display:flex; align-items:flex-end; border:none; background-color:${c[0]}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.07), rgba(0,0,0,0) 20%); color:${c[1]}; text-align:left; font:inherit; cursor:${on ? 'default' : dragging ? 'grabbing' : 'grab'}; touch-action:${on ? 'auto' : 'none'}; z-index:${dragging ? 5 : isDemoGlide ? 4 : on ? 1 : 2}; box-shadow:${dragging ? '0 28px 34px -18px rgba(0,0,0,0.55)' : isDemoGlide ? '0 22px 28px -16px rgba(0,0,0,0.52), 0 4px 10px rgba(0,0,0,0.14)' : '0 14px 18px -14px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.12)'}; transform:translate(-50%, -50%) rotate(${dragging ? 0 : on ? ROT_HOME[i] : ROT_FREE[i]}deg) scale(${dragging ? 1.06 : isDemoGlide ? 1.04 : 1}); transition:${dragging ? 'transform 0.2s, box-shadow 0.2s' : isDemoGlide ? 'left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.35s ease, box-shadow 0.35s ease' : 'left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s, box-shadow 0.4s'}; animation:none`,
+        style: `position:absolute; ${pos}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; margin:0; padding:calc(var(--nw) * 0.1); display:flex; align-items:flex-end; border:none; background-color:${c[0]}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.07), rgba(0,0,0,0) 20%); color:${c[1]}; text-align:left; font:inherit; cursor:${dragging ? 'grabbing' : 'grab'}; touch-action:none; z-index:${dragging ? 5 : isDemoGlide ? 4 : on ? 1 : 2}; box-shadow:${dragging ? '0 28px 34px -18px rgba(0,0,0,0.55)' : isDemoGlide ? '0 22px 28px -16px rgba(0,0,0,0.52), 0 4px 10px rgba(0,0,0,0.14)' : '0 14px 18px -14px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.12)'}; transform:translate(-50%, -50%) rotate(${dragging ? 0 : on ? ROT_HOME[sIdx] : ROT_FREE[i]}deg) scale(${dragging ? 1.06 : isDemoGlide ? 1.04 : 1}); transition:${dragging ? 'transform 0.2s, box-shadow 0.2s' : isDemoGlide ? 'left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.35s ease, box-shadow 0.35s ease' : 'left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s, box-shadow 0.4s'}; animation:none`,
         textStyle: 'display:block; font-size:calc(var(--nw) * 0.15); line-height:1.05; font-weight:600; letter-spacing:-0.02em'
       };
     });
@@ -1327,9 +1377,12 @@ class Component extends DCLogic {
       const ly = Math.max(14, Math.round(my - 36));
       howDemoLblStyle = `left:${((mx + 20) / bw * 100).toFixed(1)}%; top:${ly}px`;
     }
-    const slots = PIECES.map((t, i) => ({
-      style: `position:absolute; ${slotPos(i)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #CBD3DC; opacity:${placed[i] ? 0 : 1}; transition:opacity 0.5s`
-    }));
+    const slots = PIECES.map((t, k) => {
+      const occ = placed.some((p, ni) => p && slotAt[ni] === k);
+      return {
+        style: `position:absolute; ${slotPos(k)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #C3C8D0; opacity:${occ ? 0 : 1}; transition:opacity 0.5s`
+      };
+    });
     const count = placed.filter(Boolean).length;
     const drawn = !!st.drawn;
     return {
@@ -1348,8 +1401,8 @@ class Component extends DCLogic {
       boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); this.boardStart(); }),
       done: done,
       notDone: !done && !intro,
-      placeAll: () => { this.stopHowDemo(); this.setState({ placed: [true, true, true, true, true, true], started: true }); },
-      scatter: () => { this.stopHowDemo(); this.setState({ placed: [false, false, false, false, false, false], free: [] }); },
+      placeAll: () => { this.stopHowDemo(); this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], started: true }); },
+      scatter: () => { this.stopHowDemo(); this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [] }); },
       methodRef: this._mref || (this._mref = (el) => {
         if (!el || (this.state || {}).drawn) return;
         if (this._io) this._io.disconnect();
@@ -1373,11 +1426,11 @@ class Component extends DCLogic {
     const st = this.state || {};
     const tab = st.tab || 'what';
     const dark = this.isDark();
-    const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#5B6470')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#1F3A5F') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
+    const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#5B6270')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#454545') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     if (!this._go) this._go = {};
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
     const sc = !!st.scrolled || tab === 'contact';
-    const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FAFBFC'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
+    const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FBFBFA'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       heroNextHide: st.heroNextHide ? '1' : '0',
@@ -1401,13 +1454,13 @@ class Component extends DCLogic {
       introModeAttr: this.introMode() || 'off',
       fabIntro: this.introIs() && !(this.state || {}).introDone ? 'on' : 'off',
       skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); this.setState({ introDone: true, closed: true }); }),
-      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E1E6EC'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#1F3A5F') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
+      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E3E6EA'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#1B2A44') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
       contactCur: tab === 'contact' ? 'page' : 'false',
       goHomeLogo: this._ghl || (this._ghl = (e) => this.goHomeLogo(e)),
-      rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#FAFBFC')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
+      rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#FBFBFA')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headScrolled: sc ? '1' : '0',
       headWrap: `position:sticky; top:0; z-index:50; padding:${sc ? '12px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
-      headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(255,255,255,0.92)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(31,58,95,0.18), 0 0 0 1px rgba(225,230,236,0.9)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
+      headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(255,255,255,0.92)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(27,42,68,0.14), 0 0 0 1px rgba(227,230,234,0.9)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
       logoStyle: `display:block; flex:none; width:${(typeof window !== 'undefined' && window.innerWidth < 760) ? (st.scrolled ? '40px' : '48px') : (st.scrolled ? 'clamp(52px, 4.4vw, 62px)' : 'clamp(66px, 6vw, 84px)')}; aspect-ratio:540 / 417; text-decoration:none; transform:translateZ(0); backface-visibility:hidden; transition:width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`,
       tabs: TABS.map((t) => ({ id: 'tab-' + t.key, href: t.href, label: t.label, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: t.key === 'contact' ? ctaStyle(tab === t.key) : tabStyle(tab === t.key) })),
       isWhat: tab === 'what',
