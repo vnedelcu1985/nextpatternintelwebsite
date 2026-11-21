@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-19">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-20">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -253,7 +253,7 @@
 </div>
 <div class="np-hero-in" style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 2.6vw, 42px) 5vw clamp(78px, 6vw, 94px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 28px)">
 <h1 style="margin: 0; font-weight: 400">
-<span class="np-hero-kicker" style="display: block; max-width: 25ch; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -0.005em; color: #5B6270"><span style="color: #9E5139; font-weight: 650">Leaders</span> call us when {{leadMid}}<span style="color: #1F6F78; font-weight: 650">organization</span>{{leadEnd}}</span>
+<span class="np-hero-kicker" style="display: block; white-space: nowrap; font-size: clamp(14.5px, 1.8vw, 25px); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; color: #5B6270"><span style="color: #9E5139; font-weight: 650">Leaders</span> call us when {{leadMid}}<span style="color: #1F6F78; font-weight: 650">organization</span>{{leadEnd}}</span>
 <span ref="{{heroBoxRef}}" style="position: relative; display: grid; margin-top: clamp(8px, 1vw, 16px); min-height: clamp(150px, 22vw, 320px); align-items: end">
 <span aria-hidden="true" style="{{wallL}}"></span>
 <span aria-hidden="true" style="{{wallR}}"></span>
@@ -264,7 +264,11 @@
 </span>
 </h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 4vw">
-<p aria-live="polite" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5B6270">{{lensText}}</p>
+<div style="display: grid; align-items: start; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5B6270">
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; pointer-events: none">{{lensStuckReserve}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; pointer-events: none">{{lensGrowReserve}}</p>
+<p aria-live="polite" style="grid-area: 1 / 1; margin: 0">{{lensText}}</p>
+</div>
 <div role="group" aria-label="Which one sounds like you?" class="np-q-wrap">
 <div class="np-q-ask">
 <span class="np-q-avatar" aria-hidden="true"><img src="/assets/img/npi-mark-light.png" alt="" width="21" height="16"></span>
@@ -982,7 +986,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-18"></script>
-<script src="/assets/js/site.js?v=20261121-18"></script>
+<script src="/assets/js/runtime.js?v=20261121-20"></script>
+<script src="/assets/js/site.js?v=20261121-20"></script>
 </body>
 </html>

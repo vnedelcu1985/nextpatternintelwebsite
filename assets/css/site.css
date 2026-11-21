@@ -73,7 +73,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
   .np-hero.np-hero-home{padding-bottom:72px}
   .np-hero.np-hero-home > .np-hero-in{padding-top:clamp(42px, 6svh, 76px) !important;padding-bottom:12px !important;gap:16px !important}
   .np-hero-notes{display:none !important}
-  .np-hero-kicker{font-size:clamp(12.5px, 4.45vw, 21px) !important;max-width:none !important;white-space:normal !important;text-wrap:balance;letter-spacing:-0.015em !important}
+  .np-hero-kicker{font-size:clamp(12px, 3.65vw, 20px) !important;max-width:none !important;white-space:nowrap !important;letter-spacing:-0.02em !important}
   .np-q-wrap{margin-left:0;width:100%;max-width:360px}
 }
 @media (prefers-reduced-motion: reduce){.np-hn-w,.np-note,.np-hero-path,.np-hero-path path,.np-hero-mark,.np-note-svg path,.np-q-bubble,.np-lens-btn{transition:none !important;animation:none !important}}

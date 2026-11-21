@@ -1180,6 +1180,8 @@ class Component extends DCLogic {
       heroHereStyle: stuck ? 'left:7%; top:82%; opacity:1' : 'left:1%; top:84%; opacity:1',
       heroThereStyle: `right:0; top:0; opacity:${grow ? 1 : 0}; transition:opacity 0.25s ease ${grow ? (interacted ? '1.48s' : '0s') : '0s'}`,
       lensText: L.text,
+      lensStuckReserve: LENS.stuck.text,
+      lensGrowReserve: LENS.grow.text,
       stuckPressed: stuck ? 'true' : 'false',
       growPressed: stuck ? 'false' : 'true',
       setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
