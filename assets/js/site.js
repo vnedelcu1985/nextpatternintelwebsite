@@ -1320,7 +1320,7 @@ class Component extends DCLogic {
       const c = (dark ? NOTE_COL_DARK : NOTE_COL)[i];
       return {
         t: t,
-        aria: on ? t : 'Place the note: ' + t,
+        aria: on ? (sIdx === i ? t : `${t} (wrong place)`) : 'Place the note: ' + t,
         place: () => {
           if (this._dragged || intro || placed[i]) return;
           if ((this.state || {}).howDemo !== 'reduced') this.stopHowDemo();
@@ -1379,6 +1379,20 @@ class Component extends DCLogic {
         style: `position:absolute; ${slotPos(k)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #C3C8D0; opacity:${occ ? 0 : 1}; transition:opacity 0.5s`
       };
     });
+    const wrongMarks = [];
+    if (!intro) {
+      PIECES.forEach((t, i) => {
+        const dragging = st.drag && st.drag.i === i;
+        if (!placed[i] || dragging) return;
+        const sIdx = slotAt[i];
+        if (sIdx === i) return;
+        const above = sIdx < 3;
+        const yOff = above ? '- var(--nw) * 0.45 - 17px' : '+ var(--nw) * 0.45 + 19px';
+        wrongMarks.push({
+          style: `left:calc(50% + ${SLOT_XY[sIdx][0]} * (var(--nw) + 18px)); top:calc(50% + ${SLOT_XY[sIdx][1]} * (var(--nw) * 0.9 + 18px) ${yOff})`
+        });
+      });
+    }
     const count = placed.filter(Boolean).length;
     const drawn = !!st.drawn;
     return {
@@ -1387,6 +1401,7 @@ class Component extends DCLogic {
       lvNext: this._lvn || (this._lvn = () => { const i = this.lvIdx(); this.lvGo(i >= PRINCIPLES.length ? 0 : i + 1); }),
       notes6: notes,
       slots: slots,
+      wrongMarks: wrongMarks,
       showHowDemo: showHowDemo,
       howDemoFade: howDemo === 'fade' ? '1' : '0',
       howDemoViewBox: `0 0 ${bw} ${bh}`,
