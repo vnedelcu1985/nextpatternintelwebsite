@@ -813,13 +813,30 @@ class Component extends DCLogic {
       return;
     }
     this.audioStop();
-    const go = () => {
+    const snapTop = () => {
       const r = this._root;
       const top = r && r.isConnected ? r.getBoundingClientRect().top + window.scrollY : 0;
-      if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'instant' });
-      this.setState(Object.assign({ tab: t, menuOpen: false }, extra || {}));
-      requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
-      setTimeout(() => { this.measureSoon(); this.parallaxSoon(); }, 60);
+      const rootEl = document.documentElement;
+      const prev = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = 'auto';
+      window.scrollTo(0, top);
+      rootEl.scrollTop = top;
+      document.body.scrollTop = top;
+      rootEl.style.scrollBehavior = prev;
+    };
+    const go = () => {
+      if (!hash) snapTop();
+      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false }, extra || {}));
+      requestAnimationFrame(() => {
+        if (!hash) snapTop();
+        this.fabScroll();
+        this.parallaxSoon();
+      });
+      setTimeout(() => {
+        if (!hash && !window.location.hash) snapTop();
+        this.measureSoon();
+        this.parallaxSoon();
+      }, 60);
     };
     go();
   }

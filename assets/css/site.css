@@ -10,7 +10,12 @@ section[id],footer[id]{scroll-margin-top:0}
 h2[id],h3[id]{scroll-margin-top:88px}
 @media (max-width: 600px){.ev-sub{display:none !important}.tabbar{column-gap:12px !important}.tabbar button,.tabbar a{font-size:14.5px !important}.tabbar button:last-child,.tabbar a:last-child{padding:8px 12px !important;min-height:40px !important}}
 @keyframes npFade{from{opacity:0}to{opacity:1}}
+#panel{overflow-anchor:none}
 #panel > section,#panel > footer{animation:npFade .6s ease both}
+.np-hero{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column}
+.np-hero:not(.np-hero-home){justify-content:center}
+@media (min-width: 761px){.np-hero{min-height:calc(100svh - clamp(95px, calc(4.63vw + 44px), 109px))}}
+@media (max-width: 760px){.np-hero.np-hero-home > div:last-child{padding-top:clamp(76px, 12svh, 124px) !important}}
 [data-anim] .np-h{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-anim] .np-h[data-in]{opacity:1;transform:none}
 [data-anim] .np-s > *{opacity:0;transform:translateY(64px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.15s cubic-bezier(.16,.84,.24,1) var(--d,0s) !important}

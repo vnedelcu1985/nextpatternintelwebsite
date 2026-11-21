@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-2">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-3">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -229,7 +229,7 @@
 
 <div id="panel">
 <sc-if value="{{isWhat}}" hint-placeholder-val="{{true}}">
-<section id="top" style="position: relative; border-top: 1px solid #E2DCD0; overflow: hidden">
+<section id="top" class="np-hero np-hero-home" style="position: relative; border-top: 1px solid #E2DCD0; overflow: hidden">
 <div aria-hidden="true" class="np-hero-notes" style="position: absolute; right: max(4vw, calc((100vw - 1320px) / 2 + 4vw)); top: clamp(28px, 4vw, 56px); width: min(36vw, 540px); height: 50%; pointer-events: none">
 <sc-if value="{{lensStuck}}" hint-placeholder-val="{{true}}">
 <sc-for list="{{heroNotesStuck}}" as="hn" hint-placeholder-count="5">
@@ -459,7 +459,7 @@
 </footer>
 </sc-if>
 <sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
-<section id="top" style="position: relative; border-top: 1px solid #E2DCD0; background-color: #F9F7F0; background-image: radial-gradient(#D8D2C2 1.2px, transparent 1.6px); background-size: 26px 26px; overflow: hidden">
+<section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E2DCD0; background-color: #F9F7F0; background-image: radial-gradient(#D8D2C2 1.2px, transparent 1.6px); background-size: 26px 26px; overflow: hidden">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) 5vw clamp(48px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <h1 aria-label="We don’t hand you answers. We build them with you." style="margin: 0; width: 100%; font-weight: 400">
 <div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(480px, 64vh, 660px); --nw: clamp(96px, 12vw, 172px)">
@@ -633,7 +633,7 @@
 </footer>
 </sc-if>
 <sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
-<section id="top" style="border-top: 1px solid #E2DCD0; overflow: hidden">
+<section id="top" class="np-hero" style="border-top: 1px solid #E2DCD0; overflow: hidden">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 100px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
 <h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
@@ -924,7 +924,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-2"></script>
-<script src="/assets/js/site.js?v=20261121-2"></script>
+<script src="/assets/js/runtime.js?v=20261121-3"></script>
+<script src="/assets/js/site.js?v=20261121-3"></script>
 </body>
 </html>
