@@ -858,15 +858,15 @@ class Component extends DCLogic {
       const top = L === 3;
       const bg = dark
         ? (npi ? (top ? '#8FC79B' : '#ABCDB1') : (top ? '#EFA27F' : '#E9C97F'))
-        : (npi ? (top ? '#1E6B4B' : '#D5EBE3') : (top ? '#E98973' : '#F3E6BF'));
-      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#FFFFFF' : '#1E5F3B') : '#2B2B2B');
+        : (npi ? (top ? '#7EE0AE' : '#D8EFE7') : (top ? '#E98973' : '#F3E6BF'));
+      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#0E3222' : '#154330') : '#2B2B2B');
       const enter = shown ? 'translateY(-50%)' : 'translateY(calc(-50% + 90px))';
       const activeBars = npi ? 4 : (!shown ? 0 : (L <= 1 ? 4 : L === 2 ? 2 : 1));
       const distorted = !npi && shown && L === 2;
       const barOn = dark
         ? (npi ? '#9CCBA4' : (activeBars === 1 ? '#EF6B6B' : activeBars === 2 ? '#F09246' : '#8BA9D0'))
-        : (npi ? '#278048' : (activeBars === 1 ? '#C62828' : activeBars === 2 ? '#C45100' : '#1F3A5F'));
-      const barOff = dark ? '#47525E' : '#C9D3DE';
+        : (npi ? '#85E0AB' : (activeBars === 1 ? '#F87171' : activeBars === 2 ? '#F59B42' : '#8FC2F0'));
+      const barOff = dark ? '#47525E' : 'rgba(255,255,255,0.22)';
       const delay = npi ? L * 120 : 0;
       const bars = [6, 10, 14, 18].map((h, bi) => {
         const on = bi < activeBars;
@@ -880,9 +880,9 @@ class Component extends DCLogic {
         stamp: npi ? lv.npiStamp : lv.stamp,
         hasChip: !!(npi ? lv.npiChip : lv.chip) && shown,
         chip: npi ? lv.npiChip : lv.chip,
-        chipStyle: npi ? 'background:#1E6B4B; color:#FFFFFF' : 'background:#9E5139; color:#FAFBFC',
-        stampStyle: `background:${npi ? '#1E5F3B' : '#454545'}`,
-        noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; z-index:${current ? 2 : 1}`
+        chipStyle: npi ? 'background:#1A5B40; color:#FFFFFF' : 'background:#9E5139; color:#FAFBFC',
+        stampStyle: `background:${npi ? '#1A5B40' : '#454545'}`,
+        noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? (dark ? '#F2A884' : '#F5B097') : 'transparent'}; z-index:${current ? 2 : 1}`
       };
     });
     return {
@@ -890,19 +890,19 @@ class Component extends DCLogic {
       sgStepLabel: npi ? '6 of 6, with Next Pattern Intel' : `${s} of 6, following one signal`,
       sgTitle: S.title, sgBody: S.body,
       sgHasResult: !!S.result, sgResult: S.result || '',
-      sgResStyle: `color:${npi ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#F2A884' : '#9E5139')}`,
+      sgResStyle: `color:${npi ? (dark ? '#9CCBA4' : '#85E0AB') : (dark ? '#F2A884' : '#F5B097')}`,
       sgNextLabel: s <= 3 ? 'Next: one level up' : s === 4 ? 'Next: what it costs' : s === 5 ? 'See it with Next Pattern Intel' : 'Talk to us about your signals',
       sgNextIcon: s <= 3 ? SG_ARROW_U : SG_ARROW_R,
       sgNextStyle: dark
         ? `background:${s === 5 ? '#7FB08A' : s === 6 ? '#EE9A78' : '#4D4D4D'}; color:${s >= 5 ? '#1F1F1F' : '#F4F1EA'}`
-        : `background:${s === 5 ? '#278048' : s === 6 ? '#E98973' : '#454545'}; color:${s === 6 ? '#2B2B2B' : '#FAFBFC'}`,
+        : `background:${s === 5 ? '#85E0AB' : s === 6 ? '#E98973' : '#FFFFFF'}; color:${s === 5 ? '#123222' : s === 6 ? '#2B2B2B' : '#1F3A5F'}`,
       sgNext: this._sgn || (this._sgn = () => { const c = (this.state || {}).sgStep || 1; if (c < 6) this.sgGo(c + 1); else this._go.contact(); }),
       sgShowBack: s > 1,
       sgBackLabel: s === 6 ? 'Start again' : 'Back',
       sgBack: this._sgb || (this._sgb = () => { const c = (this.state || {}).sgStep || 1; this.sgGo(c === 6 ? 1 : c - 1); }),
       sgLineStyle: `transform:scaleY(${npi ? 1 : 0})`,
       sgBraceStyle: `opacity:${s === 5 ? 1 : 0}`,
-      sgProg: [1, 2, 3, 4, 5, 6].map((k) => ({ s: `background:${k <= s ? (k === 6 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')) : (dark ? 'rgba(236,232,225,0.18)' : 'rgba(69,69,69,0.18)')}` })),
+      sgProg: [1, 2, 3, 4, 5, 6].map((k) => ({ s: `background:${k <= s ? (k === 6 ? (dark ? '#9CCBA4' : '#85E0AB') : (dark ? '#ECE8E1' : '#FFFFFF')) : (dark ? 'rgba(236,232,225,0.18)' : 'rgba(255,255,255,0.22)')}` })),
       sgStageRef: this._sgr || (this._sgr = (el) => this.sgAttach(el)),
       sgTextRef: this._sgt || (this._sgt = (el) => { this._sgTxt = el; })
     };
@@ -1197,31 +1197,31 @@ class Component extends DCLogic {
     };
     const opt = (list, idx, side) => list.map((o, i) => {
       const on = i === idx;
-      const col = side === 'lead' ? (dark ? '#D9895F' : '#9E5139') : (dark ? '#7FB08A' : '#278048');
-      const pale = side === 'lead' ? (dark ? '#5A4339' : '#EBC9BC') : (dark ? '#46544A' : '#BFDCC8');
+      const col = side === 'lead' ? (dark ? '#D9895F' : '#F2A884') : (dark ? '#7FB08A' : '#8FDAB0');
+      const pale = side === 'lead' ? (dark ? '#5A4339' : 'rgba(242,168,132,0.34)') : (dark ? '#46544A' : 'rgba(143,218,176,0.34)');
       const below = i <= idx;
       return {
         t: soft[o[0]] || o[0],
         tag: o[2] || '',
         on: on ? 'true' : 'false',
         pick: () => { this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
-        btn: `display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:${dark ? '#ECE8E1' : '#454545'}; cursor:pointer`,
+        btn: `display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:${dark ? '#ECE8E1' : '#FFFFFF'}; cursor:pointer`,
         bar: `display:block; height:${on ? 14 : 4}px; margin-bottom:${on ? 0 : 10}px; background:${below ? col : pale}; transition:height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s`,
-        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#A8A39B' : '#5B6470')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
-        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#5B6470')}; font-weight:600`
+        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#FFFFFF') : (dark ? '#A8A39B' : '#C3D4E6')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
+        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#C3D4E6')}; font-weight:600`
       };
     });
     const lo = Math.min(li, oi), hi = Math.max(li, oi);
-    const bandColor = diff > 0 ? (dark ? 'rgba(217,137,95,0.22)' : 'rgba(158,81,57,0.18)') : diff < 0 ? (dark ? 'rgba(127,176,138,0.22)' : 'rgba(39,128,72,0.2)') : 'transparent';
+    const bandColor = diff > 0 ? (dark ? 'rgba(217,137,95,0.22)' : 'rgba(242,168,132,0.28)') : diff < 0 ? (dark ? 'rgba(127,176,138,0.22)' : 'rgba(143,218,176,0.26)') : 'transparent';
     return {
       mxLead: opt(MX_LEAD, li, 'lead'),
       mxOrg: opt(MX_ORG, oi, 'org'),
       mxLeadSays: MX_LEAD_SAYS[li],
       mxOrgSays: MX_ORG_SAYS[oi],
       mxBand: diff === 0
-        ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:${dark ? '#ECE8E1' : '#454545'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
-        : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; border-right:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:${dark ? '#2B2B2B' : '#E8EFF6'}; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
+        ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:${dark ? '#ECE8E1' : '#FFFFFF'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
+        : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? '#F2A884' : (dark ? '#9CCBA4' : '#8FDAB0')}; border-right:2px dashed ${diff > 0 ? '#F2A884' : (dark ? '#9CCBA4' : '#8FDAB0')}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
+      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:${dark ? '#262626' : '#1F3A5F'}; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? (dark ? '#F2A884' : '#F5B097') : diff < 0 ? (dark ? '#9CCBA4' : '#93DFB0') : '#FFFFFF'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
       mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Stretched' : diff > 1 ? 'Burning out' : diff === -1 ? 'Untapped potential' : 'Wasted potential',
       mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organization`,
       mxDefs: `The leader ${MX_LEAD[li][1]}. The organization ${MX_ORG[oi][1]}.`,
