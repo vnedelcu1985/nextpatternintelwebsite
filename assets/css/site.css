@@ -462,11 +462,11 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .np-intro{--puck-bg:rgba(38,38,38,0.92);--puck-bg0:rgba(38,38,38,0);--puck-bd:rgba(236,232,225,0.14);--puck-sh:rgba(0,0,0,0.35)}
 :root[data-theme="dark"] .np-intro-bg{background:#262626}
 :root[data-theme="dark"] .np-intro-t{color:#ECE8E1}
-.wa-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:start}
+.wa-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center}
 .wa-logo{width:84px;aspect-ratio:540 / 417;opacity:0.9}
 .wa-hear{border-left:1px solid rgba(251,251,250,0.2);padding-left:clamp(24px,3vw,44px)}
 .wa-hear li{font-size:clamp(19px,1.45vw,22px)!important;line-height:1.25!important;max-width:none!important}
-@media (max-width:900px){.wa-grid{grid-template-columns:1fr}.wa-hear{border-left:none;padding-left:0;border-top:1px solid rgba(251,251,250,0.2);padding-top:48px}}
+@media (max-width:900px){.wa-grid{grid-template-columns:1fr;align-items:start}.wa-hear{border-left:none;padding-left:0;border-top:1px solid rgba(251,251,250,0.2);padding-top:48px}}
 @media (max-width:760px){.wa-logo{display:none}}
 
 /* ---- Widescreen monitors (1441px+, QHD, 4K, ultrawide) ---- */
