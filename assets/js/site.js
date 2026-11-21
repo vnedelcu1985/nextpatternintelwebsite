@@ -13,7 +13,7 @@ const ROT_FREE = [-6, 5, -3, 7, -5, 4];
 const ROT_HOME = [-1.2, 0.8, -0.6, 1, -0.8, 1.4];
 const STEPS = [
   { title: 'Understand', text: 'Get a clear picture of where things stand, in your words and in the data.', color: '#454545' },
-  { title: 'Map', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision. It becomes one shared picture that everyone can see themselves in.', color: '#278048' },
+  { title: 'Map', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision, so we find every signal, not just one. It becomes one shared picture that everyone can see themselves in.', color: '#278048' },
   { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste, and the load.', color: '#9E5139' },
   { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#278048', rethink: true },
   { title: 'Deliver', text: 'Deliver in short, focused sprints, with your team doing the work alongside us.', color: '#454545' },
@@ -89,9 +89,10 @@ const WHO = [
 ];
 const SERVICES = [
   { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'The plan', text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.', get: 'Your next step, built on what the assessment found, with clear priorities and the order to tackle them, whether you’re stuck or growing.', color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545' },
   { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
   { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
-  { title: 'Focused delivery', text: 'Short cycles with your team, guided by a few clear principles tied to the value your business delivers.', get: 'The fixes put in place, step by step with your team, with performance you can measure and changes that keep working after we leave.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
+  { title: 'Focused delivery', text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.', get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
   { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
@@ -160,7 +161,7 @@ const ROUTE_META = {
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
 };
 const HASH_TAB = {
-  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
+  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', tailored: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
@@ -505,7 +506,7 @@ class Component extends DCLogic {
     const dark = this.isDark();
     const lightCols = Array.prototype.map.call(track.querySelectorAll('[data-bg]'), (n) => n.getAttribute('data-bg')).filter(Boolean);
     if (!lightCols.length) return;
-    const darkCols = ['#303030', '#3B2F29', '#2E3730', '#2B3540', '#3A3529', '#362E2A'];
+    const darkCols = ['#303030', '#2B3540', '#3B2F29', '#2E3730', '#2A3631', '#3A3529', '#362E2A'];
     const cols = dark ? lightCols.map((_, idx) => darkCols[idx % darkCols.length]) : lightCols;
     const f = Math.min(1, Math.max(0, pr)) * (cols.length - 1), i = Math.floor(f), t = f - i;
     const hx = (c) => { c = this.tc(c); return [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)); };

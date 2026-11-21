@@ -1,5 +1,5 @@
 Narration files for the Listen buttons (ElevenLabs MP3s):
   gap-narration.mp3      Why growth is hard (the gap)
-  signals-narration.mp3  Good decisions, made on the wrong signals
+  signals-narration.mp3  Good decisions fail on the wrong signals
   events-narration.mp3   Events page intro
 Until a file is here, its button shows "Narration coming soon".
