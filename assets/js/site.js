@@ -160,18 +160,21 @@ const ROUTE_META = {
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
 };
 const HASH_TAB = {
-  'who-we-are': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', who: 'what', gap: 'what', 'two-ways': 'what', ways: 'what',
-  'how-map': 'how', howmap: 'how', roadmap: 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how',
+  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
+  'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
   hearing: 'hear-h',
   whoare: 'who-we-are',
+  'how-it-fits-together': 'how-map',
   howmap: 'how-map',
   roadmap: 'how-map',
   people: 'principles',
   'living-system': 'principles',
-  ways: 'two-ways'
+  process: 'method',
+  ways: 'two-ways',
+  'two-ways-to-work-with-us': 'two-ways'
 };
 const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
@@ -327,10 +330,12 @@ class Component extends DCLogic {
       const targetTab = HASH_TAB[id];
       if (targetTab && targetTab !== (this.state || {}).tab) {
         this.syncHead(targetTab);
-        this.pushRoute(targetTab, '#' + id, true);
         this.setState({ tab: targetTab, menuOpen: false });
-        setTimeout(() => this.scrollToHash(id, true), 90);
+        setTimeout(() => { this.pushRoute(targetTab, '#' + id, true); this.scrollToHash(id, true); }, 90);
       } else {
+        if (targetTab && targetTab !== 'what' && (window.location.pathname || '/') === '/') {
+          setTimeout(() => this.pushRoute(targetTab, '#' + id, true), 20);
+        }
         setTimeout(() => this.scrollToHash(id, false), 20);
       }
     };
@@ -620,10 +625,12 @@ class Component extends DCLogic {
   }
   gxCardH() {
     const t = this._gx; if (!t) return 0;
-    const p0 = t.children[0] && t.children[0].firstElementChild;
-    let h = p0 ? p0.offsetHeight : (t.children[0] ? t.children[0].offsetHeight : 0);
-    Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0) { const b = p.firstElementChild; if (b) h = Math.max(h, b.offsetHeight); } });
-    Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0 && p.style.minHeight !== h + 'px') p.style.minHeight = h + 'px'; });
+    const pick = t.children[0] && t.children[0].firstElementChild;
+    const phone = window.innerWidth <= 700, base = 72;
+    let h = pick ? pick.offsetHeight : 0, c = 0;
+    Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0) { const b = p.firstElementChild; if (b) { const ch = b.offsetHeight - (parseFloat(getComputedStyle(b).paddingTop) || 0); c = Math.max(c, ch); h = Math.max(h, phone ? base + ch : b.offsetHeight); } } });
+    const top = phone ? Math.max(base, h - c) + 'px' : '';
+    Array.prototype.forEach.call(t.children, (p, i) => { if (i > 0) { if (p.style.minHeight !== h + 'px') p.style.minHeight = h + 'px'; const b = p.firstElementChild; if (b && b.style.paddingTop !== top) b.style.paddingTop = top; } });
     return h;
   }
   gxH() {
@@ -656,13 +663,16 @@ class Component extends DCLogic {
     const r = t.parentElement.getBoundingClientRect();
     window.scrollTo({ top: Math.round(window.scrollY + r.top - (off || 0)), behavior: (instant || this._reduce) ? 'instant' : 'smooth' });
   }
+  gxEnd() {
+    const t = this._gx; if (!t) return;
+    const r = t.parentElement.getBoundingClientRect();
+    window.scrollTo({ top: Math.max(0, Math.round(window.scrollY + r.bottom - window.innerHeight)), behavior: this._reduce ? 'auto' : 'smooth' });
+  }
   gxShow() {
     const t = this._gx; if (!t) return;
     const sec = t.parentElement;
-    this.gxTop(window.innerWidth < 760 ? 0 : 70, true);
     sec.setAttribute('data-open', '1');
-    void t.offsetWidth;
-    this.gxGo(1);
+    requestAnimationFrame(() => { this.gxGo(1); setTimeout(() => (window.innerWidth <= 700 ? this.gxEnd() : this.gxTop(70)), this._reduce ? 0 : 120); });
   }
   gxReset() {
     const t = this._gx; if (!t) return;
