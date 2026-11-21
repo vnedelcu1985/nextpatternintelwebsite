@@ -533,10 +533,6 @@ class Component extends DCLogic {
   hsTint(sec, track, pr) {
     if (!sec.hasAttribute('data-hs-tint')) return;
     const dark = this.isDark();
-    if (!dark) {
-      if (sec.style.backgroundColor && sec.style.backgroundColor !== 'rgb(241, 244, 247)') sec.style.backgroundColor = '#F1F4F7';
-      return;
-    }
     const lightCols = Array.prototype.map.call(track.querySelectorAll('[data-bg]'), (n) => n.getAttribute('data-bg')).filter(Boolean);
     if (!lightCols.length) return;
     const darkCols = ['#303030', '#2B3540', '#3B2F29', '#2E3730', '#2A3631', '#3A3529', '#362E2A'];
@@ -862,12 +858,14 @@ class Component extends DCLogic {
       const top = L === 3;
       const bg = dark
         ? (npi ? (top ? '#8FC79B' : '#ABCDB1') : (top ? '#EFA27F' : '#E9C97F'))
-        : (npi ? (top ? '#278048' : '#D2E6D8') : (top ? '#E98973' : '#F3E6BF'));
-      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#FAFBFC' : '#1E5F3B') : '#2B2B2B');
+        : (npi ? (top ? '#1E6B4B' : '#D5EBE3') : (top ? '#E98973' : '#F3E6BF'));
+      const fg = dark ? '#1F1F1F' : (npi ? (top ? '#FFFFFF' : '#1E5F3B') : '#2B2B2B');
       const enter = shown ? 'translateY(-50%)' : 'translateY(calc(-50% + 90px))';
       const activeBars = npi ? 4 : (!shown ? 0 : (L <= 1 ? 4 : L === 2 ? 2 : 1));
       const distorted = !npi && shown && L === 2;
-      const barOn = dark ? (npi ? '#9CCBA4' : '#8BA9D0') : (npi ? '#278048' : '#1F3A5F');
+      const barOn = dark
+        ? (npi ? '#9CCBA4' : (activeBars === 1 ? '#EF6B6B' : activeBars === 2 ? '#F09246' : '#8BA9D0'))
+        : (npi ? '#278048' : (activeBars === 1 ? '#C62828' : activeBars === 2 ? '#C45100' : '#1F3A5F'));
       const barOff = dark ? '#47525E' : '#C9D3DE';
       const delay = npi ? L * 120 : 0;
       const bars = [6, 10, 14, 18].map((h, bi) => {
@@ -882,7 +880,7 @@ class Component extends DCLogic {
         stamp: npi ? lv.npiStamp : lv.stamp,
         hasChip: !!(npi ? lv.npiChip : lv.chip) && shown,
         chip: npi ? lv.npiChip : lv.chip,
-        chipStyle: npi ? 'background:#278048; color:#FAFBFC' : 'background:#9E5139; color:#FAFBFC',
+        chipStyle: npi ? 'background:#1E6B4B; color:#FFFFFF' : 'background:#9E5139; color:#FAFBFC',
         stampStyle: `background:${npi ? '#1E5F3B' : '#454545'}`,
         noteStyle: `background:${bg}; color:${fg}; opacity:${shown ? (faded ? 0.45 : 1) : 0}; transform:${enter} rotate(${lv.rot}deg); outline-color:${keyNote ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; z-index:${current ? 2 : 1}`
       };
@@ -1231,7 +1229,7 @@ class Component extends DCLogic {
       mxSenses: T.senses,
       mxChallenge: T.challenge,
       mxStart: T.start,
-      gxTagStyle: `color:${diff > 0 ? (dark ? '#F3D9CF' : '#9E5139') : diff < 0 ? (dark ? '#B5D9BA' : '#278048') : (dark ? '#E6E0D3' : '#454545')}; background:${diff > 0 ? (dark ? '#3A302B' : '#F3D9CF') : diff < 0 ? (dark ? '#2C342E' : '#DDEBE0') : (dark ? '#333333' : '#E8EDF2')}`,
+      gxTagStyle: `color:${diff > 0 ? (dark ? '#F3D9CF' : '#9E5139') : diff < 0 ? (dark ? '#B5D9BA' : '#1E5F3B') : (dark ? '#E6E0D3' : '#454545')}; background:${diff > 0 ? (dark ? '#3A302B' : '#F3D9CF') : diff < 0 ? (dark ? '#2C342E' : '#DAEBE5') : (dark ? '#333333' : '#E8EDF2')}`,
       gxStart: T.start.charAt(0).toUpperCase() + T.start.slice(1),
       gxRef: this._gxr || (this._gxr = (el) => this.gxAttach(el)),
       gxOpen: this._gxo || (this._gxo = () => this.gxShow()),
