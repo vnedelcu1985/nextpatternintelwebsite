@@ -89,11 +89,11 @@ const WHO = [
   { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#278048' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: 'assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
-  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: 'assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
-  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: 'assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
-  { title: 'Focused delivery', text: 'Short cycles with your team, guided by a few clear principles tied to the value your business delivers.', get: 'The fixes put in place, step by step with your team, with performance you can measure and changes that keep working after we leave.', color: '#454545', photo: 'The team working through a sprint review', img: 'assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
-  { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: 'assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
+  { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
+  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#278048', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#278048' },
+  { title: 'Focused delivery', text: 'Short cycles with your team, guided by a few clear principles tied to the value your business delivers.', get: 'The fixes put in place, step by step with your team, with performance you can measure and changes that keep working after we leave.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#278048' },
+  { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
   { t: 'Request comes in', v: true },
@@ -131,9 +131,9 @@ const MX_ORG = [
 ];
 const MX_ORG_SAYS = ['“We wait to be told.”', '“We follow the process.”', '“We work across teams to get it done.”', '“Teams decide and own the results.”', '“We fix how we work, all the time.”'];
 const NARRATION = {
-  gap: { src: 'assets/audio/gap-narration.mp3', len: 'about 30 sec', title: 'Listen to a short walk-through of the gap' },
-  signals: { src: 'assets/audio/signals-narration.mp3', len: 'about 35 sec', title: 'Listen to a short walk-through of the signals' },
-  events: { src: 'assets/audio/events-narration.mp3', len: 'about 45 sec', title: 'Listen to a short walk-through of our events' }
+  gap: { src: '/assets/audio/gap-narration.mp3', len: 'about 30 sec', title: 'Listen to a short walk-through of the gap' },
+  signals: { src: '/assets/audio/signals-narration.mp3', len: 'about 35 sec', title: 'Listen to a short walk-through of the signals' },
+  events: { src: '/assets/audio/events-narration.mp3', len: 'about 45 sec', title: 'Listen to a short walk-through of our events' }
 };
 const MX_TEXT = {
   leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets friction, so they end up doing the work themselves.', senses: 'Whiplash. New direction keeps arriving before the systems, skills, and capacity exist to carry it. People nod, then fall back to the old way.', challenge: 'The vision outruns the organization’s capacity. Change gets announced, not absorbed, and the load lands on people who were already full.', start: 'build the organization’s capacity to catch up. Map the work, take out the waste, and set a pace the system can hold.' },
@@ -148,11 +148,29 @@ const LEAD = ['Directing', 'Managing', 'Engaging', 'Empowering', 'Inspiring'];
 const ORG = ['Controlled', 'Structured', 'Collaborative', 'Empowered', 'Self-improving'];
 
 const TABS = [
-  { key: 'what', label: 'Home' },
-  { key: 'how', label: 'How we work' },
-  { key: 'events', label: 'Events' },
-  { key: 'contact', label: 'Let’s talk' }
+  { key: 'what', label: 'Home', href: '/' },
+  { key: 'how', label: 'How we work', href: '/how-we-work' },
+  { key: 'events', label: 'Events', href: '/events' },
+  { key: 'contact', label: 'Let’s talk', href: '/lets-talk' }
 ];
+const ROUTES = { what: '/', how: '/how-we-work', events: '/events', contact: '/lets-talk' };
+const ROUTE_META = {
+  what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/' },
+  how: { title: 'How we work — Next Pattern Intel', path: '/how-we-work' },
+  events: { title: 'Events — Next Pattern Intel', path: '/events' },
+  contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
+};
+const HASH_TAB = {
+  'who-we-are': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', who: 'what', gap: 'what', 'two-ways': 'what', ways: 'what',
+  'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how',
+  dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
+};
+const HASH_ALIAS = {
+  hearing: 'hear-h',
+  whoare: 'who-we-are',
+  people: 'living-system',
+  ways: 'two-ways'
+};
 const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
   { n: '01', t: 'We read your note', d: 'Reviewed directly by our principals, never routed to a sales rep.' },
@@ -185,6 +203,68 @@ const FIELDS = [
   { name: 'role', label: 'Role', type: 'text', auto: 'organization-title' }
 ];
 class Component extends DCLogic {
+  constructor() {
+    super();
+    const initTab = this.tabFromLoc();
+    let th = 'light';
+    try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+    this.state = { tab: initTab, lens: 'stuck', flow: 'asis', theme: th };
+  }
+  tabFromLoc(loc) {
+    const l = loc || (typeof window !== 'undefined' ? window.location : null);
+    if (!l) return 'what';
+    const p = (l.pathname || '/').replace(/\/+$/, '') || '/';
+    if (p === '/how-we-work') return 'how';
+    if (p === '/events') return 'events';
+    if (p === '/lets-talk') return 'contact';
+    const raw = (l.hash || '').replace(/^#/, '').toLowerCase();
+    const h = HASH_ALIAS[raw] || raw;
+    if (h && HASH_TAB[h]) return HASH_TAB[h];
+    return 'what';
+  }
+  syncHead(tab) {
+    if (typeof document === 'undefined') return;
+    const m = ROUTE_META[tab] || ROUTE_META.what;
+    document.title = m.title;
+    const can = document.querySelector('link[rel="canonical"]');
+    if (can) can.setAttribute('href', 'https://www.nextpatternintel.com' + m.path);
+  }
+  pushRoute(t, hash, replace) {
+    if (typeof window === 'undefined' || !window.history || location.protocol === 'file:') return;
+    const base = ROUTES[t] || '/';
+    const h = hash ? (hash.charAt(0) === '#' ? hash : '#' + hash) : '';
+    const nextUrl = base + h;
+    const curUrl = (location.pathname || '/') + (location.hash || '');
+    if (curUrl === nextUrl) return;
+    try { window.history[replace ? 'replaceState' : 'pushState']({ tab: t, hash: h }, '', nextUrl); } catch (e) {}
+  }
+  scrollToHash(hash, instant) {
+    const raw = String(hash || '').replace(/^#/, '').toLowerCase();
+    if (!raw || raw === 'top') { window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' }); return true; }
+    const id = HASH_ALIAS[raw] || raw;
+    let el = document.getElementById(id);
+    if (!el && id === 'talk') el = document.getElementById('footer');
+    if (!el && id === 'footer') el = document.getElementById('talk');
+    if (!el) return false;
+    try { this.hscroll(); } catch (e) {}
+    const off = /^(SECTION|FOOTER)$/i.test(el.tagName) ? 0 : 88;
+    const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
+    window.scrollTo({ top: y, behavior: instant ? 'instant' : 'smooth' });
+    return true;
+  }
+  isPlainNav(e) {
+    return !e || (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (typeof e.button !== 'number' || e.button === 0));
+  }
+  goRoute(t, e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    this.setTab(t, { menuOpen: false });
+  }
+  goHomeLogo(e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    this.setTab('what', { menuOpen: false });
+  }
   componentDidMount() {
     this._t0 = performance.now();
     let th = 'light';
@@ -194,7 +274,12 @@ class Component extends DCLogic {
     this._onResize = () => { this.measureSoon(); this._parDirty = true; this.parallaxSoon(); this.measureHero(); };
     window.addEventListener('resize', this._onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.measureSoon(); this.measureHero(); });
-    this.setState({ tab: 'what', lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th });
+    const initTab = this.tabFromLoc();
+    this.syncHead(initTab);
+    if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
+      this.pushRoute(initTab, window.location.hash, true);
+    }
+    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th });
     const im = this.introMode();
     if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 4850 : im === 'd' ? 4350 : 350);
     this._t0 = performance.now();
@@ -217,7 +302,43 @@ class Component extends DCLogic {
     document.addEventListener('scroll', this._onTrack, { passive: true, capture: true });
     this._onKey = this._onKey || ((e) => { const st = this.state || {}; if (e.key === 'Escape' && (st.menuOpen || st.posterOpen)) { this.setState({ menuOpen: false, posterOpen: false }); requestAnimationFrame(() => this.fabScroll()); } });
     document.addEventListener('keydown', this._onKey);
-    setTimeout(() => { this.parallaxSoon(); this.fabScroll(); }, 50);
+    this._onPop = () => {
+      const nextTab = this.tabFromLoc();
+      this.syncHead(nextTab);
+      this.audioStop();
+      this.setState({ tab: nextTab, menuOpen: false });
+      const h = window.location.hash;
+      if (h && h !== '#') {
+        setTimeout(() => this.scrollToHash(h, true), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
+    };
+    window.addEventListener('popstate', this._onPop);
+    this._onHash = () => {
+      const h = window.location.hash;
+      if (!h) return;
+      const raw = h.replace(/^#/, '').toLowerCase();
+      const id = HASH_ALIAS[raw] || raw;
+      const targetTab = HASH_TAB[id];
+      if (targetTab && targetTab !== (this.state || {}).tab) {
+        this.syncHead(targetTab);
+        this.pushRoute(targetTab, '#' + id, true);
+        this.setState({ tab: targetTab, menuOpen: false });
+        setTimeout(() => this.scrollToHash(id, true), 90);
+      } else {
+        setTimeout(() => this.scrollToHash(id, false), 20);
+      }
+    };
+    window.addEventListener('hashchange', this._onHash);
+    const initHash = typeof window !== 'undefined' ? window.location.hash : '';
+    setTimeout(() => {
+      this.parallaxSoon();
+      this.fabScroll();
+      if (initHash && initHash !== '#') this.scrollToHash(initHash, true);
+    }, 60);
+    if (initHash && initHash !== '#') setTimeout(() => this.scrollToHash(initHash, true), 260);
   }
   fabScroll() {
     if (window.innerWidth > 760) return;
@@ -449,7 +570,7 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
 
   introMode() {
     if (this._intro === undefined) {
@@ -667,25 +788,36 @@ class Component extends DCLogic {
     const narrow = b.getBoundingClientRect().width < 760;
     if (narrow !== (this.state || {}).narrow) this.setState({ narrow: narrow });
   }
-  setTab(t, extra) {
-    if ((this.state || {}).tab === t) { if (extra) this.setState(extra); return; }
+  setTab(t, extra, hash) {
+    const curTab = (this.state || {}).tab;
+    this.syncHead(t);
+    this.pushRoute(t, hash, false);
+    if (curTab === t) {
+      if (extra) this.setState(extra);
+      if (hash) this.scrollToHash(hash, false);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => this.fabScroll());
+      return;
+    }
     this.audioStop();
     const go = () => {
       const r = this._root;
       const top = r && r.isConnected ? r.getBoundingClientRect().top + window.scrollY : 0;
       if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'instant' });
       this.setState(Object.assign({ tab: t, menuOpen: false }, extra || {}));
-      requestAnimationFrame(() => this.fabScroll());
+      requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
+      setTimeout(() => { this.measureSoon(); this.parallaxSoon(); }, 60);
     };
     go();
   }
   goAnchor(tab, anchor) {
-    this.setTab(tab);
-    setTimeout(() => { const el = document.getElementById(anchor); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 160);
+    const clean = String(anchor || '').replace(/^#/, '');
+    const id = HASH_ALIAS[clean] || clean;
+    this.setTab(tab, null, id ? '#' + id : '');
+    setTimeout(() => this.scrollToHash(id, false), 160);
   }
   goEvents(anchor) {
-    this.setTab('events');
-    setTimeout(() => { const el = document.getElementById(anchor); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 160);
+    this.goAnchor('events', anchor);
   }
   sendMessage(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -1027,11 +1159,11 @@ class Component extends DCLogic {
     const st = this.state || {};
     const tab = st.tab || 'what';
     const dark = this.isDark();
-    const tabStyle = (on) => `min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#6B6762')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
+    const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#6B6762')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#9E5139') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     if (!this._go) this._go = {};
-    TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = () => this.setTab(t.key); });
+    TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
     const sc = !!st.scrolled || tab === 'contact';
-    const ctaStyle = (on) => `min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
+    const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       menuOpen: !!st.menuOpen,
@@ -1048,13 +1180,15 @@ class Component extends DCLogic {
       introModeAttr: this.introMode() || 'off',
       fabIntro: this.introIs() && !(this.state || {}).introDone ? 'on' : 'off',
       skipIntro: this._skI || (this._skI = () => { clearTimeout(this._introT); clearTimeout(this._t); this.setState({ introDone: true, closed: true }); }),
-      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, cur: tab === t.key ? 'page' : 'false', go: () => { this.setState({ menuOpen: false }); this.setTab(t.key); requestAnimationFrame(() => this.fabScroll()); }, style: `padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
+      mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E2DCD0'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
+      contactCur: tab === 'contact' ? 'page' : 'false',
+      goHomeLogo: this._ghl || (this._ghl = (e) => this.goHomeLogo(e)),
       rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#F9F7F0')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headScrolled: sc ? '1' : '0',
       headWrap: `position:sticky; top:0; z-index:50; padding:${sc ? '12px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
       headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(249,247,240,0.86)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(69,69,69,0.45), 0 0 0 1px rgba(69,69,69,0.08)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
       logoStyle: `display:block; flex:none; width:${(typeof window !== 'undefined' && window.innerWidth < 760) ? (st.scrolled ? '40px' : '48px') : (st.scrolled ? 'clamp(52px, 4.4vw, 62px)' : 'clamp(66px, 6vw, 84px)')}; aspect-ratio:540 / 417; text-decoration:none; transform:translateZ(0); backface-visibility:hidden; transition:width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`,
-      tabs: TABS.map((t) => ({ id: 'tab-' + t.key, label: t.label, sel: tab === t.key ? 'true' : 'false', go: this._go[t.key], style: t.key === 'contact' ? ctaStyle(tab === t.key) : tabStyle(tab === t.key) })),
+      tabs: TABS.map((t) => ({ id: 'tab-' + t.key, href: t.href, label: t.label, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: t.key === 'contact' ? ctaStyle(tab === t.key) : tabStyle(tab === t.key) })),
       isWhat: tab === 'what',
       isHow: tab === 'how',
       isEvents: tab === 'events',

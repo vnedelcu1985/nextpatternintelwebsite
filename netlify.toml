@@ -74,3 +74,33 @@
   to = "/404"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/how-we-work"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/how-we-work/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/events"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/events/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/lets-talk"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/lets-talk/"
+  to = "/index.html"
+  status = 200

@@ -34,6 +34,9 @@ Businesses with over $5 million in revenue and the leaders who run them.
 
 ## Pages
 - [Home](https://www.nextpatternintel.com/)
+- [How we work](https://www.nextpatternintel.com/how-we-work)
+- [Events](https://www.nextpatternintel.com/events)
+- [Let’s talk](https://www.nextpatternintel.com/lets-talk)
 - [About](https://www.nextpatternintel.com/about/)
 
 ## Contact

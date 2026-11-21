@@ -24,3 +24,9 @@ RedirectMatch 404 /\.git
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
   Header always unset X-Powered-By
 </IfModule>
+
+# Serve clean top-level routes directly through index.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(how-we-work|events|lets-talk)/?$ /index.html [L]
+</IfModule>
