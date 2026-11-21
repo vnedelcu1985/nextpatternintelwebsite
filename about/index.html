@@ -119,7 +119,7 @@
     gap: 24px;
     padding-bottom: 28px;
     border-bottom: 1px solid var(--rule);
-    margin-bottom: clamp(44px, 6vw, 76px);
+    margin-bottom: 0;
   }
   .logo {
     display: inline-block;
@@ -139,6 +139,48 @@
     text-decoration-color: var(--clay);
     text-underline-offset: 6px;
   }
+  #top.np-hero {
+    position: relative;
+    min-height: calc(100vh - clamp(117px, calc(5vw + 85px), 149px));
+    min-height: calc(100svh - clamp(117px, calc(5vw + 85px), 149px));
+    padding: clamp(32px, 5vw, 72px) 0 92px;
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  #top.np-hero .lead { margin-bottom: 0; }
+  section[aria-labelledby], h2[id] { scroll-margin-top: 84px; }
+  .np-hero-next {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+  .np-hero-next svg { flex: none; width: 14px; height: 14px; display: block; }
+  .np-hero-next[data-hide="1"] { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(8px); }
+  @keyframes npNextBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  .np-hero-next[data-bob="1"] svg { animation: npNextBob 1.2s ease-in-out 2; }
+  @media (hover: hover) and (pointer: fine) { .np-hero-next:hover { background: var(--ink); color: var(--bg); } }
+  @media (prefers-reduced-motion: reduce) { .np-hero-next[data-bob="1"] svg { animation: none !important; } .np-hero-next { transition: none; } }
   h1 {
     margin: 0 0 24px;
     max-width: 18ch;
@@ -213,8 +255,11 @@
   </header>
 
   <main>
-    <h1>We help <span style="color: var(--clay)">leaders</span> and their <span style="color: var(--green)">organizations</span> find their next step.</h1>
-    <p class="lead">Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We find and remove the bottlenecks that slow growing businesses down, reduce the load through optimization and waste reduction, and use the capacity it frees to help businesses move and grow.</p>
+    <section id="top" class="np-hero">
+      <h1>We help <span style="color: var(--clay)">leaders</span> and their <span style="color: var(--green)">organizations</span> find their next step.</h1>
+      <p class="lead">Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We find and remove the bottlenecks that slow growing businesses down, reduce the load through optimization and waste reduction, and use the capacity it frees to help businesses move and grow.</p>
+      <a href="#whoare-h" class="np-hero-next" data-hide="0">Who we are<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    </section>
 
     <section aria-labelledby="whoare-h">
       <h2 id="whoare-h">Who we are</h2>
@@ -299,5 +344,6 @@
     </section>
   </main>
 </div>
+<script src="/assets/js/about.js?v=20261121-6" defer></script>
 </body>
 </html>

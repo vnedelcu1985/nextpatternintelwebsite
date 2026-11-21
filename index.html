@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-5">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-6">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -251,7 +251,7 @@
 </sc-for>
 </sc-if>
 </div>
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 110px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 36px)">
+<div class="np-hero-in" style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(32px, 4vw, 64px) 5vw clamp(88px, 7vw, 108px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 36px)">
 <h1 style="margin: 0; font-weight: 400">
 <span style="display: block; max-width: 25ch; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -0.005em; color: #5E5B57"><span style="color: #9E5139; font-weight: 650">Leaders</span> call us when {{leadMid}}<span style="color: #278048; font-weight: 650">organization</span>{{leadEnd}}</span>
 <span ref="{{heroBoxRef}}" style="position: relative; display: grid; margin-top: clamp(8px, 1vw, 16px); min-height: clamp(150px, 22vw, 320px); align-items: end">
@@ -274,6 +274,7 @@
 </div>
 </div>
 </div>
+<button type="button" class="np-hero-next" onClick="{{toWhoWeAre}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">Who we are<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
 <section id="who-we-are" aria-labelledby="whoare-h" style="background: #454545; color: #F9F7F0">
@@ -362,8 +363,14 @@
 <div class="lv-panel" data-k="pick">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<span class="np-trytag">Try it</span>
 <h2 class="np-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Growth depends on two things moving together. One is how leaders decide and act. The other is how the organization operates and performs. When leadership asks for more than the organization can do, performance comes at the cost of health, and people burn out. When it asks for less, the organization’s potential goes to waste.</p>
+<p class="np-tap-cue">Tap to explore.</p>
+</div>
 </div>
 <div class="mx-try">
 <p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it. Pick where you are today on each scale, then see how well they fit. Every stage is a starting point, not a score.</p>
@@ -390,8 +397,8 @@
 <p class="mx-says" aria-live="polite" style="color: #278048">{{mxOrgSays}}</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
-<button type="button" class="np-pill" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; border: none; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
-<p aria-live="polite" style="margin: 0; font-size: 16px; color: #6B6762">{{mxTitle}}</p>
+<button type="button" class="np-pill gx-feel" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; background: #454545; color: #F9F7F0; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
+<p aria-live="polite" style="margin: 0; font-size: 16px; color: #5E5B57">{{mxTitle}}</p>
 </div>
 </div>
 </div>
@@ -430,7 +437,7 @@
 <p class="gx-big">{{gxStart}}</p>
 <p class="gx-ctx">{{mxTitle}}</p>
 <div class="gx-acts">
-<button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 14px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
+<button type="button" class="np-pill gx-feel" onClick="{{toContact}}" style="min-height: 52px; padding: 14px 26px; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
 <button type="button" class="np-pill" onClick="{{gxRestart}}" style="min-height: 52px; padding: 14px 26px; border: 1.5px solid rgba(249,247,240,0.45); background: transparent; color: #F9F7F0; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Start over</button>
 </div>
 </div>
@@ -482,15 +489,24 @@
 </sc-if>
 <sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
 <section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E2DCD0; background-color: #F9F7F0; background-image: radial-gradient(#D8D2C2 1.2px, transparent 1.6px); background-size: 26px 26px; overflow: hidden">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) 5vw clamp(48px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(16px, 2vw, 32px) 5vw clamp(84px, 6.5vw, 98px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px">
 <h1 aria-label="We don’t hand you answers. We build them with you." style="margin: 0; width: 100%; font-weight: 400">
-<div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(480px, 64vh, 660px); --nw: clamp(96px, 12vw, 172px)">
+<div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(390px, 50vh, 560px); --nw: clamp(96px, 12vw, 172px)">
 <sc-for list="{{slots}}" as="sl" hint-placeholder-count="6">
 <div aria-hidden="true" style="{{sl.style}}"></div>
 </sc-for>
 <sc-for list="{{notes6}}" as="pc" hint-placeholder-count="6">
 <button type="button" onClick="{{pc.place}}" onPointerDown="{{pc.down}}" aria-label="{{pc.aria}}" style="{{pc.style}}"><span style="{{pc.textStyle}}">{{pc.t}}</span></button>
 </sc-for>
+<sc-if value="{{showHowDemo}}" hint-placeholder-val="{{false}}">
+<div class="how-demo-cue" data-fade="{{howDemoFade}}" aria-hidden="true">
+<svg viewBox="{{howDemoViewBox}}" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path d="{{howDemoPath}}" fill="none" stroke="#C2412F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{howDemoHead}}" fill="none" stroke="#C2412F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="how-demo-lbl" style="{{howDemoLblStyle}}">Try it yourself</span>
+</div>
+</sc-if>
 </div>
 </h1>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
@@ -498,10 +514,10 @@
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; align-items: center">
 <a href="#how-map" class="np-pill" style="display: inline-block; border-radius: 9999px; padding: 16px 26px; background: #454545; color: #F9F7F0; font-size: 17px; font-weight: 600; text-decoration: none">See how we work</a>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<button type="button" class="np-pill" onClick="{{placeAll}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Do it for me</button>
+<button type="button" class="np-pill how-do-btn" onClick="{{placeAll}}">Do it for me</button>
 </sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
-<button type="button" class="np-pill" onClick="{{scatter}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Take it apart again</button>
+<button type="button" class="np-pill how-do-btn" onClick="{{scatter}}">Take it apart again</button>
 </sc-if>
 </div>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
@@ -509,6 +525,7 @@
 </sc-if>
 </div>
 </div>
+<button type="button" class="np-hero-next" onClick="{{toHowMap}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">How it fits together<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
 <section id="how-map" aria-labelledby="map-h" style="background: #EFEBE2">
@@ -556,12 +573,16 @@
 </button>
 </section>
 
-<section id="signals" class="sg" aria-labelledby="sg-h" style="background: #EFEBE2">
+<section id="signals" class="sg" aria-labelledby="sg-h">
 <div class="sg-wrap">
 <div class="sg-head">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<span class="np-trytag">Try it</span>
 <h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions fail on the wrong signals.</h2>
+</div>
 <div class="np-introcol">
 <p class="sg-intro">We look at every organization through four layers, from strategy at the top to the foundations underneath. Information starts where the work happens, and by the time it reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers.</p>
+<p class="np-tap-cue">Tap to explore.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
 </div>
 </div>
@@ -655,16 +676,16 @@
 </footer>
 </sc-if>
 <sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
-<section id="top" class="np-hero" style="border-top: 1px solid #E2DCD0; overflow: hidden">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(64px, 7vw, 100px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
-<h1 style="margin: 0; max-width: 12ch; font-size: clamp(40px, 5.88vw, 94px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
-<div class="np-introcol">
-<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Two kinds of conversation, one loop. In one, leaders question how they decide and how they act. In the other, teams get hands-on with how the organization is set up to succeed, reading the signals in their work and shaping them. We bring the two together, and that’s where growth takes hold.</p>
+<section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E2DCD0; overflow: hidden">
+<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 3vw, 44px) 5vw clamp(84px, 6vw, 98px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.5vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 4vw">
+<h1 style="margin: 0; flex: 1 1 320px; max-width: 12ch; font-size: clamp(36px, 4.2vw, 72px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
+<div class="np-introcol" style="flex: 1 1 360px; max-width: 50ch; gap: 14px">
+<p style="margin: 0; max-width: 44ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: #5E5B57">Two kinds of conversation, one loop. In one, leaders question how they decide and how they act. In the other, teams get hands-on with how the organization is set up to succeed, reading the signals in their work and shaping them. We bring the two together, and that’s where growth takes hold.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{evListen}}" aria-pressed="{{evPlaying}}" title="{{evListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{evListenIcon}}" fill="currentColor"></path></svg><span>{{evListenLabel}}</span></button>
 </div>
 </div>
-<div style="position: relative; width: 100%; max-width: 1180px; margin: 0 auto 48px; aspect-ratio: 1000 / 420">
+<div style="position: relative; width: 100%; max-width: clamp(640px, 58vw, 940px); margin: 0 auto 28px; aspect-ratio: 1000 / 420">
 <svg aria-hidden="true" viewBox="0 0 1000 420" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
 <path d="M 500.0 210.0 L 492.1 200.2 L 484.3 190.4 L 476.4 180.6 L 468.4 170.9 L 460.3 161.2 L 452.2 151.5 L 443.9 142.0 L 435.5 132.5 L 427.0 123.2 L 418.3 114.0 L 409.4 104.9 L 400.2 96.1 L 390.9 87.4 L 381.3 79.0 L 371.4 70.8 L 361.3 63.0 L 350.9 55.5 L 340.1 48.3 L 329.1 41.6 L 317.7 35.5 L 306.0 29.8 L 294.0 24.8 L 281.7 20.4 L 269.0 16.8 L 256.1 14.0 L 242.9 12.1 L 229.4 11.2 L 215.8 11.3 L 202.0 12.6 L 188.2 15.1 L 174.4 18.9 L 160.7 24.1 L 147.3 30.7 L 134.1 38.7 L 121.4 48.1 L 109.3 59.1 L 98.0 71.5 L 87.5 85.3 L 78.1 100.3 L 69.8 116.6 L 62.8 134.0 L 57.3 152.2 L 53.3 171.0 L 50.8 190.4 L 50.0 210.0 L 50.8 229.6 L 53.3 249.0 L 57.3 267.8 L 62.8 286.0 L 69.8 303.4 L 78.1 319.7 L 87.5 334.7 L 98.0 348.5 L 109.3 360.9 L 121.4 371.9 L 134.1 381.3 L 147.3 389.3 L 160.7 395.9 L 174.4 401.1 L 188.2 404.9 L 202.0 407.4 L 215.8 408.7 L 229.4 408.8 L 242.9 407.9 L 256.1 406.0 L 269.0 403.2 L 281.7 399.6 L 294.0 395.2 L 306.0 390.2 L 317.7 384.5 L 329.1 378.4 L 340.1 371.7 L 350.9 364.5 L 361.3 357.0 L 371.4 349.2 L 381.3 341.0 L 390.9 332.6 L 400.2 323.9 L 409.4 315.1 L 418.3 306.0 L 427.0 296.8 L 435.5 287.5 L 443.9 278.0 L 452.2 268.5 L 460.3 258.8 L 468.4 249.1 L 476.4 239.4 L 484.3 229.6 L 492.1 219.8 L 500.0 210.0" fill="none" stroke="#E98973" stroke-width="10" stroke-linecap="round"></path>
 <path d="M 500.0 210.0 L 507.9 200.2 L 515.7 190.4 L 523.6 180.6 L 531.6 170.9 L 539.7 161.2 L 547.8 151.5 L 556.1 142.0 L 564.5 132.5 L 573.0 123.2 L 581.7 114.0 L 590.6 104.9 L 599.8 96.1 L 609.1 87.4 L 618.7 79.0 L 628.6 70.8 L 638.7 63.0 L 649.1 55.5 L 659.9 48.3 L 670.9 41.6 L 682.3 35.5 L 694.0 29.8 L 706.0 24.8 L 718.3 20.4 L 731.0 16.8 L 743.9 14.0 L 757.1 12.1 L 770.6 11.2 L 784.2 11.3 L 798.0 12.6 L 811.8 15.1 L 825.6 18.9 L 839.3 24.1 L 852.7 30.7 L 865.9 38.7 L 878.6 48.1 L 890.7 59.1 L 902.0 71.5 L 912.5 85.3 L 921.9 100.3 L 930.2 116.6 L 937.2 134.0 L 942.7 152.2 L 946.7 171.0 L 949.2 190.4 L 950.0 210.0 L 949.2 229.6 L 946.7 249.0 L 942.7 267.8 L 937.2 286.0 L 930.2 303.4 L 921.9 319.7 L 912.5 334.7 L 902.0 348.5 L 890.7 360.9 L 878.6 371.9 L 865.9 381.3 L 852.7 389.3 L 839.3 395.9 L 825.6 401.1 L 811.8 404.9 L 798.0 407.4 L 784.2 408.7 L 770.6 408.8 L 757.1 407.9 L 743.9 406.0 L 731.0 403.2 L 718.3 399.6 L 706.0 395.2 L 694.0 390.2 L 682.3 384.5 L 670.9 378.4 L 659.9 371.7 L 649.1 364.5 L 638.7 357.0 L 628.6 349.2 L 618.7 341.0 L 609.1 332.6 L 599.8 323.9 L 590.6 315.1 L 581.7 306.0 L 573.0 296.8 L 564.5 287.5 L 556.1 278.0 L 547.8 268.5 L 539.7 258.8 L 531.6 249.1 L 523.6 239.4 L 515.7 229.6 L 507.9 219.8 L 500.0 210.0" fill="none" stroke="#3F9462" stroke-width="10" stroke-linecap="round"></path>
@@ -685,6 +706,7 @@
 <p style="position: absolute; left: 50%; top: 100%; transform: translate(-50%, 14px); margin: 0; white-space: nowrap; font-size: clamp(14px, 1.3vw, 18px); font-weight: 700">Next Pattern Intel drives the loop</p>
 </div>
 </div>
+<button type="button" class="np-hero-next" onClick="{{heroToDialogue}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">The Dialogue Series<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
 <section id="dialogue" style="background: #F5E2D9">
@@ -948,7 +970,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-5"></script>
-<script src="/assets/js/site.js?v=20261121-5"></script>
+<script src="/assets/js/runtime.js?v=20261121-6"></script>
+<script src="/assets/js/site.js?v=20261121-6"></script>
 </body>
 </html>

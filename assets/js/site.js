@@ -211,6 +211,7 @@ const FIELDS = [
 class Component extends DCLogic {
   constructor() {
     super();
+    this._reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const initTab = this.tabFromLoc();
     let th = 'light';
     try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
@@ -286,19 +287,26 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
       this.pushRoute(initTab, window.location.hash, true);
     }
-    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th });
+    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false });
     const im = this.introMode();
     if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 4850 : im === 'd' ? 4350 : 350);
     this._t0 = performance.now();
     if (im) this._introT = setTimeout(() => this.setState({ introDone: true }), im === 'm' ? 4550 : 4050);
     if (im === 'd') { this.introPlace(); requestAnimationFrame(() => this.introPlace()); }
+    this.startHeroBob();
     this._onScroll = () => {
       const y = window.scrollY, dy = y - (this._lastY || 0); this._lastY = y;
       const st = this.state || {};
       const sc = st.scrolled ? y > 16 : y > 54;
       let hide = !!st.hideHead;
       if (window.innerWidth < 760 && !st.menuOpen) { if (y > 90 && dy > 4) hide = true; else if (dy < -4 || y <= 90) hide = false; } else hide = false;
-      if (sc !== !!st.scrolled || hide !== !!st.hideHead) this.setState({ scrolled: sc, hideHead: hide });
+      const vh = window.innerHeight || 800;
+      const nextHide = y > vh * 0.4;
+      if (y > 4 && this._heroBobT) { clearTimeout(this._heroBobT); this._heroBobT = null; }
+      const clearBob = y > 4 && !!st.heroNextBob;
+      if (sc !== !!st.scrolled || hide !== !!st.hideHead || nextHide !== !!st.heroNextHide || clearBob) {
+        this.setState({ scrolled: sc, hideHead: hide, heroNextHide: nextHide, heroNextBob: clearBob ? false : st.heroNextBob });
+      }
       this.parallaxSoon();
       this.fabScroll();
     };
@@ -310,15 +318,18 @@ class Component extends DCLogic {
     this._onKey = this._onKey || ((e) => { const st = this.state || {}; if (e.key === 'Escape' && (st.menuOpen || st.posterOpen)) { this.setState({ menuOpen: false, posterOpen: false }); requestAnimationFrame(() => this.fabScroll()); } });
     document.addEventListener('keydown', this._onKey);
     this._onPop = () => {
+      const prevTab = (this.state || {}).tab;
       const nextTab = this.tabFromLoc();
+      if (prevTab === 'how' && nextTab !== 'how') this.stopHowDemo();
       this.syncHead(nextTab);
       this.audioStop();
-      this.setState({ tab: nextTab, menuOpen: false });
+      this.setState({ tab: nextTab, menuOpen: false, heroNextHide: false, heroNextBob: false });
       const h = window.location.hash;
       if (h && h !== '#') {
         setTimeout(() => this.scrollToHash(h, true), 60);
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
+        this.startHeroBob();
       }
       requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
     };
@@ -556,6 +567,7 @@ class Component extends DCLogic {
       const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
       if (!moved && Math.hypot(dx, dy) < 6) return;
       moved = true;
+      this.stopHowDemo();
       ev.preventDefault();
       this.setState({ drag: { i: i, x: base[0] + dx / rect.width * 100, y: base[1] + dy / rect.height * 100 } });
     };
@@ -579,7 +591,71 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move, { passive: false });
     window.addEventListener('pointerup', up);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  startHeroBob() {
+    clearTimeout(this._heroBobT);
+    if (this._reduce) return;
+    const st = this.state || {};
+    if (typeof window !== 'undefined' && window.scrollY > 4) return;
+    if (st.heroNextBob) this.setState({ heroNextBob: false });
+    this._heroBobT = setTimeout(() => {
+      this._heroBobT = null;
+      if (typeof window !== 'undefined' && window.scrollY <= 4) this.setState({ heroNextBob: true });
+    }, 3000);
+  }
+  scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: this._reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  stopHowDemo() {
+    this._demoAbort = true;
+    clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4);
+    if ((this.state || {}).howDemo && this.state.howDemo !== 'done') this.setState({ howDemo: 'done' });
+  }
+  boardStart() {
+    if (this._introSet) return;
+    this._introSet = true;
+    this._demoAbort = false;
+    let seen = false;
+    try { seen = sessionStorage.getItem('npi-how-demo') === '1'; } catch (e) {}
+    if (this._reduce) {
+      this._boardIntroT = setTimeout(() => {
+        if (!seen) { try { sessionStorage.setItem('npi-how-demo', '1'); } catch (e) {} }
+        this.setState({
+          placed: seen ? [false, false, false, false, false, false] : [true, false, false, false, false, false],
+          started: true,
+          howDemo: seen ? 'done' : 'reduced',
+          demoIdx: 0
+        });
+      }, 0);
+      return;
+    }
+    this._boardIntroT = setTimeout(() => {
+      this.setState({ placed: [false, false, false, false, false, false], started: true, howDemo: seen ? 'done' : 'wait' });
+      if (seen) return;
+      this._demoT1 = setTimeout(() => {
+        if (this._demoAbort || (this.state || {}).tab !== 'how') return;
+        const cur = ((this.state || {}).placed || [false, false, false, false, false, false]).slice();
+        const k = cur.indexOf(false);
+        if (k < 0) return;
+        try { sessionStorage.setItem('npi-how-demo', '1'); } catch (e) {}
+        cur[k] = true;
+        this.setState({ placed: cur, howDemo: 'glide', demoIdx: k });
+        this._demoT2 = setTimeout(() => {
+          if (this._demoAbort || (this.state || {}).tab !== 'how') return;
+          this.setState({ howDemo: 'hold' });
+          this._demoT3 = setTimeout(() => {
+            if (this._demoAbort || (this.state || {}).tab !== 'how') return;
+            this.setState({ howDemo: 'fade' });
+            this._demoT4 = setTimeout(() => {
+              if (this._demoAbort || (this.state || {}).tab !== 'how') return;
+              this.setState({ howDemo: 'done' });
+            }, 400);
+          }, 2500);
+        }, 900);
+      }, 1350);
+    }, 1400);
+  }
 
   introMode() {
     if (this._intro === undefined) {
@@ -671,6 +747,7 @@ class Component extends DCLogic {
   }
   gxShow() {
     const t = this._gx; if (!t) return;
+    this._gxFrom = window.scrollY;
     const sec = t.parentElement;
     sec.setAttribute('data-open', '1');
     requestAnimationFrame(() => { this.gxGo(1); setTimeout(() => (window.innerWidth <= 700 ? this.gxEnd() : this.gxTop(70)), this._reduce ? 0 : 120); });
@@ -678,7 +755,9 @@ class Component extends DCLogic {
   gxReset() {
     const t = this._gx; if (!t) return;
     const sec = t.parentElement;
-    this.gxTop(window.innerWidth < 760 ? 0 : 70, true);
+    const back = typeof this._gxFrom === 'number' ? this._gxFrom : null;
+    if (back !== null) window.scrollTo({ top: back, behavior: this._reduce ? 'auto' : 'smooth' });
+    else this.gxTop(window.innerWidth < 760 ? 0 : 70, true);
     this.gxGo(0);
     const t0 = Date.now();
     const done = () => { if (t.scrollLeft > 2 && Date.now() - t0 < 1200) { setTimeout(done, 60); return; } sec.setAttribute('data-open', '0'); this.gxFit(); };
@@ -799,8 +878,13 @@ class Component extends DCLogic {
   }
   measureSoon() {
     const b = this._board; if (!b) return;
-    const narrow = b.getBoundingClientRect().width < 760;
-    if (narrow !== (this.state || {}).narrow) this.setState({ narrow: narrow });
+    const r = b.getBoundingClientRect();
+    const narrow = r.width < 760;
+    const prev = (this.state || {}).boardM || {};
+    const w = Math.round(r.width), h = Math.round(r.height);
+    if (narrow !== (this.state || {}).narrow || w !== prev.w || h !== prev.h) {
+      this.setState({ narrow: narrow, boardM: { w: w, h: h } });
+    }
   }
   setTab(t, extra, hash) {
     const curTab = (this.state || {}).tab;
@@ -826,10 +910,11 @@ class Component extends DCLogic {
       rootEl.style.scrollBehavior = prev;
     };
     const go = () => {
+      if (curTab === 'how' && t !== 'how') this.stopHowDemo();
       if (!hash) snapTop();
-      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false }, extra || {}));
+      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false, heroNextHide: false, heroNextBob: false }, extra || {}));
       requestAnimationFrame(() => {
-        if (!hash) snapTop();
+        if (!hash) { snapTop(); this.startHeroBob(); }
         this.fabScroll();
         this.parallaxSoon();
       });
@@ -1003,14 +1088,14 @@ class Component extends DCLogic {
       stuckShown: stuck ? 'false' : 'true',
       growShown: stuck ? 'true' : 'false',
       stuckWrap: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; display:inline-block; padding:0 clamp(18px, 2.4vw, 36px); opacity:${stuck ? 1 : 0}; transition:opacity 0.5s ease ${stuck ? '0.25s' : '0s'}`,
-      stuckWord: `display:block; white-space:nowrap; font-size:clamp(104px, 18vw, 260px); line-height:0.82; font-weight:700; letter-spacing:-0.075em; color:#454545`,
+      stuckWord: `display:block; white-space:nowrap; font-size:clamp(94px, 16.2vw, 234px); line-height:0.82; font-weight:700; letter-spacing:-0.075em; color:#454545`,
       sqState: shut ? 'on' : stuck ? 'pre' : 'off',
       wallL: wall('left'),
       wallR: wall('right'),
       leadMid: stuck ? 'their ' : 'they want their ',
       leadEnd: stuck ? ' is' : '\u00A0to',
       growLift: `display:inline-block; transform-origin:0% 85%; transform:translateY(${stuck ? '0.22em' : '-0.06em'}) scale(${stuck ? 0.5 : (typeof window !== 'undefined' && window.innerWidth >= 760 ? 1.4 : 1.3)}); letter-spacing:${stuck ? -0.12 : 0.06}em; transition:transform 1.6s cubic-bezier(0.3, 1.35, 0.45, 1) ${stuck ? '0s' : '0.35s'}, letter-spacing 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${stuck ? '0s' : '0.35s'}`,
-      growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); white-space:nowrap; font-size:clamp(104px, 18vw, 260px); line-height:0.82; padding-bottom:0.2em; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
+      growWord: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; align-self:end; display:block; padding:0 clamp(18px, 2.4vw, 36px); margin-bottom:0.12em; white-space:nowrap; font-size:clamp(115px, 19.8vw, 286px); line-height:0.82; font-weight:700; letter-spacing:${stuck ? -0.14 : -0.045}em; color:#278048; opacity:${stuck ? 0 : 1}; transition:letter-spacing 1.2s ${ease} ${stuck ? '0s' : '0.2s'}, opacity 0.5s ease ${stuck ? '0s' : '0.15s'}`,
       lensStuck: stuck,
       lensGrow: !stuck,
       heroNotesStuck: HERO_NOTES.stuck.map((t, i) => this.heroNote(t, i)),
@@ -1079,8 +1164,8 @@ class Component extends DCLogic {
         pick: () => { this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
         btn: `display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:${dark ? '#ECE8E1' : '#454545'}; cursor:pointer`,
         bar: `display:block; height:${on ? 14 : 4}px; margin-bottom:${on ? 0 : 10}px; background:${below ? col : pale}; transition:height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s`,
-        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#A8A39B' : '#6B6762')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
-        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#6B6762')}; font-weight:600`
+        name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#A8A39B' : '#5E5B57')}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
+        tagStyle: `font-size:13px; color:${on ? col : (dark ? '#A8A39B' : '#5E5B57')}; font-weight:600`
       };
     });
     const lo = Math.min(li, oi), hi = Math.max(li, oi);
@@ -1093,7 +1178,7 @@ class Component extends DCLogic {
       mxBand: diff === 0
         ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:${dark ? '#ECE8E1' : '#454545'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
         : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; border-right:2px dashed ${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#9CCBA4' : '#278048')}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:${dark ? '#2B2B2B' : '#F9F7F0'}; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
+      mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:${dark ? '#2B2B2B' : '#E8EFF6'}; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? (dark ? '#F2A884' : '#9E5139') : diff < 0 ? (dark ? '#9CCBA4' : '#278048') : (dark ? '#ECE8E1' : '#454545')}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
       mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Stretched' : diff > 1 ? 'Burning out' : diff === -1 ? 'Untapped potential' : 'Wasted potential',
       mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organization`,
       mxDefs: `The leader ${MX_LEAD[li][1]}. The organization ${MX_ORG[oi][1]}.`,
@@ -1131,23 +1216,64 @@ class Component extends DCLogic {
     const done = placed.every(Boolean) && !intro;
     const narrow = !!st.narrow;
     const scat = narrow ? SCAT_NARROW : SCAT_WIDE;
+    const howDemo = st.howDemo || 'done';
+    const demoIdx = typeof st.demoIdx === 'number' ? st.demoIdx : 0;
+    const demoGlide = howDemo === 'glide';
+    const showHowDemo = howDemo === 'glide' || howDemo === 'hold' || howDemo === 'fade' || howDemo === 'reduced';
     const slotPos = (i) => `left:calc(50% + ${SLOT_XY[i][0]} * (var(--nw) + 18px)); top:calc(50% + ${SLOT_XY[i][1]} * (var(--nw) * 0.9 + 18px))`;
     const notes = PIECES.map((t, i) => {
       const on = placed[i];
       const free = (st.free || [])[i];
       const dragging = st.drag && st.drag.i === i;
+      const isDemoGlide = demoGlide && i === demoIdx;
       const pos = on ? slotPos(i) : dragging ? `left:${st.drag.x}%; top:${st.drag.y}%` : `left:${(free || scat[i])[0]}%; top:${(free || scat[i])[1]}%`;
-      const isNext = !on && placed.indexOf(false) === i && !st.drag;
       const c = (dark ? NOTE_COL_DARK : NOTE_COL)[i];
       return {
         t: t,
         aria: on ? t : 'Place the note: ' + t,
-        place: () => { if (this._dragged || intro) return; const n = placed.slice(); n[i] = true; this.setState({ placed: n }); },
+        place: () => {
+          if (this._dragged || intro) return;
+          if ((this.state || {}).howDemo !== 'reduced') this.stopHowDemo();
+          const n = placed.slice(); n[i] = true; this.setState({ placed: n });
+        },
         down: (e) => { if (!intro) this.startDrag(i, e); },
-        style: `position:absolute; ${pos}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; margin:0; padding:calc(var(--nw) * 0.1); display:flex; align-items:flex-end; border:none; background-color:${c[0]}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.07), rgba(0,0,0,0) 20%); color:${c[1]}; text-align:left; font:inherit; cursor:${on ? 'default' : dragging ? 'grabbing' : 'grab'}; touch-action:${on ? 'auto' : 'none'}; z-index:${dragging ? 5 : on ? 1 : 2}; box-shadow:${dragging ? '0 28px 34px -18px rgba(0,0,0,0.55)' : '0 14px 18px -14px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.12)'}; transform:translate(-50%, -50%) rotate(${dragging ? 0 : on ? ROT_HOME[i] : ROT_FREE[i]}deg) scale(${dragging ? 1.06 : 1}); transition:${dragging ? 'transform 0.2s, box-shadow 0.2s' : 'left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s, box-shadow 0.4s'}; animation:${isNext ? 'nudge 3.2s 1.5s ease-in-out infinite' : 'none'}`,
+        style: `position:absolute; ${pos}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; margin:0; padding:calc(var(--nw) * 0.1); display:flex; align-items:flex-end; border:none; background-color:${c[0]}; background-image:linear-gradient(to bottom, rgba(0,0,0,0.07), rgba(0,0,0,0) 20%); color:${c[1]}; text-align:left; font:inherit; cursor:${on ? 'default' : dragging ? 'grabbing' : 'grab'}; touch-action:${on ? 'auto' : 'none'}; z-index:${dragging ? 5 : isDemoGlide ? 4 : on ? 1 : 2}; box-shadow:${dragging ? '0 28px 34px -18px rgba(0,0,0,0.55)' : isDemoGlide ? '0 22px 28px -16px rgba(0,0,0,0.52), 0 4px 10px rgba(0,0,0,0.14)' : '0 14px 18px -14px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.12)'}; transform:translate(-50%, -50%) rotate(${dragging ? 0 : on ? ROT_HOME[i] : ROT_FREE[i]}deg) scale(${dragging ? 1.06 : isDemoGlide ? 1.04 : 1}); transition:${dragging ? 'transform 0.2s, box-shadow 0.2s' : isDemoGlide ? 'left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.35s ease, box-shadow 0.35s ease' : 'left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s, box-shadow 0.4s'}; animation:none`,
         textStyle: 'display:block; font-size:calc(var(--nw) * 0.15); line-height:1.05; font-weight:600; letter-spacing:-0.02em'
       };
     });
+    const vw = typeof document !== 'undefined' && document.documentElement ? document.documentElement.clientWidth : (narrow ? 390 : 1440);
+    const bm = st.boardM || {};
+    const bw = bm.w || (narrow ? 351 : 1296);
+    const bh = bm.h || (narrow ? 480 : 576);
+    const nw = Math.min(172, Math.max(96, vw * 0.12));
+    const nh = nw * 0.9;
+    const sx = scat[demoIdx][0] / 100 * bw, sy = scat[demoIdx][1] / 100 * bh;
+    const ex = bw / 2 + SLOT_XY[demoIdx][0] * (nw + 18), ey = bh / 2 + SLOT_XY[demoIdx][1] * (nh + 18);
+    let howDemoPath = '', howDemoHead = '', howDemoLblStyle = '';
+    if (narrow) {
+      const p0x = sx - nw * 0.42, p0y = sy - nh * 0.38;
+      const p1x = ex + nw * 0.36, p1y = ey + nh * 0.52 + 6;
+      const c1x = p0x - 10, c1y = (p0y + p1y) * 0.54 + 14;
+      const c2x = p1x + 18, c2y = (p0y + p1y) * 0.46 - 10;
+      howDemoPath = `M ${p0x.toFixed(1)} ${p0y.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p1x.toFixed(1)} ${p1y.toFixed(1)}`;
+      const tx0 = p1x - c2x, ty0 = p1y - c2y, len = Math.hypot(tx0, ty0) || 1;
+      const ux = tx0 / len, uy = ty0 / len, bx = p1x - ux * 14, by = p1y - uy * 14;
+      howDemoHead = `M ${(bx + uy * 8).toFixed(1)} ${(by - ux * 8).toFixed(1)} Q ${(p1x - ux * 6 + uy * 3).toFixed(1)} ${(p1y - uy * 6 - ux * 3).toFixed(1)} ${p1x.toFixed(1)} ${p1y.toFixed(1)} M ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${(p1x - ux * 5 - uy * 3).toFixed(1)} ${(p1y - uy * 5 + ux * 3).toFixed(1)} ${(bx - uy * 7.5 + ux * 1.5).toFixed(1)} ${(by + ux * 7.5 + uy * 1.5).toFixed(1)}`;
+      const ly = Math.min(bh - 94, Math.round(ey + nh * 1.5 + 16));
+      howDemoLblStyle = `left:${Math.min(72, Math.round((bw * 0.68) / bw * 100))}%; top:${ly}px`;
+    } else {
+      const p0x = sx - nw * 0.22, p0y = sy - nh * 0.56;
+      const p1x = ex + nw * 0.22, p1y = Math.max(30, ey - nh * 0.56 - 8);
+      const mx = (p0x + p1x) * 0.48, my = Math.max(32, ey - nh * 0.96);
+      const c1x = p0x - 65, c1y = p0y - 88, c2x = mx + 55, c2y = my - 14;
+      const c3x = mx - 62, c3y = my + 6, c4x = p1x + 54, c4y = p1y - 42;
+      howDemoPath = `M ${p0x.toFixed(1)} ${p0y.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)} C ${c3x.toFixed(1)} ${c3y.toFixed(1)}, ${c4x.toFixed(1)} ${c4y.toFixed(1)}, ${p1x.toFixed(1)} ${p1y.toFixed(1)}`;
+      const tx0 = p1x - c4x, ty0 = p1y - c4y, len = Math.hypot(tx0, ty0) || 1;
+      const ux = tx0 / len, uy = ty0 / len, bx = p1x - ux * 15, by = p1y - uy * 15;
+      howDemoHead = `M ${(bx + uy * 8.5).toFixed(1)} ${(by - ux * 8.5).toFixed(1)} Q ${(p1x - ux * 6 + uy * 3).toFixed(1)} ${(p1y - uy * 6 - ux * 3).toFixed(1)} ${p1x.toFixed(1)} ${p1y.toFixed(1)} M ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${(p1x - ux * 5 - uy * 3).toFixed(1)} ${(p1y - uy * 5 + ux * 3).toFixed(1)} ${(bx - uy * 7.5 + ux * 1.5).toFixed(1)} ${(by + ux * 7.5 + uy * 1.5).toFixed(1)}`;
+      const ly = Math.max(14, Math.round(my - 36));
+      howDemoLblStyle = `left:${((mx + 20) / bw * 100).toFixed(1)}%; top:${ly}px`;
+    }
     const slots = PIECES.map((t, i) => ({
       style: `position:absolute; ${slotPos(i)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #CFC8BA; opacity:${placed[i] ? 0 : 1}; transition:opacity 0.5s`
     }));
@@ -1159,12 +1285,18 @@ class Component extends DCLogic {
       lvNext: this._lvn || (this._lvn = () => { const i = this.lvIdx(); this.lvGo(i >= PRINCIPLES.length ? 0 : i + 1); }),
       notes6: notes,
       slots: slots,
+      showHowDemo: showHowDemo,
+      howDemoFade: howDemo === 'fade' ? '1' : '0',
+      howDemoViewBox: `0 0 ${bw} ${bh}`,
+      howDemoPath: howDemoPath,
+      howDemoHead: howDemoHead,
+      howDemoLblStyle: howDemoLblStyle,
       hint: count === 0 ? 'Drag or tap each note onto the wall.' : `${count} of 6 on the wall. Keep going.`,
-      boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); if (!this._introSet) { this._introSet = true; this._boardIntroT = setTimeout(() => this.setState({ placed: [false, false, false, false, false, false], started: true }), 1400); } }),
+      boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); this.boardStart(); }),
       done: done,
       notDone: !done && !intro,
-      placeAll: () => this.setState({ placed: [true, true, true, true, true, true], started: true }),
-      scatter: () => this.setState({ placed: [false, false, false, false, false, false], free: [] }),
+      placeAll: () => { this.stopHowDemo(); this.setState({ placed: [true, true, true, true, true, true], started: true }); },
+      scatter: () => { this.stopHowDemo(); this.setState({ placed: [false, false, false, false, false, false], free: [] }); },
       methodRef: this._mref || (this._mref = (el) => {
         if (!el || (this.state || {}).drawn) return;
         if (this._io) this._io.disconnect();
@@ -1195,6 +1327,13 @@ class Component extends DCLogic {
     const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#F9F7F0'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
+      heroNextHide: st.heroNextHide ? '1' : '0',
+      heroNextAriaHidden: st.heroNextHide ? 'true' : 'false',
+      heroNextTabIndex: st.heroNextHide ? '-1' : '0',
+      heroNextBob: st.heroNextBob ? '1' : '0',
+      toWhoWeAre: this._nh1 || (this._nh1 = () => this.scrollToId('who-we-are')),
+      toHowMap: this._nh2 || (this._nh2 = () => this.scrollToId('how-map')),
+      heroToDialogue: this._nh3 || (this._nh3 = () => this.scrollToId('dialogue')),
       menuOpen: !!st.menuOpen,
       menuExpanded: st.menuOpen ? 'true' : 'false',
       menuAria: st.menuOpen ? 'Close menu' : 'Open menu',
