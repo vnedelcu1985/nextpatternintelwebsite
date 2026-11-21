@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-11">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-13">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -261,11 +261,11 @@
 </h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 6vw">
 <p aria-live="polite" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5B6470">{{lensText}}</p>
-<div role="group" aria-label="Which one sounds like you?" style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0 0 4px; font-size: 15px; color: #5B6470">Which one sounds like you?</p>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 28px">
-<button type="button" class="np-pill" aria-pressed="{{stuckPressed}}" onClick="{{setStuck}}" style="{{btnStuck}}">We’re stuck</button>
-<button type="button" class="np-pill" aria-pressed="{{growPressed}}" onClick="{{setGrow}}" style="{{btnGrow}}">We want to grow</button>
+<div role="group" aria-label="Which one sounds like you?" class="np-q-wrap" data-nudge="{{lensNudge}}">
+<p class="np-q-bubble">Which one sounds like you?</p>
+<div class="np-lens-row">
+<button type="button" class="np-lens-btn" data-kind="stuck" aria-pressed="{{stuckPressed}}" onClick="{{setStuck}}"><span class="np-lens-dot" aria-hidden="true"></span><span>We’re stuck</span></button>
+<button type="button" class="np-lens-btn" data-kind="grow" aria-pressed="{{growPressed}}" onClick="{{setGrow}}"><span class="np-lens-dot" aria-hidden="true"></span><span>We want to grow</span></button>
 </div>
 </div>
 </div>
@@ -969,7 +969,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-11"></script>
-<script src="/assets/js/site.js?v=20261121-11"></script>
+<script src="/assets/js/runtime.js?v=20261121-13"></script>
+<script src="/assets/js/site.js?v=20261121-13"></script>
 </body>
 </html>

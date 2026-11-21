@@ -1109,7 +1109,6 @@ class Component extends DCLogic {
       }
       return `position:absolute; z-index:0; top:6%; bottom:2%; left:${left}; width:clamp(6px, 0.8vw, 12px); background:#E98973; opacity:${op}; transform:translateX(${tx}); transition:left 1.15s ${ease}, opacity 0.6s ease`;
     };
-    const btn = (on) => `min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:clamp(18px, 1.5vw, 21px); font-weight:${on ? 700 : 500}; color:${on ? '#454545' : '#5B6470'}; text-decoration:underline; text-decoration-color:${on ? '#9E5139' : 'transparent'}; text-decoration-thickness:4px; text-underline-offset:10px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     const nWaste = FLOW.filter((f) => !f.v).length;
     const nValue = FLOW.length - nWaste;
     const isMob = (hm && hm.vw <= 760) || (typeof window !== 'undefined' && window.innerWidth <= 760);
@@ -1146,10 +1145,9 @@ class Component extends DCLogic {
       lensText: L.text,
       stuckPressed: stuck ? 'true' : 'false',
       growPressed: stuck ? 'false' : 'true',
-      btnStuck: btn(stuck),
-      btnGrow: btn(!stuck),
-      setStuck: () => this.setState({ lens: 'stuck', closed: true }),
-      setGrow: () => this.setState({ lens: 'grow' }),
+      lensNudge: (this.state || {}).lensInteracted ? '0' : '1',
+      setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
+      setGrow: () => this.setState({ lens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
       quotes: L.quotes.map((t, i) => ({
         t: t,
