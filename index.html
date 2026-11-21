@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261120-8">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-1">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -340,31 +340,31 @@
 <div class="lv-panel" data-k="pick">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 6vw">
-<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
-<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Leaders and organizations grow at different speeds. When one gets ahead of the other, the strategy stops showing up in the work, and the load builds. We work in the gap, on both sides.</p>
+<h2 class="np-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
+<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Growth depends on two things moving together. One is how leaders decide and act. The other is how the organization operates and performs. When leadership asks for more than the organization can do, performance comes at the cost of health, and people burn out. When it asks for less, the organization’s potential goes to waste.</p>
 </div>
 <div class="mx-try">
-<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it. Pick what sounds most like today, not where you want to be. There’s no score. It’s a mirror. The real assessment is what we do with you.</p>
+<p style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600; color: #454545">Try it. Pick where you are today on each scale, then see how well they fit. Every stage is a starting point, not a score.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{gapListen}}" aria-pressed="{{gapPlaying}}" title="{{gapListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{gapListenIcon}}" fill="currentColor"></path></svg><span>{{gapListenLabel}}</span></button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 16px; font-weight: 700; color: #9E5139">How the leader leads</p>
-<div role="radiogroup" aria-label="How the leader leads" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<p class="mx-says" aria-live="polite" style="color: #9E5139">{{mxLeadSays}}</p>
+<p class="mx-scale-t" style="margin: 0; font-size: 16px; font-weight: 700; color: #9E5139">How leadership decides and acts</p>
+<div role="radiogroup" aria-label="How leadership decides and acts" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
 <sc-for list="{{mxLead}}" as="o" hint-placeholder-count="5">
 <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span></button>
 </sc-for>
 </div>
-<p class="mx-says" aria-live="polite" style="color: #9E5139">{{mxLeadSays}}</p>
 <div aria-hidden="true" style="position: relative; height: clamp(58px, 6vw, 84px)">
 <div style="{{mxBand}}"></div>
 <p style="{{mxBandLabel}}">{{mxGapLabel}}</p>
 </div>
-<div role="radiogroup" aria-label="How the organization operates" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<div role="radiogroup" aria-label="How the organization runs and performs" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
 <sc-for list="{{mxOrg}}" as="o" hint-placeholder-count="5">
 <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span><span class="mx-tag" style="{{o.tagStyle}}">{{o.tag}}</span></button>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 16px; font-weight: 700; color: #278048">How the organization operates</p>
+<p class="mx-scale-t" style="margin: 0; font-size: 16px; font-weight: 700; color: #278048">How the organization runs and performs</p>
 <p class="mx-says" aria-live="polite" style="color: #278048">{{mxOrgSays}}</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
@@ -388,9 +388,9 @@
 <p class="gx-ctx">{{mxTitle}}</p>
 </div>
 </div>
-<div class="lv-panel gx-p" data-k="org" role="group" aria-label="What the organization senses, 3 of 5">
+<div class="lv-panel gx-p" data-k="org" role="group" aria-label="What the organization experiences, 3 of 5">
 <div class="gx-box">
-<p class="gx-k" style="color: #278048">What the organization senses<span>3 of 5</span></p>
+<p class="gx-k" style="color: #278048">What the organization experiences<span>3 of 5</span></p>
 <p class="gx-big">{{mxSenses}}</p>
 <p class="gx-ctx">{{mxTitle}}</p>
 </div>
@@ -471,23 +471,39 @@
 </sc-for>
 </div>
 </h1>
-<div style="position: relative; min-height: 112px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5">That’s how we work. We put the problem on the wall with you, take it apart, and build it back together with the people who live it.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; align-items: center">
+<a href="#how-map" class="np-pill" style="display: inline-block; border-radius: 9999px; padding: 16px 26px; background: #454545; color: #F9F7F0; font-size: 17px; font-weight: 600; text-decoration: none">See how we work</a>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<p aria-live="polite" style="margin: 0; font-size: 18px; color: #5E5B57">{{hint}}</p>
 <button type="button" class="np-pill" onClick="{{placeAll}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Do it for me</button>
 </sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5">That’s how we work. We put the problem on the wall with you, take it apart, and build it back together with the people who live it.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; align-items: center">
-<a href="#signals" class="np-pill" style="display: inline-block; border-radius: 9999px; padding: 16px 26px; background: #454545; color: #F9F7F0; font-size: 17px; font-weight: 600; text-decoration: none">Follow a signal</a>
 <button type="button" class="np-pill" onClick="{{scatter}}" style="border: none; background: none; padding: 10px 4px; font-family: inherit; font-size: 16px; font-weight: 600; color: #454545; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Take it apart again</button>
+</sc-if>
 </div>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<p aria-live="polite" style="margin: 0; font-size: 16px; color: #5E5B57">{{hint}}</p>
 </sc-if>
 </div>
 </div>
 </section>
 
-<section id="living-system" aria-labelledby="people-h" class="lv-sec" data-i="0">
+<section id="how-map" aria-labelledby="map-h" style="background: #EFEBE2">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 52px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 6vw">
+<h2 class="np-h" id="map-h" style="margin: 0; max-width: 14ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">How it fits together</h2>
+<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #5E5B57">Our principles shape how we listen. The signals show us where to look. Our process builds the answer with you.</p>
+</div>
+<ol class="hm-list">
+<li><a href="#principles"><span class="hm-n">1</span><span class="hm-t">Principles</span><span class="hm-d">How we design. Five living-system principles help us find the conditions your organization needs to succeed, and tailor the solution around them.</span></a></li>
+<li><a href="#signals"><span class="hm-n">2</span><span class="hm-t">Signals</span><span class="hm-d">What we listen for. We look at your organization through four layers and follow how information changes on its way to the top.</span></a></li>
+<li><a href="#method"><span class="hm-n">3</span><span class="hm-t">Process</span><span class="hm-d">How we build it with you. One wall, six steps, with the people who do the work.</span></a></li>
+</ol>
+</div>
+</section>
+
+<section id="principles" aria-labelledby="people-h" class="lv-sec" data-i="0">
 <div class="lv-track" ref="{{lvRef}}" tabindex="0" role="region" aria-label="Living system and the principles we live by">
 <div class="lv-panel lv-intro">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) 4vw clamp(72px, 8vw, 120px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 5vw">
@@ -523,7 +539,7 @@
 <div class="sg-head">
 <h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions, made on the wrong signals.</h2>
 <div class="np-introcol">
-<p class="sg-intro">By the time a signal reaches the top, it has changed. Every layer hears a different version of the same problem, and that misalignment creates the load. Follow one signal.</p>
+<p class="sg-intro">We look at every organization through four layers, from strategy at the top to the foundations underneath. Information starts where the work happens, and by the time it reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
 </div>
 </div>
@@ -563,11 +579,11 @@
 
 <section id="method" ref="{{methodRef}}" style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 7vw; align-items: flex-start">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
-<h2 class="np-h" data-speed="0.07" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">One wall, together.</h2>
-<p style="margin: 0; max-width: 40ch; font-size: 19px; line-height: 1.55; color: #5E5B57">Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.</p>
+<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">One wall, together.</h2>
+<p style="margin: 0; max-width: 40ch; font-size: 19px; line-height: 1.55; color: #5E5B57">That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.</p>
 </div>
 <ol class="np-s" style="flex: 1 1 520px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
 <li style="display: flex; gap: 22px">
 <div style="flex: none; width: 60px; display: flex; flex-direction: column; align-items: center">
 <div style="position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 650; ">
@@ -593,7 +609,7 @@
 </sc-for>
 <li style="display: flex; gap: 22px; align-items: center">
 <svg aria-hidden="true" width="60" height="70" viewBox="0 0 60 70"><path d="M 30 4 C 6 20, 8 52, 30 62 C 44 68, 56 56, 52 42 M 44 46 L 52 40 L 56 50" fill="none" stroke="#9E5139" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<p style="margin: 0; font-size: 18px; font-weight: 600">Then back to the map, until it holds.</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600">Then the loop starts again, until it holds.</p>
 </li>
 </ol>
 </section>
@@ -870,10 +886,10 @@
 
   <section>
     <h2>How we work: one wall, together</h2>
-    <p>We treat your organization as a living system. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it: Baseline, Principles, Mapping, Deconstruct, Reconstruct, Deliver, and Reflect.</p>
+    <p>We treat your organization as a living system. That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, through six steps (Understand, Map, Deconstruct, Reconstruct, Deliver, and Reflect), then the loop starts again until it holds.</p>
     <p>Our living-system principles: Everything is connected; Listen to the signals; Close the loop; Create conditions, not control; Leave room for what emerges.</p>
     <h3>Good decisions, made on the wrong signals</h3>
-    <p>Signals start where the work is. By the time a signal reaches the top, it has changed. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
+    <p>We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
   </section>
 
   <section>
@@ -908,7 +924,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261120-8"></script>
-<script src="/assets/js/site.js?v=20261120-8"></script>
+<script src="/assets/js/runtime.js?v=20261121-1"></script>
+<script src="/assets/js/site.js?v=20261121-1"></script>
 </body>
 </html>

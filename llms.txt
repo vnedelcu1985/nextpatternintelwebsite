@@ -23,8 +23,9 @@ Businesses with over $5 million in revenue and the leaders who run them.
 - Organizations that feel stuck: You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.
 
 ## How we work
-- One wall, together: Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.
-- Good decisions, made on the wrong signals: Signals start where the work is. By the time a signal reaches the top, it has changed. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.
+- One wall, together: That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.
+- Six steps: Understand, Map, Deconstruct, Reconstruct, Deliver, and Reflect, then the loop starts again until it holds.
+- Good decisions, made on the wrong signals: We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.
 - AI, after the workflows are fixed: AI on unfixed workflows creates new problems instead of savings. We align the layers and standardize the systems and information first, then bring in AI where it pays off, so it delivers the cost savings and the speed it promised.
 
 ## Events
