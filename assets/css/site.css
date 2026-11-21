@@ -234,7 +234,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 @media (max-width: 700px){#gap [role="radio"] > span:nth-child(2){font-size:12.5px !important}
 .gx-sec{--sp:40px}.gx-box{min-height:0;padding:72px 6vw 64px 5vw}.gx-big{font-size:clamp(27px, 7.6vw, 34px)}}
 @media (prefers-reduced-motion: reduce){.gx-sec, .gx-track, .gx-spine{transition:none}}
-.wd-tailor-sep{width:min(36vw, 240px);height:1px;margin:clamp(32px, 4vw, 52px) auto 0;background:#CBD5E1}
+.wd-tailor-sep{width:min(36vw, 240px);height:1px;margin:clamp(32px, 4vw, 52px) auto 0;background:#BFCAD6}
 .mx-try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:-12px}
 .mx-listen{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;border-radius:9999px;padding:10px 20px 10px 16px;border:1.5px solid #8AD8CE;background:#8AD8CE;color:#102A36;font-family:inherit;font-size:16px;font-weight:650;cursor:pointer;transition:border-color 0.2s, background 0.2s, color 0.2s}
 .mx-listen:hover{border-color:#FFFFFF;background:#A2E2D9}
@@ -242,7 +242,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .np-introcol{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 #how-map,#principles,#signals,#method{scroll-margin-top:84px}
 .hm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
-.hm-list a{display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;padding:clamp(22px,2.4vw,32px);background:#FFFFFF;color:#454545;text-decoration:none;border-top:4px solid #1F3A5F;transition:transform 0.2s}
+.hm-list a{display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;padding:clamp(22px,2.4vw,32px);background:#F4F7FA;color:#454545;text-decoration:none;border:1px solid #E1E6EC;border-top:4px solid #1F3A5F;transition:transform 0.2s}
 .hm-list li:nth-child(1) a{border-top-color:#9E5139}.hm-list li:nth-child(2) a{border-top-color:#278048}
 .hm-list a:hover{transform:translateY(-3px);color:#454545}
 .hm-n{font-size:15px;font-weight:700;color:#5B6470}
@@ -276,6 +276,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .np-sw i{background:#2F2F2F}
 :root[data-theme="dark"] section[style*="background: #F9F7F0"],:root[data-theme="dark"] section[style*="background:#F9F7F0"],:root[data-theme="dark"] section[style*="background: #FAFBFC"],:root[data-theme="dark"] section[style*="background:#FAFBFC"]{background:#262626 !important}
 :root[data-theme="dark"] section[style*="background-color: #F9F7F0"],:root[data-theme="dark"] section[style*="background-color: #FAFBFC"]{background-color:#262626 !important;background-image:radial-gradient(#303030 1.2px, transparent 1.6px) !important}
+:root[data-theme="dark"] section#tailored,:root[data-theme="dark"] section#who,:root[data-theme="dark"] section#how-map{background:#2B2B2B !important;box-shadow:none !important}
 :root[data-theme="dark"] section:not(#what)[style*="background: #EFEBE2"],:root[data-theme="dark"] section:not(#what)[style*="background:#EFEBE2"],:root[data-theme="dark"] section:not(#what)[style*="background: #F1F4F7"],:root[data-theme="dark"] section:not(#what)[style*="background:#F1F4F7"]{background:#2B2B2B !important}
 :root[data-theme="dark"] section#two-ways,:root[data-theme="dark"] section[style*="background: #D8D2C2"],:root[data-theme="dark"] section[style*="background:#D8D2C2"]{background:#303030 !important}
 :root[data-theme="dark"] section[style*="background: #F5E2D9"]{background:#362E2A !important}
@@ -353,7 +354,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .mx-listen:hover{border-color:#ECE8E1}
 :root[data-theme="dark"] .mx-listen[aria-pressed="true"]{background:#4D4D4D;color:#F4F1EA;border-color:#4D4D4D}
 :root[data-theme="dark"] .np-mcard{background:rgba(38,38,38,0.96);box-shadow:0 24px 48px -16px rgba(0,0,0,0.35)}
-:root[data-theme="dark"] .hm-list a,:root[data-theme="dark"] .hm-list a:hover{background:#262626;color:#ECE8E1;border-top-color:#4D4D4D}
+:root[data-theme="dark"] .hm-list a,:root[data-theme="dark"] .hm-list a:hover{background:#262626;color:#ECE8E1;border-color:#3D3D3D;border-top-color:#4D4D4D}
 :root[data-theme="dark"] .hm-list li:nth-child(1) a,:root[data-theme="dark"] .hm-list li:nth-child(1) a:hover{border-top-color:#D9895F}
 :root[data-theme="dark"] .hm-list li:nth-child(2) a,:root[data-theme="dark"] .hm-list li:nth-child(2) a:hover{border-top-color:#7FB08A}
 :root[data-theme="dark"] .hm-n{color:#A8A39B}
