@@ -990,6 +990,7 @@ class Component extends DCLogic {
     setTimeout(() => this.scrollToHash(id, false), 160);
   }
   goEvents(anchor) {
+    if (anchor === 'dialogue' || anchor === 'workshops') this.setState({ evPick: anchor });
     this.goAnchor('events', anchor);
   }
   sendMessage(e) {
@@ -1043,11 +1044,28 @@ class Component extends DCLogic {
     }).catch(() => {});
   }
   eventsVals() {
+    const st = this.state || {};
+    const pick = st.evPick || null;
+    const isDlg = pick === 'dialogue';
+    const isSs = pick === 'workshops';
     return {
       moving: !this._reduce,
+      evPickAttr: isDlg ? 'dialogue' : isSs ? 'workshops' : 'none',
+      evDlgOpen: isDlg ? 'true' : 'false',
+      evSsOpen: isSs ? 'true' : 'false',
+      evDlgDetHidden: isDlg ? 'false' : 'true',
+      evSsDetHidden: isSs ? 'false' : 'true',
+      evDlgTabIdx: isDlg ? '0' : '-1',
+      evSsTabIdx: isSs ? '0' : '-1',
+      evDlgBtnText: isDlg ? '← Back to both series' : 'Explore the Dialogue Series →',
+      evSsBtnText: isSs ? '← Back to both series' : 'Explore Sensing & Shaping →',
+      toggleDialogue: this._tDlg || (this._tDlg = () => this.setState({ evPick: (this.state || {}).evPick === 'dialogue' ? null : 'dialogue' })),
+      toggleWorkshops: this._tSs || (this._tSs = () => this.setState({ evPick: (this.state || {}).evPick === 'workshops' ? null : 'workshops' })),
+      pickDialogueLoop: this._pDlgL || (this._pDlgL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'dialogue' }); this.scrollToId('dialogue'); }),
+      pickWorkshopsLoop: this._pSsL || (this._pSsL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'workshops' }); this.scrollToId('workshops'); }),
       askDialogue: this._ad || (this._ad = () => this.setTab('contact', { reason: 'dialogue' })),
       askWorkshop: this._aw || (this._aw = () => this.setTab('contact', { reason: 'workshop' })),
-      posterOpen: !!(this.state || {}).posterOpen,
+      posterOpen: !!st.posterOpen,
       openPoster: this._op || (this._op = () => this.setState({ posterOpen: true })),
       closePoster: this._cp || (this._cp = () => this.setState({ posterOpen: false })),
       closePosterBg: this._cpb || (this._cpb = (e) => { if (e && e.target === e.currentTarget) this.setState({ posterOpen: false }); }),
