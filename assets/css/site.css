@@ -1,5 +1,5 @@
 /* Next Pattern Intel: site styles. Most layout styles are inline in index.html. */
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#FBFBFA}
 .npi-logo{background:url(../img/npi-logo.png) left center / contain no-repeat;flex:none;transform:translateZ(0);backface-visibility:hidden}
 .np-headwrap{transform:translateZ(0);backface-visibility:hidden}
@@ -73,7 +73,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
   .np-hero.np-hero-home{padding-bottom:72px}
   .np-hero.np-hero-home > .np-hero-in{padding-top:clamp(42px, 6svh, 76px) !important;padding-bottom:12px !important;gap:16px !important}
   .np-hero-notes{display:none !important}
-  .np-hero-kicker{font-size:clamp(12.5px, 4.45vw, 21px) !important;white-space:nowrap !important;letter-spacing:-0.015em !important}
+  .np-hero-kicker{font-size:clamp(12.5px, 4.45vw, 21px) !important;max-width:none !important;white-space:normal !important;text-wrap:balance;letter-spacing:-0.015em !important}
   .np-q-wrap{margin-left:0;width:100%;max-width:360px}
 }
 @media (prefers-reduced-motion: reduce){.np-hn-w,.np-note,.np-hero-path,.np-hero-path path,.np-hero-mark,.np-note-svg path,.np-q-bubble,.np-lens-btn{transition:none !important;animation:none !important}}
