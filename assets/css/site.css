@@ -369,6 +369,8 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .mx-try{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:-12px}
 .mx-listen{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;border-radius:9999px;padding:10px 20px 10px 16px;border:1.5px solid #E98973;background:#E98973;color:#2B2B2B;font-family:inherit;font-size:16px;font-weight:650;cursor:pointer;transition:border-color 0.15s, background 0.15s, color 0.15s}
 .mx-listen[aria-pressed="true"]{background:#ECE8E1;color:#1B2A44;border-color:#ECE8E1}
+#gap .mx-listen,#signals .mx-listen{background:#FBFBFA;border-color:#FBFBFA;color:#1B2A44}
+#gap .mx-listen[aria-pressed="true"],#signals .mx-listen[aria-pressed="true"]{background:#E98973;border-color:#E98973;color:#2B2B2B}
 .np-introcol{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 #how-map,#principles,#signals,#method{scroll-margin-top:84px}
 .hm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
@@ -519,7 +521,8 @@ h2[id],h3[id]{scroll-margin-top:88px}
 #gap button:focus-visible,#gap a:focus-visible,#gap [tabindex]:focus-visible,#signals button:focus-visible,#signals a:focus-visible,#signals [tabindex]:focus-visible{outline:2px solid #ECE8E1;outline-offset:2px}
 @media (hover: hover) and (pointer: fine){
   #gap button:not(.mx-listen):not(.gx-feel):not(.gx-restart):hover,#signals button:not(.mx-listen):hover{cursor:pointer;transform:translateY(-2px);border-color:#ECE8E1 !important;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
-  #gap .gx-feel:hover,#gap button.mx-listen:not([aria-pressed="true"]):hover,#signals button.mx-listen:not([aria-pressed="true"]):hover{cursor:pointer;transform:translateY(-2px);background:#E2775E !important;border-color:#E2775E !important;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+  #gap .gx-feel:hover{cursor:pointer;transform:translateY(-2px);background:#E2775E !important;border-color:#E2775E !important;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+  #gap button.mx-listen:not([aria-pressed="true"]):hover,#signals button.mx-listen:not([aria-pressed="true"]):hover{cursor:pointer;transform:translateY(-2px);background:#ECE8E1 !important;border-color:#ECE8E1 !important;color:#1B2A44 !important;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
   #gap .gx-restart:hover{cursor:pointer;background:#ECE8E1 !important;color:#1B2A44 !important}
   #gap [role="radio"]{border:1.5px solid transparent !important;padding:6px !important}
 }

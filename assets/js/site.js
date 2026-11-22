@@ -1033,7 +1033,7 @@ class Component extends DCLogic {
       sgResStyle: `color:${npi ? '#9ED6D9' : '#F2A884'}`,
       sgNextLabel: s <= 3 ? 'Next: one level up' : s === 4 ? 'Next: what it costs' : s === 5 ? 'See it with Next Pattern Intel' : 'Talk to us about your signals',
       sgNextIcon: s <= 3 ? SG_ARROW_U : SG_ARROW_R,
-      sgNextStyle: `background:${s === 5 ? '#7FC3C8' : s === 6 ? '#E98973' : '#3D547E'}; color:${s === 5 ? '#17363B' : s === 6 ? '#2B2B2B' : '#ECE8E1'}`,
+      sgNextStyle: `background:${s === 5 ? '#7FC3C8' : '#E98973'}; color:${s === 5 ? '#17363B' : '#2B2B2B'}`,
       sgBtnFlash: (this.state || {}).sgBtnFlash ? '1' : '0',
       sgNext: this._sgn || (this._sgn = () => { const c = (this.state || {}).sgStep || 1; if (c < 6) this.sgGo(c + 1); else this._go.contact(); }),
       sgShowBack: s > 1,
