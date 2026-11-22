@@ -507,6 +507,22 @@ class Component extends DCLogic {
     if (this._parRaf) return;
     this._parRaf = requestAnimationFrame(() => { this._parRaf = null; this.hscroll(); if (!this._reduce) this.parallax(); });
   }
+  scrollToService(idx, e) {
+    if (e && e.target && e.target.closest && e.target.closest('button')) return;
+    const sec = document.getElementById('what');
+    if (!sec || sec.getAttribute('data-mode') !== 'pin') return;
+    const track = sec.querySelector('[data-track]'); if (!track) return;
+    const reals = track.querySelectorAll('.hs-panel:not(.hs-clone)');
+    if (!reals.length || idx < 0 || idx >= reals.length) return;
+    const first = reals[0], last = reals[reals.length - 1], target = reals[idx];
+    const startC = first.offsetLeft + first.offsetWidth / 2;
+    const endC = last.offsetLeft + last.offsetWidth / 2;
+    const targetC = target.offsetLeft + target.offsetWidth / 2;
+    const extra = Math.max(1, endC - startC);
+    const pr = Math.min(1, Math.max(0, (targetC - startC) / extra));
+    const secTop = sec.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.round(secTop + pr * extra), behavior: this._reduce ? 'auto' : 'smooth' });
+  }
   hscroll() {
     const root = this._revealRoot || this._root; if (!root) return;
     const vw = window.innerWidth, vh = window.innerHeight;
@@ -516,16 +532,55 @@ class Component extends DCLogic {
       const pin = !this._reduce && vw >= 900 && vh >= 500 && docH > vh + 200;
       const mode = pin ? 'pin' : 'swipe';
       if (sec.getAttribute('data-mode') !== mode) sec.setAttribute('data-mode', mode);
-      if (!pin) { if (sec.style.height) sec.style.height = ''; if (track.style.transform) track.style.transform = ''; this.hsTint(sec, track, track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)); return; }
+      const allPanels = track.querySelectorAll('.hs-panel');
+      if (!pin) {
+        if (sec.style.height) sec.style.height = '';
+        if (track.style.transform) track.style.transform = '';
+        for (let k = 0; k < allPanels.length; k++) {
+          const p = allPanels[k];
+          if (p.style.transform) p.style.transform = '';
+          if (p.style.opacity) p.style.opacity = '';
+          if (p.style.zIndex) p.style.zIndex = '';
+          if (p.hasAttribute('data-active')) p.removeAttribute('data-active');
+        }
+        this.hsTint(sec, track, track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
+        return;
+      }
       const view = track.parentElement;
-      const cs = view ? getComputedStyle(view) : null;
-      const viewW = view ? view.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) : Math.min(vw, 1320);
-      const extra = Math.max(0, track.scrollWidth - Math.max(320, viewW));
+      const viewW = view ? view.clientWidth : Math.min(vw, 2560);
+      const reals = track.querySelectorAll('.hs-panel:not(.hs-clone)');
+      const first = reals[0] || allPanels[0];
+      const last = reals[reals.length - 1] || allPanels[allPanels.length - 1];
+      if (!first || !last) return;
+      const startC = first.offsetLeft + first.offsetWidth / 2;
+      const endC = last.offsetLeft + last.offsetWidth / 2;
+      const extra = Math.max(0, endC - startC);
       const h = (vh + extra) + 'px';
       if (sec.style.height !== h) sec.style.height = h;
       const r = sec.getBoundingClientRect();
       const pr = Math.min(1, Math.max(0, -r.top / Math.max(1, extra)));
-      track.style.transform = `translate3d(${(-pr * extra).toFixed(1)}px, 0, 0)`;
+      const curC = startC + pr * extra;
+      const tx = viewW / 2 - curC;
+      track.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+      const step = reals.length > 1 ? Math.max(300, (endC - startC) / (reals.length - 1)) : Math.max(320, first.offsetWidth + 26);
+      const w0 = first.offsetWidth || 400;
+      for (let k = 0; k < allPanels.length; k++) {
+        const p = allPanels[k];
+        const pC = p.offsetLeft + p.offsetWidth / 2;
+        const u = (pC - curC) / step;
+        const au = Math.abs(u);
+        const clamped = Math.min(1, au);
+        const focus = 0.5 * (1 + Math.cos(clamped * Math.PI));
+        const sc = 0.88 + 0.2 * focus;
+        const op = 0.78 + 0.22 * focus;
+        const pull = au <= 1 ? (-u * 0.02 * w0) : (-Math.sign(u) * (0.02 + (au - 1) * 0.12) * w0);
+        const active = au < 0.45;
+        p.style.transform = `translate3d(${pull.toFixed(1)}px, 0, 0) scale(${sc.toFixed(3)})`;
+        p.style.opacity = op.toFixed(3);
+        p.style.zIndex = active ? '3' : (au < 0.95 ? '2' : '1');
+        if (active) { if (p.getAttribute('data-active') !== '1') p.setAttribute('data-active', '1'); }
+        else if (p.hasAttribute('data-active')) p.removeAttribute('data-active');
+      }
       const bar = sec.querySelector('[data-hs-bar]'); if (bar) bar.style.transform = `scaleX(${pr.toFixed(3)})`;
       this.hsTint(sec, track, pr);
     });
@@ -1219,7 +1274,10 @@ class Component extends DCLogic {
         style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F5B097' : '#F0A794') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FBFBFA')}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
-      services: SERVICES.map((s) => ({ title: s.title, tint: s.tint, text: s.text, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photoLabel: s.photo, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` })),
+      services: SERVICES.map((s, idx) => ({ realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, tint: s.tint, text: s.text, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photoLabel: s.photo, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` })),
+      servicesLead: [4, 5].map((idx) => { const s = SERVICES[idx]; return { realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` }; }),
+      servicesTrail: [0, 1, 2].map((idx) => { const s = SERVICES[idx]; return { realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` }; }),
+      pickCtaCard: this._pkCta || (this._pkCta = (e) => this.scrollToService(6, e)),
       flowAria: flow === 'lean' ? `The same process with only the ${nValue} steps that add value.` : `An example process with ${FLOW.length} steps.`,
       flow: FLOW.map((f, i) => {
         const gone = flow === 'lean' && !f.v;

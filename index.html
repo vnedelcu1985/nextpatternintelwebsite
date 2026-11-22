@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-26">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-28">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -316,8 +316,22 @@
 </div>
 <div class="hs-view">
 <div data-track="" class="hs-track">
+<sc-for list="{{servicesLead}}" as="sl" hint-placeholder-count="2">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{sl.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<span style="{{sl.sideStyle}}">{{sl.side}}</span>
+<p style="{{sl.hStyle}}">{{sl.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span>{{sl.get}}</p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="6" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
+<div><span class="np-pill" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 16px 26px; background: #E98973; color: #2B2B2B; font-size: 17px; font-weight: 600">Let’s talk</span></div>
+</article>
 <sc-for list="{{services}}" as="s" hint-placeholder-count="4">
-<article class="hs-panel" data-bg="{{s.tint}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
 <div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
 <span style="{{s.sideStyle}}">{{s.side}}</span>
@@ -326,10 +340,20 @@
 </div>
 </article>
 </sc-for>
-<article class="hs-panel" data-bg="#F5E2D9" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 420px">
+<article class="hs-panel" data-bg="#F5E2D9" data-real-idx="6" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
 <p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
 <div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
 </article>
+<sc-for list="{{servicesTrail}}" as="st" hint-placeholder-count="3">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{st.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<span style="{{st.sideStyle}}">{{st.side}}</span>
+<p style="{{st.hStyle}}">{{st.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span>{{st.get}}</p>
+</div>
+</article>
+</sc-for>
 </div>
 </div>
 <div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
