@@ -25,8 +25,9 @@ RedirectMatch 404 /\.git
   Header always unset X-Powered-By
 </IfModule>
 
-# Serve clean top-level routes directly through index.html.
+# Serve clean top-level routes directly through index.html, and redirect legacy /about/.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^about/?$ /our-story/ [R=301,L]
   RewriteRule ^(how-we-work|events|lets-talk)/?$ /index.html [L]
 </IfModule>
