@@ -750,7 +750,6 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ab-t:nth-child(2){--td:200ms}
 .ab-t:nth-child(3){--td:400ms}
 .ab-teach-wrap[data-drawn="1"] .ab-t{opacity:1;transform:none}
-.ab-step{font-size:14px;font-weight:700;color:#9E5139;letter-spacing:0.01em}
 .ab-t h3{font-size:22px;font-weight:700;color:#454545}
 .ab-t p{font-size:17px;line-height:1.52;color:#5B6270}
 .ab-teach-close{margin-top:32px !important;font-weight:650;color:#454545;max-width:68ch}
@@ -786,7 +785,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .ab-f-img{border-color:#3D3D3D}
 :root[data-theme="dark"] .ab-f-name a{color:#ECE8E1;border-bottom-color:#4A4A4A}
 :root[data-theme="dark"] .ab-f-name a:hover{color:#F2A884;border-bottom-color:#F2A884}
-:root[data-theme="dark"] .ab-role,:root[data-theme="dark"] .ab-step{color:#F2A884}
+:root[data-theme="dark"] .ab-role{color:#F2A884}
 :root[data-theme="dark"] .ab-f.v .ab-role,:root[data-theme="dark"] .ab-ask{color:#9CCBA4}
 :root[data-theme="dark"] .ab-q{color:#ECE8E1}
 :root[data-theme="dark"] .ab-louis{border-left-color:#9CCBA4}
