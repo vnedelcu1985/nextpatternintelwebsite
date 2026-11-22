@@ -1053,10 +1053,18 @@ class Component extends DCLogic {
       evPickAttr: isDlg ? 'dialogue' : isSs ? 'workshops' : 'none',
       evDlgOpen: isDlg ? 'true' : 'false',
       evSsOpen: isSs ? 'true' : 'false',
+      evDlgSumHidden: isSs ? 'true' : 'false',
+      evSsSumHidden: isDlg ? 'true' : 'false',
       evDlgDetHidden: isDlg ? 'false' : 'true',
       evSsDetHidden: isSs ? 'false' : 'true',
+      evDlgPeekHidden: isSs ? 'false' : 'true',
+      evSsPeekHidden: isDlg ? 'false' : 'true',
       evDlgTabIdx: isDlg ? '0' : '-1',
       evSsTabIdx: isSs ? '0' : '-1',
+      evDlgSumTabIdx: isSs ? '-1' : '0',
+      evSsSumTabIdx: isDlg ? '-1' : '0',
+      evDlgPeekTabIdx: isSs ? '0' : '-1',
+      evSsPeekTabIdx: isDlg ? '0' : '-1',
       evDlgBtnText: isDlg ? '← Back to both series' : 'Explore the Dialogue Series →',
       evSsBtnText: isSs ? '← Back to both series' : 'Explore Sensing & Shaping →',
       toggleDialogue: this._tDlg || (this._tDlg = () => this.setState({ evPick: (this.state || {}).evPick === 'dialogue' ? null : 'dialogue' })),
@@ -1417,7 +1425,7 @@ class Component extends DCLogic {
     const count = placed.filter(Boolean).length;
     const drawn = !!st.drawn;
     return {
-      principles: this._prv || (this._prv = PRINCIPLES.map((p, i) => Object.assign({}, p, { n: `${i + 1} of ${PRINCIPLES.length}`, label: `Principle ${i + 1} of ${PRINCIPLES.length}: ${p.title}` }))),
+      principles: this._prv || (this._prv = PRINCIPLES.map((p, i) => Object.assign({}, p, { n: `${i + 1} of ${PRINCIPLES.length}`, num: `0${i + 1}`, barStyle: `border-left-color: ${p.color}`, go: () => this.lvGo(i + 1), label: `Principle ${i + 1} of ${PRINCIPLES.length}: ${p.title}` }))),
       lvRef: this._lvr || (this._lvr = (el) => this.lvAttach(el)),
       lvNext: this._lvn || (this._lvn = () => { const i = this.lvIdx(); this.lvGo(i >= PRINCIPLES.length ? 0 : i + 1); }),
       notes6: notes,
