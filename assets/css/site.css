@@ -156,6 +156,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .loop-mark{min-height:clamp(28px, 3.6vw, 52px);display:inline-flex;align-items:flex-end}
 .loop-mark .wm-s{font-size:clamp(12px, 1.3vw, 18px) !important;line-height:1;margin:0 0 0.14em 0.12em !important;color:#454545}
 .loop-mark.ss-mark .br-ss{margin-bottom:0.12em}
+@media (max-width: 760px){.loop-mark .wm-s{display:none !important}.loop-mark{min-height:0;align-items:center}.loop-mark.ss-mark .br-ss{margin-bottom:0}}
 .ev-series-h{min-height:clamp(54px, 5.2vw, 78px);display:flex;align-items:flex-end}
 .ev-main-mark .wm-s{font-size:clamp(19px, 2.05vw, 29px) !important;line-height:1;color:#454545}
 .ev-main-mark.dlg-mark .wm-s{margin:0 0 0.28em 0.14em !important}
