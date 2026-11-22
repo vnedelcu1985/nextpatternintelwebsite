@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261122-03">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261122-05">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -209,7 +209,16 @@
 <div class="np-intro-bg"></div>
 <p class="np-intro-t">We help <span style="color: #9E5139">leaders</span> and their <span style="color: #1F6F78">organizations</span> find their next step.</p>
 <div class="np-intro-x"><div class="np-intro-y"><div class="np-intro-puck"><span class="npi-logo"></span></div></div></div>
-<span class="np-intro-dlogo npi-logo"></span>
+<span class="np-intro-dlogo">
+<svg class="np-intro-dsvg" viewBox="0 0 540 280" aria-hidden="true">
+<defs>
+<mask id="np-im1" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="280"><path class="np-ir1" pathLength="1" d="M19 280 L19 139 A120 120 0 0 1 228.9 60.2" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round"/></mask>
+<mask id="np-im2" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="280"><path class="np-ir2" pathLength="1" d="M284.4 168.7 A120 120 0 1 0 307.6 61.9 L88 282" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/></mask>
+</defs>
+<g mask="url(#np-im1)"><g transform="matrix(0.673125,0,0,0.674088,-566.559,-536.417)"><path class="ab-fill-c" d="M899.753,996.972L899.707,1209.4L841.902,1209.4L841.901,1011.99C841.757,1008.82 841.684,1005.64 841.684,1002.45C841.684,888.378 934.296,795.767 1048.37,795.767C1109.52,795.767 1164.5,822.381 1202.36,864.649L1161.27,905.733C1133.99,873.924 1093.52,853.757 1048.37,853.757C968.135,853.757 902.66,917.44 899.774,996.972L899.753,996.972Z" fill="#454545"/></g></g>
+<g mask="url(#np-im2)"><g transform="matrix(0.673125,0,0,0.674088,-305.925,-536.417)"><path class="ab-fill-o" d="M841.703,999.615C841.704,999.575 841.704,999.536 841.705,999.497L631.862,1209.34L551.16,1209.29C688.655,1071.79 782.673,980.182 845.445,914.248C939.415,815.544 969.208,796.61 1033.53,796.624C1175.16,796.657 1255.05,888.378 1255.05,1002.45C1255.05,1116.52 1162.44,1209.13 1048.37,1209.13C958.128,1209.13 881.318,1151.18 853.163,1070.49L901.033,1022.62C910.887,1095.16 973.141,1151.14 1048.37,1151.14C1130.43,1151.14 1197.06,1084.52 1197.06,1002.45C1197.06,920.384 1130.37,856.896 1048.37,853.757C1010.53,852.309 974.734,862.654 951.701,889.501L935.418,905.784C935.195,906.043 934.974,906.304 934.753,906.565L841.703,999.615Z" fill="#E98973"/></g></g>
+</svg>
+</span>
 </div>
 </sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
@@ -243,16 +252,9 @@
 <sc-if value="{{isWhat}}" hint-placeholder-val="{{true}}">
 <section id="top" class="np-hero np-hero-home" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
 <div aria-hidden="true" class="np-hero-notes" style="position: absolute; z-index: 2; right: max(3.5vw, calc((100vw - 1320px) / 2 + 2.5vw)); top: clamp(16px, 2vw, 28px); width: min(44vw, 600px); height: clamp(220px, 28vh, 250px); pointer-events: none">
-<svg class="np-hero-path" viewBox="{{heroPathView}}" preserveAspectRatio="none">
-<path class="np-hp-stuck" d="{{heroStuckPathD}}" pathLength="1" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="{{heroStuckPathStyle}}"></path>
-<path class="np-hp-grow" d="{{heroGrowPathD}}" pathLength="1" fill="none" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke" style="{{heroGrowPathStyle}}"></path>
-<path class="np-hp-arrow" d="{{heroGrowArrowD}}" fill="none" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke" style="{{heroGrowArrowStyle}}"></path>
-</svg>
 <sc-for list="{{heroNotes}}" as="hn" hint-placeholder-count="5">
 <div class="np-hn-w" data-speed="{{hn.speed}}" data-depth="{{hn.depth}}" style="{{hn.wrap}}"><div class="np-note" style="{{hn.style}}"><span>{{hn.t}}</span><svg class="np-note-svg" aria-hidden="true" viewBox="0 0 44 16" width="44" height="16"><path d="{{hn.stuckD}}" pathLength="1" fill="none" stroke="{{hn.chartStroke}}" stroke-width="1.5" stroke-linecap="round" style="{{hn.stuckChartStyle}}"></path><path d="{{hn.growD}}" pathLength="1" fill="none" stroke="{{hn.chartStroke}}" stroke-width="1.5" stroke-linecap="round" style="{{hn.growChartStyle}}"></path></svg></div></div>
 </sc-for>
-<div class="np-hero-mark np-hero-here" style="{{heroHereStyle}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: #454545; flex: none"></span><span>You are here</span></div>
-<div class="np-hero-mark np-hero-there" style="{{heroThereStyle}}"><span>Where you want to be</span><span style="width: 10px; height: 10px; border-radius: 50%; background: #E98973; flex: none"></span></div>
 </div>
 <div class="np-hero-in" style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 2.6vw, 42px) 5vw clamp(78px, 6vw, 94px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 28px)">
 <h1 style="margin: 0; font-weight: 400">
@@ -323,7 +325,7 @@
 <article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
 <div role="img" aria-label="" style="{{sl.photo}}"></div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<span style="{{sl.sideStyle}}">{{sl.side}}</span>
+<div class="hs-side-row"><span style="{{sl.sideStyle}}">{{sl.side}}</span><sc-if value="{{sl.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{sl.badge}}</span></sc-if></div>
 <p style="{{sl.hStyle}}">{{sl.title}}</p>
 <p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span>{{sl.get}}</p>
 </div>
@@ -337,7 +339,7 @@
 <article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
 <div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<span style="{{s.sideStyle}}">{{s.side}}</span>
+<div class="hs-side-row"><span style="{{s.sideStyle}}">{{s.side}}</span><sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{s.badge}}</span></sc-if></div>
 <h3 style="{{s.hStyle}}">{{s.title}}</h3>
 <p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span>{{s.get}}</p>
 </div>
@@ -351,7 +353,7 @@
 <article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
 <div role="img" aria-label="" style="{{st.photo}}"></div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<span style="{{st.sideStyle}}">{{st.side}}</span>
+<div class="hs-side-row"><span style="{{st.sideStyle}}">{{st.side}}</span><sc-if value="{{st.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{st.badge}}</span></sc-if></div>
 <p style="{{st.hStyle}}">{{st.title}}</p>
 <p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span>{{st.get}}</p>
 </div>
@@ -542,12 +544,11 @@
 <span class="how-demo-lbl" style="{{howDemoLblStyle}}">Try it yourself</span>
 </div>
 </sc-if>
-<sc-for list="{{wrongMarks}}" as="wm">
-<div class="how-wrong" style="{{wm.style}}" aria-hidden="true">
-<svg viewBox="0 0 18 18" width="16" height="16" style="flex: none"><path d="M3 3.5C6.5 7 10.5 11.2 14.8 14.5M14.5 3.2C10.8 7 6.8 11.4 3.2 14.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
-<span>Wrong place</span>
+<sc-if value="{{hasGuideMark}}" hint-placeholder-val="{{false}}">
+<div class="how-guide" data-fade="{{guideFade}}" style="{{guideStyle}}" aria-live="polite">
+<span>Here is where it works best</span>
 </div>
-</sc-for>
+</sc-if>
 </div>
 </h1>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
@@ -1033,7 +1034,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261122-03"></script>
-<script src="/assets/js/site.js?v=20261122-03"></script>
+<script src="/assets/js/runtime.js?v=20261122-05"></script>
+<script src="/assets/js/site.js?v=20261122-05"></script>
 </body>
 </html>

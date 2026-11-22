@@ -106,7 +106,7 @@ const WHO = [
   { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
+  { title: 'Organizational alignment', badge: 'A good starting point', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
   { title: 'A tailored plan', text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.', get: 'Your next step, built on what the assessment found, with clear priorities and the order to tackle them, whether you’re stuck or growing.', color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545' },
   { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
   { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78' },
@@ -681,18 +681,19 @@ class Component extends DCLogic {
       const nextSlots = (s2.slotAt && s2.slotAt.length === 6) ? s2.slotAt.slice() : [0, 1, 2, 3, 4, 5];
       const f = (s2.free || []).slice();
       if (bestSlot >= 0) {
-        const occ = np.findIndex((p, ni) => p && ni !== i && nextSlots[ni] === bestSlot);
+        const destSlot = i;
+        const occ = np.findIndex((p, ni) => p && ni !== i && nextSlots[ni] === destSlot);
         if (occ >= 0) {
-          if (origSlot >= 0) {
-            nextSlots[occ] = origSlot;
-          } else {
+          if (origSlot >= 0) nextSlots[occ] = origSlot;
+          else {
             np[occ] = false;
             f[occ] = f[occ] || scat[occ];
           }
         }
         np[i] = true;
-        nextSlots[i] = bestSlot;
+        nextSlots[i] = destSlot;
         this.setState({ placed: np, slotAt: nextSlots, free: f, drag: null });
+        if (bestSlot !== i) this.showBoardGuide(i);
       } else {
         np[i] = false;
         f[i] = [Math.max(4, Math.min(96, px / rect.width * 100)), Math.max(6, Math.min(94, py / rect.height * 100))];
@@ -703,7 +704,21 @@ class Component extends DCLogic {
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  showBoardGuide(slotIdx) {
+    clearTimeout(this._guideT1);
+    clearTimeout(this._guideT2);
+    const gid = (this._guideId = (this._guideId || 0) + 1);
+    this.setState({ guideNote: { slot: slotIdx, fade: false, id: gid } });
+    this._guideT1 = setTimeout(() => {
+      if (this._guideId !== gid) return;
+      this.setState({ guideNote: { slot: slotIdx, fade: true, id: gid } });
+      this._guideT2 = setTimeout(() => {
+        if (this._guideId !== gid) return;
+        this.setState({ guideNote: null });
+      }, 450);
+    }, 2600);
+  }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._guideT1); clearTimeout(this._guideT2); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
   startHeroBob() {
     clearTimeout(this._heroBobT);
     if (this._reduce) return;
@@ -1288,19 +1303,24 @@ class Component extends DCLogic {
     const nValue = FLOW.length - nWaste;
     const isMob = (hm && hm.vw <= 760) || (typeof window !== 'undefined' && window.innerWidth <= 760);
     const grow = !stuck;
-    const interacted = !!(this.state || {}).lensInteracted;
-    const pathView = '0 0 600 250';
-    const stuckPathD = '';
-    const growPathD = 'M 15 218 L 105 157 L 207 136 L 309 115 L 411 94 L 513 72 L 589 13';
-    const growArrowD = 'M 577 15.5 L 589 13 L 583.5 23.5';
-    const lineDelay = interacted ? '0.94s' : '0s';
-    const stuckPathStyle = 'opacity:0';
-    const growPathStyle = grow
-      ? `opacity:1; stroke-dasharray:1; stroke-dashoffset:0; transition:opacity 0.15s ease ${lineDelay}, stroke-dashoffset 0.6s ease ${lineDelay}`
-      : 'opacity:0; stroke-dasharray:1; stroke-dashoffset:1; transition:opacity 0.2s ease 0s, stroke-dashoffset 0s linear 0.22s';
-    const growArrowStyle = grow
-      ? `opacity:1; transition:opacity 0.2s ease ${interacted ? '1.48s' : '0s'}`
-      : 'opacity:0; transition:opacity 0.2s ease 0s';
+    const serviceCard = (idx, isClone) => {
+      const s = SERVICES[idx];
+      return {
+        realIdx: String(idx),
+        pick: (e) => this.scrollToService(idx, e),
+        title: s.title,
+        tint: s.tint,
+        text: s.text,
+        get: s.get,
+        side: s.side,
+        hasBadge: !!s.badge,
+        badge: s.badge || '',
+        sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`,
+        photoLabel: isClone ? '' : s.photo,
+        photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`,
+        hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em`
+      };
+    };
     return {
       heroBoxRef: this._hbr || (this._hbr = (el) => { this._heroBox = el; if (el) setTimeout(() => this.measureHero(), 30); }),
       stuckWrapRef: this._swr || (this._swr = (el) => { this._stuckWrapEl = el; if (el) setTimeout(() => this.measureHero(), 30); }),
@@ -1319,15 +1339,6 @@ class Component extends DCLogic {
       lensStuck: stuck,
       lensGrow: !stuck,
       heroNotes: [0, 1, 2, 3, 4].map((i) => this.heroNote(i, grow, isMob)),
-      heroPathView: pathView,
-      heroStuckPathD: stuckPathD,
-      heroStuckPathStyle: stuckPathStyle,
-      heroGrowPathD: growPathD,
-      heroGrowPathStyle: growPathStyle,
-      heroGrowArrowD: growArrowD,
-      heroGrowArrowStyle: growArrowStyle,
-      heroHereStyle: stuck ? 'left:7%; top:82%; opacity:1' : 'left:1%; top:84%; opacity:1',
-      heroThereStyle: `right:0; top:0; opacity:${grow ? 1 : 0}; transition:opacity 0.25s ease ${grow ? (interacted ? '1.48s' : '0s') : '0s'}`,
       lensText: L.text,
       lensStuckReserve: LENS.stuck.text,
       lensGrowReserve: LENS.grow.text,
@@ -1341,9 +1352,9 @@ class Component extends DCLogic {
         style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F5B097' : '#F0A794') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FBFBFA')}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
-      services: SERVICES.map((s, idx) => ({ realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, tint: s.tint, text: s.text, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photoLabel: s.photo, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` })),
-      servicesLead: [4, 5].map((idx) => { const s = SERVICES[idx]; return { realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` }; }),
-      servicesTrail: [0, 1, 2].map((idx) => { const s = SERVICES[idx]; return { realIdx: String(idx), pick: (e) => this.scrollToService(idx, e), title: s.title, get: s.get, side: s.side, sideStyle: `font-size:13px; font-weight:700; color:${s.sideC}`, photo: s.img ? `position:relative; aspect-ratio:16 / 10; background:${s.tint} url(${s.img}) center / cover no-repeat` : `position:relative; aspect-ratio:16 / 10; background-color:${s.tint}; background-image:${s.art}`, hStyle: `margin:0; padding-left:14px; border-left:5px solid ${s.color}; font-size:clamp(22px, 1.8vw, 27px); line-height:1.1; font-weight:650; letter-spacing:-0.01em` }; }),
+      services: SERVICES.map((_, idx) => serviceCard(idx, false)),
+      servicesLead: [4, 5].map((idx) => serviceCard(idx, true)),
+      servicesTrail: [0, 1, 2].map((idx) => serviceCard(idx, true)),
       pickCtaCard: this._pkCta || (this._pkCta = (e) => this.scrollToService(6, e)),
       flowAria: flow === 'lean' ? `The same process with only the ${nValue} steps that add value.` : `An example process with ${FLOW.length} steps.`,
       flow: FLOW.map((f, i) => {
@@ -1475,7 +1486,7 @@ class Component extends DCLogic {
       const c = (dark ? NOTE_COL_DARK : NOTE_COL)[i];
       return {
         t: t,
-        aria: on ? (sIdx === i ? t : `${t} (wrong place)`) : 'Place the note: ' + t,
+        aria: on ? t : 'Place the note: ' + t,
         place: () => {
           if (this._dragged || intro || placed[i]) return;
           if ((this.state || {}).howDemo !== 'reduced') this.stopHowDemo();
@@ -1534,19 +1545,18 @@ class Component extends DCLogic {
         style: `position:absolute; ${slotPos(k)}; width:var(--nw); height:calc(var(--nw) * 0.9); box-sizing:border-box; transform:translate(-50%, -50%); border:2px dashed #C3C8D0; opacity:${occ ? 0 : 1}; transition:opacity 0.5s`
       };
     });
-    const wrongMarks = [];
-    if (!intro) {
-      PIECES.forEach((t, i) => {
-        const dragging = st.drag && st.drag.i === i;
-        if (!placed[i] || dragging) return;
-        const sIdx = slotAt[i];
-        if (sIdx === i) return;
-        const above = sIdx < 3;
-        const yOff = above ? '- var(--nw) * 0.45 - 17px' : '+ var(--nw) * 0.45 + 19px';
-        wrongMarks.push({
-          style: `left:calc(50% + ${SLOT_XY[sIdx][0]} * (var(--nw) + 18px)); top:calc(50% + ${SLOT_XY[sIdx][1]} * (var(--nw) * 0.9 + 18px) ${yOff})`
-        });
-      });
+    const gm = st.guideNote;
+    let hasGuideMark = false, guideFade = '0', guideStyle = '';
+    if (!intro && gm && typeof gm.slot === 'number') {
+      const gSlot = gm.slot;
+      const above = gSlot < 3;
+      const yOff = above ? '- var(--nw) * 0.45 - 22px' : '+ var(--nw) * 0.45 + 24px';
+      const col = gSlot % 3;
+      const anchor = (narrow && col === 0) ? '- var(--nw) * 0.5' : (narrow && col === 2) ? '+ var(--nw) * 0.5' : '';
+      const tx = (narrow && col === 0) ? '0%' : (narrow && col === 2) ? '-100%' : '-50%';
+      hasGuideMark = true;
+      guideFade = gm.fade ? '1' : '0';
+      guideStyle = `left:calc(50% + ${SLOT_XY[gSlot][0]} * (var(--nw) + 18px) ${anchor}); top:calc(50% + ${SLOT_XY[gSlot][1]} * (var(--nw) * 0.9 + 18px) ${yOff}); --gx:${tx}`;
     }
     const count = placed.filter(Boolean).length;
     const drawn = !!st.drawn;
@@ -1556,7 +1566,9 @@ class Component extends DCLogic {
       lvNext: this._lvn || (this._lvn = () => { const i = this.lvIdx(); this.lvGo(i >= PRINCIPLES.length ? 0 : i + 1); }),
       notes6: notes,
       slots: slots,
-      wrongMarks: wrongMarks,
+      hasGuideMark: hasGuideMark,
+      guideFade: guideFade,
+      guideStyle: guideStyle,
       showHowDemo: showHowDemo,
       howDemoFade: howDemo === 'fade' ? '1' : '0',
       howDemoViewBox: `0 0 ${bw} ${bh}`,
@@ -1571,17 +1583,18 @@ class Component extends DCLogic {
       boardBtnText: done ? 'Take it apart again' : 'Do it for me',
       toggleBoard: () => {
         this.stopHowDemo();
+        clearTimeout(this._guideT1); clearTimeout(this._guideT2);
         const st2 = this.state || {};
         const p2 = st2.placed || [true, true, true, true, true, true];
         const isDone = p2.every(Boolean) && !!st2.started;
         if (isDone) {
-          this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [], started: true });
+          this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [], guideNote: null, started: true });
         } else {
-          this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], started: true });
+          this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], guideNote: null, started: true });
         }
       },
-      placeAll: () => { this.stopHowDemo(); this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], started: true }); },
-      scatter: () => { this.stopHowDemo(); this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [] }); },
+      placeAll: () => { this.stopHowDemo(); clearTimeout(this._guideT1); clearTimeout(this._guideT2); this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], guideNote: null, started: true }); },
+      scatter: () => { this.stopHowDemo(); clearTimeout(this._guideT1); clearTimeout(this._guideT2); this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [], guideNote: null }); },
       methodRef: this._mref || (this._mref = (el) => {
         if (!el || (this.state || {}).drawn) return;
         if (this._io) this._io.disconnect();
