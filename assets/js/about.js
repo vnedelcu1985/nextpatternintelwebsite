@@ -9,7 +9,6 @@
   var mback = document.querySelector('.np-mback');
   var mcard = document.querySelector('.np-mcard');
   var themeBtns = document.querySelectorAll('[data-theme-toggle]');
-  var shiftEl = document.querySelector('.ab-shift');
   var teachEl = document.querySelector('.ab-teach-wrap');
   var chipBtns = document.querySelectorAll('.ab-chip-btn');
   var replyWrap = document.getElementById('ab-chat-reply');
@@ -173,26 +172,10 @@
     });
   }
 
-  // Scroll-triggered animations: Section 2 question shift & Section 6 teaching path
+  // Scroll-triggered animations: Section 6 teaching path
   if (reduce || !('IntersectionObserver' in window)) {
-    if (shiftEl) shiftEl.setAttribute('data-shifted', '1');
     if (teachEl) teachEl.setAttribute('data-drawn', '1');
   } else {
-    if (shiftEl) {
-      var thinkSec = document.getElementById('how-we-think') || shiftEl;
-      var shiftIO = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
-            shiftIO.disconnect();
-            setTimeout(function () {
-              shiftEl.setAttribute('data-shifted', '1');
-            }, 650);
-            break;
-          }
-        }
-      }, { threshold: 0.25 });
-      shiftIO.observe(thinkSec);
-    }
     if (teachEl) {
       var teachIO = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
