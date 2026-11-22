@@ -325,11 +325,21 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .gx-sec .lv-panel{align-items:stretch}
 .gx-sec .gx-p{align-items:flex-start}
 .gx-p{background:#3A302B;color:#ECE8E1}.gx-p[data-k="over"]{background:#22345A}.gx-p[data-k="org"]{background:#1E3A4A}.gx-p[data-k="gap"]{background:#283C63}.gx-p[data-k="start"]{background:#2A3F66;color:#F4F1EA}
+.gx-head{display:grid;grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr);gap:24px 6vw;align-items:center}
+@media (max-width: 860px){.gx-head{grid-template-columns:1fr;gap:18px}}
 .gx-pick-sub,.gx-pick-note{color:#BDB8B0}
 .gx-pick-lead{color:#ECE8E1}
 .mx-lead-c{color:#F2A884}
 .mx-org-c{color:#9ED6D9}
 #gap .gx-feel{background:#E98973 !important;color:#2B2B2B !important;border:1.5px solid transparent !important}
+@keyframes npBtnFlash{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(233,137,115,0.85),0 0 0 0 rgba(236,232,225,0.7);filter:brightness(1)}
+  32%{transform:scale(1.07);box-shadow:0 0 0 9px rgba(233,137,115,0.45),0 0 24px 4px rgba(233,137,115,0.6);filter:brightness(1.2)}
+  68%{transform:scale(1.02);box-shadow:0 0 0 18px rgba(233,137,115,0),0 0 10px 0 rgba(233,137,115,0.22);filter:brightness(1.06)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(233,137,115,0),0 0 0 0 rgba(236,232,225,0);filter:brightness(1)}
+}
+#gap .gx-feel[data-flash="1"],#signals .sg-btn[data-flash="1"]{animation:npBtnFlash 1s cubic-bezier(0.22, 1, 0.36, 1) 1 both !important}
+#signals .sg-btn[data-flash="1"]{border-color:#E98973 !important}
 #gap .gx-restart{border:1.5px solid #ECE8E1;background:transparent;color:#ECE8E1}
 .gx-box{max-width:1320px;min-height:min(72vh, 660px);margin:0 auto;padding:clamp(72px, 8vw, 120px) 4vw clamp(84px, 8vw, 124px) 5vw;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .gx-k{margin:0;font-size:clamp(16px, 1.3vw, 19px);font-weight:700}
@@ -602,7 +612,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
   [style*="gap: 28px 6vw"],[style*="gap: 40px 6vw"],[style*="gap: 24px 6vw"],[style*="gap: 16px 6vw"],[style*="gap: 56px 6vw"],[style*="gap: 20px 6vw"]{column-gap:64px !important}
   [style*="gap: 48px 7vw"]{column-gap:72px !important}
   [style*="gap: 40px 5vw"]{column-gap:56px !important}
-  .sg-head,.sg-stage{column-gap:64px !important}
+  .gx-head,.sg-head,.sg-stage{column-gap:64px !important}
   .lv-pbox,.lv-intro-grid{column-gap:72px !important}
   .np-hero-notes{right:calc((100vw - 1320px) / 2 + 44px) !important;width:600px !important}
   .lv-prog,.gx-prog{left:calc(max(0px, (100% - 64px - 1320px) / 2) + 72px)}

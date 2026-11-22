@@ -698,7 +698,7 @@ class Component extends DCLogic {
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
   startHeroBob() {
     clearTimeout(this._heroBobT);
     if (this._reduce) return;
@@ -851,7 +851,18 @@ class Component extends DCLogic {
     const r = t.parentElement.getBoundingClientRect();
     window.scrollTo({ top: Math.max(0, Math.round(window.scrollY + r.bottom - window.innerHeight)), behavior: this._reduce ? 'auto' : 'smooth' });
   }
+  stopGxDemo() {
+    this._gxDemoAbort = true;
+    clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4);
+    if ((this.state || {}).gxFeelFlash) this.setState({ gxFeelFlash: false });
+  }
+  stopSgDemo() {
+    this._sgDemoAbort = true;
+    clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2);
+    if ((this.state || {}).sgBtnFlash) this.setState({ sgBtnFlash: false });
+  }
   gxShow() {
+    this.stopGxDemo();
     const t = this._gx; if (!t) return;
     this._gxFrom = window.scrollY;
     const sec = t.parentElement;
@@ -899,11 +910,39 @@ class Component extends DCLogic {
     window.addEventListener('resize', fit);
     this._gxRO = ('ResizeObserver' in window) ? new ResizeObserver(fit) : null;
     if (this._gxRO) Array.prototype.forEach.call(el.children, (c) => this._gxRO.observe(c.firstElementChild || c));
+    let demoIO = null;
+    if (!this._reduce && !this._gxDemoRan && 'IntersectionObserver' in window) {
+      const target = el.querySelector('[role="radiogroup"]') || el;
+      demoIO = new IntersectionObserver((entries) => {
+        if (this._gxDemoRan || this._gxDemoAbort) { demoIO.disconnect(); return; }
+        if (entries.some((e) => e.isIntersecting) && window.innerWidth <= 860) {
+          this._gxDemoRan = true;
+          demoIO.disconnect();
+          this._gxDemoT1 = setTimeout(() => {
+            if (this._gxDemoAbort || (this.state || {}).tab !== 'what') return;
+            this.setState({ mxL: 3 });
+            this._gxDemoT2 = setTimeout(() => {
+              if (this._gxDemoAbort || (this.state || {}).tab !== 'what') return;
+              this.setState({ mxL: 2 });
+              this._gxDemoT3 = setTimeout(() => {
+                if (this._gxDemoAbort || (this.state || {}).tab !== 'what') return;
+                this.setState({ gxFeelFlash: true });
+                this._gxDemoT4 = setTimeout(() => {
+                  if ((this.state || {}).gxFeelFlash) this.setState({ gxFeelFlash: false });
+                }, 1100);
+              }, 550);
+            }, 680);
+          }, 350);
+        }
+      }, { threshold: 0.35 });
+      demoIO.observe(target);
+    }
     sync(); setTimeout(fit, 50);
-    this._gxOff = () => { el.removeEventListener('wheel', wheel); el.removeEventListener('scroll', sync); window.removeEventListener('resize', fit); if (this._gxRO) this._gxRO.disconnect(); };
+    this._gxOff = () => { el.removeEventListener('wheel', wheel); el.removeEventListener('scroll', sync); window.removeEventListener('resize', fit); if (this._gxRO) this._gxRO.disconnect(); if (demoIO) demoIO.disconnect(); };
   }
 
   sgGo(n) {
+    this.stopSgDemo();
     n = Math.max(1, Math.min(6, n));
     if (n === ((this.state || {}).sgStep || 1)) return;
     this.setState({ sgStep: n });
@@ -930,7 +969,25 @@ class Component extends DCLogic {
     el.addEventListener('touchstart', ts, { passive: true });
     el.addEventListener('touchend', te, { passive: true });
     el.addEventListener('keydown', kd);
-    this._sgOff = () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); el.removeEventListener('keydown', kd); };
+    let sgIO = null;
+    if (!this._reduce && !this._sgDemoRan && 'IntersectionObserver' in window) {
+      sgIO = new IntersectionObserver((entries) => {
+        if (this._sgDemoRan || this._sgDemoAbort) { sgIO.disconnect(); return; }
+        if (entries.some((e) => e.isIntersecting) && window.innerWidth <= 860) {
+          this._sgDemoRan = true;
+          sgIO.disconnect();
+          this._sgDemoT1 = setTimeout(() => {
+            if (this._sgDemoAbort || (this.state || {}).tab !== 'how') return;
+            this.setState({ sgBtnFlash: true });
+            this._sgDemoT2 = setTimeout(() => {
+              if ((this.state || {}).sgBtnFlash) this.setState({ sgBtnFlash: false });
+            }, 1100);
+          }, 420);
+        }
+      }, { threshold: 0.3 });
+      sgIO.observe(el);
+    }
+    this._sgOff = () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); el.removeEventListener('keydown', kd); if (sgIO) sgIO.disconnect(); };
   }
   sgVals() {
     const s = (this.state || {}).sgStep || 1;
@@ -977,6 +1034,7 @@ class Component extends DCLogic {
       sgNextLabel: s <= 3 ? 'Next: one level up' : s === 4 ? 'Next: what it costs' : s === 5 ? 'See it with Next Pattern Intel' : 'Talk to us about your signals',
       sgNextIcon: s <= 3 ? SG_ARROW_U : SG_ARROW_R,
       sgNextStyle: `background:${s === 5 ? '#7FC3C8' : s === 6 ? '#E98973' : '#3D547E'}; color:${s === 5 ? '#17363B' : s === 6 ? '#2B2B2B' : '#ECE8E1'}`,
+      sgBtnFlash: (this.state || {}).sgBtnFlash ? '1' : '0',
       sgNext: this._sgn || (this._sgn = () => { const c = (this.state || {}).sgStep || 1; if (c < 6) this.sgGo(c + 1); else this._go.contact(); }),
       sgShowBack: s > 1,
       sgBackLabel: s === 6 ? 'Start again' : 'Back',
@@ -1324,7 +1382,7 @@ class Component extends DCLogic {
         t: soft[o[0]] || o[0],
         tag: o[2] || '',
         on: on ? 'true' : 'false',
-        pick: () => { this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
+        pick: () => { this.stopGxDemo(); this.setState(side === 'lead' ? { mxL: i } : { mxO: i }); setTimeout(() => this.gxFit(), 20); },
         btn: 'display:flex; flex-direction:column; align-items:stretch; gap:8px; min-height:56px; padding:0 0 8px; border:none; background:none; text-align:left; font-family:inherit; color:#ECE8E1; cursor:pointer',
         bar: `display:block; height:${on ? 14 : 4}px; margin-bottom:${on ? 0 : 10}px; background:${below ? col : pale}; transition:height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s`,
         name: `font-size:clamp(13px, 1.25vw, 18px); line-height:1.2; font-weight:${on ? 700 : 500}; color:${on ? '#ECE8E1' : '#BDB8B0'}; -webkit-hyphens:manual; hyphens:manual; overflow-wrap:normal; word-break:normal`,
@@ -1351,6 +1409,7 @@ class Component extends DCLogic {
       mxStart: T.start,
       gxTagStyle: `color:${diff > 0 ? '#F3D9CF' : diff < 0 ? '#BFE6E8' : '#E6E8EC'}; background:${diff > 0 ? '#3A302B' : diff < 0 ? '#1E3A4A' : '#283C63'}`,
       gxStart: T.start.charAt(0).toUpperCase() + T.start.slice(1),
+      gxFeelFlash: st.gxFeelFlash ? '1' : '0',
       gxRef: this._gxr || (this._gxr = (el) => this.gxAttach(el)),
       gxOpen: this._gxo || (this._gxo = () => this.gxShow()),
       gxNext: this._gxn || (this._gxn = () => { const i = this.gxIdx(); if (i < 1) this.gxShow(); else if (i >= 5) this.gxReset(); else this.gxGo(i + 1); }),
