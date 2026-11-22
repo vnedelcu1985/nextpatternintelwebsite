@@ -169,9 +169,10 @@ const TABS = [
   { key: 'what', label: 'Home', href: '/' },
   { key: 'how', label: 'How we work', href: '/how-we-work' },
   { key: 'events', label: 'Events', href: '/events' },
+  { key: 'about', label: 'About us', href: '/about/' },
   { key: 'contact', label: 'Let’s talk', href: '/lets-talk' }
 ];
-const ROUTES = { what: '/', how: '/how-we-work', events: '/events', contact: '/lets-talk' };
+const ROUTES = { what: '/', how: '/how-we-work', events: '/events', about: '/about/', contact: '/lets-talk' };
 const ROUTE_META = {
   what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/' },
   how: { title: 'How we work — Next Pattern Intel', path: '/how-we-work' },
@@ -282,6 +283,10 @@ class Component extends DCLogic {
     return !e || (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (typeof e.button !== 'number' || e.button === 0));
   }
   goRoute(t, e) {
+    if (t === 'about') {
+      if ((this.state || {}).menuOpen) this.setState({ menuOpen: false });
+      return;
+    }
     if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
     if (e && e.preventDefault) e.preventDefault();
     this.setTab(t, { menuOpen: false });
@@ -1057,6 +1062,10 @@ class Component extends DCLogic {
     }
   }
   setTab(t, extra, hash) {
+    if (t === 'about') {
+      if (typeof window !== 'undefined') window.location.assign('/about/');
+      return;
+    }
     const curTab = (this.state || {}).tab;
     this.syncHead(t);
     this.pushRoute(t, hash, false);

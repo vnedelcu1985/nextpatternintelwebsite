@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-35">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261122-01">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -191,8 +191,8 @@
 <header style="{{headStyle}}">
 <a href="/" class="npi-logo" aria-label="Next Pattern Intel, home" onClick="{{goHomeLogo}}" style="{{logoStyle}}"></a>
 <div class="np-dnav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
-<nav aria-label="Pages" class="tabbar" style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 32px)">
-<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<nav aria-label="Pages" class="tabbar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 2.4vw, 32px)">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
 <a id="{{tb.id}}" href="{{tb.href}}" aria-current="{{tb.cur}}" onClick="{{tb.go}}" style="{{tb.style}}">{{tb.label}}</a>
 </sc-for>
 </nav>
@@ -215,7 +215,7 @@
 <div class="np-mback" aria-hidden="true" onClick="{{closeMenu}}"></div>
 <nav id="np-mcard" class="np-mcard" aria-label="Pages">
 <button type="button" class="np-mtheme" role="switch" aria-checked="{{themePressed}}" onClick="{{toggleTheme}}"><span><sc-if value="{{themeIsLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{themeIsDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>Dark theme</span><span class="np-sw" aria-hidden="true"><i></i></span></button>
-<sc-for list="{{mtabs}}" as="mt" hint-placeholder-count="3">
+<sc-for list="{{mtabs}}" as="mt" hint-placeholder-count="4">
 <a href="{{mt.href}}" onClick="{{mt.go}}" aria-current="{{mt.cur}}" style="{{mt.style}}">{{mt.label}}</a>
 </sc-for>
 <a href="/lets-talk" class="np-mcta" aria-current="{{contactCur}}" onClick="{{toContact}}">Let’s talk</a>
@@ -954,7 +954,7 @@
 
   <section>
     <h2>Who we are</h2>
-    <p>We’re a strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned.</p>
+    <p>We’re an Ottawa-based boutique strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned. <a href="/about/">About us</a>.</p>
     <h3>What we keep hearing</h3>
     <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
   </section>
@@ -1032,7 +1032,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-35"></script>
-<script src="/assets/js/site.js?v=20261121-35"></script>
+<script src="/assets/js/runtime.js?v=20261122-01"></script>
+<script src="/assets/js/site.js?v=20261122-01"></script>
 </body>
 </html>

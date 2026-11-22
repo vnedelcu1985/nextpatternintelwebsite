@@ -74,6 +74,15 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menuOpen) setMenu(false);
   });
+  var curLinks = document.querySelectorAll('.ab-tab[aria-current="page"], .ab-mtab[aria-current="page"]');
+  for (var cl = 0; cl < curLinks.length; cl++) {
+    curLinks[cl].addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) return;
+      e.preventDefault();
+      if (menuOpen) setMenu(false);
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 
   var bobTimer = null;
   var bobbed = false;
