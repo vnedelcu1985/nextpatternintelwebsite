@@ -671,7 +671,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ab-tag.l::after{margin-left:12px}
 .ab-tag.r::before{margin-right:12px}
 .ab-h1{margin-top:34px !important;font-size:clamp(46px,6vw,84px);line-height:1;font-weight:700;letter-spacing:-0.03em;animation:ab-up 0.7s 2.05s cubic-bezier(0.2,0.7,0.2,1) both}
-.ab-sub{margin-top:16px !important;max-width:34ch;font-size:clamp(19px,1.65vw,23px);line-height:1.4;color:#5B6270;animation:ab-up 0.7s 2.35s cubic-bezier(0.2,0.7,0.2,1) both}
+.ab-sub{margin-top:16px !important;max-width:44ch;font-size:clamp(19px,1.65vw,23px);line-height:1.42;color:#5B6270;animation:ab-up 0.7s 2.35s cubic-bezier(0.2,0.7,0.2,1) both}
 .ab-next-in{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:4;animation:ab-next-fade 0.6s 2.7s both}
 .ab-next-in .np-hero-next{position:static;transform:none}
 .ab-next-in .np-hero-next[data-hide="1"]{transform:translateY(8px)}
@@ -692,6 +692,8 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ab-dark .ab-h2{color:#F9F7F0}
 .ab-dark .ab-p{color:#D8DCE2}
 .ab-emph{color:#F9F7F0 !important;font-weight:650;border-left:3px solid #E98973;padding-left:16px}
+.ab-p-emph{color:#454545;border-left:3px solid #1F6F78;padding-left:16px}
+.ab-p-emph strong{font-weight:650;color:#2B2F36}
 .ab-trade{background:#1B2A44;color:#ECE8E1;padding:clamp(44px,4.8vw,64px) 0;margin:clamp(36px,4vw,56px) 0 clamp(28px,3.2vw,44px);scroll-margin-top:88px}
 .ab-trade-grid{display:grid;grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr);gap:24px 6vw;align-items:start}
 .ab-trade-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -711,11 +713,6 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ab-chat-reply[hidden]{display:none !important}
 .ab-reply-bub{display:flex;flex-direction:column;gap:12px}
 .ab-reply-bub p{margin:0}
-.ab-trade .ab-next-chip{text-decoration:none;background:#ECE8E1;border-color:#ECE8E1;color:#1B2A44;font-weight:650;opacity:1;transition:transform 0.15s ease,background 0.15s ease,border-color 0.15s ease}
-.ab-trade .ab-next-chip:focus-visible{outline:2px solid #ECE8E1;outline-offset:2px}
-@media (hover: hover) and (pointer: fine){
-  .ab-trade .ab-next-chip:hover{background:#FFFFFF;border-color:#FFFFFF;transform:translateY(-1px)}
-}
 @keyframes ab-reply-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hs-get-wrap{display:grid;align-items:start}
 .hs-get-wrap > span{grid-area:1 / 1;display:block}
@@ -778,7 +775,8 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .ab-sub,:root[data-theme="dark"] .ab-p,:root[data-theme="dark"] .ab-desc,:root[data-theme="dark"] .ab-t p{color:#BDB8B0}
 :root[data-theme="dark"] .ab-dark{background:#1E1E1E}
 :root[data-theme="dark"] .ab-grey{background:#2B2B2B}
-:root[data-theme="dark"] .ab-pull,:root[data-theme="dark"] .ab-together,:root[data-theme="dark"] .ab-teach-close,:root[data-theme="dark"] .ab-t h3{color:#ECE8E1}
+:root[data-theme="dark"] .ab-pull,:root[data-theme="dark"] .ab-together,:root[data-theme="dark"] .ab-teach-close,:root[data-theme="dark"] .ab-t h3,:root[data-theme="dark"] .ab-p-emph,:root[data-theme="dark"] .ab-p-emph strong{color:#ECE8E1}
+:root[data-theme="dark"] .ab-p-emph{border-left-color:#7FC3C8}
 :root[data-theme="dark"] .ab-f,:root[data-theme="dark"] .ab-louis{background:#2F2F2F;border-color:#3D3D3D;color:#ECE8E1}
 :root[data-theme="dark"] .ab-f{border-top-color:#E98973}
 :root[data-theme="dark"] .ab-f.v{border-top-color:#ECE8E1}
@@ -798,12 +796,20 @@ h2[id],h3[id]{scroll-margin-top:88px}
 }
 @media (max-width: 760px){
   .ab-hero{min-height:100svh;border-top:none}
+  .ab-sub{max-width:34ch}
   .ab-cols-2,.ab-founders,.ab-teach{grid-template-columns:1fr}
-  .ab-sec{padding:64px 0 56px}
+  .ab-cols-2{gap:20px;margin-top:26px}
+  .ab-copy-stack{gap:18px}
+  .ab-emph,.ab-p-emph{margin:4px 0}
+  .ab-sec{padding:68px 0 60px}
+  .ab-trade{margin:40px 0 34px;padding:44px 0}
+  .ab-founders{gap:22px;margin-top:28px}
+  .ab-together{margin-top:30px !important}
   .ab-teach-wrap{padding-left:20px}
   .ab-teach-line{position:absolute;left:0;top:0;bottom:0;width:2px;height:100%;transform-origin:top center;transform:scaleY(0)}
   .ab-teach-wrap[data-drawn="1"] .ab-teach-line{transform:scaleY(1)}
   .ab-t{padding-top:0}
+  .ab-teach-close{margin-top:28px !important}
 }
 @media (prefers-reduced-motion: reduce){
   .ab *,.ab-mark,.ab-r1,.ab-r2,.ab-h1,.ab-sub,.ab-next-in,.ab-chat-reply{animation:none !important;transition:none !important}
