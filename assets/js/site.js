@@ -106,12 +106,48 @@ const WHO = [
   { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
 const SERVICES = [
-  { title: 'Organizational alignment', badge: 'A good starting point', text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.', get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.', color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545' },
-  { title: 'A tailored plan', text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.', get: 'Your next step, built on what the assessment found, with clear priorities and the order to tackle them, whether you’re stuck or growing.', color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545' },
-  { title: 'Leadership alignment', text: 'Our core work. One-on-one coaching for the leaders who set the direction.', get: 'A leadership team aligned on the priorities, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.', color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139' },
-  { title: 'Optimization and waste reduction', text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.', get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.', color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78' },
-  { title: 'Focused delivery', text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.', get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.', color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78' },
-  { title: 'Strategic foresight', text: 'We read the early signals and explore what could unfold, while things are still going well.', get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.', color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
+  {
+    title: 'Organizational alignment',
+    badge: 'A good starting point',
+    text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.',
+    get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.',
+    getGrow: 'A clear read on whether your organization is ready for its next stage. You’ll see what’s lined up, where the trade-offs are, which areas need attention before you scale, and where your best opportunities sit.',
+    color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545'
+  },
+  {
+    title: 'A tailored plan',
+    text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.',
+    get: 'Your way forward, built on what the assessment found, with clear priorities and the order to tackle them.',
+    getGrow: 'Your growth plan, built on what the assessment found, with the trade-offs made clear, the priorities set, and the order to grow in.',
+    color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545'
+  },
+  {
+    title: 'Leadership alignment',
+    text: 'Our core work. One-on-one coaching for the leaders who set the direction.',
+    get: 'A leadership team pulling in the same direction again, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.',
+    getGrow: 'A leadership team ready for the next stage, with clear ownership as you add people and decisions made closer to the work, built through coaching, group sessions, and mapping who decides what.',
+    color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139'
+  },
+  {
+    title: 'Optimization and waste reduction',
+    text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.',
+    get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.',
+    getGrow: 'Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.',
+    color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78'
+  },
+  {
+    title: 'Focused delivery',
+    text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.',
+    get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.',
+    getGrow: 'Your growth plan broken into steps your organization can take on without stretching too thin, sized to its pace and capability, and delivered with your team in short cycles. No overpromising, no underdelivering.',
+    color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78'
+  },
+  {
+    title: 'Strategic foresight',
+    text: 'We read the early signals and explore what could unfold, while things are still going well.',
+    get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.',
+    getGrow: 'A plain read on where your market is heading, which signals to watch, and which opportunities fit your capacity, so you invest your growth where it counts.',
+    color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
   { t: 'Request comes in', v: true },
@@ -312,9 +348,9 @@ class Component extends DCLogic {
     }
     this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false });
     const im = this.introMode();
-    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 4850 : im === 'd' ? 4350 : 350);
+    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
     this._t0 = performance.now();
-    if (im) this._introT = setTimeout(() => { this.setState({ introDone: true }); if (this._board) this.boardStart(); }, im === 'm' ? 4550 : 4050);
+    if (im) this._introT = setTimeout(() => { this.setState({ introDone: true }); if (this._board) this.boardStart(); }, im === 'm' ? 5850 : 5800);
     if (im === 'd') { this.introPlace(); requestAnimationFrame(() => this.introPlace()); }
     this.startHeroBob();
     this._onScroll = () => {
@@ -1305,13 +1341,19 @@ class Component extends DCLogic {
     const grow = !stuck;
     const serviceCard = (idx, isClone) => {
       const s = SERVICES[idx];
+      const show = (on) => on ? 'opacity:1; visibility:visible; transition:opacity 0.25s ease' : 'opacity:0; visibility:hidden; transition:opacity 0.25s ease, visibility 0s linear 0.25s';
       return {
         realIdx: String(idx),
         pick: (e) => this.scrollToService(idx, e),
         title: s.title,
         tint: s.tint,
         text: s.text,
-        get: s.get,
+        getStuck: s.get,
+        getGrow: s.getGrow,
+        getStuckStyle: show(!grow),
+        getGrowStyle: show(grow),
+        getStuckAria: grow ? 'true' : 'false',
+        getGrowAria: grow ? 'false' : 'true',
         side: s.side,
         hasBadge: !!s.badge,
         badge: s.badge || '',

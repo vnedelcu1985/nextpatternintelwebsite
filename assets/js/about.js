@@ -14,10 +14,17 @@
   var chipBtns = document.querySelectorAll('.ab-chip-btn');
   var replyWrap = document.getElementById('ab-chat-reply');
   var replyText = document.getElementById('ab-reply-text');
+  var replyApproach = document.getElementById('ab-reply-approach');
 
   var REPLIES = {
-    grow: 'You may capture the opportunity sooner, but your team could face more pressure. The question becomes whether your capacity can sustain the pace.',
-    capacity: 'You may strengthen operations and free up room to grow sustainably, but you could miss an immediate opportunity. The question becomes how much time you can afford before expanding.'
+    grow: [
+      'You may capture the opportunity sooner, but your team could face more pressure. The question becomes whether your capacity can sustain the pace.',
+      'Here’s how we’d approach it. We’d find where your team is stretched thinnest, free up time there first, and pace the growth so it doesn’t outrun your people.'
+    ],
+    capacity: [
+      'You may strengthen operations and free up room to grow sustainably, but you could miss an immediate opportunity. The question becomes how much time you can afford before expanding.',
+      'Here’s how we’d approach it. We’d start with the few changes that free up the most capacity fastest, agree on the point where you’re ready to grow, and keep the opportunity in view while you get there.'
+    ]
   };
 
   function isDark() {
@@ -147,7 +154,8 @@
       var on = c.getAttribute('data-choice') === choice;
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    if (replyText) replyText.textContent = REPLIES[choice];
+    if (replyText) replyText.textContent = REPLIES[choice][0];
+    if (replyApproach) replyApproach.textContent = REPLIES[choice][1];
     if (replyWrap) {
       replyWrap.hidden = false;
       if (!reduce) {
