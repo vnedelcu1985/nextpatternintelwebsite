@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-28">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-29">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -548,17 +548,10 @@
 </div>
 </h1>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<p aria-live="polite" style="margin: 0; font-size: 16px; color: #5B6270">{{hint}}</p>
-</sc-if>
-<p style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5">That’s how we work. We put the problem on the wall with you, take it apart, and build it back together with the people who live it.</p>
+<p class="how-hint" aria-live="polite" style="margin: 0; min-height: 24px; font-size: 16px; line-height: 1.5; font-weight: 600; color: #5B6270">{{hint}}</p>
+<p class="how-sub-p" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5">That’s how we work. We put the problem on the wall with you, take it apart, and build it back together with the people who live it.</p>
 <div style="display: flex; flex-direction: column; justify-content: center; gap: 12px; align-items: center">
-<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
-<button type="button" class="np-pill how-do-btn" onClick="{{placeAll}}">Do it for me</button>
-</sc-if>
-<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
-<button type="button" class="np-pill how-do-btn" onClick="{{scatter}}">Take it apart again</button>
-</sc-if>
+<button type="button" class="np-pill how-do-btn" data-done="{{doneAttr}}" onClick="{{toggleBoard}}">{{boardBtnText}}</button>
 <a href="#how-map" class="np-pill np-btn-navy" style="display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; padding: 14px 24px; min-height: 52px; box-sizing: border-box; font-size: 16px; font-weight: 600; text-decoration: none">See how we work<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
 </div>

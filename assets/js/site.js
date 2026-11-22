@@ -1495,10 +1495,23 @@ class Component extends DCLogic {
       howDemoPath: howDemoPath,
       howDemoHead: howDemoHead,
       howDemoLblStyle: howDemoLblStyle,
-      hint: count === 0 ? 'Drag or tap each note onto the wall.' : `${count} of 6 on the wall. Keep going.`,
+      hint: done ? 'We work through the problem with you.' : (intro || count === 0) ? 'Drag or tap each note onto the wall.' : `${count} of 6 on the wall. Keep going.`,
       boardRef: this._bref || (this._bref = (el) => { this._board = el; if (!el) return; this.measureSoon(); this.boardStart(); }),
       done: done,
       notDone: !done && !intro,
+      doneAttr: done ? 'true' : 'false',
+      boardBtnText: done ? 'Take it apart again' : 'Do it for me',
+      toggleBoard: () => {
+        this.stopHowDemo();
+        const st2 = this.state || {};
+        const p2 = st2.placed || [true, true, true, true, true, true];
+        const isDone = p2.every(Boolean) && !!st2.started;
+        if (isDone) {
+          this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [], started: true });
+        } else {
+          this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], started: true });
+        }
+      },
       placeAll: () => { this.stopHowDemo(); this.setState({ placed: [true, true, true, true, true, true], slotAt: [0, 1, 2, 3, 4, 5], started: true }); },
       scatter: () => { this.stopHowDemo(); this.setState({ placed: [false, false, false, false, false, false], slotAt: [0, 1, 2, 3, 4, 5], free: [] }); },
       methodRef: this._mref || (this._mref = (el) => {

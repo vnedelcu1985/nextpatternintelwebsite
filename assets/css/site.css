@@ -521,10 +521,18 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .how-demo-cue,:root[data-theme="dark"] .how-wrong{color:#FFFFFF}
 @media (max-width: 760px){.how-demo-lbl{font-size:24px}.how-wrong{font-size:19px;gap:4px}}
 @media (prefers-reduced-motion: reduce){.how-wrong{animation:none}}
-.how-do-btn{border-radius:9999px;border:1.5px solid #454545;background:transparent;color:#454545;padding:14px 22px;min-height:52px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.15s ease, color 0.15s ease}
-@media (hover: hover) and (pointer: fine){.how-do-btn:hover{background:#454545;color:#FFFFFF}}
-:root[data-theme="dark"] .how-do-btn{border-color:#ECE8E1;color:#ECE8E1}
-@media (hover: hover) and (pointer: fine){:root[data-theme="dark"] .how-do-btn:hover{background:#ECE8E1;color:#262626}}
+.how-do-btn{border-radius:9999px;border:1.5px solid #E98973;background:#E98973;color:#2B2B2B;padding:14px 24px;min-height:52px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.2s ease, color 0.2s ease, border-color 0.2s ease}
+.how-do-btn[data-done="true"]{background:#1F6F78;border-color:#1F6F78;color:#FBFBFA}
+@media (hover: hover) and (pointer: fine){
+  .how-do-btn[data-done="false"]:hover{background:#E2775E;border-color:#E2775E;color:#2B2B2B}
+  .how-do-btn[data-done="true"]:hover{background:#17565E;border-color:#17565E;color:#FBFBFA}
+}
+:root[data-theme="dark"] .how-do-btn[data-done="false"]{background:#E98973;border-color:#E98973;color:#262626}
+:root[data-theme="dark"] .how-do-btn[data-done="true"]{background:#9CCBA4;border-color:#9CCBA4;color:#262626}
+@media (hover: hover) and (pointer: fine){
+  :root[data-theme="dark"] .how-do-btn[data-done="false"]:hover{background:#F2A884;border-color:#F2A884;color:#262626}
+  :root[data-theme="dark"] .how-do-btn[data-done="true"]:hover{background:#B5D9BA;border-color:#B5D9BA;color:#262626}
+}
 .sg-prog{display:flex;gap:6px}
 .sg-prog i{display:block;width:clamp(20px, 2.6vw, 34px);height:3px;background:rgba(236,232,225,0.22);transition:background 0.4s}
 .sg-fade{animation:sgIn 0.45s ease-out}
