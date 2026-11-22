@@ -1061,6 +1061,7 @@ class Component extends DCLogic {
       evSsBtnText: isSs ? '← Back to both series' : 'Explore Sensing & Shaping →',
       toggleDialogue: this._tDlg || (this._tDlg = () => this.setState({ evPick: (this.state || {}).evPick === 'dialogue' ? null : 'dialogue' })),
       toggleWorkshops: this._tSs || (this._tSs = () => this.setState({ evPick: (this.state || {}).evPick === 'workshops' ? null : 'workshops' })),
+      resetEvPick: this._rEvP || (this._rEvP = () => this.setState({ evPick: null })),
       pickDialogueLoop: this._pDlgL || (this._pDlgL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'dialogue' }); this.scrollToId('dialogue'); }),
       pickWorkshopsLoop: this._pSsL || (this._pSsL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'workshops' }); this.scrollToId('workshops'); }),
       askDialogue: this._ad || (this._ad = () => this.setTab('contact', { reason: 'dialogue' })),

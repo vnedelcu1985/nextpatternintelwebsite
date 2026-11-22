@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-21">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261121-22">
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -727,6 +727,7 @@
 
 <div class="ev-stage" data-ev-pick="{{evPickAttr}}">
 <section id="dialogue" class="ev-pane ev-pane-dlg" style="background: #F5E2D9">
+<button type="button" class="ev-peek ev-peek-dlg" onClick="{{resetEvPick}}" aria-label="Restore both series"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="ev-peek-t">Dialogue Series</span></button>
 <div class="ev-pane-in">
 <div class="ev-sum ev-sum-dlg">
 <div aria-hidden="true" style="width: 56px; height: 6px; background: #9E5139"></div>
@@ -737,24 +738,25 @@
 </div>
 </div>
 <div class="ev-det ev-det-dlg" aria-hidden="{{evDlgDetHidden}}">
-<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5B6270">A small circle of leaders in the Socratic tradition, built on questions rather than presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through, and the vision it serves.</p>
-<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
-<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5B6270">Executives, senior leaders, and future leaders.</dd></div>
-<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5B6270">A clearer view of how you decide, and peers who think hard about it too.</dd></div>
+<p style="margin: 0; max-width: 48ch; font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.52; color: #5B6270">A small circle of leaders in the Socratic tradition, built on questions rather than presentations. Together we look underneath a decision, at the principles that guide it, the judgement in it, the drive to carry it through, and the vision it serves.</p>
+<dl class="ev-dl">
+<div style="border-top: 1.5px solid #454545; padding-top: 10px"><dt style="font-size: 15px; font-weight: 700">Who it’s for</dt><dd style="margin: 4px 0 0; font-size: 16.5px; line-height: 1.45; color: #5B6270">Executives, senior leaders, and future leaders.</dd></div>
+<div style="border-top: 1.5px solid #454545; padding-top: 10px"><dt style="font-size: 15px; font-weight: 700">What you leave with</dt><dd style="margin: 4px 0 0; font-size: 16.5px; line-height: 1.45; color: #5B6270">A clearer view of how you decide, and peers who think hard about it too.</dd></div>
 </dl>
-<div><button type="button" class="np-pill" onClick="{{askDialogue}}" tabindex="{{evDlgTabIdx}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #9E5139; color: #FBFBFA; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Request an invitation</button></div>
+<div><button type="button" class="np-pill" onClick="{{askDialogue}}" tabindex="{{evDlgTabIdx}}" style="min-height: 48px; padding: 13px 24px; border: none; background: #9E5139; color: #FBFBFA; font-family: inherit; font-size: 16.5px; font-weight: 600; cursor: pointer">Request an invitation</button></div>
 </div>
 </div>
 </section>
 <section id="workshops" class="ev-pane ev-pane-ss" style="background: #E1EFF0">
+<button type="button" class="ev-peek ev-peek-ss" onClick="{{resetEvPick}}" aria-label="Restore both series"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="ev-peek-t">Sensing &amp; Shaping</span></button>
 <div class="ev-pane-in">
 <div class="ev-det ev-det-ss" aria-hidden="{{evSsDetHidden}}">
-<p style="margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.6; color: #5B6270">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical, and operational layers, then shape what to change, from where waste builds up to where the opportunities are.</p>
-<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px">
-<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">Who it’s for</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5B6270">Leadership teams and the people who run the work, in the same room.</dd></div>
-<div style="border-top: 1.5px solid #454545; padding-top: 12px"><dt style="font-size: 16px; font-weight: 700">What you leave with</dt><dd style="margin: 6px 0 0; font-size: 18px; line-height: 1.5; color: #5B6270">A shared map of where things stall, and the first moves to make.</dd></div>
+<p style="margin: 0; max-width: 48ch; font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.52; color: #5B6270">Bring your team and the conversation you keep having. Together we sense the signals in how work moves through your strategic, tactical, and operational layers, then shape what to change, from where waste builds up to where the opportunities are.</p>
+<dl class="ev-dl">
+<div style="border-top: 1.5px solid #454545; padding-top: 10px"><dt style="font-size: 15px; font-weight: 700">Who it’s for</dt><dd style="margin: 4px 0 0; font-size: 16.5px; line-height: 1.45; color: #5B6270">Leadership teams and the people who run the work, in the same room.</dd></div>
+<div style="border-top: 1.5px solid #454545; padding-top: 10px"><dt style="font-size: 15px; font-weight: 700">What you leave with</dt><dd style="margin: 4px 0 0; font-size: 16.5px; line-height: 1.45; color: #5B6270">A shared map of where things stall, and the first moves to make.</dd></div>
 </dl>
-<div><button type="button" class="np-pill" onClick="{{askWorkshop}}" tabindex="{{evSsTabIdx}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #1F6F78; color: #FBFBFA; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Bring the Sensing and Shaping Series to your team</button></div>
+<div><button type="button" class="np-pill" onClick="{{askWorkshop}}" tabindex="{{evSsTabIdx}}" style="min-height: 48px; padding: 13px 22px; border: none; background: #1F6F78; color: #FBFBFA; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Bring the Sensing and Shaping Series to your team</button></div>
 </div>
 <div class="ev-sum ev-sum-ss">
 <div aria-hidden="true" style="width: 56px; height: 6px; background: #1F6F78"></div>
@@ -993,7 +995,7 @@
 <input type="text" name="role">
 <textarea name="message"></textarea>
 </form>
-<script src="/assets/js/runtime.js?v=20261121-21"></script>
-<script src="/assets/js/site.js?v=20261121-21"></script>
+<script src="/assets/js/runtime.js?v=20261121-22"></script>
+<script src="/assets/js/site.js?v=20261121-22"></script>
 </body>
 </html>
