@@ -88,12 +88,6 @@
   force = true
 
 [[redirects]]
-  from = "/our-story"
-  to = "/our-story/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/how-we-work"
   to = "/index.html"
   status = 200
