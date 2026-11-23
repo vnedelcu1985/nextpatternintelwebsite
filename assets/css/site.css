@@ -4,16 +4,16 @@ body{margin:0;background:#FBFBFA}
 .npi-logo{background:url(../img/npi-mark.png) left center / contain no-repeat;flex:none;transform:translateZ(0);backface-visibility:hidden}
 .npi-brand{display:inline-flex;align-items:center;gap:clamp(9px,0.9vw,13px);flex:none;text-decoration:none;color:#454545}
 .npi-brand:hover,.npi-brand:focus-visible{color:#454545}
-.npi-brand-txt{font-family:'Inter Tight',system-ui,sans-serif;font-weight:700;font-size:clamp(14px,1.18vw,17px);line-height:1;letter-spacing:0.06em;word-spacing:0.08em;text-transform:uppercase;color:#454545;white-space:nowrap;transition:color 0.35s,font-size 0.45s cubic-bezier(0.2,0.7,0.2,1),letter-spacing 0.45s cubic-bezier(0.2,0.7,0.2,1)}
-[data-sc="1"] .npi-brand-txt,.ab-headwrap[data-sc="1"] .npi-brand-txt{font-size:clamp(12.5px,1.02vw,14.5px);letter-spacing:0.05em}
-@media (max-width: 760px){.npi-brand-txt{font-size:14.5px;letter-spacing:0.05em;word-spacing:0.07em}}
+.npi-brand-txt{font-family:'Inter Tight',system-ui,sans-serif;font-weight:700;font-size:clamp(15px,1.18vw,17px);line-height:1;letter-spacing:0;word-spacing:0;color:#454545;white-space:nowrap;transition:color 0.35s,font-size 0.45s cubic-bezier(0.2,0.7,0.2,1)}
+[data-sc="1"] .npi-brand-txt,.ab-headwrap[data-sc="1"] .npi-brand-txt{font-size:clamp(14px,1.05vw,15px)}
+@media (max-width: 760px){.npi-brand-txt{font-size:15px}}
 @media (min-width: 761px) and (max-width: 960px){
   .np-headwrap header,.ab-header{gap:8px 12px !important;padding-left:3vw !important;padding-right:3vw !important}
   .np-dnav,.ab-dnav{gap:4px 10px !important}
   .tabbar{column-gap:clamp(9px,1.6vw,16px) !important}
   .tabbar a,.ab-tab{font-size:14px !important}
   .tabbar #tab-contact,.ab-cta-top{padding:8px 13px !important;font-size:14px !important;min-height:40px !important}
-  .npi-brand-txt{font-size:12px;letter-spacing:0.03em;word-spacing:0.05em}
+  .npi-brand-txt{font-size:13.5px}
 }
 .np-headwrap{transform:translateZ(0);backface-visibility:hidden}
 header{transform:translateZ(0);backface-visibility:hidden}
@@ -407,7 +407,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 /* ---- Dark Theme (:root[data-theme="dark"]) ---- */
 :root[data-theme="dark"],:root[data-theme="dark"] body{background:#262626;color:#ECE8E1;color-scheme:dark}
 :root[data-theme="dark"] .npi-logo{background-image:url(../img/npi-mark-light.png)}
-:root[data-theme="dark"] .npi-brand,:root[data-theme="dark"] .npi-brand:hover,:root[data-theme="dark"] .npi-brand:focus-visible,:root[data-theme="dark"] .npi-brand-txt{color:#ECE8E1}
+:root[data-theme="dark"] .npi-brand,:root[data-theme="dark"] .npi-brand:hover,:root[data-theme="dark"] .npi-brand:focus-visible,:root[data-theme="dark"] .npi-brand-txt{color:#FBFBFA}
 :root[data-theme="dark"] a{color:#ECE8E1}
 :root[data-theme="dark"] a:hover{color:#F2A884}
 :root[data-theme="dark"] .np-theme{border-color:rgba(236,232,225,0.28);color:#ECE8E1}
@@ -609,6 +609,9 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .np-ir2{animation:ab-draw 1.6s 0.25s cubic-bezier(0.45,0.05,0.25,1) forwards}
 .np-intro[data-mode="d"] .np-intro-bg{animation:npIntroBg 6s ease both}
 .np-intro[data-mode="d"] .np-intro-t{top:calc(40% + 144px);left:16%;right:16%;font-size:30px;animation:npIntroT 6s cubic-bezier(0.22, 1, 0.36, 1) both}
+.np-intro-brand{position:absolute;left:50%;bottom:max(clamp(24px, 5.5svh, 52px), calc(env(safe-area-inset-bottom, 0px) + 22px));width:clamp(72px, 20vw, 88px);aspect-ratio:540 / 417;background:url(../img/npi-logo.png) center / contain no-repeat;pointer-events:none;animation:npIntroBrand 6s cubic-bezier(0.22, 1, 0.36, 1) both}
+.np-intro[data-mode="d"] .np-intro-brand{bottom:clamp(32px, 5.5vh, 64px);width:clamp(84px, 6.8vw, 102px)}
+@keyframes npIntroBrand{0%,36%{opacity:0;transform:translate(-50%, 8px)}43%,75%{opacity:1;transform:translate(-50%, 0)}82%,100%{opacity:0;transform:translate(-50%, 4px)}}
 @keyframes npIntroDLogo{0%,74%{opacity:1;left:50%;top:40%;width:min(420px,70vw);transform:translate(-50%, -50%);animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1)}90%{opacity:0.45;left:var(--tx, 80px);top:calc(var(--ty, 44px) - 6px);width:var(--tw, 84px);transform:translate(-50%, -50%)}96%,100%{opacity:0;left:var(--tx, 80px);top:calc(var(--ty, 44px) - 6px);width:var(--tw, 84px);transform:translate(-50%, -50%)}}
 @media (min-width: 761px){.np-intro[data-mode="d"]{display:block}}
 @media (prefers-reduced-motion: reduce){.np-intro{display:none}}
@@ -617,6 +620,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .np-intro-t{color:#ECE8E1}
 :root[data-theme="dark"] .np-intro-tl{color:#F2A884}
 :root[data-theme="dark"] .np-intro-to{color:#7FC3C8}
+:root[data-theme="dark"] .np-intro-brand{background-image:url(../img/npi-logo-light.png)}
 .wa-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center}
 .wa-logo{width:84px;aspect-ratio:540 / 417;opacity:0.9}
 .wa-hear{border-left:1px solid rgba(251,251,250,0.2);padding-left:clamp(24px,3vw,44px)}
