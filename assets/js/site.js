@@ -823,12 +823,20 @@ class Component extends DCLogic {
     if (this._intro === undefined) {
       this._intro = false;
       if (typeof window !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        if (window.innerWidth <= 760) this._intro = 'm';
-        else {
-          let seen = false;
-          try { seen = sessionStorage.getItem('npi-intro-d') === '1'; sessionStorage.setItem('npi-intro-d', '1'); } catch (e) {}
-          if (!seen) this._intro = 'd';
-        }
+        let seen = false;
+        try {
+          const nav = typeof performance !== 'undefined' && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          const isHomeReload = !!(nav && nav.type === 'reload' && ((window.location.pathname || '/').replace(/\/+$/, '') || '/') === '/');
+          if (!isHomeReload) {
+            seen = sessionStorage.getItem('npi-intro-d') === '1';
+            if (!seen && typeof document !== 'undefined' && document.referrer) {
+              const refHost = new URL(document.referrer, window.location.href).host;
+              if (refHost && refHost === window.location.host) seen = true;
+            }
+          }
+          sessionStorage.setItem('npi-intro-d', '1');
+        } catch (e) {}
+        if (!seen) this._intro = window.innerWidth <= 760 ? 'm' : 'd';
       }
     }
     return this._intro;

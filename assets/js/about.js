@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  try { sessionStorage.setItem('npi-intro-d', '1'); } catch (e) {}
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var headWrap = document.querySelector('.ab-headwrap');
   var btn = document.querySelector('.np-hero-next');
