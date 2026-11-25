@@ -30,7 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261123-02">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261124-01">
+<noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
 <script type="application/ld+json">
@@ -107,7 +108,7 @@
           "@type": "Service",
           "name": "Optimization and waste reduction",
           "category": "Design and execution",
-          "description": "We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. If you’re stuck — The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward. If you’re ready to grow — Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business."
+          "description": "We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. If you’re stuck — The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward. If you’re ready to grow — Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business."
         }
       },
       {
@@ -116,7 +117,7 @@
           "@type": "Service",
           "name": "Focused delivery",
           "category": "Execution",
-          "description": "We size your plan to what your organization can deliver, then carry it out with your team in short cycles. If you’re stuck — Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering. If you’re ready to grow — Your growth plan broken into steps your organization can take on without stretching too thin, sized to its pace and capability, and delivered with your team in short cycles. No overpromising, no underdelivering."
+          "description": "We size your plan to what your organization can deliver, then carry it out with your team in short cycles. If you’re stuck — Your plan broken down into steps your organization can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering. If you’re ready to grow — Your growth plan broken down into steps your organization can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering."
         }
       },
       {
@@ -125,7 +126,7 @@
           "@type": "Service",
           "name": "Strategic foresight",
           "category": "Strategy",
-          "description": "We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A plain read on where your market is heading, which signals to watch, and which opportunities fit your capacity, so you invest your growth where it counts."
+          "description": "We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you invest your growth where it counts."
         }
       }
     ]
@@ -158,7 +159,7 @@
       "name": "What results does optimization and waste reduction bring?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On average, our optimization and waste reduction work reduces the waste in a process by 20 to 30%, giving back time and money for the work that moves the business forward."
+        "text": "Typically, our optimization and waste reduction work improves work efficiency by 20 to 30%, giving back time and money for the work that moves the business forward."
       }
     },
     {
@@ -240,7 +241,7 @@
 <sc-for list="{{mtabs}}" as="mt" hint-placeholder-count="4">
 <a href="{{mt.href}}" onClick="{{mt.go}}" aria-current="{{mt.cur}}" style="{{mt.style}}">{{mt.label}}</a>
 </sc-for>
-<a href="/lets-talk" class="np-mcta" aria-current="{{contactCur}}" onClick="{{toContact}}">Let’s talk</a>
+<a href="/lets-talk" class="np-mcta" aria-current="{{contactCur}}" onClick="{{goNavContact}}">Let’s talk</a>
 </nav>
 </sc-if>
 <sc-if value="{{posterOpen}}" hint-placeholder-val="{{false}}">
@@ -383,7 +384,7 @@
 
 <section id="tailored" class="wd-tailor" aria-label="How we tailor the work" style="background: #F2F3F5">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 5vw 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 6vw">
-<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, not around a template or standard playbook.</p>
+<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
 <button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
 </div>
 <div aria-hidden="true" class="wd-tailor-sep"></div>
@@ -843,9 +844,10 @@
 <p style="margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; color: #5B6270">Strategic decisions under pressure</p>
 </div>
 <dl class="ev-facts">
-<div><dt>When</dt><dd>February 2027</dd></div>
-<div><dt>Where</dt><dd>Toronto</dd></div>
-<div><dt>Seats</dt><dd>Eight</dd></div>
+<div><dt>When</dt><dd>February 8 or February 9, 2027 (one-day session)</dd></div>
+<div><dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
+<div><dt>Seats</dt><dd>Eight per session</dd></div>
+<div><dt>Fee</dt><dd>$1,800 plus HST</dd></div>
 </dl>
 <p style="margin: 0; max-width: 54ch; font-size: 18px; line-height: 1.55; color: #454545">An open and structured Socratic forum among peers and senior leaders, convened around the high stakes, daily realities, and pressures of leadership, held in absolute confidence.</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -857,7 +859,7 @@
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 18px; border-top: 1px solid #E3E6EA">
-<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #454545"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #E98973"></span>Registration opens soon</span>
+<a href="/register/?event=dialogue" class="np-pill ev-reg-btn" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 12px 26px; background: #9E5139; color: #FBFBFA; font-size: 16px; font-weight: 600; text-decoration: none">Register</a>
 <button type="button" class="np-pill np-btn-navy" onClick="{{openPoster}}" style="min-height: 48px; padding: 12px 22px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">View the poster</button>
 <a href="/assets/docs/the-architecture-of-leadership.pdf" download="The-Architecture-of-Leadership.pdf" target="_blank" rel="noopener noreferrer" style="font-size: 16px; font-weight: 600; color: #1B2A44; text-decoration: underline; text-underline-offset: 6px">Download the PDF</a>
 </div>
@@ -878,11 +880,13 @@
 </section>
 </sc-if>
 <sc-if value="{{isContact}}" hint-placeholder-val="{{false}}">
-<section id="top" style="background: #454545; color: #FBFBFA; border-bottom: 1px solid rgba(251,251,250,0.12)">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 110px) 5vw clamp(80px, 9vw, 130px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 6vw; align-items: flex-start">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<h1 style="margin: 0; font-size: clamp(54px, 6.4vw, 104px); line-height: 0.88; font-weight: 650; letter-spacing: -0.03em; color: #FBFBFA">Let’s talk.</h1>
-<p style="margin: 0; max-width: 38ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #D5DDE6">Tell us a little about where you are. The first conversation is about understanding your situation, not selling you a program.</p>
+<section id="top" class="ct-sec">
+<div class="ct-wrap">
+<div class="ct-intro">
+<h1 style="margin: 0; font-size: clamp(54px, 6.4vw, 104px); line-height: 0.88; font-weight: 650; letter-spacing: -0.03em">Let’s talk.</h1>
+<p class="ct-sub">Tell us a little about where you are. The first conversation is about understanding your situation, not selling you a program.</p>
+</div>
+<div class="ct-steps">
 <figure class="wb">
 <figcaption class="wb-head"><span class="wb-write" style="--d: 0.2s">How we engage</span><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><path class="wb-draw" pathLength="1" style="--d: 0.75s" d="M 2 5 C 30 2, 60 7, 98 3" fill="none" stroke="#1F6F78" stroke-width="2.4" stroke-linecap="round"></path></svg></figcaption>
 <ol class="wb-list">
@@ -904,42 +908,85 @@
 </sc-for>
 </ol>
 </figure>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 0; margin-top: 12px; border-top: 1px solid rgba(251,251,250,0.16); border-bottom: 1px solid rgba(251,251,250,0.16)">
-<span style="font-size: 15px; font-weight: 700; color: #C3C8D0">Prefer email?</span>
-<a href="{{mailHref}}" style="font-size: clamp(18px, 1.5vw, 20px); font-weight: 600; color: #FBFBFA; text-decoration: underline; text-decoration-color: #E98973; text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere">{{email}}</a>
-<button type="button" onClick="{{copyEmail}}" style="{{copyStyle}}"><span aria-live="polite">{{copyLabel}}</span></button>
 </div>
-<p style="margin: -10px 0 0; font-size: 15px; font-weight: 500; color: #C3C8D0">Ottawa and across Canada, online or in the room.</p>
+<div class="ct-email-col">
+<div class="ct-email-bar">
+<span class="ct-pref-lbl">Prefer email?</span>
+<a href="{{mailHref}}" class="ct-mail-a">{{email}}</a>
+<button type="button" class="ct-copy-btn" data-copied="{{copiedAttr}}" onClick="{{copyEmail}}"><span aria-live="polite">{{copyLabel}}</span></button>
 </div>
-<form onSubmit="{{send}}" novalidate="" class="ct-card" style="flex: 1.25 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px; background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 20px; padding: clamp(24px, 3.5vw, 44px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); box-sizing: border-box; color: #454545">
-<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 12px">
-<legend style="padding: 0; margin-bottom: 12px; font-size: 18px; font-weight: 700">What brings you here?</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{reasons}}" as="r" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="{{r.style}}"><span aria-hidden="true" style="{{r.markStyle}}">{{r.mark}}</span>{{r.label}}</button>
-</sc-for>
+<p class="ct-loc">Ottawa and across Canada, online or in the room.</p>
 </div>
-</fieldset>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 28px">
-<sc-for list="{{fields}}" as="fd" hint-placeholder-count="4">
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; font-weight: 600">{{fd.label}}
-<input type="{{fd.type}}" name="{{fd.name}}" autocomplete="{{fd.auto}}" maxlength="200" value="{{fd.value}}" onChange="{{fd.change}}" aria-invalid="{{fd.invalid}}" style="{{fd.style}}">
-</label>
-</sc-for>
+<div class="ct-formcol">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<form method="POST" action="/.netlify/functions/contact" onSubmit="{{send}}" novalidate="" class="np-form">
+<div class="np-form-hp" aria-hidden="true"><label>Company website <input ref="{{hpRef}}" type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
+<div class="np-form-row">
+<div>
+<label class="np-label" for="ct-name">Your name</label>
+<input id="ct-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="120" required="" value="{{cName}}" onChange="{{onCName}}" aria-invalid="{{badName}}">
+<div aria-live="polite"><sc-if value="{{hasErrName}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errName}}</p></sc-if></div>
 </div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 600">What’s going on?
-<textarea rows="5" maxlength="4000" value="{{cMsg}}" onChange="{{onMsg}}" aria-invalid="{{msgInvalid}}" placeholder="{{msgPlaceholder}}" style="{{msgStyle}}"></textarea>
-</label>
-<sc-if value="{{hasError}}" hint-placeholder-val="{{false}}">
-<p role="alert" style="margin: 0; font-size: 17px; font-weight: 600; color: #9E5139">{{errorText}}</p>
-</sc-if>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
-<button type="submit" class="np-pill" style="min-height: 56px; padding: 16px 30px; border: none; background: #454545; color: #FBFBFA; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Send message</button>
-<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
-<p role="status" style="margin: 0; font-size: 17px; color: #17565E; font-weight: 600">Message sent. Thank you — we’ll be in touch shortly.</p>
-</sc-if>
+<div>
+<label class="np-label" for="ct-email">Email</label>
+<input id="ct-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required="" value="{{cEmail}}" onChange="{{onCEmail}}" aria-invalid="{{badEmail}}">
+<div aria-live="polite"><sc-if value="{{hasErrEmail}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errEmail}}</p></sc-if></div>
+</div>
+</div>
+<div class="np-form-row">
+<div>
+<label class="np-label" for="ct-org">Organization</label>
+<input id="ct-org" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="160" required="" value="{{cOrg}}" onChange="{{onCOrg}}" aria-invalid="{{badOrg}}">
+<div aria-live="polite"><sc-if value="{{hasErrOrg}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errOrg}}</p></sc-if></div>
+</div>
+<div>
+<label class="np-label" for="ct-role">Role or title (optional)</label>
+<input id="ct-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="120" value="{{cRole}}" onChange="{{onCRole}}">
+</div>
+</div>
+<div class="np-form-half">
+<label class="np-label" for="ct-phone">Phone (optional)</label>
+<input id="ct-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="40" value="{{cPhone}}" onChange="{{onCPhone}}">
+</div>
+<div>
+<label class="np-label" for="ct-reason">What brings you here?</label>
+<select id="ct-reason" ref="{{reasonRef}}" class="np-field np-select" name="reason" required="" data-empty="{{reasonEmpty}}" onChange="{{onReasonChange}}" aria-invalid="{{badReason}}">
+<option value="" disabled="disabled">Choose one</option>
+<option value="Our organization feels stuck">Our organization feels stuck</option>
+<option value="We’re ready to grow">We’re ready to grow</option>
+<option value="The Dialogue series">The Dialogue series</option>
+<option value="The Sensing and Shaping series">The Sensing and Shaping series</option>
+<option value="General enquiry">General enquiry</option>
+</select>
+<div aria-live="polite"><sc-if value="{{hasErrReason}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errReason}}</p></sc-if></div>
+</div>
+<div>
+<label class="np-label" for="ct-msg">What’s on your mind?</label>
+<textarea id="ct-msg" class="np-field np-textarea" name="message" rows="4" maxlength="1000" required="" onChange="{{onMsg}}" aria-invalid="{{badMsg}}" aria-describedby="ct-msg-hint" placeholder="{{msgHint}}">{{cMsg}}</textarea>
+<p id="ct-msg-hint" class="np-hint">{{msgHint}}</p>
+<div aria-live="polite"><sc-if value="{{hasErrMsg}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errMsg}}</p></sc-if></div>
+</div>
+<div aria-live="polite"><sc-if value="{{hasError}}" hint-placeholder-val="{{false}}"><p role="alert" class="np-err" style="margin: 0">{{errorText}}</p></sc-if></div>
+<div>
+<button type="submit" class="np-send-btn" disabled="{{sendingDisabled}}">{{sendBtnLabel}}</button>
+<p class="np-form-note">We only use your details to reply to you.</p>
 </div>
 </form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div class="np-thanks-panel" role="status" aria-live="polite">
+<h2 class="np-thanks-h">Thanks, {{sentName}}. We’ve got your note.</h2>
+<p class="np-thanks-p">We’ll reply within two business days. You can also book a call with Oksana or Valentin.</p>
+<div class="np-thanks-btns">
+<sc-if value="{{hasOksanaUrl}}" hint-placeholder-val="{{false}}"><a href="{{oksanaUrl}}" class="np-send-btn" target="_blank" rel="noopener noreferrer">Book with Oksana</a></sc-if>
+<sc-if value="{{noOksanaUrl}}" hint-placeholder-val="{{true}}"><button type="button" class="np-send-btn np-btn-placeholder" disabled="disabled" aria-disabled="true">Book a 15-min call with Oksana (coming soon)</button></sc-if>
+<sc-if value="{{hasValentinUrl}}" hint-placeholder-val="{{false}}"><a href="{{valentinUrl}}" class="np-send-btn" target="_blank" rel="noopener noreferrer">Book with Valentin</a></sc-if>
+<sc-if value="{{noValentinUrl}}" hint-placeholder-val="{{true}}"><button type="button" class="np-send-btn np-btn-placeholder" disabled="disabled" aria-disabled="true">Book a 15-min call with Valentin (coming soon)</button></sc-if>
+</div>
+<sc-if value="{{noBookingUrls}}" hint-placeholder-val="{{true}}"><p class="np-form-note">Online scheduling links are being finalized — we will follow up by email with available times.</p></sc-if>
+</div>
+</sc-if>
+</div>
 </div>
 </section>
 </sc-if>
@@ -980,11 +1027,11 @@
       <li><strong>Organizational alignment (Strategy)</strong> We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership. If you’re stuck — A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money. If you’re ready to grow — A clear read on whether your organization is ready for its next stage. You’ll see what’s lined up, where the trade-offs are, which areas need attention before you scale, and where your best opportunities sit.</li>
       <li><strong>A tailored plan (Strategy)</strong> We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them. If you’re stuck — Your way forward, built on what the assessment found, with clear priorities and the order to tackle them. If you’re ready to grow — Your growth plan, built on what the assessment found, with the trade-offs made clear, the priorities set, and the order to grow in.</li>
       <li><strong>Leadership alignment (Design)</strong> Our core work. One-on-one coaching for the leaders who set the direction. If you’re stuck — A leadership team pulling in the same direction again, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what. If you’re ready to grow — A leadership team ready for the next stage, with clear ownership as you add people and decisions made closer to the work, built through coaching, group sessions, and mapping who decides what.</li>
-      <li><strong>Optimization and waste reduction (Design and execution)</strong> We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. If you’re stuck — The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward. If you’re ready to grow — Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.</li>
-      <li><strong>Focused delivery (Execution)</strong> We size your plan to what your organization can deliver, then carry it out with your team in short cycles. If you’re stuck — Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering. If you’re ready to grow — Your growth plan broken into steps your organization can take on without stretching too thin, sized to its pace and capability, and delivered with your team in short cycles. No overpromising, no underdelivering.</li>
-      <li><strong>Strategic foresight (Strategy)</strong> We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A plain read on where your market is heading, which signals to watch, and which opportunities fit your capacity, so you invest your growth where it counts.</li>
+      <li><strong>Optimization and waste reduction (Design and execution)</strong> We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. If you’re stuck — The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward. If you’re ready to grow — Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.</li>
+      <li><strong>Focused delivery (Execution)</strong> We size your plan to what your organization can deliver, then carry it out with your team in short cycles. If you’re stuck — Your plan broken down into steps your organization can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering. If you’re ready to grow — Your growth plan broken down into steps your organization can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.</li>
+      <li><strong>Strategic foresight (Strategy)</strong> We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you invest your growth where it counts.</li>
     </ul>
-    <p>We build the strategy, design, and execution around your organization, not around a template or standard playbook.</p>
+    <p>We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
   </section>
 
   <section>
@@ -1016,7 +1063,7 @@
 
   <section>
     <h2>Events</h2>
-    <p><strong>The Dialogue Series:</strong> Leaders at every stage, including executives, senior leaders, and future leaders, questioning how they decide and how they act. A small circle in the Socratic tradition, built on questions rather than presentations, including <em>The Architecture of Leadership</em> hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
+    <p><strong>The Dialogue Series:</strong> Leaders at every stage, including executives, senior leaders, and future leaders, questioning how they decide and how they act. A small circle in the Socratic tradition, built on questions rather than presentations, including <em>The Architecture of Leadership</em> (February 8 or February 9, 2027, one-day session at Le Germain Hotel, Toronto · $1,800 plus HST) hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu. <a href="/register/?event=dialogue">Register</a>.</p>
     <p><strong>The Sensing and Shaping Series:</strong> Teams, getting hands-on with the signals in their work and shaping the conditions for success, from where waste builds up across the strategic, tactical, and operational layers to where the opportunities are.</p>
   </section>
 
@@ -1026,27 +1073,64 @@
       <dt>What does Next Pattern Intel do?</dt>
       <dd>Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We align the strategic, tactical, operational, and foundational layers of an organization, reduce waste and standardize the work, coach leaders, deliver change in short cycles with teams, and help organizations look ahead with strategic foresight.</dd>
       <dt>What results does optimization and waste reduction bring?</dt>
-      <dd>On average, our optimization and waste reduction work reduces the waste in a process by 20 to 30%, giving back time and money for the work that moves the business forward.</dd>
+      <dd>Typically, our optimization and waste reduction work improves work efficiency by 20 to 30%, giving back time and money for the work that moves the business forward.</dd>
     </dl>
   </section>
 
   <section>
     <h2>Contact</h2>
-    <p>Ottawa and across Canada, online or in the room. Write to <a href="mailto:info@nextpatternintel.com">info@nextpatternintel.com</a>.</p>
+    <p>Ottawa and across Canada, online or in the room. Write to <a href="mailto:info@nextpatternintel.com">info@nextpatternintel.com</a>, or send a note below.</p>
+    <form method="POST" action="/.netlify/functions/contact" class="np-form" style="margin-top: 28px">
+      <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
+      <div class="np-form-row">
+        <div>
+          <label class="np-label" for="np-s-name">Your name</label>
+          <input id="np-s-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="120" required>
+        </div>
+        <div>
+          <label class="np-label" for="np-s-email">Email</label>
+          <input id="np-s-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required>
+        </div>
+      </div>
+      <div class="np-form-row">
+        <div>
+          <label class="np-label" for="np-s-org">Organization</label>
+          <input id="np-s-org" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="160" required>
+        </div>
+        <div>
+          <label class="np-label" for="np-s-role">Role or title (optional)</label>
+          <input id="np-s-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="120">
+        </div>
+      </div>
+      <div class="np-form-half">
+        <label class="np-label" for="np-s-phone">Phone (optional)</label>
+        <input id="np-s-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="40">
+      </div>
+      <div>
+        <label class="np-label" for="np-s-reason">What brings you here?</label>
+        <select id="np-s-reason" class="np-field np-select" name="reason" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="Our organization feels stuck">Our organization feels stuck</option>
+          <option value="We’re ready to grow">We’re ready to grow</option>
+          <option value="The Dialogue series">The Dialogue series</option>
+          <option value="The Sensing and Shaping series">The Sensing and Shaping series</option>
+          <option value="General enquiry">General enquiry</option>
+        </select>
+      </div>
+      <div>
+        <label class="np-label" for="np-s-msg">What’s on your mind?</label>
+        <textarea id="np-s-msg" class="np-field np-textarea" name="message" rows="4" maxlength="1000" placeholder="A few sentences is plenty." required></textarea>
+        <p class="np-hint">A few sentences is plenty.</p>
+      </div>
+      <div>
+        <button type="submit" class="np-send-btn">SEND</button>
+        <p class="np-form-note">We only use your details to reply to you.</p>
+      </div>
+    </form>
   </section>
 </main>
 <div id="app"></div>
-<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input type="text" name="bot-field">
-<input type="text" name="subject">
-<input type="text" name="reason">
-<input type="text" name="name">
-<input type="email" name="email">
-<input type="text" name="org">
-<input type="text" name="role">
-<textarea name="message"></textarea>
-</form>
-<script src="/assets/js/runtime.js?v=20261122-12"></script>
-<script src="/assets/js/site.js?v=20261122-12"></script>
+<script src="/assets/js/runtime.js?v=20261124-01"></script>
+<script src="/assets/js/site.js?v=20261124-01"></script>
 </body>
 </html>

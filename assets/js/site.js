@@ -131,22 +131,22 @@ const SERVICES = [
   {
     title: 'Optimization and waste reduction',
     text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.',
-    get: 'The duplication and unnecessary steps taken out of your processes, on average 20 to 30% less waste, with the time and money back to put into the work that moves you forward.',
+    get: 'The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward.',
     getGrow: 'Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.',
     color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78'
   },
   {
     title: 'Focused delivery',
     text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.',
-    get: 'Your plan broken down into steps your organization can deliver, sized to its pace and capability, and carried out with your team in short cycles. No overpromising, no underdelivering.',
-    getGrow: 'Your growth plan broken into steps your organization can take on without stretching too thin, sized to its pace and capability, and delivered with your team in short cycles. No overpromising, no underdelivering.',
+    get: 'Your plan broken down into steps your organization can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering.',
+    getGrow: 'Your growth plan broken down into steps your organization can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.',
     color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78'
   },
   {
     title: 'Strategic foresight',
     text: 'We read the early signals and explore what could unfold, while things are still going well.',
-    get: 'A plain read on where your market is heading, which signals to watch, how likely each one is, and what it means for your business, so you know where to put the time and money you’ve freed up.',
-    getGrow: 'A plain read on where your market is heading, which signals to watch, and which opportunities fit your capacity, so you invest your growth where it counts.',
+    get: 'A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you know where to put the time and money you’ve freed up.',
+    getGrow: 'A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you invest your growth where it counts.',
     color: '#8A6A2F', photo: 'Looking out through a stone archway at rolling hills in morning light', img: '/assets/img/service-foresight.jpg', art: 'radial-gradient(circle at 50% 100%, #E2B970 0 13%, rgba(226,185,112,0.5) 13.4% 24%, rgba(226,185,112,0.28) 24.4% 37%, rgba(226,185,112,0.14) 37.4% 52%, transparent 52.4%), repeating-linear-gradient(0deg, rgba(138,106,47,0.10) 0 1px, transparent 1px 26px)', tint: '#F1E3C2', side: 'Strategy', sideC: '#8A6A2F' }
 ];
 const FLOW = [
@@ -239,11 +239,13 @@ const NEXT_STEPS = [
   { n: '03', t: 'A clear first move', d: 'You leave with an honest read on whether an alignment assessment, the Sensing and Shaping Series, or the Dialogue Series fits.', links: true }
 ];
 const MSG_HINT = {
-  stuck: 'For example, revenue is up, but decisions stall between layers and margins keep shrinking.',
-  grow: 'For example, we’re scaling fast and want to clear operational bottlenecks before we add headcount.',
-  dialogue: 'For example, I’d like to hear about upcoming executive Dialogue Series dates.',
-  workshop: 'For example, we’re planning a leadership offsite and want to map how our teams work together.'
+  'Our organization feels stuck': 'For example, revenue is up, but decisions stall between layers and margins keep shrinking.',
+  'We’re ready to grow': 'For example, we’re scaling fast and want to clear bottlenecks before we add people.',
+  'The Dialogue series': 'For example, I’d like to hear about upcoming Dialogue series dates.',
+  'The Sensing and Shaping series': 'For example, we’re planning a leadership offsite and want to map how our teams work together.',
+  'General enquiry': 'Tell us what you’d like to talk about.'
 };
+const MSG_HINT_DEFAULT = 'A few sentences is plenty.';
 
 const UPCOMING = [
   { date: '[Date]', kind: 'Dialogue Series', topic: '[Topic of the conversation]', place: '[City]', reason: 'dialogue' },
@@ -251,11 +253,11 @@ const UPCOMING = [
   { date: '[Date]', kind: 'Dialogue Series', topic: '[Topic of the conversation]', place: '[City]', reason: 'dialogue' }
 ];
 const REASONS = [
-  { key: 'stuck', label: 'We’re stuck' },
-  { key: 'grow', label: 'We want to grow' },
-  { key: 'dialogue', label: 'The Dialogue Series' },
-  { key: 'workshop', label: 'The Sensing and Shaping Series' },
-  { key: 'other', label: 'Something else' }
+  'Our organization feels stuck',
+  'We’re ready to grow',
+  'The Dialogue series',
+  'The Sensing and Shaping series',
+  'General enquiry'
 ];
 const FIELDS = [
   { name: 'name', label: 'Your name', type: 'text', auto: 'name' },
@@ -346,7 +348,7 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
       this.pushRoute(initTab, window.location.hash, true);
     }
-    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false });
+    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() });
     const im = this.introMode();
     if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
     this._t0 = performance.now();
@@ -1150,7 +1152,8 @@ class Component extends DCLogic {
     const go = () => {
       if (curTab === 'how' && t !== 'how') this.stopHowDemo();
       if (!hash) snapTop();
-      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false, heroNextHide: false, heroNextBob: false }, extra || {}));
+      const contactPatch = t === 'contact' ? { contactLoadedAt: Date.now(), sent: false, cError: '', cErrors: {}, sending: false } : null;
+      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false, heroNextHide: false, heroNextBob: false }, contactPatch || {}, extra || {}));
       requestAnimationFrame(() => {
         if (!hash) { snapTop(); this.startHeroBob(); }
         this.fabScroll();
@@ -1174,55 +1177,96 @@ class Component extends DCLogic {
     if (anchor === 'dialogue' || anchor === 'workshops') this.setState({ evPick: anchor });
     this.goAnchor('events', anchor);
   }
+  openContactFromPage(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const st = this.state || {};
+    let reason = '';
+    if ((st.tab || 'what') === 'what' && st.lensInteracted) {
+      reason = st.lens === 'grow' ? 'We’re ready to grow' : 'Our organization feels stuck';
+    }
+    this.setTab('contact', { reason });
+  }
   sendMessage(e) {
     if (e && e.preventDefault) e.preventDefault();
     const st = this.state || {};
+    if (st.sending) return;
     const c = st.contact || {};
     const clean = (s, max) => String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
-    const email = clean(c.email, 254);
     const name = clean(c.name, 120);
+    const email = clean(c.email, 254);
+    const organization = clean(c.organization, 160);
     const role = clean(c.role, 120);
-    const org = clean(c.org, 160);
-    const msg = String(st.cMsg || '').replace(/\r\n/g, '\n').trim().slice(0, 4000);
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    if (!okEmail || !msg) {
-      this.setState({ cError: !okEmail ? (email ? 'Check the email address. It should look like name@company.com.' : 'Add your email so we can reply.') : 'Tell us a little about what’s going on.', sent: false });
+    const phone = clean(c.phone, 40);
+    const reason = REASONS.includes(st.reason) ? st.reason : '';
+    const message = String(st.cMsg || '').replace(/\r\n/g, '\n').trim().slice(0, 1000);
+
+    const fieldErrors = {};
+    if (!name) fieldErrors.name = 'Add your name.';
+    if (!email) fieldErrors.email = 'Add your email so we can reply.';
+    else if (!/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
+      fieldErrors.email = 'Check your email address (for example name@company.com).';
+    }
+    if (!organization) fieldErrors.organization = 'Add your organization.';
+    if (!reason) fieldErrors.reason = 'Choose what brings you here.';
+    if (!message) fieldErrors.message = 'Tell us a little about what’s on your mind.';
+
+    if (Object.keys(fieldErrors).length > 0) {
+      this.setState({
+        cErrors: fieldErrors,
+        cError: 'Please check the highlighted fields below.',
+        sent: false
+      });
       return;
     }
-    const reason = REASONS.find((r) => r.key === st.reason);
-    const reasonLabel = reason ? reason.label : 'a first conversation';
-    const subject = 'Next Pattern Intel: ' + reasonLabel;
-    this.setState({ cError: '', sent: true, cMsg: '' });
+
+    const hp = this._hpInput ? String(this._hpInput.value || '') : '';
+    const loadedAt = st.contactLoadedAt || this._mountedAt || Date.now();
+    this.setState({ sending: true, cError: '', cErrors: {} });
+
     if (typeof fetch !== 'function') return;
-    const netlifyBody = new URLSearchParams({
-      'form-name': 'contact',
-      subject: subject,
-      reason: reasonLabel,
-      name: name,
-      email: email,
-      org: org,
-      role: role,
-      message: msg
-    }).toString();
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: netlifyBody
-    }).catch(() => {});
-    fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+    fetch('/.netlify/functions/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: subject,
-        topic: reasonLabel,
-        name: name || '(not provided)',
-        email: email,
-        organization: org || '(not provided)',
-        role: role || '(not provided)',
-        message: msg,
-        _template: 'table'
+        name,
+        email,
+        organization,
+        role,
+        phone,
+        reason,
+        message,
+        company_website: hp,
+        loadedAt
       })
-    }).catch(() => {});
+    })
+      .then((res) => res.json().catch(() => ({})).then((body) => ({ status: res.status, ok: res.ok, body })))
+      .then(({ ok, body }) => {
+        if (ok && body && body.ok) {
+          this.setState({
+            sending: false,
+            sent: true,
+            sentName: body.name || name,
+            bookingUrls: body.bookingUrls || {},
+            cError: '',
+            cErrors: {},
+            cMsg: ''
+          });
+          return;
+        }
+        this.setState({
+          sending: false,
+          sent: false,
+          cErrors: (body && body.fieldErrors) || {},
+          cError: (body && body.error) || 'We couldn’t send your message right now. Please try again or email info@nextpatternintel.com.'
+        });
+      })
+      .catch(() => {
+        this.setState({
+          sending: false,
+          sent: false,
+          cError: 'We couldn’t reach the server right now. Please try again or email info@nextpatternintel.com.'
+        });
+      });
   }
   eventsVals() {
     const st = this.state || {};
@@ -1253,8 +1297,8 @@ class Component extends DCLogic {
       resetEvPick: this._rEvP || (this._rEvP = () => this.setState({ evPick: null })),
       pickDialogueLoop: this._pDlgL || (this._pDlgL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'dialogue' }); this.scrollToId('dialogue'); }),
       pickWorkshopsLoop: this._pSsL || (this._pSsL = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ evPick: 'workshops' }); this.scrollToId('workshops'); }),
-      askDialogue: this._ad || (this._ad = () => this.setTab('contact', { reason: 'dialogue' })),
-      askWorkshop: this._aw || (this._aw = () => this.setTab('contact', { reason: 'workshop' })),
+      askDialogue: this._ad || (this._ad = () => this.setTab('contact', { reason: 'The Dialogue series' })),
+      askWorkshop: this._aw || (this._aw = () => this.setTab('contact', { reason: 'The Sensing and Shaping series' })),
       posterOpen: !!st.posterOpen,
       openPoster: this._op || (this._op = () => this.setState({ posterOpen: true })),
       closePoster: this._cp || (this._cp = () => this.setState({ posterOpen: false })),
@@ -1262,7 +1306,7 @@ class Component extends DCLogic {
       upcoming: UPCOMING.map((u) => ({
         date: u.date, kind: u.kind, topic: u.topic, place: u.place,
         kindStyle: `flex: 0 0 170px; font-family: ${u.reason === 'dialogue' ? "'Allison', cursive" : "'Josefin Sans', sans-serif"}; font-size: ${u.reason === 'dialogue' ? '42px' : '23px'}; line-height: 1; font-weight: 400; color: ${u.reason === 'dialogue' ? '#9E5139' : '#17565E'}`,
-        ask: () => this.setTab('contact', { reason: u.reason })
+        ask: () => this.setTab('contact', { reason: u.reason === 'workshop' ? 'The Sensing and Shaping series' : 'The Dialogue series' })
       }))
     };
   }
@@ -1273,46 +1317,94 @@ class Component extends DCLogic {
   }
   contactVals() {
     const st = this.state || {};
-    const dark = this.isDark();
     const c = st.contact || {};
+    const errs = st.cErrors || {};
     const err = st.cError || '';
-    const line = (bad) => `padding: 8px 2px 10px; border: none; border-bottom: 2px solid ${bad ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#5F6672' : '#454545')}; background: transparent; font-family: inherit; font-size: 19px; font-weight: 400; color: ${dark ? '#ECE8E1' : '#454545'}; border-radius: 0`;
+    const reasonVal = REASONS.includes(st.reason) ? st.reason : '';
+    const sending = !!st.sending;
+    const sent = !!st.sent;
+    const urls = st.bookingUrls || {};
+    const hasOksanaUrl = !!urls.oksana;
+    const hasValentinUrl = !!urls.valentin;
     if (!this._fch) this._fch = {};
+    const onInput = (key) => this._fch[key] || (this._fch[key] = (e) => {
+      const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
+      delete nextErrs[key];
+      this.setState({
+        contact: Object.assign({}, (this.state || {}).contact || {}, { [key]: e.target.value }),
+        cErrors: nextErrs,
+        cError: ''
+      });
+    });
     return {
       send: this._snd || (this._snd = (e) => this.sendMessage(e)),
-      reasons: REASONS.map((r) => {
-        const on = st.reason === r.key;
-        return {
-          label: r.label,
-          pressed: on ? 'true' : 'false',
-          pick: () => this.setState({ reason: on ? null : r.key }),
-          mark: on ? '✓' : '+',
-          markStyle: `display:inline-block; width:14px; text-align:center; font-weight:700; color:${on ? (dark ? '#262626' : '#E98973') : (dark ? '#F2A884' : '#9E5139')}`,
-          style: `min-height: 46px; padding: 10px 18px 10px 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1.5px solid ${on ? (dark ? '#ECE8E1' : '#1B2A44') : (dark ? '#4D4D4D' : '#C3C8D0')}; background: ${on ? (dark ? '#ECE8E1' : '#1B2A44') : (dark ? '#262626' : '#FBFBFA')}; color: ${on ? (dark ? '#262626' : '#FBFBFA') : (dark ? '#ECE8E1' : '#454545')}; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s`
-        };
+      hpRef: this._hpr || (this._hpr = (el) => { this._hpInput = el; }),
+      cName: c.name || '',
+      cEmail: c.email || '',
+      cOrg: c.organization || '',
+      cRole: c.role || '',
+      cPhone: c.phone || '',
+      onCName: onInput('name'),
+      onCEmail: onInput('email'),
+      onCOrg: onInput('organization'),
+      onCRole: onInput('role'),
+      onCPhone: onInput('phone'),
+      errName: errs.name || '',
+      errEmail: errs.email || '',
+      errOrg: errs.organization || '',
+      errReason: errs.reason || '',
+      errMsg: errs.message || '',
+      hasErrName: !!errs.name,
+      hasErrEmail: !!errs.email,
+      hasErrOrg: !!errs.organization,
+      hasErrReason: !!errs.reason,
+      hasErrMsg: !!errs.message,
+      badName: errs.name ? 'true' : 'false',
+      badEmail: errs.email ? 'true' : 'false',
+      badOrg: errs.organization ? 'true' : 'false',
+      badReason: errs.reason ? 'true' : 'false',
+      badMsg: errs.message ? 'true' : 'false',
+      reasonEmpty: reasonVal ? '0' : '1',
+      reasonRef: this._rrf || (this._rrf = (el) => {
+        if (!el) return;
+        const v = REASONS.includes((this.state || {}).reason) ? this.state.reason : '';
+        if (el.value !== v) el.value = v;
       }),
-      fields: FIELDS.map((f) => {
-        const bad = f.name === 'email' && !!err && err.indexOf('email') >= 0;
-        if (!this._fch[f.name]) this._fch[f.name] = (e) => this.setState({ contact: Object.assign({}, (this.state || {}).contact || {}, { [f.name]: e.target.value }), cError: '' });
-        return { label: f.label, name: f.name, type: f.type, auto: f.auto, value: c[f.name] || '', change: this._fch[f.name], invalid: bad ? 'true' : 'false', style: line(bad) };
+      onReasonChange: this._orc || (this._orc = (e) => {
+        const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
+        delete nextErrs.reason;
+        this.setState({ reason: e.target.value, cErrors: nextErrs, cError: '' });
       }),
       email: CONTACT_EMAIL,
       mailHref: 'mailto:' + CONTACT_EMAIL,
+      copiedAttr: st.copied ? '1' : '0',
       copyLabel: st.copied ? 'Copied' : 'Copy email',
-      copyStyle: `min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1.5px solid ${st.copied ? '#E1EFF0' : 'rgba(251,251,250,0.4)'}; background: ${st.copied ? '#E1EFF0' : 'transparent'}; color: ${st.copied ? '#17565E' : '#FBFBFA'}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s`,
       copyEmail: this._ce || (this._ce = () => this.copyEmail()),
       nextSteps: NEXT_STEPS.map((x, i) => {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
         return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, plain: !x.links, links: !!x.links, goAssess: this._gAs || (this._gAs = () => this.goAnchor('what', 'what')), goSS: this._gSS || (this._gSS = () => this.goEvents('workshops')), goDlg: this._gDl || (this._gDl = () => this.goEvents('dialogue')), dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
       }),
-      msgPlaceholder: MSG_HINT[st.reason] || 'For example, revenue is up, but margins keep shrinking.',
+      msgHint: MSG_HINT[reasonVal] || MSG_HINT_DEFAULT,
       cMsg: st.cMsg || '',
-      onMsg: this._om || (this._om = (e) => this.setState({ cMsg: e.target.value, cError: '' })),
-      msgInvalid: err && err.indexOf('going on') >= 0 ? 'true' : 'false',
-      msgStyle: `padding: 14px 16px; border: 1.5px solid ${err && err.indexOf('going on') >= 0 ? (dark ? '#F2A884' : '#9E5139') : (dark ? '#4D4D4D' : '#C3C8D0')}; background: ${dark ? '#262626' : '#FBFBFA'}; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.45; color: ${dark ? '#ECE8E1' : '#454545'}; resize: vertical; border-radius: 12px`,
+      onMsg: this._om || (this._om = (e) => {
+        const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
+        delete nextErrs.message;
+        this.setState({ cMsg: e.target.value, cErrors: nextErrs, cError: '' });
+      }),
       hasError: !!err,
       errorText: err,
-      sent: !!st.sent && !err
+      sendingDisabled: sending ? '' : null,
+      sendBtnLabel: sending ? 'SENDING...' : 'SEND',
+      sent: sent,
+      notSent: !sent,
+      sentName: st.sentName || 'there',
+      hasOksanaUrl: hasOksanaUrl,
+      noOksanaUrl: !hasOksanaUrl,
+      oksanaUrl: urls.oksana || '',
+      hasValentinUrl: hasValentinUrl,
+      noValentinUrl: !hasValentinUrl,
+      valentinUrl: urls.valentin || '',
+      noBookingUrls: !hasOksanaUrl || !hasValentinUrl
     };
   }
   whatVals() {
@@ -1671,7 +1763,7 @@ class Component extends DCLogic {
     const tabStyle = (on) => `display:inline-flex; align-items:center; box-sizing:border-box; min-height:48px; padding:10px 0; border:none; background:none; font-family:inherit; font-size:17px; font-weight:${on ? 700 : 500}; color:${on ? (dark ? '#ECE8E1' : '#454545') : (dark ? '#BDB8B0' : '#5B6270')}; text-decoration:underline; text-decoration-color:${on ? (dark ? '#F2A884' : '#454545') : 'transparent'}; text-decoration-thickness:3px; text-underline-offset:9px; cursor:pointer; transition:color 0.3s, text-decoration-color 0.3s`;
     if (!this._go) this._go = {};
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
-    const sc = !!st.scrolled || tab === 'contact';
+    const sc = !!st.scrolled;
     const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FBFBFA'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
@@ -1699,7 +1791,7 @@ class Component extends DCLogic {
       mtabs: TABS.filter((t) => t.key !== 'contact').map((t) => ({ label: t.label, href: t.href, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: `display:block; box-sizing:border-box; text-decoration:none; padding:14px 4px; border:none; border-bottom:1px solid ${dark ? '#3F3F3F' : '#E3E6EA'}; background:none; text-align:left; font-family:inherit; font-size:24px; font-weight:${tab === t.key ? 650 : 500}; letter-spacing:-0.015em; color:${tab === t.key ? (dark ? '#F2A884' : '#1B2A44') : (dark ? '#ECE8E1' : '#454545')}; cursor:pointer` })),
       contactCur: tab === 'contact' ? 'page' : 'false',
       goHomeLogo: this._ghl || (this._ghl = (e) => this.goHomeLogo(e)),
-      rootStyle: `background: ${dark ? (tab === 'contact' ? '#1E1E1E' : '#262626') : (tab === 'contact' ? '#454545' : '#FBFBFA')}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
+      rootStyle: `background: ${dark ? '#262626' : '#FBFBFA'}; color: ${dark ? '#ECE8E1' : '#454545'}; font-family: 'Inter Tight', system-ui, sans-serif; transition: background 0.35s, color 0.35s`,
       headScrolled: sc ? '1' : '0',
       headWrap: `position:sticky; top:0; z-index:50; padding:${sc ? '12px 2vw 0' : '0'}; transform:${st.hideHead ? 'translateY(-120%)' : 'none'}; transition:padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1)`,
       headStyle: (() => { const nar = typeof window !== 'undefined' && window.innerWidth < 760; return `max-width:${sc ? '1240px' : '1320px'}; margin:0 auto; padding:${sc ? (nar ? '8px 18px' : '10px 22px 10px 30px') : '22px 5vw'}; border-radius:${sc ? '9999px' : '0px'}; box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 32px; background:${sc ? (dark ? 'rgba(38,38,38,0.88)' : 'rgba(255,255,255,0.92)') : 'transparent'}; -webkit-backdrop-filter:${sc ? 'blur(14px)' : 'none'}; backdrop-filter:${sc ? 'blur(14px)' : 'none'}; box-shadow:${sc ? (dark ? '0 18px 40px -22px rgba(0,0,0,0.65), 0 0 0 1px rgba(236,232,225,0.1)' : '0 18px 40px -24px rgba(27,42,68,0.14), 0 0 0 1px rgba(227,230,234,0.9)') : 'none'}; transition:max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.45s, box-shadow 0.45s`; })(),
@@ -1713,7 +1805,8 @@ class Component extends DCLogic {
       panelLabel: 'tab-' + tab,
       toWhat: this._go.what,
       toHow: this._go.how,
-      toContact: this._go.contact,
+      toContact: this._oc || (this._oc = (e) => this.openContactFromPage(e)),
+      goNavContact: this._go.contact,
       toDialogue: this._tdl || (this._tdl = () => this.goEvents('dialogue')),
       toWorkshops: this._twk || (this._twk = () => this.goEvents('workshops'))
     });

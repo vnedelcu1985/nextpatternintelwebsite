@@ -3,6 +3,9 @@
   publish = "."
   command = ""
 
+[functions]
+  directory = "netlify/functions"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -71,6 +74,12 @@
 
 [[redirects]]
   from = "/assets/audio/PUT-NARRATION-HERE.txt"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
   to = "/404"
   status = 404
   force = true
