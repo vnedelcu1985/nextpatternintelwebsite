@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Register: The Architecture of Leadership | Next Pattern Intel</title>
-<meta name="description" content="Register for The Architecture of Leadership, a confidential one-day Socratic forum in Toronto on February 8 or February 9, 2027, hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.">
+<title>Request an Invitation: The Architecture of Leadership | Next Pattern Intel</title>
+<meta name="description" content="Request an invitation to The Architecture of Leadership, a confidential one-day Socratic forum in Toronto on Monday, February 8 or Tuesday, February 9, 2027, hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.">
 <link rel="canonical" href="https://www.nextpatternintel.com/register/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FBFBFA">
+<meta name="theme-color" content="#F2F3F5">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -17,12 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261124-01">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261125-01">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 </head>
 <body>
-<div class="ab">
+<div class="ab rg-page">
   <div class="np-headwrap ab-headwrap" data-sc="0">
     <header class="ab-header">
       <a href="/" class="npi-brand" aria-label="Next Pattern Intel, home"><span class="npi-logo ab-logo"></span><span class="npi-brand-txt" aria-hidden="true">Next Pattern Intel</span></a>
@@ -66,98 +66,107 @@
   </nav>
 
   <main>
-    <section class="rg-wrap" aria-labelledby="rg-event-title">
-      <div class="rg-head">
-        <p class="np-label" style="margin: 0">The Dialogue Series · Event Registration</p>
-        <h1 id="rg-event-title" class="rg-h1">The Architecture of Leadership</h1>
-        <p class="rg-desc">An open and structured Socratic forum among peers and senior leaders, limited to eight seats per session, convened around high-stakes decisions, judgement, and pressure in leadership—hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
+    <section class="rg-sec" aria-labelledby="rg-event-title">
+      <div class="rg-wrap">
+        <div class="rg-intro">
+          <div class="rg-head">
+            <p class="rg-series">The Dialogue series</p>
+            <h1 id="rg-event-title" class="rg-h1">The Architecture of Leadership</h1>
+            <p class="rg-desc">An open and structured Socratic forum among peers and senior leaders, limited to eight seats per session, convened around high-stakes decisions, judgement, and pressure in leadership—hosted by Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu.</p>
+          </div>
+
+          <dl class="rg-meta">
+            <div>
+              <dt>Dates</dt>
+              <dd>February 8 or February 9, 2027 (one-day session)</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd>
+            </div>
+            <div>
+              <dt>Fee</dt>
+              <dd>$1,800 plus HST, if invited</dd>
+            </div>
+          </dl>
+
+          <div class="rg-preview-call">
+            <p class="rg-call-t">Your 15-minute introductory call</p>
+            <p class="rg-call-p">After you send your request, you’ll be able to book a 15-minute call with Oksana or Valentin. If it’s a fit, we’ll send your invitation with payment details.</p>
+          </div>
+        </div>
+
+        <div class="np-card">
+          <div class="np-card-chat">
+            <span class="np-chat-avatar" aria-hidden="true"><span class="npi-logo np-chat-logo"></span></span>
+            <p class="np-chat-bubble">Tell us a little about yourself, and we’ll reach out to book a short call.</p>
+          </div>
+
+          <form id="rg-form" method="POST" action="/.netlify/functions/register" class="np-form">
+            <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
+
+            <fieldset style="margin: 0; padding: 0; border: none">
+              <legend class="np-label" style="margin-bottom: 12px">Which day would you prefer?</legend>
+              <div class="np-date-grid">
+                <label class="np-date-opt">
+                  <input type="radio" name="sessionDate" value="Monday, February 8, 2027" required>
+                  <span>Monday, February 8, 2027</span>
+                </label>
+                <label class="np-date-opt">
+                  <input type="radio" name="sessionDate" value="Tuesday, February 9, 2027" required>
+                  <span>Tuesday, February 9, 2027</span>
+                </label>
+              </div>
+              <div aria-live="polite"><p id="rg-err-sessionDate" class="np-err" hidden></p></div>
+            </fieldset>
+
+            <div class="np-form-row">
+              <div>
+                <label class="np-label" for="rg-name">Name</label>
+                <input id="rg-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="120" required aria-invalid="false">
+                <div aria-live="polite"><p id="rg-err-name" class="np-err" hidden></p></div>
+              </div>
+              <div>
+                <label class="np-label" for="rg-email">Email</label>
+                <input id="rg-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required aria-invalid="false">
+                <div aria-live="polite"><p id="rg-err-email" class="np-err" hidden></p></div>
+              </div>
+            </div>
+
+            <div class="np-form-row">
+              <div>
+                <label class="np-label" for="rg-organization">Organization</label>
+                <input id="rg-organization" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="160" required aria-invalid="false">
+                <div aria-live="polite"><p id="rg-err-organization" class="np-err" hidden></p></div>
+              </div>
+              <div>
+                <label class="np-label" for="rg-role">Role and title</label>
+                <input id="rg-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="120" required aria-invalid="false">
+                <div aria-live="polite"><p id="rg-err-role" class="np-err" hidden></p></div>
+              </div>
+            </div>
+
+            <div class="np-form-half">
+              <label class="np-label" for="rg-phone">Phone <span class="np-opt">(optional)</span></label>
+              <input id="rg-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="40">
+            </div>
+
+            <div>
+              <label class="np-label" for="rg-message">What’s top of mind for you?</label>
+              <textarea id="rg-message" class="np-field np-textarea" name="message" rows="4" maxlength="500" aria-describedby="rg-msg-hint" required aria-invalid="false"></textarea>
+              <p id="rg-msg-hint" class="np-hint">A sentence or two is plenty.</p>
+              <div aria-live="polite"><p id="rg-err-message" class="np-err" hidden></p></div>
+            </div>
+
+            <div aria-live="polite"><p id="rg-form-err" role="alert" class="np-err" style="margin: 0" hidden></p></div>
+
+            <div class="np-form-act">
+              <button id="rg-submit" type="submit" class="np-send-btn">Request an invitation</button>
+              <p class="np-form-note">Nothing is paid now. Payment is arranged only if you’re invited.</p>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <dl class="rg-meta">
-        <div>
-          <dt>Dates</dt>
-          <dd>February 8 or February 9, 2027 (one-day session)</dd>
-        </div>
-        <div>
-          <dt>Location</dt>
-          <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd>
-        </div>
-        <div>
-          <dt>Fee</dt>
-          <dd>$1,800 plus HST per participant</dd>
-        </div>
-      </dl>
-
-      <p class="rg-fee"><strong id="rg-fee-event">The Architecture of Leadership</strong>. $1,800 plus HST per participant. Register below, and we’ll reach out to book a short call. Payment is arranged after the call, not on this site.</p>
-
-      <form id="rg-form" method="POST" action="/.netlify/functions/register" class="np-form">
-        <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
-
-        <fieldset style="margin: 0; padding: 0; border: none">
-          <legend class="np-label" style="margin-bottom: 12px">Choose your session date</legend>
-          <div class="np-date-grid">
-            <label class="np-date-opt">
-              <input type="radio" name="sessionDate" value="February 8, 2027" required>
-              <span>February 8, 2027 (Day 1)</span>
-            </label>
-            <label class="np-date-opt">
-              <input type="radio" name="sessionDate" value="February 9, 2027" required>
-              <span>February 9, 2027 (Day 2)</span>
-            </label>
-          </div>
-          <div aria-live="polite"><p id="rg-err-sessionDate" class="np-err" hidden></p></div>
-        </fieldset>
-
-        <div class="np-form-row">
-          <div>
-            <label class="np-label" for="rg-name">Name</label>
-            <input id="rg-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="120" required aria-invalid="false">
-            <div aria-live="polite"><p id="rg-err-name" class="np-err" hidden></p></div>
-          </div>
-          <div>
-            <label class="np-label" for="rg-email">Email</label>
-            <input id="rg-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required aria-invalid="false">
-            <div aria-live="polite"><p id="rg-err-email" class="np-err" hidden></p></div>
-          </div>
-        </div>
-
-        <div class="np-form-row">
-          <div>
-            <label class="np-label" for="rg-organization">Organization</label>
-            <input id="rg-organization" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="160" required aria-invalid="false">
-            <div aria-live="polite"><p id="rg-err-organization" class="np-err" hidden></p></div>
-          </div>
-          <div>
-            <label class="np-label" for="rg-role">Role and title</label>
-            <input id="rg-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="120" required aria-invalid="false">
-            <div aria-live="polite"><p id="rg-err-role" class="np-err" hidden></p></div>
-          </div>
-        </div>
-
-        <div class="np-form-half">
-          <label class="np-label" for="rg-phone">Phone (optional)</label>
-          <input id="rg-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="40">
-        </div>
-
-        <div>
-          <label class="np-label" for="rg-message">What’s top of mind for you?</label>
-          <textarea id="rg-message" class="np-field np-textarea" name="message" rows="4" maxlength="500" placeholder="A sentence or two is plenty." aria-describedby="rg-msg-hint" required aria-invalid="false"></textarea>
-          <p id="rg-msg-hint" class="np-hint">A sentence or two is plenty.</p>
-          <div aria-live="polite"><p id="rg-err-message" class="np-err" hidden></p></div>
-        </div>
-
-        <div class="rg-preview-call">
-          <p class="np-label" style="margin: 0">Your 15-minute introductory call</p>
-          <p class="rg-desc" style="font-size: 16px">After registering, you’ll see two options to schedule a 15-minute call with Oksana or Valentin before we finalize your seat and send payment instructions.</p>
-        </div>
-
-        <div aria-live="polite"><p id="rg-form-err" role="alert" class="np-err" style="margin: 0" hidden></p></div>
-
-        <div>
-          <button id="rg-submit" type="submit" class="np-send-btn">REGISTER</button>
-          <p class="np-form-note">We only use your details to contact you about this event.</p>
-        </div>
-      </form>
     </section>
   </main>
 
@@ -168,7 +177,7 @@
     </div>
   </footer>
 </div>
-<script src="/assets/js/page-chrome.js?v=20261124-01" defer></script>
-<script src="/assets/js/register.js?v=20261124-01" defer></script>
+<script src="/assets/js/page-chrome.js?v=20261125-01" defer></script>
+<script src="/assets/js/register.js?v=20261125-01" defer></script>
 </body>
 </html>

@@ -11,18 +11,16 @@
 
   // Event name from URL query (?event=...) on /register/
   var titleEl = byId('rg-event-title');
-  var feeEventEl = byId('rg-fee-event');
   try {
     var params = new URLSearchParams(window.location.search || '');
     var evSlug = (params.get('event') || '').trim().toLowerCase();
     if (evSlug && EVENT_TITLES[evSlug]) {
       if (titleEl) titleEl.textContent = EVENT_TITLES[evSlug];
-      if (feeEventEl) feeEventEl.textContent = EVENT_TITLES[evSlug];
     }
     var dateEl = byId('rg-thanks-date');
     var dSlug = (params.get('date') || '').trim().toLowerCase();
     if (dateEl && (dSlug === 'feb-8' || dSlug === 'feb-9')) {
-      dateEl.textContent = 'Selected session: ' + (dSlug === 'feb-8' ? 'February 8, 2027' : 'February 9, 2027') + ' (one-day session) · Le Germain Hotel, Toronto';
+      dateEl.textContent = 'Preferred day: ' + (dSlug === 'feb-8' ? 'Monday, February 8, 2027' : 'Tuesday, February 9, 2027') + ' (one-day session) · Le Germain Hotel, Toronto';
       dateEl.hidden = false;
     }
   } catch (e) {}
@@ -75,7 +73,7 @@
     var hp = String((form.querySelector('input[name="company_website"]') || {}).value || '');
 
     var errs = {};
-    if (!sessionDate) errs.sessionDate = 'Select February 8 or February 9, 2027.';
+    if (!sessionDate) errs.sessionDate = 'Select Monday, February 8 or Tuesday, February 9, 2027.';
     if (!name) errs.name = 'Add your name.';
     if (!email) errs.email = 'Add your email address.';
     else if (!/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
@@ -98,7 +96,7 @@
     }
 
     sending = true;
-    if (btn) { btn.disabled = true; btn.textContent = 'REGISTERING...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
 
     fetch('/.netlify/functions/register', {
@@ -127,19 +125,19 @@
           return;
         }
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'REGISTER'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Request an invitation'; }
         var fe = (result.body && result.body.fieldErrors) || {};
         ['sessionDate', 'name', 'email', 'organization', 'role', 'message'].forEach(function (k) {
           setErr(k, fe[k] || '');
         });
         if (formErr) {
-          formErr.textContent = (result.body && result.body.error) || 'We couldn’t complete your registration right now. Please try again or email info@nextpatternintel.com.';
+          formErr.textContent = (result.body && result.body.error) || 'We couldn’t send your request right now. Please try again or email info@nextpatternintel.com.';
           formErr.hidden = false;
         }
       })
       .catch(function () {
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'REGISTER'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Request an invitation'; }
         if (formErr) {
           formErr.textContent = 'We couldn’t reach the server right now. Please try again or email info@nextpatternintel.com.';
           formErr.hidden = false;

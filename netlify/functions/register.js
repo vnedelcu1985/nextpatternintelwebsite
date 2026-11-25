@@ -7,7 +7,6 @@ const {
   parseSubmission,
   evaluateSpamSignals,
   getMailConfig,
-  formatBookingLines,
   deliverMailPair,
   jsonResponse,
   redirectResponse
@@ -15,19 +14,19 @@ const {
 const { renderRegisterErrorHtml } = require('./lib/nojs-pages');
 
 const SESSION_DATES = [
-  'February 8, 2027',
-  'February 9, 2027'
+  'Monday, February 8, 2027',
+  'Tuesday, February 9, 2027'
 ];
 
 function normalizeSessionDate(raw) {
-  const s = cleanSingleLine(raw, 40).toLowerCase();
-  if (s === 'february 8, 2027' || s === 'feb-8') return 'February 8, 2027';
-  if (s === 'february 9, 2027' || s === 'feb-9') return 'February 9, 2027';
+  const s = cleanSingleLine(raw, 60).toLowerCase();
+  if (s === 'monday, february 8, 2027' || s === 'february 8, 2027' || s === 'feb-8') return 'Monday, February 8, 2027';
+  if (s === 'tuesday, february 9, 2027' || s === 'february 9, 2027' || s === 'feb-9') return 'Tuesday, February 9, 2027';
   return '';
 }
 
 function dateSlug(label) {
-  return label === 'February 8, 2027' ? 'feb-8' : label === 'February 9, 2027' ? 'feb-9' : '';
+  return label === 'Monday, February 8, 2027' ? 'feb-8' : label === 'Tuesday, February 9, 2027' ? 'feb-9' : '';
 }
 
 function validateRegistration(data) {
@@ -41,7 +40,7 @@ function validateRegistration(data) {
     message: cleanMultiLine(data.message, 500)
   };
   const fieldErrors = {};
-  if (!values.sessionDate) fieldErrors.sessionDate = 'Select February 8 or February 9, 2027.';
+  if (!values.sessionDate) fieldErrors.sessionDate = 'Select Monday, February 8 or Tuesday, February 9, 2027.';
   if (!values.name) fieldErrors.name = 'Add your name.';
   if (!values.email) fieldErrors.email = 'Add your email address.';
   else if (!isValidEmail(values.email)) fieldErrors.email = 'Check your email address (for example name@company.com).';
@@ -57,14 +56,12 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
       return jsonResponse(405, { ok: false, error: 'Method not allowed' });
     }
 
-    const eventName = cleanSingleLine(process.env.EVENT_NAME || 'The Architecture of Leadership', 120) || 'The Architecture of Leadership';
-    const eventLocation = cleanSingleLine(process.env.EVENT_LOCATION || 'Le Germain Hotel, Toronto', 120) || 'Le Germain Hotel, Toronto';
-    const eventFee = cleanSingleLine(process.env.EVENT_FEE || '$1,800 plus HST per participant', 120) || '$1,800 plus HST per participant';
-
     const { headers, data, wantsJson } = parseSubmission(event);
     const config = getMailConfig(process.env);
-    const spam = evaluateSpamSignals({ data, headers, env: process.env, rateStore });
+    const eventName = cleanSingleLine(process.env.EVENT_NAME || 'The Architecture of Leadership', 120);
+    const eventLocation = cleanSingleLine(process.env.EVENT_LOCATION || 'Le Germain Hotel, Toronto', 120);
 
+    const spam = evaluateSpamSignals({ data, headers, env: process.env, rateStore });
     if (!spam.ok) {
       if (wantsJson) {
         return jsonResponse(200, { ok: true, accepted: false, redirect: '/register/thanks/' });
@@ -75,7 +72,11 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
     const { values, fieldErrors, ok } = validateRegistration(data);
     if (!ok) {
       if (wantsJson) {
-        return jsonResponse(400, { ok: false, error: 'Please check the highlighted fields below.', fieldErrors });
+        return jsonResponse(400, {
+          ok: false,
+          error: 'Please check the highlighted fields below.',
+          fieldErrors
+        });
       }
       return {
         statusCode: 400,
@@ -86,12 +87,10 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
 
     const nowStr = new Date().toISOString();
     const teamText = [
-      `New registration: ${eventName}`,
+      'New invitation request received via nextpatternintel.com',
       '',
       `Event: ${eventName}`,
-      `Preferred session date: ${values.sessionDate} (one-day session)`,
-      `Location: ${eventLocation}`,
-      `Fee: ${eventFee}`,
+      `Preferred day: ${values.sessionDate} (${eventLocation})`,
       `Name: ${values.name}`,
       `Email: ${values.email}`,
       `Organization: ${values.organization}`,
@@ -104,16 +103,20 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
       `Submitted: ${nowStr}`
     ].join('\n');
 
+    const oBooking = config.oksanaBookingUrl || '[Online booking link coming soon — we will follow up by email]';
+    const vBooking = config.valentinBookingUrl || '[Online booking link coming soon — we will follow up by email]';
+
     const visitorText = [
       `Hi ${values.name},`,
       '',
-      `Thank you for registering for ${eventName} (${values.sessionDate} at ${eventLocation}). We’re glad you’re interested.`,
+      `Thank you for your interest in ${eventName}. Each session has eight seats, so we start with a short conversation to make sure it’s the right fit for you.`,
       '',
-      'The next step is a short 15-minute call, so we can understand what’s top of mind for you and make sure the session fits. Pick a time with either of us:',
+      'Book a 15-minute call with either of us:',
       '',
-      formatBookingLines(config.oksanaBookingUrl, config.valentinBookingUrl),
+      `Book with Oksana: ${oBooking}`,
+      `Book with Valentin: ${vBooking}`,
       '',
-      `The fee is ${eventFee}. After the call, we’ll send you an invoice and payment instructions. Nothing is charged online.`,
+      `If it’s a fit, we’ll send your invitation for ${values.sessionDate}, with the invoice and payment instructions. The fee is $1,800 plus HST, and nothing is charged until you’re invited.`,
       '',
       'Talk soon,',
       'Oksana Niedzielski and Valentin Nedelcu',
@@ -127,20 +130,20 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
         teamMessage: {
           to: config.notifyEmails,
           replyTo: values.email,
-          subject: `New registration: ${eventName} — ${values.name}, ${values.organization}`,
+          subject: `New invitation request: ${eventName} — ${values.name}, ${values.organization}`,
           text: teamText
         },
         visitorMessage: {
           to: values.email,
           replyTo: config.replyToTeam,
-          subject: `Thanks for registering for ${eventName}`,
+          subject: `Thanks for your interest in ${eventName}`,
           text: visitorText
         }
       });
     } catch (err) {
       const msg = err && err.code === 'MAIL_NOT_CONFIGURED'
-        ? 'Registration email delivery is still being connected. Please email info@nextpatternintel.com directly to hold your seat.'
-        : 'We couldn’t complete your registration right now. Please try again or email info@nextpatternintel.com.';
+        ? 'Email delivery for invitation requests is still being connected. Please email info@nextpatternintel.com directly.'
+        : 'We couldn’t send your request right now. Please try again or email info@nextpatternintel.com.';
       if (wantsJson) {
         return jsonResponse(err && err.code === 'MAIL_NOT_CONFIGURED' ? 503 : 502, { ok: false, error: msg });
       }
