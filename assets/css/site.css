@@ -909,7 +909,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ct-loc{margin:0;font-size:15px;font-weight:500;color:#5B6270}
 .ct-formcol{grid-area:form;min-width:0}
 @media (max-width:960px){
-  .ct-wrap{grid-template-columns:1fr;grid-template-areas:"intro" "form" "steps" "email";gap:28px}
+  .ct-wrap{grid-template-columns:1fr;grid-template-areas:"intro" "steps" "form" "email";gap:28px}
 }
 .np-card{background:#FFFFFF;border-top:4px solid #E98973;border-bottom:1px solid #E3E6EA;padding:40px 44px 44px;box-sizing:border-box;box-shadow:none}
 @media (max-width:760px){.np-card{padding:28px 22px 32px}}
