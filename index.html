@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261126-03">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126-04">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -81,7 +81,7 @@
           "@type": "Service",
           "name": "The Alignment Assessment",
           "category": "Strategy",
-          "description": "Four weeks, one method, a different question. Understand who you are, map what matters, and deconstruct what is really going on. If you’re stuck — find where you’re misaligned and what bottlenecks, duplication, and unnecessary steps are costing in time and money. If you’re ready to grow — see how aligned your organization is today, where bottlenecks may appear as you grow, and what to strengthen first."
+          "description": "Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand: We learn how your organization works today. Weeks 2 and 3 — Map: We map how the work really gets done. Week 4 — Deconstruct: We show you what we found, and what it costs. Includes a Productivity, Efficiency, Performance, and Health Report and a visual map of how your work gets done."
         }
       },
       {
@@ -299,181 +299,23 @@
 </div>
 </div>
 </div>
-<button type="button" class="np-hero-next" onClick="{{toWhoWeAre}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">Who we are<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="button" class="np-hero-next" onClick="{{toGoingOn}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">What’s really going on<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
-<section id="who-we-are" class="wa-sec" aria-labelledby="whoare-h">
-<div class="wa-grid" style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: clamp(18px, 2vw, 26px)">
-<h2 class="np-h" id="whoare-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em; color: #454545">Who we are</h2>
-<div class="wa-text" style="max-width: 48ch; display: flex; flex-direction: column; gap: 14px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 450; color: #5B6270">
-<p style="margin: 0; font-weight: 700; color: #454545">We’re a strategy, design, and execution firm.</p>
-<p style="margin: 0">We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back.</p>
-<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re stuck,</strong> we clear the space to move again and free up the time and money tied up in those inefficiencies.</p>
-<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re growing,</strong> we make sure growth doesn’t cost more than it should.</p>
-<p style="margin: 0">Either way, we start in the same place: <strong style="font-weight: 700; color: #454545">where your leaders, teams, and systems are misaligned.</strong></p>
-</div>
-<div class="wa-logo" role="img" aria-label="Next Pattern Intel logo"></div>
-</div>
-<div class="wa-hear" aria-labelledby="hear-h" role="group" style="display: flex; flex-direction: column; gap: 14px">
-<h2 id="hear-h" style="margin: 0; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.1; font-weight: 650; letter-spacing: -0.01em; color: #454545">What we keep hearing</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5B6270">{{hearIntro}}</p>
-<ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<section id="going-on" class="go-sec" aria-labelledby="going-on-h">
+<div class="go-wrap">
+<h2 class="np-h go-h" id="going-on-h">What’s really going on</h2>
+<ul class="go-quotes" aria-label="What we keep hearing">
 <sc-for list="{{quotes}}" as="q" hint-placeholder-count="4">
-<li style="{{q.style}}">{{q.t}}</li>
+<li class="go-quote">{{q.t}}</li>
 </sc-for>
 </ul>
+<div class="go-lines">
+<p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
+<p>It builds up when leadership, management, and the people doing the work drift out of step.</p>
 </div>
 </div>
-</section>
-
-<section id="assessment" class="aa-sec" aria-labelledby="aa-h">
-<div class="aa-wrap">
-<div class="aa-top">
-<div class="aa-head">
-<p class="aa-kicker">The starting point</p>
-<h2 class="aa-h2" id="aa-h">The Alignment Assessment</h2>
-<p class="aa-intro">Whether you’re stuck or ready to grow, everything starts here. Four weeks, one method, a different question.</p>
-</div>
-<div class="aa-cal">
-<div class="aa-wh" aria-hidden="true">Week 1</div>
-<div class="aa-wh" aria-hidden="true">Week 2</div>
-<div class="aa-wh" aria-hidden="true">Week 3</div>
-<div class="aa-wh" aria-hidden="true">Week 4</div>
-<ol class="aa-notes">
-<li class="aa-nwrap aa-nw1">
-<span class="aa-mwk">Week 1</span>
-<div class="aa-note aa-n1"><b>Understand</b><span>Who you are, what you stand for, and how you really work.</span></div>
-</li>
-<li class="aa-nwrap aa-nw2">
-<span class="aa-mwk">Weeks 2 and 3</span>
-<div class="aa-note aa-n2"><b>Map</b><span>What matters, the work, the decisions, the information, and the value, laid out so everyone sees the same picture.</span></div>
-</li>
-<li class="aa-nwrap aa-nw3">
-<span class="aa-mwk">Week 4</span>
-<div class="aa-note aa-n3"><b>Deconstruct</b><span>What’s really going on, walked through with you.</span></div>
-</li>
-</ol>
-</div>
-</div>
-<div class="aa-cols">
-<article class="aa-card" data-on="{{aaStuckOn}}">
-<p class="aa-lens">If you’re stuck</p>
-<h3 class="aa-q">Where are we losing time and money?</h3>
-<p class="aa-sub">We find the gaps holding you back, and what they’re costing you.</p>
-<p class="aa-get">You get</p>
-<ul class="aa-list">
-<li>A clear read on your organization’s performance and health</li>
-<li>Where you’re misaligned, and where the bottlenecks, duplication, and unnecessary steps are</li>
-<li>What that’s costing you in time and money</li>
-<li>Your next step, with the trade-offs made clear</li>
-</ul>
-</article>
-<div class="aa-or" aria-hidden="true">or</div>
-<article class="aa-card" data-on="{{aaGrowOn}}">
-<p class="aa-lens">If you’re ready to grow</p>
-<h3 class="aa-q">Are we aligned enough to grow?</h3>
-<p class="aa-sub">We test how ready you are, so growth doesn’t outrun your organization.</p>
-<p class="aa-get">You get</p>
-<ul class="aa-list">
-<li>A clear read on how aligned your organization is today</li>
-<li>Where bottlenecks are likely to appear as you grow</li>
-<li>What to strengthen first, and where your best opportunities sit</li>
-<li>Your next step, with the trade-offs made clear</li>
-</ul>
-</article>
-</div>
-<div class="aa-acts">
-<a href="{{aaContactHref}}" class="np-send-btn aa-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
-<p class="aa-risk">Fixed scope, fixed fee, agreed before we start. What we find is yours to keep, whether or not you continue with us.</p>
-<a href="#what" class="aa-next-link" onClick="{{toWhatNext}}">See what we do next <span aria-hidden="true">↓</span></a>
-</div>
-</div>
-</section>
-
-<section id="what" data-hs="" data-hs-tint="" style="background: #F2F3F5; position: relative">
-<div class="hs-sticky">
-<div class="hs-head" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
-<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What we do next</h2>
-<p class="wd-next-p">Once we understand where you are, we help you act on it. Each service follows the same six steps we use for everything, from the first assessment to looking ahead.</p>
-</div>
-<div class="hs-view">
-<div data-track="" class="hs-track">
-<sc-for list="{{servicesLead}}" as="sl" hint-placeholder-count="2">
-<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="" style="{{sl.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{sl.sideStyle}}">{{sl.side}}</span><sc-if value="{{sl.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{sl.badge}}</span></sc-if></div>
-<p style="{{sl.hStyle}}">{{sl.title}}</p>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{sl.getStuckAria}}" style="{{sl.getStuckStyle}}">{{sl.getStuck}}</span><span aria-hidden="{{sl.getGrowAria}}" style="{{sl.getGrowStyle}}">{{sl.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-<article class="hs-panel hs-clone hs-cta" aria-hidden="true" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
-<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
-<div><span class="np-pill" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 16px 26px; background: #E98973; color: #2B2B2B; font-size: 17px; font-weight: 600">Let’s talk</span></div>
-</article>
-<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
-<article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{s.sideStyle}}">{{s.side}}</span><sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{s.badge}}</span></sc-if></div>
-<h3 style="{{s.hStyle}}">{{s.title}}</h3>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{s.getStuckAria}}" style="{{s.getStuckStyle}}">{{s.getStuck}}</span><span aria-hidden="{{s.getGrowAria}}" style="{{s.getGrowStyle}}">{{s.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-<article class="hs-panel hs-cta" data-bg="#F5E2D9" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
-<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
-<div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
-</article>
-<sc-for list="{{servicesTrail}}" as="st" hint-placeholder-count="3">
-<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="" style="{{st.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{st.sideStyle}}">{{st.side}}</span><sc-if value="{{st.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{st.badge}}</span></sc-if></div>
-<p style="{{st.hStyle}}">{{st.title}}</p>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{st.getStuckAria}}" style="{{st.getStuckStyle}}">{{st.getStuck}}</span><span aria-hidden="{{st.getGrowAria}}" style="{{st.getGrowStyle}}">{{st.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-</div>
-</div>
-<div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
-<div aria-hidden="true" class="hs-barwrap" style="flex: 1; height: 3px; background: rgba(69,69,69,0.15); position: relative; overflow: hidden"><div data-hs-bar="" style="position: absolute; inset: 0; background: #454545; transform-origin: left center; transform: scaleX(0)"></div></div>
-<p class="hs-hint" style="margin: 0; font-size: 15px; color: #454545">Keep scrolling</p>
-<p class="hs-hint-swipe" style="margin: 0; font-size: 15px; color: #454545">Swipe to see more</p>
-</div>
-</div>
-</section>
-
-<section id="tailored" class="wd-tailor" aria-label="How we tailor the work" style="background: #F2F3F5">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 5vw 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 6vw">
-<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
-<button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
-</div>
-<div aria-hidden="true" class="wd-tailor-sep"></div>
-</section>
-
-<section id="who" style="background: #F2F3F5">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
-<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Who we work with</h2>
-<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #454545">Businesses with over $5 million in revenue and the leaders who run them.</p>
-</div>
-<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 40px 5vw">
-<sc-for list="{{who}}" as="w" hint-placeholder-count="3">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
-<div aria-hidden="true" style="{{w.bar}}"></div>
-<h3 style="margin: 0; font-size: clamp(22px, 1.93vw, 28px); line-height: 1.1; font-weight: 700; ">{{w.title}}</h3>
-<p style="margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: #5B6270">{{w.text}}</p>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
-
-<section id="gap" lang="en" class="gx-sec" data-i="0" data-open="0" aria-label="Why growth is hard">
+<div id="gap" lang="en" class="gx-sec" data-i="0" data-open="0" role="region" aria-label="Why growth is hard">
 <div class="lv-track gx-track" ref="{{gxRef}}" tabindex="-1">
 <div class="lv-panel" data-k="pick">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
@@ -563,26 +405,182 @@
 <span class="lv-spine-t"><span class="gx-l gx-l0">Feel the gap</span><span class="gx-l gx-lm">Next</span><span class="gx-l gx-l4">Start over</span></span>
 <svg class="lv-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
 </button>
+</div>
 </section>
 
-<section id="two-ways" aria-labelledby="ways-h" style="background: #FBFBFA">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
-<h2 class="np-h" data-speed="0.07" id="ways-h" style="margin: 0; max-width: 22ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Two ways to work with us</h2>
-<p style="margin: -16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: #5B6270">Growth is hard, and getting stuck is easy. Either way, we help your leadership and your organization grow together, starting with a clear picture of where each stands today.</p>
-<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 48px 6vw">
-<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #1F6F78; padding-left: clamp(18px, 2vw, 28px)">
-<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">We lead the change</h3>
-<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5B6270">When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</p>
+<section id="assessment" class="aa-sec" aria-labelledby="aa-h">
+<div class="aa-wrap">
+<div class="aa-top">
+<div class="aa-head">
+<p class="aa-kicker">The starting point</p>
+<h2 class="aa-h2" id="aa-h">The Alignment Assessment</h2>
+<p class="aa-intro">Four weeks to see where you stand, and which direction to take.</p>
+<p class="aa-check">We check whether your leadership, your management, and the people doing the work are moving in the same direction.</p>
 </div>
-<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #9E5139; padding-left: clamp(18px, 2vw, 28px)">
-<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">You lead the change</h3>
-<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5B6270">When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</p>
+<div class="aa-cal">
+<div class="aa-wh" aria-hidden="true">Week 1</div>
+<div class="aa-wh" aria-hidden="true">Week 2</div>
+<div class="aa-wh" aria-hidden="true">Week 3</div>
+<div class="aa-wh" aria-hidden="true">Week 4</div>
+<ol class="aa-notes">
+<li class="aa-nwrap aa-nw1">
+<span class="aa-mwk">Week 1</span>
+<div class="aa-note aa-n1"><b>Understand</b><span>We learn how your organization works today.</span></div>
+</li>
+<li class="aa-nwrap aa-nw2">
+<span class="aa-mwk">Weeks 2 and 3</span>
+<div class="aa-note aa-n2"><b>Map</b><span>We map how the work really gets done.</span></div>
+</li>
+<li class="aa-nwrap aa-nw3">
+<span class="aa-mwk">Week 4</span>
+<div class="aa-note aa-n3"><b>Deconstruct</b><span>We show you what we found, and what it costs.</span></div>
+</li>
+</ol>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 8px">
-<p style="margin: 0; font-size: 18px; color: #5B6270">Want to see what working together looks like?</p>
-<button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 48px; padding: 12px 24px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
+<div class="aa-get-block">
+<p class="aa-kicker">What you get</p>
+<div class="aa-get-grid">
+<div class="aa-gcard">
+<h3 class="aa-gt">A Productivity, Efficiency, Performance, and Health Report</h3>
+<p class="aa-gd">It shows how well your organization really works, and what that’s costing you.</p>
+<ul class="aa-glist">
+<li><strong>Productivity.</strong> How much gets done.</li>
+<li><strong>Efficiency.</strong> How much time and effort it takes.</li>
+<li><strong>Performance.</strong> Whether it gets the results you want.</li>
+<li><strong>Health.</strong> Whether your people and systems can keep it up.</li>
+</ul>
 </div>
+<div class="aa-gcard">
+<h3 class="aa-gt">A visual map of how your work gets done</h3>
+<p class="aa-gd">You see where work slows down, and where time and money leak out.</p>
+</div>
+</div>
+</div>
+<div class="aa-cols">
+<article class="aa-card" data-on="{{aaStuckOn}}">
+<p class="aa-lens">If you’re stuck</p>
+<h3 class="aa-q">Find out what being stuck is costing you.</h3>
+<p class="aa-sub">You see where you lose time and money, and how much.</p>
+<p class="aa-sub aa-sub-last">You see the trade-offs. What to stop, so you can move in the right direction.</p>
+</article>
+<div class="aa-or" aria-hidden="true">or</div>
+<article class="aa-card" data-on="{{aaGrowOn}}">
+<p class="aa-lens">If you’re ready to grow</p>
+<h3 class="aa-q">Find out what growth will really cost you.</h3>
+<p class="aa-sub">You see where waste would grow as you grow, before you spend on it.</p>
+<p class="aa-sub aa-sub-last">You see the trade-offs. What to fix first, so growth costs less.</p>
+</article>
+</div>
+<div class="aa-find">
+<p class="aa-find-lbl">What we often find</p>
+<ul class="aa-find-grid">
+<sc-for list="{{aaOftenFind}}" as="af" hint-placeholder-count="4">
+<li>{{af.t}}</li>
+</sc-for>
+</ul>
+</div>
+<div class="aa-acts">
+<a href="{{aaContactHref}}" class="np-send-btn aa-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
+<p class="aa-risk">Fixed scope, fixed fee, agreed before we start. What we find is yours to keep.</p>
+<a href="#what" class="aa-next-link" onClick="{{toWhatNext}}">See what we do next <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</section>
+
+<section id="what" data-hs="" data-hs-tint="" style="background: #F2F3F5; position: relative">
+<div class="hs-sticky">
+<div class="hs-head" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
+<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What we do next</h2>
+<p class="wd-next-p">Once we understand where you are, we help you act on it. Each service follows the same six steps we use for everything, from the first assessment to looking ahead.</p>
+</div>
+<div class="hs-view">
+<div data-track="" class="hs-track">
+<sc-for list="{{servicesLead}}" as="sl" hint-placeholder-count="2">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{sl.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{sl.sideStyle}}">{{sl.side}}</span><sc-if value="{{sl.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{sl.badge}}</span></sc-if></div>
+<p style="{{sl.hStyle}}">{{sl.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{sl.getStuckAria}}" style="{{sl.getStuckStyle}}">{{sl.getStuck}}</span><span aria-hidden="{{sl.getGrowAria}}" style="{{sl.getGrowStyle}}">{{sl.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel hs-clone hs-cta" aria-hidden="true" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
+<div><span class="np-pill" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 16px 26px; background: #E98973; color: #2B2B2B; font-size: 17px; font-weight: 600">Let’s talk</span></div>
+</article>
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{s.sideStyle}}">{{s.side}}</span><sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{s.badge}}</span></sc-if></div>
+<h3 style="{{s.hStyle}}">{{s.title}}</h3>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{s.getStuckAria}}" style="{{s.getStuckStyle}}">{{s.getStuck}}</span><span aria-hidden="{{s.getGrowAria}}" style="{{s.getGrowStyle}}">{{s.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel hs-cta" data-bg="#F5E2D9" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
+<div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
+</article>
+<sc-for list="{{servicesTrail}}" as="st" hint-placeholder-count="3">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{st.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{st.sideStyle}}">{{st.side}}</span><sc-if value="{{st.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{st.badge}}</span></sc-if></div>
+<p style="{{st.hStyle}}">{{st.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{st.getStuckAria}}" style="{{st.getStuckStyle}}">{{st.getStuck}}</span><span aria-hidden="{{st.getGrowAria}}" style="{{st.getGrowStyle}}">{{st.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+<div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
+<div aria-hidden="true" class="hs-barwrap" style="flex: 1; height: 3px; background: rgba(69,69,69,0.15); position: relative; overflow: hidden"><div data-hs-bar="" style="position: absolute; inset: 0; background: #454545; transform-origin: left center; transform: scaleX(0)"></div></div>
+<p class="hs-hint" style="margin: 0; font-size: 15px; color: #454545">Keep scrolling</p>
+<p class="hs-hint-swipe" style="margin: 0; font-size: 15px; color: #454545">Swipe to see more</p>
+</div>
+</div>
+</section>
+
+<section id="who-we-are" class="wa-sec" aria-labelledby="whoare-h" style="background: #FBFBFA">
+<div class="wa-wrap" style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(18px, 2vw, 26px)">
+<h2 class="np-h" id="whoare-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em; color: #454545">Who we are</h2>
+<div class="wa-text" style="max-width: 48ch; display: flex; flex-direction: column; gap: 14px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 450; color: #5B6270">
+<p style="margin: 0; font-weight: 700; color: #454545">We’re a strategy, design, and execution firm.</p>
+<p style="margin: 0">We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back.</p>
+<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re stuck,</strong> we clear the space to move again and free up the time and money tied up in those inefficiencies.</p>
+<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re growing,</strong> we make sure growth doesn’t cost more than it should.</p>
+<p style="margin: 0">Either way, we start in the same place: <strong style="font-weight: 700; color: #454545">where your leaders, teams, and systems are misaligned.</strong></p>
+</div>
+<div class="wa-logo" role="img" aria-label="Next Pattern Intel logo"></div>
+</div>
+</section>
+
+<section id="who" style="background: #F2F3F5">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
+<h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Who we work with</h2>
+<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #454545">Businesses with over $5 million in revenue and the leaders who run them.</p>
+</div>
+<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 40px 5vw">
+<sc-for list="{{who}}" as="w" hint-placeholder-count="3">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="{{w.bar}}"></div>
+<h3 style="margin: 0; font-size: clamp(22px, 1.93vw, 28px); line-height: 1.1; font-weight: 700; ">{{w.title}}</h3>
+<p style="margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: #5B6270">{{w.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" class="wd-tailor-sep"></div>
+</section>
+
+<section id="tailored" class="wd-tailor" aria-label="How we tailor the work" style="background: #F2F3F5">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 5vw clamp(48px, 6vw, 84px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 6vw">
+<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
+<button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
 </div>
 </section>
 
@@ -793,7 +791,22 @@
 </div>
 </section>
 
-
+<section id="two-ways" aria-labelledby="ways-h" style="background: #F2F3F5">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
+<h2 class="np-h" data-speed="0.07" id="ways-h" style="margin: 0; max-width: 22ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Two ways we can work together</h2>
+<p style="margin: -16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: #5B6270">You can lead the change with our support, or we can lead it for you. Either way, it follows the same six steps.</p>
+<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 48px 6vw">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #1F6F78; padding-left: clamp(18px, 2vw, 28px)">
+<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">We lead the change</h3>
+<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5B6270">When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</p>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; border-left: 4px solid #9E5139; padding-left: clamp(18px, 2vw, 28px)">
+<h3 style="margin: 0; font-size: clamp(26px, 2.39vw, 35px); line-height: 1.05; font-weight: 650; ">You lead the change</h3>
+<p style="margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.55; color: #5B6270">When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</p>
+</div>
+</div>
+</div>
+</section>
 
 <footer id="talk" style="background: #454545; color: #FBFBFA">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 10vw, 150px) 5vw 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(56px, 7vw, 110px)">
@@ -1104,15 +1117,14 @@
   <p>Revenue can grow while profit stalls. When the strategic, tactical, operational, and foundational layers of an organization stop lining up, the organization carries load, like rework, workarounds, and steps nobody standardized. The load is the cost. We align the layers, reduce the load, and standardize what’s left, so there is room to grow and to adapt to what’s coming.</p>
 
   <section>
-    <h2>Who we are</h2>
-    <p>We’re an Ottawa-based boutique strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned. Read <a href="/our-story/">our story</a>.</p>
-    <h3>What we keep hearing</h3>
+    <h2>What’s really going on</h2>
     <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
+    <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load. It builds up when leadership, management, and the people doing the work drift out of step.</p>
   </section>
 
   <section>
     <h2>The Alignment Assessment</h2>
-    <p>The starting point. Whether you’re stuck or ready to grow, everything starts here. Four weeks, one method, a different question. Week 1 — Understand: Who you are, what you stand for, and how you really work. Weeks 2 and 3 — Map: What matters, the work, the decisions, the information, and the value, laid out so everyone sees the same picture. Week 4 — Deconstruct: What’s really going on, walked through with you. Fixed scope, fixed fee, agreed before we start. <a href="/lets-talk/?reason=assessment">Request your assessment</a>.</p>
+    <p>The starting point. Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand: We learn how your organization works today. Weeks 2 and 3 — Map: We map how the work really gets done. Week 4 — Deconstruct: We show you what we found, and what it costs. What you get: A Productivity, Efficiency, Performance, and Health Report (Productivity, Efficiency, Performance, and Health) and a visual map of how your work gets done. If you’re stuck — Find out what being stuck is costing you. If you’re ready to grow — Find out what growth will really cost you. Fixed scope, fixed fee, agreed before we start. What we find is yours to keep. <a href="/lets-talk/?reason=assessment">Request your assessment</a>.</p>
   </section>
 
   <section>
@@ -1125,7 +1137,11 @@
       <li><strong>Focused delivery (Execution)</strong> We size your plan to what your organization can deliver, then carry it out with your team in short cycles. If you’re stuck — Your plan broken down into steps your organization can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering. If you’re ready to grow — Your growth plan broken down into steps your organization can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.</li>
       <li><strong>Strategic foresight (Strategy)</strong> We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you invest your growth where it counts.</li>
     </ul>
-    <p>We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
+  </section>
+
+  <section>
+    <h2>Who we are</h2>
+    <p>We’re an Ottawa-based boutique strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned. Read <a href="/our-story/">our story</a>.</p>
   </section>
 
   <section>
@@ -1136,15 +1152,7 @@
       <li><strong>Organizations ready to grow:</strong> You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.</li>
       <li><strong>Organizations that feel stuck:</strong> You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.</li>
     </ul>
-  </section>
-
-  <section>
-    <h2>Two ways to work with us</h2>
-    <p>Growth is hard, and getting stuck is easy. Either way, we help your leadership and your organization grow together, starting with a clear picture of where each stands today.</p>
-    <ul>
-      <li><strong>We lead the change:</strong> When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</li>
-      <li><strong>You lead the change:</strong> When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</li>
-    </ul>
+    <p>We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
   </section>
 
   <section>
@@ -1153,6 +1161,12 @@
     <p>Our living-system principles: Everything is connected; Listen to the signals; Close the loop; Create conditions, not control; Leave room for what emerges.</p>
     <h3>Good decisions fail on the wrong signals</h3>
     <p>We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
+    <h3>Two ways we can work together</h3>
+    <p>You can lead the change with our support, or we can lead it for you. Either way, it follows the same six steps.</p>
+    <ul>
+      <li><strong>We lead the change:</strong> When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</li>
+      <li><strong>You lead the change:</strong> When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</li>
+    </ul>
   </section>
 
   <section>

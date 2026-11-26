@@ -105,6 +105,12 @@ const WHO = [
   { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
   { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
+const AA_OFTEN_FIND = [
+  'Approvals that pass through three people when one would do.',
+  'The same information entered in two or three systems.',
+  'Work that waits on one person before anything moves.',
+  'Teams doing the same task in different ways.'
+];
 const SERVICES = [
   {
     title: 'A tailored plan',
@@ -208,12 +214,14 @@ const ROUTE_META = {
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
 };
 const HASH_TAB = {
-  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
-  'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how',
+  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what', gap: 'what',
+  'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
-  hearing: 'hear-h',
+  hearing: 'going-on',
+  'hear-h': 'going-on',
+  'whats-really-going-on': 'going-on',
   whoare: 'who-we-are',
   'alignment-assessment': 'assessment',
   'the-alignment-assessment': 'assessment',
@@ -225,7 +233,8 @@ const HASH_ALIAS = {
   'living-system': 'principles',
   process: 'method',
   ways: 'two-ways',
-  'two-ways-to-work-with-us': 'two-ways'
+  'two-ways-to-work-with-us': 'two-ways',
+  'two-ways-we-can-work-together': 'two-ways'
 };
 const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
@@ -1566,6 +1575,7 @@ class Component extends DCLogic {
         style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${dark ? '#F2A884' : '#9E5139'}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
+      aaOftenFind: AA_OFTEN_FIND.map((t) => ({ t: t })),
       aaStuckOn: stuck ? '1' : '0',
       aaGrowOn: grow ? '1' : '0',
       aaContactHref: '/lets-talk/?reason=assessment&lens=' + (grow ? 'grow' : 'stuck'),
@@ -1848,6 +1858,7 @@ class Component extends DCLogic {
       heroNextAriaHidden: st.heroNextHide ? 'true' : 'false',
       heroNextTabIndex: st.heroNextHide ? '-1' : '0',
       heroNextBob: st.heroNextBob ? '1' : '0',
+      toGoingOn: this._ngo || (this._ngo = () => this.scrollToId('going-on')),
       toWhoWeAre: this._nh1 || (this._nh1 = () => this.scrollToId('who-we-are')),
       toAssessment: this._nha || (this._nha = () => this.scrollToId('assessment')),
       toHowMap: this._nh2 || (this._nh2 = () => this.scrollToId('how-map')),
