@@ -11,7 +11,7 @@ function renderShell({ title, bodyHtml, robots = 'noindex, nofollow' }) {
 <title>${escapeHtml(title)}</title>
 <meta name="robots" content="${escapeHtml(robots)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261125-01">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126-01">
 <link rel="stylesheet" href="/.netlify/functions/form-guard">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -56,12 +56,12 @@ function renderBookingButtonsHtml(oksanaUrl, valentinUrl) {
 
 function renderContactErrorHtml({ values, fieldErrors = {}, formError = '' }) {
   const reasons = [
-    'Our organization feels stuck',
-    'We’re ready to grow',
+    'The Alignment Assessment',
     'The Dialogue series',
     'The Sensing and Shaping series',
     'General enquiry'
   ];
+  const isAssessment = values.reason === 'The Alignment Assessment';
   const errLine = (key) => fieldErrors[key] ? `<p class="np-err" role="alert">${escapeHtml(fieldErrors[key])}</p>` : '';
   const bodyHtml = `
     <h1 style="margin:0 0 12px;font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:650">Let’s talk.</h1>
@@ -109,10 +109,19 @@ function renderContactErrorHtml({ values, fieldErrors = {}, formError = '' }) {
           </select>
           ${errLine('reason')}
         </div>
+        ${isAssessment ? `
+        <fieldset style="margin:0;padding:0;border:none">
+          <legend class="np-label" style="margin-bottom:12px">Which sounds like you?</legend>
+          <div class="np-date-grid">
+            <label class="np-date-opt"><input type="radio" name="assessmentLens" value="stuck" required ${values.assessmentLens === 'stuck' ? 'checked' : ''}><span>We’re stuck</span></label>
+            <label class="np-date-opt"><input type="radio" name="assessmentLens" value="grow" required ${values.assessmentLens === 'grow' ? 'checked' : ''}><span>We’re ready to grow</span></label>
+          </div>
+          ${errLine('assessmentLens')}
+        </fieldset>` : ''}
         <div>
           <label class="np-label" for="nj-c-msg">What’s on your mind?</label>
           <textarea id="nj-c-msg" class="np-field np-textarea" name="message" rows="4" maxlength="1000" required aria-invalid="${fieldErrors.message ? 'true' : 'false'}">${escapeHtml(values.message)}</textarea>
-          <p class="np-hint">A few sentences is plenty.</p>
+          <p class="np-hint">${isAssessment ? 'Tell us a little about what’s happening in your organization.' : 'A few sentences is plenty.'}</p>
           ${errLine('message')}
         </div>
         <div class="np-form-act">
@@ -124,14 +133,24 @@ function renderContactErrorHtml({ values, fieldErrors = {}, formError = '' }) {
   return renderShell({ title: 'Let’s talk — Next Pattern Intel', bodyHtml });
 }
 
-function renderContactThanksHtml({ name, oksanaUrl, valentinUrl }) {
+function renderContactThanksHtml({ name, reason = '', oksanaUrl, valentinUrl }) {
+  const isAssessment = reason === 'The Alignment Assessment';
+  const isEvent = reason === 'The Dialogue series' || reason === 'The Sensing and Shaping series';
+  const heading = isAssessment
+    ? `Thanks, ${escapeHtml(name)}. We’ve got your request.`
+    : `Thanks, ${escapeHtml(name)}. We’ve got your note.`;
+  const copy = isAssessment
+    ? 'Within one business day, we’ll send you a short questionnaire so we can understand where you are.'
+    : isEvent
+      ? 'We’ll reply within two business days. You can also book a call with Oksana or Valentin.'
+      : 'We’ve received your note, and one of us will reply within two business days.';
   const bodyHtml = `
     <div class="np-card">
       <div class="np-thanks-panel">
-        <p class="rg-series" style="margin:0">Note received</p>
-        <h1 class="np-thanks-h">Thanks, ${escapeHtml(name)}. We’ve got your note.</h1>
-        <p class="np-thanks-p">We’ll reply within two business days. You can also book a call with Oksana or Valentin.</p>
-        ${renderBookingButtonsHtml(oksanaUrl, valentinUrl)}
+        <p class="rg-series" style="margin:0">${isAssessment ? 'Request received' : 'Note received'}</p>
+        <h1 class="np-thanks-h">${heading}</h1>
+        <p class="np-thanks-p">${copy}</p>
+        ${isEvent ? renderBookingButtonsHtml(oksanaUrl, valentinUrl) : ''}
         <p style="margin:12px 0 0"><a href="/" class="rg-map-link">Back to home</a></p>
       </div>
     </div>`;

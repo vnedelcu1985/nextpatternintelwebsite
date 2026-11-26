@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261125-02">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126-01">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -66,7 +66,7 @@
     {
       "@type": "Person",
       "name": "Valentin Nedelcu",
-      "jobTitle": "Co-founder, Systems, Operations & Execution",
+      "jobTitle": "Co-founder, Organizational Architect",
       "url": "https://www.nextpatternintel.com/valentin",
       "sameAs": "https://www.linkedin.com/in/valentin-nedelcu-254a04355"
     }
@@ -79,9 +79,9 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Organizational alignment",
+          "name": "The Alignment Assessment",
           "category": "Strategy",
-          "description": "We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership. If you’re stuck — A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money. If you’re ready to grow — A clear read on whether your organization is ready for its next stage. You’ll see what’s lined up, where the trade-offs are, which areas need attention before you scale, and where your best opportunities sit."
+          "description": "Four weeks, one method, a different question. Understand who you are, map what matters, and deconstruct what is really going on. If you’re stuck — find where you’re misaligned and what bottlenecks, duplication, and unnecessary steps are costing in time and money. If you’re ready to grow — see how aligned your organization is today, where bottlenecks may appear as you grow, and what to strengthen first."
         }
       },
       {
@@ -175,7 +175,7 @@
       "name": "How do engagements with Next Pattern Intel start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every engagement starts with a 30-minute working conversation directly with our principals to understand where friction or growth bottlenecks sit, followed by a clear first move such as organizational alignment, the Sensing and Shaping Series, or the Dialogue Series."
+        "text": "Every engagement starts with reaching out, followed by the four-week Alignment Assessment to understand who you are, map what matters, and clarify your next step."
       }
     }
   ]
@@ -299,7 +299,128 @@
 </div>
 </div>
 </div>
-<button type="button" class="np-hero-next" onClick="{{toWhoWeAre}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">Who we are<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="button" class="np-hero-next" onClick="{{toAssessment}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">The Alignment Assessment<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</section>
+
+<section id="assessment" class="aa-sec" aria-labelledby="aa-h">
+<div class="aa-wrap">
+<div class="aa-head">
+<p class="aa-kicker">The starting point</p>
+<h2 class="aa-h2 np-h" id="aa-h">The Alignment Assessment</h2>
+<p class="aa-intro">Whether you’re stuck or ready to grow, everything starts here. Four weeks, one method, a different question.</p>
+</div>
+<ol class="aa-weeks np-s">
+<li class="aa-wk">
+<div class="aa-wk-top" aria-hidden="true"><span class="aa-wk-dot"></span></div>
+<h3 class="aa-wk-t">Week 1. Understand.</h3>
+<p class="aa-wk-d">Who you are, what you stand for, and how you really work. Your principles, your identity, and the value you deliver, in your words and in the data.</p>
+</li>
+<li class="aa-wk">
+<div class="aa-wk-top" aria-hidden="true"><span class="aa-wk-dot"></span></div>
+<h3 class="aa-wk-t">Weeks 2 and 3. Map.</h3>
+<p class="aa-wk-d">We lay out what matters, whether that’s the work, the decisions, the information, or the value, so everyone sees the same picture.</p>
+</li>
+<li class="aa-wk">
+<div class="aa-wk-top" aria-hidden="true"><span class="aa-wk-dot"></span></div>
+<h3 class="aa-wk-t">Week 4. Deconstruct.</h3>
+<p class="aa-wk-d">We take that picture apart to see what’s really going on, then walk you through what we found.</p>
+</li>
+</ol>
+<div class="aa-cols">
+<article class="aa-card" data-on="{{aaStuckOn}}">
+<p class="aa-lens">If you’re stuck</p>
+<h3 class="aa-q">Where are we losing time and money?</h3>
+<p class="aa-sub">We find the gaps holding you back, and what they’re costing you.</p>
+<p class="aa-get">You get</p>
+<ul class="aa-list">
+<li>A clear read on your organization’s performance and health</li>
+<li>Where you’re misaligned, and where the bottlenecks, duplication, and unnecessary steps are</li>
+<li>What that’s costing you in time and money</li>
+<li>Your next step, with the trade-offs made clear</li>
+</ul>
+</article>
+<article class="aa-card" data-on="{{aaGrowOn}}">
+<p class="aa-lens">If you’re ready to grow</p>
+<h3 class="aa-q">Are we aligned enough to grow?</h3>
+<p class="aa-sub">We test how ready you are, so growth doesn’t outrun your organization.</p>
+<p class="aa-get">You get</p>
+<ul class="aa-list">
+<li>A clear read on how aligned your organization is today</li>
+<li>Where bottlenecks are likely to appear as you grow</li>
+<li>What to strengthen first, and where your best opportunities sit</li>
+<li>Your next step, with the trade-offs made clear</li>
+</ul>
+</article>
+</div>
+<p class="aa-risk">Fixed scope, fixed fee, agreed before we start. What we find is yours to keep, whether or not you continue with us.</p>
+<div class="aa-acts">
+<a href="{{aaContactHref}}" class="np-send-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
+<a href="#what" class="aa-next-link" onClick="{{toWhatNext}}">Or see what we do next <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</section>
+
+<section id="what" data-hs="" data-hs-tint="" style="background: #F2F3F5; position: relative">
+<div class="hs-sticky">
+<div class="hs-head" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
+<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What we do next</h2>
+<p class="wd-next-p">Once we understand where you are, we help you act on it. Each service follows the same six steps we use for everything, from the first assessment to looking ahead.</p>
+</div>
+<div class="hs-view">
+<div data-track="" class="hs-track">
+<sc-for list="{{servicesLead}}" as="sl" hint-placeholder-count="2">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{sl.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{sl.sideStyle}}">{{sl.side}}</span><sc-if value="{{sl.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{sl.badge}}</span></sc-if></div>
+<p style="{{sl.hStyle}}">{{sl.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{sl.getStuckAria}}" style="{{sl.getStuckStyle}}">{{sl.getStuck}}</span><span aria-hidden="{{sl.getGrowAria}}" style="{{sl.getGrowStyle}}">{{sl.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel hs-clone hs-cta" aria-hidden="true" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
+<div><span class="np-pill" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 16px 26px; background: #E98973; color: #2B2B2B; font-size: 17px; font-weight: 600">Let’s talk</span></div>
+</article>
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{s.sideStyle}}">{{s.side}}</span><sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{s.badge}}</span></sc-if></div>
+<h3 style="{{s.hStyle}}">{{s.title}}</h3>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{s.getStuckAria}}" style="{{s.getStuckStyle}}">{{s.getStuck}}</span><span aria-hidden="{{s.getGrowAria}}" style="{{s.getGrowStyle}}">{{s.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+<article class="hs-panel hs-cta" data-bg="#F5E2D9" data-real-idx="5" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
+<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
+<div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
+</article>
+<sc-for list="{{servicesTrail}}" as="st" hint-placeholder-count="3">
+<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
+<div role="img" aria-label="" style="{{st.photo}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
+<div class="hs-side-row"><span style="{{st.sideStyle}}">{{st.side}}</span><sc-if value="{{st.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{st.badge}}</span></sc-if></div>
+<p style="{{st.hStyle}}">{{st.title}}</p>
+<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{st.getStuckAria}}" style="{{st.getStuckStyle}}">{{st.getStuck}}</span><span aria-hidden="{{st.getGrowAria}}" style="{{st.getGrowStyle}}">{{st.getGrow}}</span></span></p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+<div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
+<div aria-hidden="true" class="hs-barwrap" style="flex: 1; height: 3px; background: rgba(69,69,69,0.15); position: relative; overflow: hidden"><div data-hs-bar="" style="position: absolute; inset: 0; background: #454545; transform-origin: left center; transform: scaleX(0)"></div></div>
+<p class="hs-hint" style="margin: 0; font-size: 15px; color: #454545">Keep scrolling</p>
+<p class="hs-hint-swipe" style="margin: 0; font-size: 15px; color: #454545">Swipe to see more</p>
+</div>
+</div>
+</section>
+
+<section id="tailored" class="wd-tailor" aria-label="How we tailor the work" style="background: #F2F3F5">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 5vw clamp(48px, 6vw, 84px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 6vw">
+<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
+<button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
+</div>
 </section>
 
 <section id="who-we-are" aria-labelledby="whoare-h" style="background: #454545; color: #FBFBFA">
@@ -325,69 +446,6 @@
 </ul>
 </div>
 </div>
-</section>
-
-<section id="what" data-hs="" data-hs-tint="" style="background: #F2F3F5; position: relative">
-<div class="hs-sticky">
-<div class="hs-head" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
-<h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">What we do</h2>
-</div>
-<div class="hs-view">
-<div data-track="" class="hs-track">
-<sc-for list="{{servicesLead}}" as="sl" hint-placeholder-count="2">
-<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{sl.realIdx}}" onClick="{{sl.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="" style="{{sl.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{sl.sideStyle}}">{{sl.side}}</span><sc-if value="{{sl.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{sl.badge}}</span></sc-if></div>
-<p style="{{sl.hStyle}}">{{sl.title}}</p>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{sl.getStuckAria}}" style="{{sl.getStuckStyle}}">{{sl.getStuck}}</span><span aria-hidden="{{sl.getGrowAria}}" style="{{sl.getGrowStyle}}">{{sl.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="6" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
-<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
-<div><span class="np-pill" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 16px 26px; background: #E98973; color: #2B2B2B; font-size: 17px; font-weight: 600">Let’s talk</span></div>
-</article>
-<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
-<article class="hs-panel" data-bg="{{s.tint}}" data-real-idx="{{s.realIdx}}" onClick="{{s.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="{{s.photoLabel}}" style="{{s.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{s.sideStyle}}">{{s.side}}</span><sc-if value="{{s.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{s.badge}}</span></sc-if></div>
-<h3 style="{{s.hStyle}}">{{s.title}}</h3>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{s.getStuckAria}}" style="{{s.getStuckStyle}}">{{s.getStuck}}</span><span aria-hidden="{{s.getGrowAria}}" style="{{s.getGrowStyle}}">{{s.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-<article class="hs-panel" data-bg="#F5E2D9" data-real-idx="6" onClick="{{pickCtaCard}}" style="background: #454545; color: #FBFBFA; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(28px, 3vw, 44px); box-sizing: border-box; min-height: 396px">
-<p style="margin: 0; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.12; font-weight: 650; letter-spacing: -0.02em">Not sure where to start? That’s what the first conversation is for.</p>
-<div><button type="button" class="np-pill" onClick="{{toContact}}" style="min-height: 52px; padding: 16px 26px; border: none; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Let’s talk</button></div>
-</article>
-<sc-for list="{{servicesTrail}}" as="st" hint-placeholder-count="3">
-<article class="hs-panel hs-clone" aria-hidden="true" data-real-idx="{{st.realIdx}}" onClick="{{st.pick}}" style="background: #FFFFFF; box-shadow: 0 24px 40px -30px rgba(69,69,69,0.45); display: flex; flex-direction: column">
-<div role="img" aria-label="" style="{{st.photo}}"></div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2vw, 28px)">
-<div class="hs-side-row"><span style="{{st.sideStyle}}">{{st.side}}</span><sc-if value="{{st.hasBadge}}" hint-placeholder-val="{{false}}"><span class="hs-start-badge">{{st.badge}}</span></sc-if></div>
-<p style="{{st.hStyle}}">{{st.title}}</p>
-<p style="margin: 2px 0 0; font-size: clamp(19px, 1.45vw, 21px); line-height: 1.4; font-weight: 600; color: #454545"><span style="display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #5B6270">You get</span><span class="hs-get-wrap"><span aria-hidden="{{st.getStuckAria}}" style="{{st.getStuckStyle}}">{{st.getStuck}}</span><span aria-hidden="{{st.getGrowAria}}" style="{{st.getGrowStyle}}">{{st.getGrow}}</span></span></p>
-</div>
-</article>
-</sc-for>
-</div>
-</div>
-<div class="hs-foot" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 5vw; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
-<div aria-hidden="true" class="hs-barwrap" style="flex: 1; height: 3px; background: rgba(69,69,69,0.15); position: relative; overflow: hidden"><div data-hs-bar="" style="position: absolute; inset: 0; background: #454545; transform-origin: left center; transform: scaleX(0)"></div></div>
-<p class="hs-hint" style="margin: 0; font-size: 15px; color: #454545">Keep scrolling</p>
-<p class="hs-hint-swipe" style="margin: 0; font-size: 15px; color: #454545">Swipe to see more</p>
-</div>
-</div>
-</section>
-
-<section id="tailored" class="wd-tailor" aria-label="How we tailor the work" style="background: #F2F3F5">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) 5vw 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 6vw">
-<p style="margin: 0; max-width: 46ch; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: #454545">We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
-<button type="button" class="np-pill np-btn-navy" onClick="{{toHow}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">See how we work</button>
-</div>
-<div aria-hidden="true" class="wd-tailor-sep"></div>
 </section>
 
 <section id="who" style="background: #F2F3F5">
@@ -693,7 +751,8 @@
 <h2 class="np-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">One wall, together.</h2>
 <p style="margin: 0; max-width: 40ch; font-size: 19px; line-height: 1.55; color: #5B6270">That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, as many times as it takes to find the right approach.</p>
 </div>
-<ol class="np-s" style="flex: 1 1 520px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<ol class="np-s" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
 <li style="display: flex; gap: 22px">
 <div style="flex: none; width: 60px; display: flex; flex-direction: column; align-items: center">
@@ -723,6 +782,8 @@
 <p style="margin: 0; font-size: 18px; font-weight: 600">Then the loop starts again, until it holds.</p>
 </li>
 </ol>
+<p class="md-foot-note">Everything we do follows these six steps, from the first assessment to looking ahead.</p>
+</div>
 </section>
 
 
@@ -855,7 +916,7 @@
 <ul class="ev-hosts">
 <li><strong>Louis Dumas</strong><span>Ethics and leadership coach, former Canadian ambassador</span><a href="https://www.louisdumas.com" target="_blank" rel="noopener noreferrer" style="margin-top: 4px; font-size: 15px; font-weight: 600; color: #1B2A44; text-decoration: underline; text-decoration-color: #1B2A44; text-underline-offset: 4px">www.louisdumas.com</a></li>
 <li><strong>Oksana Niedzielski</strong><span>Co-founder of Next Pattern Intel, strategic design and foresight</span></li>
-<li><strong>Valentin Nedelcu</strong><span>Co-founder of Next Pattern Intel, systems architect</span></li>
+<li><strong>Valentin Nedelcu</strong><span>Co-founder of Next Pattern Intel, Organizational Architect</span></li>
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 18px; border-top: 1px solid #E3E6EA">
@@ -901,8 +962,7 @@
 <div class="wb-body">
 <h3><span class="wb-write" style="{{ns.dTitle}}">{{ns.t}}</span></h3>
 <sc-if value="{{ns.last}}" hint-placeholder-val="{{false}}"><svg class="wb-ul" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path class="wb-draw" pathLength="1" style="{{ns.dUl}}" d="M 2 6 C 25 2, 55 9, 98 4" fill="none" stroke="#E98973" stroke-width="3" stroke-linecap="round"></path></svg></sc-if>
-<sc-if value="{{ns.plain}}" hint-placeholder-val="{{true}}"><p class="wb-fade" style="{{ns.dText}}">{{ns.d}}</p></sc-if>
-<sc-if value="{{ns.links}}" hint-placeholder-val="{{false}}"><p class="wb-fade" style="{{ns.dText}}">You leave with an honest read on whether an <button type="button" class="wb-link" onClick="{{ns.goAssess}}">alignment assessment</button>, the <button type="button" class="wb-link" onClick="{{ns.goSS}}">Sensing and Shaping Series</button>, or the <button type="button" class="wb-link" onClick="{{ns.goDlg}}">Dialogue Series</button> fits.</p></sc-if>
+<p class="wb-fade" style="{{ns.dText}}">{{ns.d}}</p>
 </div>
 </li>
 </sc-for>
@@ -957,14 +1017,29 @@
 <label class="np-label" for="ct-reason">What brings you here?</label>
 <select id="ct-reason" ref="{{reasonRef}}" class="np-field np-select" name="reason" required="" data-empty="{{reasonEmpty}}" onChange="{{onReasonChange}}" aria-invalid="{{badReason}}">
 <option value="" disabled="disabled">Choose one</option>
-<option value="Our organization feels stuck">Our organization feels stuck</option>
-<option value="We’re ready to grow">We’re ready to grow</option>
+<option value="The Alignment Assessment">The Alignment Assessment</option>
 <option value="The Dialogue series">The Dialogue series</option>
 <option value="The Sensing and Shaping series">The Sensing and Shaping series</option>
 <option value="General enquiry">General enquiry</option>
 </select>
 <div aria-live="polite"><sc-if value="{{hasErrReason}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errReason}}</p></sc-if></div>
 </div>
+<sc-if value="{{isAssessment}}" hint-placeholder-val="{{false}}">
+<fieldset style="margin: 0; padding: 0; border: none">
+<legend class="np-label" style="margin-bottom: 12px">Which sounds like you?</legend>
+<div class="np-date-grid">
+<label class="np-date-opt">
+<input type="radio" name="assessmentLens" value="stuck" ref="{{lensStuckRef}}" onChange="{{onLensChange}}" required="">
+<span>We’re stuck</span>
+</label>
+<label class="np-date-opt">
+<input type="radio" name="assessmentLens" value="grow" ref="{{lensGrowRef}}" onChange="{{onLensChange}}" required="">
+<span>We’re ready to grow</span>
+</label>
+</div>
+<div aria-live="polite"><sc-if value="{{hasErrLens}}" hint-placeholder-val="{{false}}"><p class="np-err">{{errLens}}</p></sc-if></div>
+</fieldset>
+</sc-if>
 <div>
 <label class="np-label" for="ct-msg">What’s on your mind?</label>
 <textarea id="ct-msg" class="np-field np-textarea" name="message" rows="4" maxlength="1000" required="" onChange="{{onMsg}}" aria-invalid="{{badMsg}}" aria-describedby="ct-msg-hint">{{cMsg}}</textarea>
@@ -980,8 +1055,9 @@
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
 <div class="np-thanks-panel" role="status" aria-live="polite">
-<h2 class="np-thanks-h">Thanks, {{sentName}}. We’ve got your note.</h2>
-<p class="np-thanks-p">We’ll reply within two business days. You can also book a call with Oksana or Valentin.</p>
+<h2 class="np-thanks-h">{{sentHeading}}</h2>
+<p class="np-thanks-p">{{sentBody}}</p>
+<sc-if value="{{sentIsEvent}}" hint-placeholder-val="{{false}}">
 <div class="np-thanks-btns">
 <sc-if value="{{hasOksanaUrl}}" hint-placeholder-val="{{false}}"><a href="{{oksanaUrl}}" class="np-send-btn" target="_blank" rel="noopener noreferrer">Book with Oksana</a></sc-if>
 <sc-if value="{{noOksanaUrl}}" hint-placeholder-val="{{true}}"><button type="button" class="np-send-btn np-btn-placeholder" disabled="disabled" aria-disabled="true">Book a 15-min call with Oksana (coming soon)</button></sc-if>
@@ -989,6 +1065,7 @@
 <sc-if value="{{noValentinUrl}}" hint-placeholder-val="{{true}}"><button type="button" class="np-send-btn np-btn-placeholder" disabled="disabled" aria-disabled="true">Book a 15-min call with Valentin (coming soon)</button></sc-if>
 </div>
 <sc-if value="{{noBookingUrls}}" hint-placeholder-val="{{true}}"><p class="np-form-note">Online scheduling links are being finalized — we will follow up by email with available times.</p></sc-if>
+</sc-if>
 </div>
 </sc-if>
 </div>
@@ -1020,17 +1097,14 @@
   <p>Revenue can grow while profit stalls. When the strategic, tactical, operational, and foundational layers of an organization stop lining up, the organization carries load, like rework, workarounds, and steps nobody standardized. The load is the cost. We align the layers, reduce the load, and standardize what’s left, so there is room to grow and to adapt to what’s coming.</p>
 
   <section>
-    <h2>Who we are</h2>
-    <p>We’re an Ottawa-based boutique strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned. Read <a href="/our-story/">our story</a>.</p>
-    <h3>What we keep hearing</h3>
-    <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
+    <h2>The Alignment Assessment</h2>
+    <p>The starting point. Whether you’re stuck or ready to grow, everything starts here. Four weeks, one method, a different question. Week 1 — Understand who you are, what you stand for, and how you really work. Weeks 2 and 3 — Map what matters so everyone sees the same picture. Week 4 — Deconstruct what’s really going on, then walk through what we found. Fixed scope, fixed fee, agreed before we start. <a href="/lets-talk/?reason=assessment">Request your assessment</a>.</p>
   </section>
 
   <section>
-    <h2>What we do</h2>
-    <p>Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. Strategy sees where the layers are out of line and where to go next. Design reworks the work, and how leaders lead, so the load goes down and stays down. Execution puts it into practice with your team.</p>
+    <h2>What we do next</h2>
+    <p>Once we understand where you are, we help you act on it. Each service follows the same six steps we use for everything, from the first assessment to looking ahead.</p>
     <ul>
-      <li><strong>Organizational alignment (Strategy)</strong> We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership. If you’re stuck — A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money. If you’re ready to grow — A clear read on whether your organization is ready for its next stage. You’ll see what’s lined up, where the trade-offs are, which areas need attention before you scale, and where your best opportunities sit.</li>
       <li><strong>A tailored plan (Strategy)</strong> We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them. If you’re stuck — Your way forward, built on what the assessment found, with clear priorities and the order to tackle them. If you’re ready to grow — Your growth plan, built on what the assessment found, with the trade-offs made clear, the priorities set, and the order to grow in.</li>
       <li><strong>Leadership alignment (Design)</strong> Our core work. One-on-one coaching for the leaders who set the direction. If you’re stuck — A leadership team pulling in the same direction again, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what. If you’re ready to grow — A leadership team ready for the next stage, with clear ownership as you add people and decisions made closer to the work, built through coaching, group sessions, and mapping who decides what.</li>
       <li><strong>Optimization and waste reduction (Design and execution)</strong> We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works. If you’re stuck — The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward. If you’re ready to grow — Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.</li>
@@ -1038,6 +1112,13 @@
       <li><strong>Strategic foresight (Strategy)</strong> We read the early signals and explore what could unfold, while things are still going well. If you’re stuck — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you know where to put the time and money you’ve freed up. If you’re ready to grow — A clear view of the market shifts and signals worth watching, and what they could mean for you in the near term, so you invest your growth where it counts.</li>
     </ul>
     <p>We build the strategy, design, and execution around your organization, so success is shaped to fit you, not borrowed from a standard playbook.</p>
+  </section>
+
+  <section>
+    <h2>Who we are</h2>
+    <p>We’re an Ottawa-based boutique strategy, design, and execution firm. We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back. If you’re stuck, we clear the space to move again and free up the time and money tied up in those inefficiencies. If you’re growing, we make sure growth doesn’t cost more than it should. Either way, we start in the same place: where your leaders, teams, and systems are misaligned. Read <a href="/our-story/">our story</a>.</p>
+    <h3>What we keep hearing</h3>
+    <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
   </section>
 
   <section>
@@ -1061,7 +1142,7 @@
 
   <section>
     <h2>How we work: one wall, together</h2>
-    <p>We treat your organization as a living system. That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, through six steps (Understand, Map, Deconstruct, Reconstruct, Deliver, and Reflect), then the loop starts again until it holds.</p>
+    <p>We treat your organization as a living system. That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, through six steps (Understand, Map, Deconstruct, Reconstruct, Deliver, and Reflect), then the loop starts again until it holds. Everything we do follows these six steps, from the first assessment to looking ahead.</p>
     <p>Our living-system principles: Everything is connected; Listen to the signals; Close the loop; Create conditions, not control; Leave room for what emerges.</p>
     <h3>Good decisions fail on the wrong signals</h3>
     <p>We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
@@ -1121,12 +1202,20 @@
           <label class="np-label" for="np-s-reason">What brings you here?</label>
           <select id="np-s-reason" class="np-field np-select" name="reason" required>
             <option value="" disabled selected>Choose one</option>
-            <option value="Our organization feels stuck">Our organization feels stuck</option>
-            <option value="We’re ready to grow">We’re ready to grow</option>
+            <option value="The Alignment Assessment">The Alignment Assessment</option>
             <option value="The Dialogue series">The Dialogue series</option>
             <option value="The Sensing and Shaping series">The Sensing and Shaping series</option>
             <option value="General enquiry">General enquiry</option>
           </select>
+        </div>
+        <div id="np-s-lens-wrap">
+          <fieldset style="margin: 0; padding: 0; border: none">
+            <legend class="np-label" style="margin-bottom: 12px">Which sounds like you?</legend>
+            <div class="np-date-grid">
+              <label class="np-date-opt"><input type="radio" name="assessmentLens" value="stuck"><span>We’re stuck</span></label>
+              <label class="np-date-opt"><input type="radio" name="assessmentLens" value="grow"><span>We’re ready to grow</span></label>
+            </div>
+          </fieldset>
         </div>
         <div>
           <label class="np-label" for="np-s-msg">What’s on your mind?</label>
@@ -1142,7 +1231,7 @@
   </section>
 </main>
 <div id="app"></div>
-<script src="/assets/js/runtime.js?v=20261125-01"></script>
-<script src="/assets/js/site.js?v=20261125-01"></script>
+<script src="/assets/js/runtime.js?v=20261126-01"></script>
+<script src="/assets/js/site.js?v=20261126-01"></script>
 </body>
 </html>

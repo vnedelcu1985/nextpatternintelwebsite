@@ -12,8 +12,8 @@ const SCAT_NARROW = [[50, 87], [18, 12], [82, 88], [82, 12], [50, 14], [18, 86]]
 const ROT_FREE = [-6, 5, -3, 7, -5, 4];
 const ROT_HOME = [-1.2, 0.8, -0.6, 1, -0.8, 1.4];
 const STEPS = [
-  { title: 'Understand', text: 'Get a clear picture of where things stand, in your words and in the data.', color: '#454545' },
-  { title: 'Map', text: 'Build a visual map of how the work, the information, and the value flow, including every step, handoff, and decision, so we find every signal, not just one. It becomes one shared picture that everyone can see themselves in.', color: '#1F6F78' },
+  { title: 'Understand', text: 'Who you are, what you stand for, and how you really work. Your principles, your identity, and the value you deliver, in your words and in the data.', color: '#454545' },
+  { title: 'Map', text: 'Lay out what matters, whether that’s the work, the decisions, the signals, or the possible futures, so everyone sees the same picture.', color: '#1F6F78' },
   { title: 'Deconstruct', text: 'Take the problem apart, with you in the room. Find the misalignment, the waste, and the load.', color: '#9E5139' },
   { title: 'Reconstruct', text: 'Rebuild it together on the wall, testing ideas until the right approach holds.', color: '#1F6F78', rethink: true },
   { title: 'Deliver', text: 'Deliver in short, focused sprints, with your team doing the work alongside us.', color: '#454545' },
@@ -106,14 +106,6 @@ const WHO = [
   { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
 const SERVICES = [
-  {
-    title: 'Organizational alignment',
-    badge: 'A good starting point',
-    text: 'We look at every layer of your organization, from strategy to day-to-day work, along with your people and leadership.',
-    get: 'A clear assessment of your organization’s performance and health. You’ll see where it’s misaligned, where the bottlenecks, duplication, and unnecessary steps are, and where you can save time and money.',
-    getGrow: 'A clear read on whether your organization is ready for its next stage. You’ll see what’s lined up, where the trade-offs are, which areas need attention before you scale, and where your best opportunities sit.',
-    color: '#454545', photo: 'Walking the floor with the team', img: '/assets/img/service-assessment.jpg', tint: '#D8D2C2', side: 'Strategy', sideC: '#454545'
-  },
   {
     title: 'A tailored plan',
     text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.',
@@ -216,13 +208,16 @@ const ROUTE_META = {
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
 };
 const HASH_TAB = {
-  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', tailored: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
+  'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what', gap: 'what', 'two-ways': 'what', 'two-ways-to-work-with-us': 'what', ways: 'what', 'ways-h': 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
   hearing: 'hear-h',
   whoare: 'who-we-are',
+  'alignment-assessment': 'assessment',
+  'the-alignment-assessment': 'assessment',
+  'what-we-do-next': 'what',
   'how-it-fits-together': 'how-map',
   howmap: 'how-map',
   roadmap: 'how-map',
@@ -234,13 +229,12 @@ const HASH_ALIAS = {
 };
 const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
-  { n: '01', t: 'We read your note', d: 'Reviewed directly by our principals, never routed to a sales rep.' },
-  { n: '02', t: 'A 30-minute working conversation', d: 'No slide deck. We listen to where the friction or growth bottleneck sits.' },
-  { n: '03', t: 'A clear first move', d: 'You leave with an honest read on whether an alignment assessment, the Sensing and Shaping Series, or the Dialogue Series fits.', links: true }
+  { n: '01', t: 'You reach out.', d: 'Request an assessment, ask about an event, or just tell us where you are.' },
+  { n: '02', t: 'We understand who you are.', d: 'Your principles, your identity, and where you are today, before anything is proposed.' },
+  { n: '03', t: 'A clear next step.', d: 'Your assessment scope, your invitation, or an honest answer if we’re not the right fit.' }
 ];
 const MSG_HINT = {
-  'Our organization feels stuck': 'For example, revenue is up, but decisions stall between layers and margins keep shrinking.',
-  'We’re ready to grow': 'For example, we’re scaling fast and want to clear bottlenecks before we add people.',
+  'The Alignment Assessment': 'Tell us a little about what’s happening in your organization.',
   'The Dialogue series': 'For example, I’d like to hear about upcoming Dialogue series dates.',
   'The Sensing and Shaping series': 'For example, we’re planning a leadership offsite and want to map how our teams work together.',
   'General enquiry': 'Tell us what you’d like to talk about.'
@@ -253,8 +247,7 @@ const UPCOMING = [
   { date: '[Date]', kind: 'Dialogue Series', topic: '[Topic of the conversation]', place: '[City]', reason: 'dialogue' }
 ];
 const REASONS = [
-  'Our organization feels stuck',
-  'We’re ready to grow',
+  'The Alignment Assessment',
   'The Dialogue series',
   'The Sensing and Shaping series',
   'General enquiry'
@@ -270,9 +263,36 @@ class Component extends DCLogic {
     super();
     this._reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const initTab = this.tabFromLoc();
+    const pre = initTab === 'contact' ? this.contactPrefillFromLoc(null, {}) : {};
     let th = 'light';
     try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
-    this.state = { tab: initTab, lens: 'stuck', flow: 'asis', theme: th };
+    this.state = Object.assign({ tab: initTab, lens: 'stuck', flow: 'asis', theme: th }, pre);
+  }
+  contactPrefillFromLoc(loc, curSt) {
+    const l = loc || (typeof window !== 'undefined' ? window.location : null);
+    if (!l || !l.search) return {};
+    try {
+      const sp = new URLSearchParams(l.search);
+      const rRaw = (sp.get('reason') || '').trim().toLowerCase();
+      const lRaw = (sp.get('lens') || '').trim().toLowerCase();
+      let reason = '';
+      if (rRaw === 'assessment' || rRaw === 'the alignment assessment' || rRaw === 'alignment-assessment') reason = 'The Alignment Assessment';
+      else if (rRaw === 'dialogue' || rRaw === 'the dialogue series') reason = 'The Dialogue series';
+      else if (rRaw === 'sensing' || rRaw === 'workshops' || rRaw === 'sensing-and-shaping' || rRaw === 'the sensing and shaping series') reason = 'The Sensing and Shaping series';
+      else if (rRaw === 'general' || rRaw === 'general enquiry') reason = 'General enquiry';
+      let assessmentLens = '';
+      if (lRaw === 'stuck') assessmentLens = 'stuck';
+      else if (lRaw === 'grow' || lRaw === 'ready-to-grow') assessmentLens = 'grow';
+      else if (reason === 'The Alignment Assessment' && curSt && curSt.lensInteracted) {
+        assessmentLens = curSt.lens === 'grow' ? 'grow' : 'stuck';
+      }
+      const patch = {};
+      if (reason) patch.reason = reason;
+      if (reason === 'The Alignment Assessment' || assessmentLens) patch.assessmentLens = assessmentLens;
+      return patch;
+    } catch (e) {
+      return {};
+    }
   }
   tabFromLoc(loc) {
     const l = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -293,12 +313,12 @@ class Component extends DCLogic {
     const can = document.querySelector('link[rel="canonical"]');
     if (can) can.setAttribute('href', 'https://www.nextpatternintel.com' + m.path);
   }
-  pushRoute(t, hash, replace) {
+  pushRoute(t, hash, replace, customUrl) {
     if (typeof window === 'undefined' || !window.history || location.protocol === 'file:') return;
-    const base = ROUTES[t] || '/';
+    const base = customUrl || (ROUTES[t] || '/');
     const h = hash ? (hash.charAt(0) === '#' ? hash : '#' + hash) : '';
     const nextUrl = base + h;
-    const curUrl = (location.pathname || '/') + (location.hash || '');
+    const curUrl = (location.pathname || '/') + (location.search || '') + (location.hash || '');
     if (curUrl === nextUrl) return;
     try { window.history[replace ? 'replaceState' : 'pushState']({ tab: t, hash: h }, '', nextUrl); } catch (e) {}
   }
@@ -344,11 +364,12 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.measureSoon(); this.measureHero(); });
     const initTab = this.tabFromLoc();
+    const initPre = initTab === 'contact' ? this.contactPrefillFromLoc(null, this.state) : {};
     this.syncHead(initTab);
     if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
       this.pushRoute(initTab, window.location.hash, true);
     }
-    this.setState({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() });
+    this.setState(Object.assign({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() }, initPre));
     const im = this.introMode();
     if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
     this._t0 = performance.now();
@@ -384,7 +405,8 @@ class Component extends DCLogic {
       if (prevTab === 'how' && nextTab !== 'how') this.stopHowDemo();
       this.syncHead(nextTab);
       this.audioStop();
-      this.setState({ tab: nextTab, menuOpen: false, heroNextHide: false, heroNextBob: false });
+      const popPre = nextTab === 'contact' ? this.contactPrefillFromLoc(null, this.state) : {};
+      this.setState(Object.assign({ tab: nextTab, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre));
       const h = window.location.hash;
       if (h && h !== '#') {
         setTimeout(() => this.scrollToHash(h, true), 60);
@@ -1122,14 +1144,14 @@ class Component extends DCLogic {
       this.setState({ narrow: narrow, boardM: { w: w, h: h } });
     }
   }
-  setTab(t, extra, hash) {
+  setTab(t, extra, hash, customUrl) {
     if (t === 'story') {
       if (typeof window !== 'undefined') window.location.assign('/our-story/');
       return;
     }
     const curTab = (this.state || {}).tab;
     this.syncHead(t);
-    this.pushRoute(t, hash, false);
+    this.pushRoute(t, hash, false, customUrl);
     if (curTab === t) {
       if (extra) this.setState(extra);
       if (hash) this.scrollToHash(hash, false);
@@ -1177,14 +1199,22 @@ class Component extends DCLogic {
     if (anchor === 'dialogue' || anchor === 'workshops') this.setState({ evPick: anchor });
     this.goAnchor('events', anchor);
   }
+  openAssessmentContact(e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    const st = this.state || {};
+    const lens = st.lens === 'grow' ? 'grow' : 'stuck';
+    this.setTab('contact', { reason: 'The Alignment Assessment', assessmentLens: lens }, '', '/lets-talk/?reason=assessment&lens=' + lens);
+  }
   openContactFromPage(e) {
     if (e && e.preventDefault) e.preventDefault();
     const st = this.state || {};
-    let reason = '';
     if ((st.tab || 'what') === 'what' && st.lensInteracted) {
-      reason = st.lens === 'grow' ? 'We’re ready to grow' : 'Our organization feels stuck';
+      const lens = st.lens === 'grow' ? 'grow' : 'stuck';
+      this.setTab('contact', { reason: 'The Alignment Assessment', assessmentLens: lens }, '', '/lets-talk/?reason=assessment&lens=' + lens);
+      return;
     }
-    this.setTab('contact', { reason });
+    this.setTab('contact', { reason: '', assessmentLens: '' });
   }
   sendMessage(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -1198,6 +1228,8 @@ class Component extends DCLogic {
     const role = clean(c.role, 120);
     const phone = clean(c.phone, 40);
     const reason = REASONS.includes(st.reason) ? st.reason : '';
+    const isAssessment = reason === 'The Alignment Assessment';
+    const assessmentLens = isAssessment && (st.assessmentLens === 'stuck' || st.assessmentLens === 'grow') ? st.assessmentLens : '';
     const message = String(st.cMsg || '').replace(/\r\n/g, '\n').trim().slice(0, 1000);
 
     const fieldErrors = {};
@@ -1208,6 +1240,7 @@ class Component extends DCLogic {
     }
     if (!organization) fieldErrors.organization = 'Add your organization.';
     if (!reason) fieldErrors.reason = 'Choose what brings you here.';
+    if (isAssessment && !assessmentLens) fieldErrors.assessmentLens = 'Choose which sounds like you.';
     if (!message) fieldErrors.message = 'Tell us a little about what’s on your mind.';
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -1234,6 +1267,7 @@ class Component extends DCLogic {
         role,
         phone,
         reason,
+        assessmentLens,
         message,
         company_website: hp,
         loadedAt
@@ -1246,6 +1280,7 @@ class Component extends DCLogic {
             sending: false,
             sent: true,
             sentName: body.name || name,
+            sentReason: body.reason || reason,
             bookingUrls: body.bookingUrls || {},
             cError: '',
             cErrors: {},
@@ -1324,8 +1359,21 @@ class Component extends DCLogic {
     const sending = !!st.sending;
     const sent = !!st.sent;
     const urls = st.bookingUrls || {};
+    const sentReason = st.sentReason || '';
+    const sentIsAssessment = sentReason === 'The Alignment Assessment';
+    const sentIsEvent = sentReason === 'The Dialogue series' || sentReason === 'The Sensing and Shaping series';
+    const sentHeading = sentIsAssessment
+      ? `Thanks, ${st.sentName || 'there'}. We’ve got your request.`
+      : `Thanks, ${st.sentName || 'there'}. We’ve got your note.`;
+    const sentBody = sentIsAssessment
+      ? 'Within one business day, we’ll send you a short questionnaire so we can understand where you are.'
+      : sentIsEvent
+        ? 'We’ll reply within two business days. You can also book a call with Oksana or Valentin.'
+        : 'We’ve received your note, and one of us will reply within two business days.';
     const hasOksanaUrl = !!urls.oksana;
     const hasValentinUrl = !!urls.valentin;
+    const isAssessment = reasonVal === 'The Alignment Assessment';
+    const curLens = st.assessmentLens === 'stuck' || st.assessmentLens === 'grow' ? st.assessmentLens : '';
     if (!this._fch) this._fch = {};
     const onInput = (key) => this._fch[key] || (this._fch[key] = (e) => {
       const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
@@ -1353,17 +1401,31 @@ class Component extends DCLogic {
       errEmail: errs.email || '',
       errOrg: errs.organization || '',
       errReason: errs.reason || '',
+      errLens: errs.assessmentLens || '',
       errMsg: errs.message || '',
       hasErrName: !!errs.name,
       hasErrEmail: !!errs.email,
       hasErrOrg: !!errs.organization,
       hasErrReason: !!errs.reason,
+      hasErrLens: !!errs.assessmentLens,
       hasErrMsg: !!errs.message,
       badName: errs.name ? 'true' : 'false',
       badEmail: errs.email ? 'true' : 'false',
       badOrg: errs.organization ? 'true' : 'false',
       badReason: errs.reason ? 'true' : 'false',
       badMsg: errs.message ? 'true' : 'false',
+      isAssessment: isAssessment,
+      lensStuckRef: this._lsr || (this._lsr = (el) => {
+        if (el) el.checked = (this.state || {}).assessmentLens === 'stuck';
+      }),
+      lensGrowRef: this._lgr || (this._lgr = (el) => {
+        if (el) el.checked = (this.state || {}).assessmentLens === 'grow';
+      }),
+      onLensChange: this._olc || (this._olc = (e) => {
+        const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
+        delete nextErrs.assessmentLens;
+        this.setState({ assessmentLens: e.target.value, cErrors: nextErrs, cError: '' });
+      }),
       reasonEmpty: reasonVal ? '0' : '1',
       reasonRef: this._rrf || (this._rrf = (el) => {
         if (!el) return;
@@ -1371,9 +1433,16 @@ class Component extends DCLogic {
         if (el.value !== v) el.value = v;
       }),
       onReasonChange: this._orc || (this._orc = (e) => {
+        const nextReason = e.target.value;
         const nextErrs = Object.assign({}, (this.state || {}).cErrors || {});
         delete nextErrs.reason;
-        this.setState({ reason: e.target.value, cErrors: nextErrs, cError: '' });
+        delete nextErrs.assessmentLens;
+        const st2 = this.state || {};
+        let nextLens = st2.assessmentLens || '';
+        if (nextReason === 'The Alignment Assessment' && !nextLens && st2.lensInteracted) {
+          nextLens = st2.lens === 'grow' ? 'grow' : 'stuck';
+        }
+        this.setState({ reason: nextReason, assessmentLens: nextLens, cErrors: nextErrs, cError: '' });
       }),
       email: CONTACT_EMAIL,
       mailHref: 'mailto:' + CONTACT_EMAIL,
@@ -1382,7 +1451,7 @@ class Component extends DCLogic {
       copyEmail: this._ce || (this._ce = () => this.copyEmail()),
       nextSteps: NEXT_STEPS.map((x, i) => {
         const b = 0.9 + i * 1.5, d = (t) => `--d: ${(b + t).toFixed(2)}s`;
-        return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, plain: !x.links, links: !!x.links, goAssess: this._gAs || (this._gAs = () => this.goAnchor('what', 'what')), goSS: this._gSS || (this._gSS = () => this.goEvents('workshops')), goDlg: this._gDl || (this._gDl = () => this.goEvents('dialogue')), dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
+        return { num: String(i + 1), t: x.t, d: x.d, notLast: i < NEXT_STEPS.length - 1, last: i === NEXT_STEPS.length - 1, dCircle: d(0), dNum: d(0.25), dTitle: d(0.35), dUl: d(1.15), dText: d(0.85), dArrow: d(1.1), dHead: d(1.45) };
       }),
       msgHint: MSG_HINT[reasonVal] || MSG_HINT_DEFAULT,
       cMsg: st.cMsg || '',
@@ -1398,6 +1467,9 @@ class Component extends DCLogic {
       sent: sent,
       notSent: !sent,
       sentName: st.sentName || 'there',
+      sentHeading: sentHeading,
+      sentBody: sentBody,
+      sentIsEvent: sentIsEvent,
       hasOksanaUrl: hasOksanaUrl,
       noOksanaUrl: !hasOksanaUrl,
       oksanaUrl: urls.oksana || '',
@@ -1494,10 +1566,15 @@ class Component extends DCLogic {
         style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F5B097' : '#F0A794') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FBFBFA')}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
+      aaStuckOn: stuck ? '1' : '0',
+      aaGrowOn: grow ? '1' : '0',
+      aaContactHref: '/lets-talk/?reason=assessment&lens=' + (grow ? 'grow' : 'stuck'),
+      toAssessmentContact: this._tac || (this._tac = (e) => this.openAssessmentContact(e)),
+      toWhatNext: this._twn || (this._twn = (e) => { if (e && e.preventDefault) e.preventDefault(); this.scrollToId('what'); }),
       services: SERVICES.map((_, idx) => serviceCard(idx, false)),
-      servicesLead: [4, 5].map((idx) => serviceCard(idx, true)),
+      servicesLead: [3, 4].map((idx) => serviceCard(idx, true)),
       servicesTrail: [0, 1, 2].map((idx) => serviceCard(idx, true)),
-      pickCtaCard: this._pkCta || (this._pkCta = (e) => this.scrollToService(6, e)),
+      pickCtaCard: this._pkCta || (this._pkCta = (e) => this.scrollToService(5, e)),
       flowAria: flow === 'lean' ? `The same process with only the ${nValue} steps that add value.` : `An example process with ${FLOW.length} steps.`,
       flow: FLOW.map((f, i) => {
         const gone = flow === 'lean' && !f.v;
@@ -1772,6 +1849,7 @@ class Component extends DCLogic {
       heroNextTabIndex: st.heroNextHide ? '-1' : '0',
       heroNextBob: st.heroNextBob ? '1' : '0',
       toWhoWeAre: this._nh1 || (this._nh1 = () => this.scrollToId('who-we-are')),
+      toAssessment: this._nha || (this._nha = () => this.scrollToId('assessment')),
       toHowMap: this._nh2 || (this._nh2 = () => this.scrollToId('how-map')),
       heroToDialogue: this._nh3 || (this._nh3 = () => this.scrollToId('dialogue')),
       menuOpen: !!st.menuOpen,
