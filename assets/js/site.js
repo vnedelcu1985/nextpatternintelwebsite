@@ -1561,9 +1561,9 @@ class Component extends DCLogic {
       setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
       setGrow: () => this.setState({ lens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
-      quotes: L.quotes.map((t, i) => ({
+      quotes: L.quotes.map((t) => ({
         t: t,
-        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${i === 0 ? (stuck ? (dark ? '#F5B097' : '#F0A794') : '#9CCFAB') : (dark ? '#F4F1EA' : '#FBFBFA')}; transition:color 0.4s`
+        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${dark ? '#F2A884' : '#9E5139'}; transition:color 0.4s`
       })),
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
       aaStuckOn: stuck ? '1' : '0',
