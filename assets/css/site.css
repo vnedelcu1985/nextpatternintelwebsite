@@ -676,7 +676,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 @media (min-width: 1441px){
   .np-headwrap[data-sc="0"] header{padding-left:72px !important;padding-right:72px !important}
   .np-headwrap[data-sc="1"]{padding-top:14px !important;padding-left:24px !important;padding-right:24px !important}
-  [style*="max-width: 1320px"],.sg-wrap,.lv-pbox,.lv-intro-grid,.gx-box{padding-left:72px !important;padding-right:72px !important}
+  [style*="max-width: 1320px"],.aa-wrap,.sg-wrap,.lv-pbox,.lv-intro-grid,.gx-box{padding-left:72px !important;padding-right:72px !important}
   .lv-pbox,.lv-intro-grid,.gx-box,.lv-intro > div{padding-right:56px !important}
   [style*="gap: 28px 6vw"],[style*="gap: 40px 6vw"],[style*="gap: 24px 6vw"],[style*="gap: 16px 6vw"],[style*="gap: 56px 6vw"],[style*="gap: 20px 6vw"]{column-gap:64px !important}
   [style*="gap: 48px 7vw"]{column-gap:72px !important}
@@ -689,7 +689,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
   [data-mode=pin] .hs-panel{flex-basis:374px !important}
 }
 @media (min-width: 1680px){
-  .np-headwrap[data-sc="0"] header,[style*="max-width: 1320px"],.sg-wrap,.lv-pbox,.lv-intro-grid,.gx-box{max-width:1480px !important}
+  .np-headwrap[data-sc="0"] header,[style*="max-width: 1320px"],.aa-wrap,.sg-wrap,.lv-pbox,.lv-intro-grid,.gx-box{max-width:1480px !important}
   .np-headwrap[data-sc="1"] header{max-width:1380px !important}
   .np-hero-notes{right:calc((100vw - 1480px) / 2 + 44px) !important;width:600px !important}
   .lv-prog,.gx-prog{left:calc(max(0px, (100% - 64px - 1480px) / 2) + 72px)}
@@ -1005,7 +1005,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 /* ---- Home: The Alignment Assessment (Brief 22 Charcoal Featured Band) & What we do next ---- */
 .aa-sec{background:#454545;color:#F3F1EC}
 :root[data-theme="dark"] .aa-sec{background:#1E1E1E;color:#F3F1EC}
-.aa-wrap{max-width:1240px;margin:0 auto;padding:96px 56px 104px;box-sizing:border-box}
+.aa-wrap{max-width:1320px;margin:0 auto;padding:96px 5vw 104px;box-sizing:border-box}
 .aa-top{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}
 .aa-head{display:flex;flex-direction:column}
 .aa-kicker{margin:0;font-size:14px;font-weight:700;color:#F0A794;letter-spacing:0;text-transform:none}
