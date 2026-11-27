@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261127-01">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261127-02">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -233,42 +233,80 @@
 
 <section id="assessment" class="aa-sec" aria-labelledby="aa-h">
 <div class="aa-wrap">
-<div class="aa-top">
 <div class="aa-head">
 <p class="aa-kicker">The starting point</p>
 <h2 class="aa-h2" id="aa-h">The Alignment Assessment</h2>
 <p class="aa-intro">Four weeks to see where you stand, and which direction to take.</p>
 <p class="aa-check">We check whether your leadership, your management, and the people doing the work are moving in the same direction.</p>
 </div>
-<div class="aa-cal">
-<div class="aa-wh" aria-hidden="true">Week 1</div>
-<div class="aa-wh" aria-hidden="true">Week 2</div>
-<div class="aa-wh" aria-hidden="true">Week 3</div>
-<div class="aa-wh" aria-hidden="true">Week 4</div>
-<ol class="aa-notes">
-<li class="aa-nwrap aa-nw1">
-<span class="aa-mwk">Week 1</span>
-<div class="aa-note aa-n1"><b>Understand</b></div>
+<div class="aa-tl-wrap" ref="{{aaTlRef}}">
+<div class="aa-tl-line" aria-hidden="true">
+<span class="aa-tl-seg aa-tl-s1"></span>
+<span class="aa-tl-seg aa-tl-s2"></span>
+<span class="aa-tl-seg aa-tl-s3"></span>
+</div>
+<ol class="aa-tl-stops">
+<li class="aa-tl-stop aa-tl-st1">
+<span class="aa-tl-wk">Week 1</span>
+<span class="aa-tl-dot aa-tl-d1" aria-hidden="true"></span>
+<h3 class="aa-tl-name">Understand</h3>
+<p class="aa-tl-desc">We learn how your organization works today.</p>
 </li>
-<li class="aa-nwrap aa-nw2">
-<span class="aa-mwk">Weeks 2 and 3</span>
-<div class="aa-note aa-n2"><b>Map</b></div>
+<li class="aa-tl-stop aa-tl-st2">
+<span class="aa-tl-wk">Weeks 2 and 3</span>
+<span class="aa-tl-dot aa-tl-d2" aria-hidden="true"></span>
+<h3 class="aa-tl-name">Map</h3>
+<p class="aa-tl-desc">We map how the work really gets done.</p>
 </li>
-<li class="aa-nwrap aa-nw3">
-<span class="aa-mwk">Week 4</span>
-<div class="aa-note aa-n3"><b>Deconstruct</b></div>
+<li class="aa-tl-stop aa-tl-st3">
+<span class="aa-tl-wk">Week 4</span>
+<span class="aa-tl-dot aa-tl-d3" aria-hidden="true"></span>
+<h3 class="aa-tl-name">Deconstruct</h3>
+<p class="aa-tl-desc">We show you what we found, and what it costs.</p>
 </li>
 </ol>
 </div>
+<div class="aa-acc">
+<div class="aa-acc-item" data-on="{{aaStuckOn}}">
+<button type="button" class="aa-acc-btn" aria-expanded="{{aaStuckExpanded}}" aria-controls="aa-acc-p-stuck" onClick="{{openAaStuck}}">
+<span class="aa-acc-head">
+<span class="aa-acc-lbl">If you’re stuck</span>
+<span class="aa-acc-q">See what being stuck is costing you.</span>
+</span>
+<span class="aa-acc-plus" aria-hidden="true">+</span>
+</button>
+<div id="aa-acc-p-stuck" class="aa-acc-panel" aria-hidden="{{aaStuckHidden}}">
+<div class="aa-acc-in">
+<p class="aa-acc-get">You get</p>
+<ul class="aa-acc-list">
+<li>A Productivity, Efficiency, Performance, and Health Report</li>
+<li>A visual map of how your work really gets done</li>
+<li>Where you lose time and money, and how much</li>
+<li>The trade-offs. What to stop, so you can move forward.</li>
+</ul>
 </div>
-<div class="aa-get-one">
-<p class="aa-kicker">You get</p>
-<p class="aa-get-main"><strong>One report, with a map of how your work gets done.</strong></p>
-<p class="aa-get-sub">It shows your productivity, efficiency, performance, and health, where you’re losing time and money, and the trade-offs to make.</p>
 </div>
-<div class="aa-lenses">
-<p class="aa-lline" data-on="{{aaStuckOn}}"><strong>If you’re stuck.</strong> See what being stuck is costing you.</p>
-<p class="aa-lline" data-on="{{aaGrowOn}}"><strong>If you’re ready to grow.</strong> See what growth will really cost you.</p>
+</div>
+<div class="aa-acc-item" data-on="{{aaGrowOn}}">
+<button type="button" class="aa-acc-btn" aria-expanded="{{aaGrowExpanded}}" aria-controls="aa-acc-p-grow" onClick="{{openAaGrow}}">
+<span class="aa-acc-head">
+<span class="aa-acc-lbl">If you’re ready to grow</span>
+<span class="aa-acc-q">See what growth will really cost you.</span>
+</span>
+<span class="aa-acc-plus" aria-hidden="true">+</span>
+</button>
+<div id="aa-acc-p-grow" class="aa-acc-panel" aria-hidden="{{aaGrowHidden}}">
+<div class="aa-acc-in">
+<p class="aa-acc-get">You get</p>
+<ul class="aa-acc-list">
+<li>A Productivity, Efficiency, Performance, and Health Report</li>
+<li>A visual map of how your work really gets done</li>
+<li>Where waste and bottlenecks would grow as you grow</li>
+<li>The trade-offs. What to fix first, so growth costs less.</li>
+</ul>
+</div>
+</div>
+</div>
 </div>
 <div class="aa-acts">
 <a href="{{aaContactHref}}" class="np-send-btn aa-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
@@ -627,10 +665,9 @@
 <sc-if value="{{isThinkingIndex}}" hint-placeholder-val="{{true}}">
 <section id="top" class="np-hero th-hero" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
 <div class="th-hero-in">
-<p class="th-kicker">Our thinking</p>
 <div class="th-q-list" role="region" aria-label="The questions we keep asking">
 <sc-for list="{{thinkingQuestions}}" as="tq" hint-placeholder-count="4">
-<p class="th-q"><span class="sr-only">{{tq.q}}</span><span aria-hidden="true"><sc-for list="{{tq.words}}" as="tw" hint-placeholder-count="6"><span class="th-w" style="{{tw.style}}">{{tw.w}}</span><sc-if value="{{tw.notLast}}" hint-placeholder-val="{{true}}"> </sc-if></sc-for></span></p>
+<p class="th-q" style="{{tq.qStyle}}"><span class="sr-only">{{tq.q}}</span><span aria-hidden="true"><sc-for list="{{tq.words}}" as="tw" hint-placeholder-count="6"><span class="th-w" style="{{tw.style}}">{{tw.w}}</span><sc-if value="{{tw.notLast}}" hint-placeholder-val="{{true}}"> </sc-if></sc-for></span></p>
 </sc-for>
 </div>
 <p class="th-hero-sub">These are the questions we keep asking ourselves.</p>
@@ -1238,9 +1275,8 @@
 </div>
 </template>
 <main id="np-static">
-  <p>Our thinking</p>
   <h1>Short reads, with something to try</h1>
-  <p>Why do good organizations get stuck? Why does growth cost so much? Where does the time go? Why do good decisions fail? These are the questions we keep asking ourselves.</p>
+  <p>Why do good organizations get stuck? Why does growth always cost more than expected? Where does the time go? Why do good decisions fail? These are the questions we keep asking ourselves.</p>
   <p>The ideas behind how we work. A few minutes each. Read it, try it, or both.</p>
   <section>
     <h2>Articles</h2>
@@ -1268,7 +1304,7 @@
   </section>
 </main>
 <div id="app"></div>
-<script src="/assets/js/runtime.js?v=20261127-01"></script>
-<script src="/assets/js/site.js?v=20261127-01"></script>
+<script src="/assets/js/runtime.js?v=20261127-02"></script>
+<script src="/assets/js/site.js?v=20261127-02"></script>
 </body>
 </html>

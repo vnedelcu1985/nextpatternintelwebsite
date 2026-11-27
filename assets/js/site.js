@@ -217,7 +217,7 @@ const ROUTE_META = {
 };
 const THINKING_QUESTIONS = [
   'Why do good organizations get stuck?',
-  'Why does growth cost so much?',
+  'Why does growth always cost more than expected?',
   'Where does the time go?',
   'Why do good decisions fail?'
 ];
@@ -1708,8 +1708,8 @@ class Component extends DCLogic {
       lensGrowReserve: LENS.grow.text,
       stuckPressed: stuck ? 'true' : 'false',
       growPressed: stuck ? 'false' : 'true',
-      setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
-      setGrow: () => this.setState({ lens: 'grow', lensInteracted: true }),
+      setStuck: () => this.setState({ lens: 'stuck', aaOpenLens: 'stuck', closed: true, lensInteracted: true }),
+      setGrow: () => this.setState({ lens: 'grow', aaOpenLens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
       quotes: LENS.stuck.quotes.map((stTxt, i) => ({
         stuckT: stTxt,
@@ -1720,9 +1720,34 @@ class Component extends DCLogic {
       goLens: grow ? 'grow' : 'stuck',
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
       aaOftenFind: AA_OFTEN_FIND.map((t) => ({ t: t })),
-      aaStuckOn: stuck ? '1' : '0',
-      aaGrowOn: grow ? '1' : '0',
-      aaContactHref: '/lets-talk/?reason=assessment&lens=' + (grow ? 'grow' : 'stuck'),
+      aaTlRef: this._aatlref || (this._aatlref = (el) => {
+        if (!el) return;
+        const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window) || this._aaTlSeen) {
+          el.setAttribute('data-drawn', '1');
+          this._aaTlSeen = true;
+          return;
+        }
+        el.setAttribute('data-drawn', '0');
+        if (this._aaTlIo) this._aaTlIo.disconnect();
+        this._aaTlIo = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            el.setAttribute('data-drawn', '1');
+            this._aaTlSeen = true;
+            this._aaTlIo.disconnect();
+          }
+        }, { threshold: 0.2 });
+        this._aaTlIo.observe(el);
+      }),
+      aaStuckOn: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'stuck') ? '1' : '0',
+      aaGrowOn: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'grow') ? '1' : '0',
+      aaStuckExpanded: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'stuck') ? 'true' : 'false',
+      aaGrowExpanded: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'grow') ? 'true' : 'false',
+      aaStuckHidden: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'stuck') ? 'false' : 'true',
+      aaGrowHidden: ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'grow') ? 'false' : 'true',
+      openAaStuck: this._oas || (this._oas = () => this.setState({ aaOpenLens: 'stuck' })),
+      openAaGrow: this._oag || (this._oag = () => this.setState({ aaOpenLens: 'grow' })),
+      aaContactHref: '/lets-talk/?reason=assessment&lens=' + ((st.aaOpenLens || (grow ? 'grow' : 'stuck')) === 'grow' ? 'grow' : 'stuck'),
       toAssessmentContact: this._tac || (this._tac = (e) => this.openAssessmentContact(e)),
       toWhatNext: this._twn || (this._twn = (e) => { if (e && e.preventDefault) e.preventDefault(); this.scrollToId('what'); }),
       services: SERVICES.map((_, idx) => serviceCard(idx, false)),
@@ -2023,8 +2048,10 @@ class Component extends DCLogic {
       this._thQ = THINKING_QUESTIONS.map((q, qi) => {
         const words = q.split(' ');
         const qBase = qi * 1.35;
+        const fadeDelay = qi < THINKING_QUESTIONS.length - 1 ? ((qi + 1) * 1.35).toFixed(2) + 's' : '5.55s';
         return {
           q: q,
+          qStyle: `--th-qfade:${fadeDelay}`,
           words: words.map((w, wi) => {
             const dy = offs[(qi * 3 + wi) % offs.length];
             const d = (qBase + wi * 0.11).toFixed(2) + 's';
