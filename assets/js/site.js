@@ -223,32 +223,14 @@ const THINKING_QUESTIONS = [
 ];
 const THINKING_ARTICLES = [
   {
-    slug: 'growing-at-the-same-pace',
-    url: '/our-thinking/growing-at-the-same-pace/',
-    topic: 'Leadership and the organization',
-    title: 'Are you growing at the same pace?',
-    summary: 'Leadership and the organization each grow in stages. See how well yours fit.',
-    readTime: '3 minutes',
-    borderColor: '#E98973',
-    kind: 'gap',
-    body: [
-      'Every organization grows in stages. So does the way its leaders decide and act.',
-      'When the two move at the same pace, things work. Decisions land, people have room, and change sticks.',
-      'When leadership moves faster than the organization can follow, people feel stretched. Good ideas stall, and the best people start to burn out.',
-      'When the organization is ready for more than leadership is asking, its potential sits unused.',
-      'Neither side is wrong. It’s about fit. Try it below.'
-    ],
-    howToUse: 'Pick where your leadership is today, then where your organization is. Then see how well they fit.',
-    limits: 'This is a conversation starter, not a diagnosis. Real organizations are uneven. One team may be ahead while another is behind. The assessment looks at each part separately.',
-    takeaway: 'Growth works best when leadership and the organization move together.'
-  },
-  {
     slug: 'what-are-signals',
     url: '/our-thinking/what-are-signals/',
+    topicKey: 'signals',
     topic: 'Signals',
     title: 'What are signals?',
     summary: 'How information changes on its way to the top, and why good decisions fail.',
     readTime: '4 minutes',
+    readShort: '4 min',
     borderColor: '#1B2A44',
     kind: 'signals',
     body: [
@@ -263,12 +245,36 @@ const THINKING_ARTICLES = [
     takeaway: 'Better decisions start with signals that reach the top unchanged.'
   },
   {
+    slug: 'growing-at-the-same-pace',
+    url: '/our-thinking/growing-at-the-same-pace/',
+    topicKey: 'leadership',
+    topic: 'Leadership and the organization',
+    title: 'Are you growing at the same pace?',
+    summary: 'Each side grows in stages. See how well yours fit.',
+    readTime: '3 minutes',
+    readShort: '3 min',
+    borderColor: '#E98973',
+    kind: 'gap',
+    body: [
+      'Every organization grows in stages. So does the way its leaders decide and act.',
+      'When the two move at the same pace, things work. Decisions land, people have room, and change sticks.',
+      'When leadership moves faster than the organization can follow, people feel stretched. Good ideas stall, and the best people start to burn out.',
+      'When the organization is ready for more than leadership is asking, its potential sits unused.',
+      'Neither side is wrong. It’s about fit. Try it below.'
+    ],
+    howToUse: 'Pick where your leadership is today, then where your organization is. Then see how well they fit.',
+    limits: 'This is a conversation starter, not a diagnosis. Real organizations are uneven. One team may be ahead while another is behind. The assessment looks at each part separately.',
+    takeaway: 'Growth works best when leadership and the organization move together.'
+  },
+  {
     slug: 'how-small-tasks-add-up',
     url: '/our-thinking/how-small-tasks-add-up/',
+    topicKey: 'waste',
     topic: 'Waste',
     title: 'How one small task adds up',
     summary: 'A few minutes here and there can quietly cost you weeks a year.',
     readTime: '3 minutes',
+    readShort: '3 min',
     borderColor: '#1F6F78',
     kind: 'calc',
     body: [
@@ -296,9 +302,11 @@ const HASH_TAB = {
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
-  hearing: 'going-on',
-  'hear-h': 'going-on',
-  'whats-really-going-on': 'going-on',
+  hearing: 'who-we-are',
+  'hear-h': 'who-we-are',
+  'going-on': 'who-we-are',
+  'going-on-h': 'who-we-are',
+  'whats-really-going-on': 'who-we-are',
   whoare: 'who-we-are',
   'alignment-assessment': 'assessment',
   'the-alignment-assessment': 'assessment',
@@ -2038,9 +2046,11 @@ class Component extends DCLogic {
     const cards = THINKING_ARTICLES.map((a) => ({
       slug: a.slug,
       url: a.url,
+      topicKey: a.topicKey || a.kind,
       topic: a.topic,
       title: a.title,
       summary: a.summary,
+      readShort: a.readShort || a.readTime,
       meta: `${a.readTime} · Interactive`,
       cardStyle: `border-top-color: ${a.borderColor}`,
       open: this._openArtFns[a.slug]

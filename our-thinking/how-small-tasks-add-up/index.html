@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261126-06">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261127-01">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -175,21 +175,36 @@
 </div>
 </div>
 </div>
-<button type="button" class="np-hero-next" onClick="{{toGoingOn}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">What’s really going on<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="button" class="np-hero-next" onClick="{{toWhoWeAre}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">Who we are<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
-<section id="going-on" class="go-sec" data-lens="{{goLens}}" aria-labelledby="going-on-h">
-<div class="go-wrap">
-<h2 class="np-h go-h" id="going-on-h">What’s really going on</h2>
-<ul class="go-quotes" aria-label="What we keep hearing">
+<section id="who-we-are" class="wa-sec" data-lens="{{goLens}}" aria-labelledby="whoare-h">
+<div class="wa-wrap">
+<div class="wa-grid">
+<div class="wa-col-left">
+<h2 class="np-h" id="whoare-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em; color: #454545">Who we are</h2>
+<div class="wa-text" style="max-width: 48ch; display: flex; flex-direction: column; gap: 14px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 450; color: #5B6270">
+<p style="margin: 0; font-weight: 700; color: #454545">We’re a strategy, design, and execution firm.</p>
+<p style="margin: 0">We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back.</p>
+<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re stuck,</strong> we clear the space to move again and free up the time and money tied up in those inefficiencies.</p>
+<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re growing,</strong> we make sure growth doesn’t cost more than it should.</p>
+<p style="margin: 0">Either way, we start in the same place: <strong style="font-weight: 700; color: #454545">where your leaders, teams, and systems are misaligned.</strong></p>
+</div>
+<div class="wa-logo" role="img" aria-label="Next Pattern Intel logo"></div>
+</div>
+<div class="wa-hear" aria-labelledby="hear-h" role="group">
+<h2 id="hear-h" class="wa-hear-h">What we keep hearing</h2>
+<ul class="wa-quotes">
 <sc-for list="{{quotes}}" as="q" hint-placeholder-count="4">
-<li class="go-quote">
+<li class="wa-quote">
 <span class="go-q-stuck" aria-hidden="{{q.stuckAria}}">{{q.stuckT}}</span>
 <span class="go-q-grow" aria-hidden="{{q.growAria}}">{{q.growT}}</span>
 </li>
 </sc-for>
 </ul>
-<div class="go-lines">
+</div>
+</div>
+<div class="wa-foot">
 <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
 <p class="go-think-p">Want to see how it adds up? <a href="/our-thinking/" class="go-think-link" onClick="{{toThinking}}">Explore our thinking <span aria-hidden="true">→</span></a></p>
 </div>
@@ -299,21 +314,7 @@
 </div>
 </section>
 
-<section id="who-we-are" class="wa-sec" aria-labelledby="whoare-h" style="background: #FBFBFA">
-<div class="wa-wrap" style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(18px, 2vw, 26px)">
-<h2 class="np-h" id="whoare-h" style="margin: 0; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em; color: #454545">Who we are</h2>
-<div class="wa-text" style="max-width: 48ch; display: flex; flex-direction: column; gap: 14px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 450; color: #5B6270">
-<p style="margin: 0; font-weight: 700; color: #454545">We’re a strategy, design, and execution firm.</p>
-<p style="margin: 0">We help organizations move forward by removing what slows them down: bottlenecks, duplicated work, unnecessary steps, and decisions that keep coming back.</p>
-<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re stuck,</strong> we clear the space to move again and free up the time and money tied up in those inefficiencies.</p>
-<p style="margin: 0"><strong style="font-weight: 700; color: #454545">If you’re growing,</strong> we make sure growth doesn’t cost more than it should.</p>
-<p style="margin: 0">Either way, we start in the same place: <strong style="font-weight: 700; color: #454545">where your leaders, teams, and systems are misaligned.</strong></p>
-</div>
-<div class="wa-logo" role="img" aria-label="Next Pattern Intel logo"></div>
-</div>
-</section>
-
-<section id="who" style="background: #F2F3F5">
+<section id="who" style="background: #F2F3F5; border-top: 1px solid #E3E6EA">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
 <h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Who we work with</h2>
@@ -459,7 +460,10 @@
 <section id="signals" class="sg" aria-labelledby="sg-h">
 <div class="sg-voices">
 <div class="sg-v-wrap">
-<p class="sg-v-kicker">What it sounds like</p>
+<div class="sg-v-head">
+<h2 class="np-h sg-v-h" id="sg-h">Good decisions fail on the wrong signals.</h2>
+<p class="sg-v-intro">Our principles shape how we design. Signals show us where to look. Here’s what a signal sounds like inside an organization.</p>
+</div>
 <div class="sg-v-grid" ref="{{sgVoicesRef}}">
 <div class="sg-v-pair">
 <div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We need to grow faster.</p></div>
@@ -474,17 +478,17 @@
 <div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We’re still at full capacity.</p></div>
 </div>
 </div>
-<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> Here’s why.</p>
+<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> The difference is what reaches them.</p>
 </div>
 </div>
 <div class="sg-wrap">
 <div class="sg-head">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
 <span class="np-trytag">Try it</span>
-<h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions fail on the wrong signals.</h2>
+<h3 class="sg-h np-h" data-speed="0.07">Follow one signal to the top</h3>
 </div>
 <div class="np-introcol">
-<p class="sg-intro">We look at every organization through four layers, from strategy at the top to the foundations underneath. Information starts where the work happens, and by the time it reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers.</p>
+<p class="sg-intro">Information starts where the work happens. Step through and watch how it changes on its way up.</p>
 <p class="np-tap-cue">Tap to explore.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
 </div>
@@ -618,15 +622,22 @@
 <div class="th-list-wrap">
 <div class="th-intro">
 <h1 class="np-h th-intro-h" id="th-intro-h">Short reads, with something to try</h1>
-<p class="th-intro-p">These are the ideas behind how we work. Each one takes a few minutes. Read it, try it, or both.</p>
+<p class="th-intro-p">The ideas behind how we work. A few minutes each. Read it, try it, or both.</p>
 </div>
-<div class="th-grid">
+<div class="th-rows">
 <sc-for list="{{thinkingCards}}" as="tc" hint-placeholder-count="3">
-<a href="{{tc.url}}" class="th-card" onClick="{{tc.open}}" style="{{tc.cardStyle}}">
-<span class="th-card-topic">{{tc.topic}}</span>
-<h2 class="th-card-title">{{tc.title}}</h2>
-<p class="th-card-sum">{{tc.summary}}</p>
-<span class="th-card-meta">{{tc.meta}}</span>
+<a href="{{tc.url}}" class="th-row" data-topic="{{tc.topicKey}}" onClick="{{tc.open}}">
+<div class="th-row-main">
+<div class="th-row-top">
+<span class="th-row-dot" aria-hidden="true"></span>
+<span class="th-row-topic">{{tc.topic}}</span>
+<span class="th-row-time">{{tc.readShort}}</span>
+<span class="th-row-try">Try it</span>
+</div>
+<h2 class="th-row-title">{{tc.title}}</h2>
+<p class="th-row-sum">{{tc.summary}}</p>
+</div>
+<span class="th-row-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 </a>
 </sc-for>
 </div>
@@ -764,7 +775,6 @@
 <div id="signals" class="sg" role="region" aria-labelledby="sg-h">
 <div class="sg-voices">
 <div class="sg-v-wrap">
-<p class="sg-v-kicker">What it sounds like</p>
 <div class="sg-v-grid" ref="{{sgVoicesRef}}">
 <div class="sg-v-pair">
 <div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We need to grow faster.</p></div>
@@ -779,17 +789,17 @@
 <div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We’re still at full capacity.</p></div>
 </div>
 </div>
-<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> Here’s why.</p>
+<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> The difference is what reaches them.</p>
 </div>
 </div>
 <div class="sg-wrap">
 <div class="sg-head">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
 <span class="np-trytag">Try it</span>
-<h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions fail on the wrong signals.</h2>
+<h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Follow one signal to the top</h2>
 </div>
 <div class="np-introcol">
-<p class="sg-intro">We look at every organization through four layers, from strategy at the top to the foundations underneath. Information starts where the work happens, and by the time it reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers.</p>
+<p class="sg-intro">Information starts where the work happens. Step through and watch how it changes on its way up.</p>
 <p class="np-tap-cue">Tap to explore.</p>
 <button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
 </div>
@@ -1222,11 +1232,11 @@
       <p>These numbers are a rough guide, not an audit. Not every repeated task is waste. Some checks protect you, and removing them would cost more. And fixing one task rarely fixes the problem. Small tasks usually come from how the work is set up, so the real gains come from fixing the flow, not just one step. The goal isn’t to cut people. It’s to give their time back to the work that matters.</p>
     </section>
     <p><strong>Small tasks are rarely small. They’re a sign of how the work is set up.</strong></p>
-    <p><a href="/lets-talk/?reason=assessment">Request your assessment</a> · <a href="/our-thinking/growing-at-the-same-pace/">Next article: Are you growing at the same pace? →</a></p>
+    <p><a href="/lets-talk/?reason=assessment">Request your assessment</a> · <a href="/our-thinking/what-are-signals/">Next article: What are signals? →</a></p>
   </article>
 </main>
 <div id="app"></div>
-<script src="/assets/js/runtime.js?v=20261126-06"></script>
-<script src="/assets/js/site.js?v=20261126-06"></script>
+<script src="/assets/js/runtime.js?v=20261127-01"></script>
+<script src="/assets/js/site.js?v=20261127-01"></script>
 </body>
 </html>
