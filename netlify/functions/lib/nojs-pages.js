@@ -23,6 +23,7 @@ function renderShell({ title, bodyHtml, robots = 'noindex, nofollow' }) {
       <nav aria-label="Pages" class="tabbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 24px">
         <a href="/" class="ab-tab">Home</a>
         <a href="/how-we-work" class="ab-tab">How we work</a>
+        <a href="/our-thinking/" class="ab-tab">Our thinking</a>
         <a href="/events" class="ab-tab">Events</a>
         <a href="/our-story/" class="ab-tab">Our story</a>
         <a href="/lets-talk" class="ab-cta-top">Let’s talk</a>

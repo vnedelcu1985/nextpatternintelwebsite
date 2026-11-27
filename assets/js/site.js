@@ -202,20 +202,97 @@ const ORG = ['Reactive', 'Stable', 'Efficient', 'Adaptive', 'Anticipating'];
 const TABS = [
   { key: 'what', label: 'Home', href: '/' },
   { key: 'how', label: 'How we work', href: '/how-we-work' },
+  { key: 'thinking', label: 'Our thinking', href: '/our-thinking/' },
   { key: 'events', label: 'Events', href: '/events' },
   { key: 'story', label: 'Our story', href: '/our-story/' },
   { key: 'contact', label: 'Let’s talk', href: '/lets-talk' }
 ];
-const ROUTES = { what: '/', how: '/how-we-work', events: '/events', story: '/our-story/', contact: '/lets-talk' };
+const ROUTES = { what: '/', how: '/how-we-work', thinking: '/our-thinking/', events: '/events', story: '/our-story/', contact: '/lets-talk' };
 const ROUTE_META = {
-  what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/' },
-  how: { title: 'How we work — Next Pattern Intel', path: '/how-we-work' },
-  events: { title: 'Events — Next Pattern Intel', path: '/events' },
-  contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
+  what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/', desc: 'Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We find and remove the bottlenecks that slow growing businesses down, reduce the load through optimization and waste reduction, and help leaders find their next step.' },
+  how: { title: 'How we work — Next Pattern Intel', path: '/how-we-work', desc: 'Our principles shape how we listen. The signals show us where to look. Our six-step process builds the answer with you.' },
+  thinking: { title: 'Our thinking | Next Pattern Intel', path: '/our-thinking/', desc: 'Short, interactive reads on why organizations get stuck, how signals change on the way up, and how small tasks add up.' },
+  events: { title: 'Events — Next Pattern Intel', path: '/events', desc: 'The Dialogue series and the Sensing and Shaping series from Next Pattern Intel.' },
+  contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk', desc: 'Reach out to Next Pattern Intel in Ottawa and across Canada to request your Alignment Assessment or ask about an event.' }
 };
+const THINKING_QUESTIONS = [
+  'Why do good organizations get stuck?',
+  'Why does growth cost so much?',
+  'Where does the time go?',
+  'Why do good decisions fail?'
+];
+const THINKING_ARTICLES = [
+  {
+    slug: 'growing-at-the-same-pace',
+    url: '/our-thinking/growing-at-the-same-pace/',
+    topic: 'Leadership and the organization',
+    title: 'Are you growing at the same pace?',
+    summary: 'Leadership and the organization each grow in stages. See how well yours fit.',
+    readTime: '3 minutes',
+    borderColor: '#E98973',
+    kind: 'gap',
+    body: [
+      'Every organization grows in stages. So does the way its leaders decide and act.',
+      'When the two move at the same pace, things work. Decisions land, people have room, and change sticks.',
+      'When leadership moves faster than the organization can follow, people feel stretched. Good ideas stall, and the best people start to burn out.',
+      'When the organization is ready for more than leadership is asking, its potential sits unused.',
+      'Neither side is wrong. It’s about fit. Try it below.'
+    ],
+    howToUse: 'Pick where your leadership is today, then where your organization is. Then see how well they fit.',
+    limits: 'This is a conversation starter, not a diagnosis. Real organizations are uneven. One team may be ahead while another is behind. The assessment looks at each part separately.',
+    takeaway: 'Growth works best when leadership and the organization move together.'
+  },
+  {
+    slug: 'what-are-signals',
+    url: '/our-thinking/what-are-signals/',
+    topic: 'Signals',
+    title: 'What are signals?',
+    summary: 'How information changes on its way to the top, and why good decisions fail.',
+    readTime: '4 minutes',
+    borderColor: '#1B2A44',
+    kind: 'signals',
+    body: [
+      'A signal is anything that tells you how the work is really going. A delay, a workaround, a complaint, a number that doesn’t add up.',
+      'Every organization works in layers. Leadership decides where to go. Management turns that into plans. The people doing the work deliver it. Underneath sit the systems and information everyone relies on.',
+      'Signals start where the work happens. On their way to the top, they get summarized, softened, averaged, and delayed. Nobody does this on purpose. Each layer passes on what seems most important from where it stands.',
+      'By the time a signal reaches leadership, it can look very different. Leaders aren’t making bad decisions. They’re making good decisions on signals that have changed on the way up.',
+      'Follow one signal below and watch it change.'
+    ],
+    howToUse: 'Step through the story, and watch how one signal changes as it moves up the layers.',
+    limits: 'Real signals don’t travel in a straight line. They come from many places at once, and some get lost entirely. That’s why we map every signal, not just one.',
+    takeaway: 'Better decisions start with signals that reach the top unchanged.'
+  },
+  {
+    slug: 'how-small-tasks-add-up',
+    url: '/our-thinking/how-small-tasks-add-up/',
+    topic: 'Waste',
+    title: 'How one small task adds up',
+    summary: 'A few minutes here and there can quietly cost you weeks a year.',
+    readTime: '3 minutes',
+    borderColor: '#1F6F78',
+    kind: 'calc',
+    body: [
+      'Most waste doesn’t look like waste. It looks like a few minutes here and there.',
+      'Re-entering the same information. Waiting for one more approval. Fixing a mistake from a handoff. On its own, each one feels too small to matter.',
+      'But small tasks repeat. They repeat every week, for every person who does them. Add it up, and a few minutes can turn into weeks of work a year.',
+      'Try it with a task from your own week.'
+    ],
+    howToUse: 'Pick a small task, then set how long it takes, how often, and how many people do it.',
+    limits: 'These numbers are a rough guide, not an audit. Not every repeated task is waste. Some checks protect you, and removing them would cost more. And fixing one task rarely fixes the problem. Small tasks usually come from how the work is set up, so the real gains come from fixing the flow, not just one step. The goal isn’t to cut people. It’s to give their time back to the work that matters.',
+    takeaway: 'Small tasks are rarely small. They’re a sign of how the work is set up.'
+  }
+];
+const CALC_TASKS = [
+  { key: 'reenter', label: 'Re-entering the same information', min: 10, freq: 10 },
+  { key: 'approval', label: 'Waiting for an approval', min: 20, freq: 4 },
+  { key: 'handoff', label: 'Fixing a mistake from a handoff', min: 30, freq: 3 },
+  { key: 'status', label: 'A status update nobody reads', min: 15, freq: 5 },
+  { key: 'other', label: 'Something else', min: 10, freq: 5 }
+];
 const HASH_TAB = {
   'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
+  'thinking-list': 'thinking', 'our-thinking': 'thinking', gap: 'thinking',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
@@ -272,10 +349,33 @@ class Component extends DCLogic {
     super();
     this._reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const initTab = this.tabFromLoc();
+    const initArticle = this.articleFromLoc();
     const pre = initTab === 'contact' ? this.contactPrefillFromLoc(null, {}) : {};
     let th = 'light';
     try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
-    this.state = Object.assign({ tab: initTab, lens: 'stuck', flow: 'asis', theme: th }, pre);
+    this.state = Object.assign({
+      tab: initTab,
+      articleSlug: initArticle,
+      lens: 'stuck',
+      flow: 'asis',
+      theme: th,
+      calcTask: 'reenter',
+      calcMin: 10,
+      calcFreq: 10,
+      calcPeople: 12,
+      calcRate: 65
+    }, pre);
+  }
+  articleFromLoc(loc) {
+    const l = loc || (typeof window !== 'undefined' ? window.location : null);
+    if (!l) return '';
+    const p = (l.pathname || '/').replace(/\/+$/, '') || '/';
+    const m = p.match(/^\/our-thinking\/([^/]+)$/);
+    if (m) {
+      const slug = m[1].toLowerCase();
+      if (THINKING_ARTICLES.some((a) => a.slug === slug)) return slug;
+    }
+    return '';
   }
   contactPrefillFromLoc(loc, curSt) {
     const l = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -308,6 +408,7 @@ class Component extends DCLogic {
     if (!l) return 'what';
     const p = (l.pathname || '/').replace(/\/+$/, '') || '/';
     if (p === '/how-we-work') return 'how';
+    if (p === '/our-thinking' || p.indexOf('/our-thinking/') === 0) return 'thinking';
     if (p === '/events') return 'events';
     if (p === '/lets-talk') return 'contact';
     const raw = (l.hash || '').replace(/^#/, '').toLowerCase();
@@ -315,12 +416,24 @@ class Component extends DCLogic {
     if (h && HASH_TAB[h]) return HASH_TAB[h];
     return 'what';
   }
-  syncHead(tab) {
+  syncHead(tab, articleSlug) {
     if (typeof document === 'undefined') return;
+    const slug = typeof articleSlug === 'string' ? articleSlug : ((this.state || {}).articleSlug || '');
+    const art = tab === 'thinking' && slug ? THINKING_ARTICLES.find((a) => a.slug === slug) : null;
+    if (art) {
+      document.title = art.title + ' | Our thinking | Next Pattern Intel';
+      const can = document.querySelector('link[rel="canonical"]');
+      if (can) can.setAttribute('href', 'https://www.nextpatternintel.com' + art.url);
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', art.summary);
+      return;
+    }
     const m = ROUTE_META[tab] || ROUTE_META.what;
     document.title = m.title;
     const can = document.querySelector('link[rel="canonical"]');
     if (can) can.setAttribute('href', 'https://www.nextpatternintel.com' + m.path);
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && m.desc) desc.setAttribute('content', m.desc);
   }
   pushRoute(t, hash, replace, customUrl) {
     if (typeof window === 'undefined' || !window.history || location.protocol === 'file:') return;
@@ -356,7 +469,23 @@ class Component extends DCLogic {
     }
     if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
     if (e && e.preventDefault) e.preventDefault();
-    this.setTab(t, { menuOpen: false });
+    if (t === 'thinking') {
+      this.setTab('thinking', { menuOpen: false, articleSlug: '' }, '', '/our-thinking/');
+      return;
+    }
+    this.setTab(t, { menuOpen: false, articleSlug: '' });
+  }
+  openArticle(slug, e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    const art = THINKING_ARTICLES.find((a) => a.slug === slug);
+    if (!art) return;
+    this.setTab('thinking', { menuOpen: false, articleSlug: art.slug }, '', art.url);
+  }
+  backToThinking(e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    this.setTab('thinking', { menuOpen: false, articleSlug: '' }, '', '/our-thinking/');
   }
   goHomeLogo(e) {
     if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
@@ -373,12 +502,13 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.measureSoon(); this.measureHero(); });
     const initTab = this.tabFromLoc();
+    const initArticle = this.articleFromLoc();
     const initPre = initTab === 'contact' ? this.contactPrefillFromLoc(null, this.state) : {};
-    this.syncHead(initTab);
+    this.syncHead(initTab, initArticle);
     if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
       this.pushRoute(initTab, window.location.hash, true);
     }
-    this.setState(Object.assign({ tab: initTab, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() }, initPre));
+    this.setState(Object.assign({ tab: initTab, articleSlug: initArticle, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() }, initPre));
     const im = this.introMode();
     if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
     this._t0 = performance.now();
@@ -411,11 +541,12 @@ class Component extends DCLogic {
     this._onPop = () => {
       const prevTab = (this.state || {}).tab;
       const nextTab = this.tabFromLoc();
+      const nextArticle = this.articleFromLoc();
       if (prevTab === 'how' && nextTab !== 'how') this.stopHowDemo();
-      this.syncHead(nextTab);
+      this.syncHead(nextTab, nextArticle);
       this.audioStop();
       const popPre = nextTab === 'contact' ? this.contactPrefillFromLoc(null, this.state) : {};
-      this.setState(Object.assign({ tab: nextTab, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre));
+      this.setState(Object.assign({ tab: nextTab, articleSlug: nextArticle, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre));
       const h = window.location.hash;
       if (h && h !== '#') {
         setTimeout(() => this.scrollToHash(h, true), 60);
@@ -1159,9 +1290,11 @@ class Component extends DCLogic {
       return;
     }
     const curTab = (this.state || {}).tab;
-    this.syncHead(t);
+    const curArt = (this.state || {}).articleSlug || '';
+    const nextArt = (extra && typeof extra.articleSlug === 'string') ? extra.articleSlug : (t === 'thinking' ? curArt : '');
+    this.syncHead(t, nextArt);
     this.pushRoute(t, hash, false, customUrl);
-    if (curTab === t) {
+    if (curTab === t && curArt === nextArt) {
       if (extra) this.setState(extra);
       if (hash) this.scrollToHash(hash, false);
       else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1652,7 +1785,7 @@ class Component extends DCLogic {
         ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:#ECE8E1; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
         : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; border-right:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
       mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:#1B2A44; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? '#F2A884' : diff < 0 ? '#9ED6D9' : '#ECE8E1'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Stretched' : diff > 1 ? 'Burning out' : diff === -1 ? 'Untapped potential' : 'Wasted potential',
+      mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Leadership slightly ahead' : diff > 1 ? 'Leadership far ahead' : diff === -1 ? 'Organization slightly ahead' : 'Organization far ahead',
       mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organization`,
       mxDefs: `The leader ${MX_LEAD[li][1]}. The organization ${MX_ORG[oi][1]}.`,
       mxFeels: T.feels,
@@ -1871,6 +2004,124 @@ class Component extends DCLogic {
       }))
     };
   }
+  thinkingVals() {
+    const st = this.state || {};
+    const slug = st.articleSlug || '';
+    const artIdx = slug ? THINKING_ARTICLES.findIndex((a) => a.slug === slug) : -1;
+    const art = artIdx >= 0 ? THINKING_ARTICLES[artIdx] : null;
+    const nextArt = artIdx >= 0 ? THINKING_ARTICLES[(artIdx + 1) % THINKING_ARTICLES.length] : THINKING_ARTICLES[0];
+    if (!this._thQ) {
+      const offs = [-18, 16, -14, 20, -12, 18, -16, 14];
+      this._thQ = THINKING_QUESTIONS.map((q, qi) => {
+        const words = q.split(' ');
+        const qBase = qi * 1.35;
+        return {
+          q: q,
+          words: words.map((w, wi) => {
+            const dy = offs[(qi * 3 + wi) % offs.length];
+            const d = (qBase + wi * 0.11).toFixed(2) + 's';
+            return {
+              w: w,
+              notLast: wi < words.length - 1,
+              style: `--th-dy:${dy}px; --th-d:${d}`
+            };
+          })
+        };
+      });
+    }
+    if (!this._openArtFns) {
+      this._openArtFns = {};
+      THINKING_ARTICLES.forEach((a) => {
+        this._openArtFns[a.slug] = (e) => this.openArticle(a.slug, e);
+      });
+    }
+    const cards = THINKING_ARTICLES.map((a) => ({
+      slug: a.slug,
+      url: a.url,
+      topic: a.topic,
+      title: a.title,
+      summary: a.summary,
+      meta: `${a.readTime} · Interactive`,
+      cardStyle: `border-top-color: ${a.borderColor}`,
+      open: this._openArtFns[a.slug]
+    }));
+
+    const taskKey = st.calcTask || 'reenter';
+    const min = typeof st.calcMin === 'number' ? st.calcMin : 10;
+    const freq = typeof st.calcFreq === 'number' ? st.calcFreq : 10;
+    const people = typeof st.calcPeople === 'number' ? st.calcPeople : 12;
+    const rate = typeof st.calcRate === 'number' ? st.calcRate : 65;
+
+    const rawHours = (min * freq * people * 46) / 60;
+    const hours = Math.round(rawHours / 10) * 10;
+    const cost = Math.round((hours * rate) / 1000) * 1000;
+    const fteNum = hours / 1650;
+    const fteStr = fteNum.toFixed(1);
+    let fteLead = 'That’s like having ';
+    let fteBold = `${fteStr} people`;
+    let fteTail = ' doing nothing but this task.';
+    if (fteNum < 0.1) {
+      const days = Math.max(1, Math.round(hours / 7.5));
+      fteBold = days === 1 ? 'about 1 day' : `a few days (${days} days)`;
+      fteTail = ' spent doing nothing but this task.';
+    } else if (fteNum >= 0.8 && fteNum <= 1.2) {
+      fteBold = 'about one person';
+    }
+
+    if (!this._calcTaskFns) {
+      this._calcTaskFns = {};
+      CALC_TASKS.forEach((ct) => {
+        this._calcTaskFns[ct.key] = () => this.setState({ calcTask: ct.key, calcMin: ct.min, calcFreq: ct.freq });
+      });
+    }
+    const calcTasks = CALC_TASKS.map((ct) => ({
+      key: ct.key,
+      label: ct.label,
+      pressed: ct.key === taskKey ? 'true' : 'false',
+      pick: this._calcTaskFns[ct.key]
+    }));
+
+    return {
+      isThinkingIndex: (st.tab === 'thinking') && !art,
+      isThinkingArticle: (st.tab === 'thinking') && !!art,
+      thinkingQuestions: this._thQ,
+      thinkingCards: cards,
+      toThinkingList: this._ttl || (this._ttl = () => this.scrollToId('thinking-list')),
+      backToThinking: this._btt || (this._btt = (e) => this.backToThinking(e)),
+      artTopic: art ? art.topic : '',
+      artTitle: art ? art.title : '',
+      artReadTime: art ? `${art.readTime} read · Interactive` : '',
+      artParas: art ? art.body.map((p) => ({ p: p })) : [],
+      artHowToUse: art ? art.howToUse : '',
+      artIsGap: !!(art && art.kind === 'gap'),
+      artIsSignals: !!(art && art.kind === 'signals'),
+      artIsCalc: !!(art && art.kind === 'calc'),
+      artLimits: art ? art.limits : '',
+      artTakeaway: art ? art.takeaway : '',
+      nextArtTitle: nextArt ? nextArt.title : '',
+      nextArtUrl: nextArt ? nextArt.url : '/our-thinking/',
+      goNextArt: nextArt ? this._openArtFns[nextArt.slug] : (this._btt || (this._btt = (e) => this.backToThinking(e))),
+      calcTasks: calcTasks,
+      calcMin: String(min),
+      calcMinText: min === 1 ? '1 minute' : `${min} minutes`,
+      onCalcMin: this._ocm || (this._ocm = (e) => this.setState({ calcMin: Math.max(1, Math.min(60, parseInt(e.target.value, 10) || 1)) })),
+      calcFreq: String(freq),
+      calcFreqText: freq === 1 ? '1 time a week' : `${freq} times a week`,
+      onCalcFreq: this._ocf || (this._ocf = (e) => this.setState({ calcFreq: Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1)) })),
+      calcPeople: String(people),
+      calcPeopleText: people === 1 ? '1 person' : `${people} people`,
+      onCalcPeople: this._ocp || (this._ocp = (e) => this.setState({ calcPeople: Math.max(1, Math.min(200, parseInt(e.target.value, 10) || 1)) })),
+      calcRate: String(rate),
+      calcRateText: `$${rate} an hour`,
+      onCalcRate: this._ocr || (this._ocr = (e) => this.setState({ calcRate: Math.max(30, Math.min(150, parseInt(e.target.value, 10) || 65)) })),
+      calcHoursFmt: hours.toLocaleString('en-CA'),
+      calcCostFmt: '$' + cost.toLocaleString('en-CA'),
+      calcFteFmt: fteStr,
+      calcFteLead: fteLead,
+      calcFteBold: fteBold,
+      calcFteTail: fteTail
+    };
+  }
   renderVals() {
     const st = this.state || {};
     const tab = st.tab || 'what';
@@ -1880,7 +2131,7 @@ class Component extends DCLogic {
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
     const sc = !!st.scrolled;
     const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FBFBFA'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
-    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
+    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.thinkingVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       heroNextHide: st.heroNextHide ? '1' : '0',
       heroNextAriaHidden: st.heroNextHide ? 'true' : 'false',
@@ -1916,12 +2167,14 @@ class Component extends DCLogic {
       tabs: TABS.map((t) => ({ id: 'tab-' + t.key, href: t.href, label: t.label, cur: tab === t.key ? 'page' : 'false', go: this._go[t.key], style: t.key === 'contact' ? ctaStyle(tab === t.key) : tabStyle(tab === t.key) })),
       isWhat: tab === 'what',
       isHow: tab === 'how',
+      isThinking: tab === 'thinking',
       isEvents: tab === 'events',
       isContact: tab === 'contact',
-      showMiniFooter: tab === 'events' || tab === 'contact',
+      showMiniFooter: tab === 'thinking' || tab === 'events' || tab === 'contact',
       panelLabel: 'tab-' + tab,
       toWhat: this._go.what,
       toHow: this._go.how,
+      toThinking: this._go.thinking,
       toContact: this._oc || (this._oc = (e) => this.openContactFromPage(e)),
       goNavContact: this._go.contact,
       toDialogue: this._tdl || (this._tdl = () => this.goEvents('dialogue')),

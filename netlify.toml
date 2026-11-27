@@ -107,6 +107,26 @@
   status = 200
 
 [[redirects]]
+  from = "/our-thinking"
+  to = "/our-thinking/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-thinking/growing-at-the-same-pace"
+  to = "/our-thinking/growing-at-the-same-pace/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-thinking/what-are-signals"
+  to = "/our-thinking/what-are-signals/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-thinking/how-small-tasks-add-up"
+  to = "/our-thinking/how-small-tasks-add-up/index.html"
+  status = 200
+
+[[redirects]]
   from = "/events"
   to = "/index.html"
   status = 200

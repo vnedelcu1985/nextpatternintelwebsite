@@ -59,6 +59,12 @@ Businesses with over $5 million in revenue and the leaders who run them.
 - Good decisions fail on the wrong signals: We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.
 - AI, after the workflows are fixed: AI on unfixed workflows creates new problems instead of savings. We align the layers and standardize the systems and information first, then bring in AI where it pays off, so it delivers the cost savings and the speed it promised.
 
+## Our thinking
+Short, interactive reads on why organizations get stuck, how signals change on the way up, and how small tasks add up. (https://www.nextpatternintel.com/our-thinking/)
+- Are you growing at the same pace? (Leadership and the organization · 3 minutes · Interactive · https://www.nextpatternintel.com/our-thinking/growing-at-the-same-pace/): Leadership and the organization each grow in stages. See how well yours fit. Growth works best when leadership and the organization move together.
+- What are signals? (Signals · 4 minutes · Interactive · https://www.nextpatternintel.com/our-thinking/what-are-signals/): How information changes on its way to the top, and why good decisions fail. Better decisions start with signals that reach the top unchanged.
+- How one small task adds up (Waste · 3 minutes · Interactive · https://www.nextpatternintel.com/our-thinking/how-small-tasks-add-up/): A few minutes here and there can quietly cost you weeks a year. Small tasks are rarely small. They’re a sign of how the work is set up.
+
 ## Events
 - The Dialogue Series: Leaders at every stage, including executives, senior leaders, and future leaders, questioning how they decide and how they act. A small circle in the Socratic tradition, built on questions rather than presentations.
 - The Sensing and Shaping Series: Teams, getting hands-on with the signals in their work and shaping the conditions for success, from where waste builds up across the strategic, tactical, and operational layers to where the opportunities are.
@@ -67,6 +73,10 @@ Businesses with over $5 million in revenue and the leaders who run them.
 ## Pages
 - [Home](https://www.nextpatternintel.com/)
 - [How we work](https://www.nextpatternintel.com/how-we-work)
+- [Our thinking](https://www.nextpatternintel.com/our-thinking/)
+  - [Are you growing at the same pace?](https://www.nextpatternintel.com/our-thinking/growing-at-the-same-pace/)
+  - [What are signals?](https://www.nextpatternintel.com/our-thinking/what-are-signals/)
+  - [How one small task adds up](https://www.nextpatternintel.com/our-thinking/how-small-tasks-add-up/)
 - [Events](https://www.nextpatternintel.com/events)
 - [Let’s talk](https://www.nextpatternintel.com/lets-talk)
 - [Our Story](https://www.nextpatternintel.com/our-story/)

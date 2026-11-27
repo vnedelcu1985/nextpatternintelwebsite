@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261126-05">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126-06">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -315,6 +315,7 @@
 </ul>
 <div class="go-lines">
 <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
+<p class="go-think-p">Want to see how it adds up? <a href="/our-thinking/" class="go-think-link" onClick="{{toThinking}}">Explore our thinking <span aria-hidden="true">→</span></a></p>
 </div>
 </div>
 </section>
@@ -722,6 +723,326 @@
 </div>
 </footer>
 </sc-if>
+<sc-if value="{{isThinking}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{isThinkingIndex}}" hint-placeholder-val="{{true}}">
+<section id="top" class="np-hero th-hero" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
+<div class="th-hero-in">
+<p class="th-kicker">Our thinking</p>
+<div class="th-q-list" role="region" aria-label="The questions we keep asking">
+<sc-for list="{{thinkingQuestions}}" as="tq" hint-placeholder-count="4">
+<p class="th-q"><span class="sr-only">{{tq.q}}</span><span aria-hidden="true"><sc-for list="{{tq.words}}" as="tw" hint-placeholder-count="6"><span class="th-w" style="{{tw.style}}">{{tw.w}}</span><sc-if value="{{tw.notLast}}" hint-placeholder-val="{{true}}"> </sc-if></sc-for></span></p>
+</sc-for>
+</div>
+<p class="th-hero-sub">These are the questions we keep asking ourselves.</p>
+</div>
+<button type="button" class="np-hero-next" onClick="{{toThinkingList}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">Read our thinking<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</section>
+
+<section id="thinking-list" class="th-list-sec" aria-labelledby="th-intro-h">
+<div class="th-list-wrap">
+<div class="th-intro">
+<h1 class="np-h th-intro-h" id="th-intro-h">Short reads, with something to try</h1>
+<p class="th-intro-p">These are the ideas behind how we work. Each one takes a few minutes. Read it, try it, or both.</p>
+</div>
+<div class="th-grid">
+<sc-for list="{{thinkingCards}}" as="tc" hint-placeholder-count="3">
+<a href="{{tc.url}}" class="th-card" onClick="{{tc.open}}" style="{{tc.cardStyle}}">
+<span class="th-card-topic">{{tc.topic}}</span>
+<h2 class="th-card-title">{{tc.title}}</h2>
+<p class="th-card-sum">{{tc.summary}}</p>
+<span class="th-card-meta">{{tc.meta}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="th-close" aria-labelledby="th-close-h">
+<div class="th-close-wrap">
+<div class="th-close-copy">
+<h2 class="np-h th-close-h" id="th-close-h">Want to see this in your organization?</h2>
+<p class="th-close-p">The Alignment Assessment shows where you stand, in four weeks.</p>
+</div>
+<div>
+<a href="{{aaContactHref}}" class="np-send-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isThinkingArticle}}" hint-placeholder-val="{{false}}">
+<article class="th-art" aria-labelledby="th-art-h">
+<div class="th-art-top">
+<a href="/our-thinking/" class="th-back" onClick="{{backToThinking}}">← Our thinking</a>
+<div class="th-art-head">
+<p class="th-art-topic">{{artTopic}}</p>
+<h1 class="th-art-h" id="th-art-h">{{artTitle}}</h1>
+<p class="th-art-meta">{{artReadTime}}</p>
+</div>
+<div class="th-art-body">
+<sc-for list="{{artParas}}" as="ap" hint-placeholder-count="5">
+<p>{{ap.p}}</p>
+</sc-for>
+</div>
+<div class="th-art-how">
+<p class="th-art-how-k">How to use it</p>
+<p class="th-art-how-p"><strong>{{artHowToUse}}</strong></p>
+</div>
+</div>
+
+<sc-if value="{{artIsGap}}" hint-placeholder-val="{{false}}">
+<div id="gap" lang="en" class="gx-sec" data-i="0" data-open="0" role="region" aria-label="Why growth is hard">
+<div class="lv-track gx-track" ref="{{gxRef}}" tabindex="-1">
+<div class="lv-panel" data-k="pick">
+<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 4.5vw, 56px)">
+<div class="gx-head">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<span class="np-trytag">Try it</span>
+<h2 class="np-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="gx-pick-sub" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55">Growth depends on two things moving together. One is how leaders decide and act. The other is how the organization operates and performs. When leadership asks for more than the organization can do, performance comes at the cost of health, and people burn out. When it asks for less, the organization’s potential goes to waste.</p>
+<p class="np-tap-cue">Tap to explore.</p>
+</div>
+</div>
+<div class="mx-try">
+<p class="gx-pick-lead" style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600">Try it. Pick where you are today on each scale, then see how well they fit. Every stage is a starting point, not a score.</p>
+<button type="button" class="np-pill mx-listen" onClick="{{gapListen}}" aria-pressed="{{gapPlaying}}" title="{{gapListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{gapListenIcon}}" fill="currentColor"></path></svg><span>{{gapListenLabel}}</span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="mx-says mx-lead-c" aria-live="polite">{{mxLeadSays}}</p>
+<p class="mx-scale-t mx-lead-c" style="margin: 0; font-size: 16px; font-weight: 700">How leadership decides and acts</p>
+<div role="radiogroup" aria-label="How leadership decides and acts" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<sc-for list="{{mxLead}}" as="o" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span></button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: relative; height: clamp(58px, 6vw, 84px)">
+<div style="{{mxBand}}"></div>
+<p style="{{mxBandLabel}}">{{mxGapLabel}}</p>
+</div>
+<div role="radiogroup" aria-label="How the organization runs and performs" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
+<sc-for list="{{mxOrg}}" as="o" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span><span class="mx-tag" style="{{o.tagStyle}}">{{o.tag}}</span></button>
+</sc-for>
+</div>
+<p class="mx-scale-t mx-org-c" style="margin: 0; font-size: 16px; font-weight: 700">How the organization runs and performs</p>
+<p class="mx-says mx-org-c" aria-live="polite">{{mxOrgSays}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<button type="button" class="np-pill gx-feel" data-flash="{{gxFeelFlash}}" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
+<p class="gx-pick-note" aria-live="polite" style="margin: 0; font-size: 16px">{{mxTitle}}</p>
+</div>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="over" role="group" aria-label="Your gap, 1 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #ECE8E1">Your gap<span>1 of 5</span></p>
+<p class="gx-big">{{mxTitle}}</p>
+<p class="gx-def">{{mxDefs}}</p>
+<p class="gx-tag" style="{{gxTagStyle}}">{{mxGapLabel}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="lead" role="group" aria-label="What the leader feels, 2 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #F2A884">What the leader feels<span>2 of 5</span></p>
+<p class="gx-big">{{mxFeels}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="org" role="group" aria-label="What the organization experiences, 3 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #9ED6D9">What the organization experiences<span>3 of 5</span></p>
+<p class="gx-big">{{mxSenses}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="gap" role="group" aria-label="The challenge, 4 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #ECE8E1">The challenge<span>4 of 5</span></p>
+<p class="gx-big">{{mxChallenge}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+</div>
+</div>
+<div class="lv-panel gx-p" data-k="start" role="group" aria-label="Where we come in, 5 of 5">
+<div class="gx-box">
+<p class="gx-k" style="color: #F2A884">Where we come in<span>5 of 5</span></p>
+<p class="gx-big">{{gxStart}}</p>
+<p class="gx-ctx">{{mxTitle}}</p>
+<div class="gx-acts">
+<button type="button" class="np-pill gx-feel" onClick="{{toContact}}" style="min-height: 52px; padding: 14px 26px; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
+<button type="button" class="np-pill gx-restart" onClick="{{gxRestart}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Start over</button>
+</div>
+</div>
+</div>
+</div>
+<div class="gx-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<button type="button" class="gx-spine" onClick="{{gxNext}}" aria-label="Next card" data-gx-spine="">
+<span class="lv-spine-t"><span class="gx-l gx-l0">Feel the gap</span><span class="gx-l gx-lm">Next</span><span class="gx-l gx-l4">Start over</span></span>
+<svg class="lv-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{artIsSignals}}" hint-placeholder-val="{{false}}">
+<div id="signals" class="sg" role="region" aria-labelledby="sg-h">
+<div class="sg-voices">
+<div class="sg-v-wrap">
+<p class="sg-v-kicker">What it sounds like</p>
+<div class="sg-v-grid" ref="{{sgVoicesRef}}">
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We need to grow faster.</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We can’t take on anything else.</p></div>
+</div>
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">Why does everything take so long?</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">Every decision needs three approvals.</p></div>
+</div>
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We hired more people.</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We’re still at full capacity.</p></div>
+</div>
+</div>
+<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> Here’s why.</p>
+</div>
+</div>
+<div class="sg-wrap">
+<div class="sg-head">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<span class="np-trytag">Try it</span>
+<h2 class="sg-h np-h" data-speed="0.07" id="sg-h">Good decisions fail on the wrong signals.</h2>
+</div>
+<div class="np-introcol">
+<p class="sg-intro">We look at every organization through four layers, from strategy at the top to the foundations underneath. Information starts where the work happens, and by the time it reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers.</p>
+<p class="np-tap-cue">Tap to explore.</p>
+<button type="button" class="np-pill mx-listen" onClick="{{sgListen}}" aria-pressed="{{sgPlaying}}" title="{{sgListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{sgListenIcon}}" fill="currentColor"></path></svg><span>{{sgListenLabel}}</span></button>
+</div>
+</div>
+<div class="sg-stage" ref="{{sgStageRef}}" tabindex="0" aria-label="Follow one signal from the work to the leader">
+<div class="sg-ladder" aria-hidden="true">
+<sc-for list="{{sgRungs}}" as="r" hint-placeholder-count="4">
+<div class="sg-rung">
+<div class="sg-lbl">
+<div class="sg-lbl-txt"><b>{{r.name}}</b><span>{{r.who}}</span></div>
+<div class="sg-meter" aria-hidden="true"><sc-for list="{{r.bars}}" as="b" hint-placeholder-count="4"><i class="sg-bar" style="{{b.s}}"></i></sc-for></div>
+</div>
+<div class="sg-slot">
+<div class="sg-note" style="{{r.noteStyle}}">
+<span class="sg-stamp" style="{{r.stampStyle}}">{{r.stamp}}</span>
+<sc-if value="{{r.hasChip}}" hint-placeholder-val="{{false}}"><span class="sg-chip" style="{{r.chipStyle}}">{{r.chip}}</span><br></sc-if>
+{{r.text}}
+</div>
+</div>
+</div>
+</sc-for>
+<div class="sg-line" style="{{sgLineStyle}}"></div>
+<div class="sg-brace" style="{{sgBraceStyle}}"></div>
+</div>
+<div class="sg-text" aria-live="polite">
+<div class="sg-fade" style="display: flex; flex-direction: column; gap: inherit" ref="{{sgTextRef}}">
+<p class="sg-k">{{sgStepLabel}}</p>
+<p class="sg-t">{{sgTitle}}</p>
+<p class="sg-p">{{sgBody}}</p>
+<sc-if value="{{sgHasResult}}" hint-placeholder-val="{{false}}"><p class="sg-res" style="{{sgResStyle}}">{{sgResult}}</p></sc-if>
+</div>
+<div class="sg-ctl">
+<button type="button" class="sg-btn" data-flash="{{sgBtnFlash}}" onClick="{{sgNext}}" style="{{sgNextStyle}}">{{sgNextLabel}}<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="{{sgNextIcon}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
+<sc-if value="{{sgShowBack}}" hint-placeholder-val="{{false}}"><button type="button" class="sg-back" onClick="{{sgBack}}">{{sgBackLabel}}</button></sc-if>
+</div>
+<div class="sg-prog" aria-hidden="true"><sc-for list="{{sgProg}}" as="p" hint-placeholder-count="6"><i style="{{p.s}}"></i></sc-for></div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{artIsCalc}}" hint-placeholder-val="{{false}}">
+<div id="waste-calc" class="wc-sec" role="region" aria-label="Small-task calculator">
+<div class="wc-wrap">
+<div class="wc-grid">
+<div class="wc-inputs">
+<div class="wc-field-group">
+<p class="wc-lbl" id="wc-task-lbl">Pick a small task</p>
+<div class="wc-pills" role="group" aria-labelledby="wc-task-lbl">
+<sc-for list="{{calcTasks}}" as="ct" hint-placeholder-count="5">
+<button type="button" class="wc-pill" aria-pressed="{{ct.pressed}}" onClick="{{ct.pick}}">{{ct.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="wc-slider-group">
+<div class="wc-slider-head">
+<label class="wc-lbl" for="wc-min">Minutes each time</label>
+<span class="wc-val">{{calcMinText}}</span>
+</div>
+<input id="wc-min" class="wc-range" type="range" min="1" max="60" step="1" value="{{calcMin}}" aria-valuetext="{{calcMinText}}" onInput="{{onCalcMin}}" onChange="{{onCalcMin}}">
+</div>
+<div class="wc-slider-group">
+<div class="wc-slider-head">
+<label class="wc-lbl" for="wc-freq">Times a week, per person</label>
+<span class="wc-val">{{calcFreqText}}</span>
+</div>
+<input id="wc-freq" class="wc-range" type="range" min="1" max="50" step="1" value="{{calcFreq}}" aria-valuetext="{{calcFreqText}}" onInput="{{onCalcFreq}}" onChange="{{onCalcFreq}}">
+</div>
+<div class="wc-slider-group">
+<div class="wc-slider-head">
+<label class="wc-lbl" for="wc-people">How many people do it</label>
+<span class="wc-val">{{calcPeopleText}}</span>
+</div>
+<input id="wc-people" class="wc-range" type="range" min="1" max="200" step="1" value="{{calcPeople}}" aria-valuetext="{{calcPeopleText}}" onInput="{{onCalcPeople}}" onChange="{{onCalcPeople}}">
+</div>
+<div class="wc-slider-group">
+<div class="wc-slider-head">
+<label class="wc-lbl" for="wc-rate">Cost of an hour of someone’s time</label>
+<span class="wc-val">{{calcRateText}}</span>
+</div>
+<input id="wc-rate" class="wc-range" type="range" min="30" max="150" step="5" value="{{calcRate}}" aria-valuetext="{{calcRateText}}" aria-describedby="wc-rate-hint" onInput="{{onCalcRate}}" onChange="{{onCalcRate}}">
+<p id="wc-rate-hint" class="wc-hint">Salary, benefits, and overhead together. Use a rough average.</p>
+</div>
+</div>
+<div class="wc-results" aria-live="polite">
+<div class="wc-big-stat">
+<span class="wc-big-num">{{calcHoursFmt}}</span>
+<span class="wc-stat-lbl">hours a year</span>
+</div>
+<div class="wc-sub-stats">
+<div class="wc-sub-stat">
+<span class="wc-sub-num">{{calcCostFmt}}</span>
+<span class="wc-stat-lbl">a year in people’s time</span>
+</div>
+<div class="wc-sub-stat">
+<span class="wc-sub-num">{{calcFteFmt}}</span>
+<span class="wc-stat-lbl">people’s worth of time</span>
+</div>
+</div>
+<p class="wc-plain">{{calcFteLead}}<strong>{{calcFteBold}}</strong>{{calcFteTail}}</p>
+<div class="wc-extra">
+<p class="wc-extra-lbl">And that’s only the time you can see</p>
+<div class="wc-chips">
+<div class="wc-chip"><strong>Waiting.</strong> Other people sit idle while it happens.</div>
+<div class="wc-chip"><strong>Mistakes.</strong> Repeated work creates errors that need fixing later.</div>
+<div class="wc-chip"><strong>Focus.</strong> Switching tasks costs more time than the task itself.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div class="th-art-bottom">
+<div class="th-limits" role="note" aria-label="What this doesn’t show">
+<p class="th-limits-h">What this doesn’t show</p>
+<p class="th-limits-p">{{artLimits}}</p>
+</div>
+<p class="th-takeaway"><strong>{{artTakeaway}}</strong></p>
+<div class="th-next-row">
+<a href="{{aaContactHref}}" class="np-send-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
+<a href="{{nextArtUrl}}" class="th-next-art" onClick="{{goNextArt}}">Next article: {{nextArtTitle}} <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</sc-if>
+</sc-if>
 <sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
 <section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 3vw, 44px) 5vw clamp(84px, 6vw, 98px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.5vw, 40px)">
@@ -1018,6 +1339,7 @@
     <h2>What’s really going on</h2>
     <p>If you’re stuck: “Revenue is up. Profit isn’t.” “We hired more people, and everyone is still at full capacity.” “Everything is a priority, so nothing is.” “My best people are burning out on workarounds.” If you’re ready to grow: “We’re ready to grow, but our systems aren’t.” “Every new client adds more work than it should.” “We want to scale without simply adding more people.” “We’re not sure our team can handle what’s next.”</p>
     <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
+    <p>Want to see how it adds up? <a href="/our-thinking/">Explore our thinking →</a></p>
   </section>
 
   <section>
@@ -1065,6 +1387,16 @@
     <ul>
       <li><strong>We lead the change:</strong> When the organization needs hands-on help, we lead the work with your team while your executives sponsor it. Then we coach them to own it, so it lasts after we leave.</li>
       <li><strong>You lead the change:</strong> When you’re ready to drive it yourself, we work alongside you, bringing the assessment, the method, and an outside eye to clear the path.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><a href="/our-thinking/">Our thinking</a></h2>
+    <p>Short reads, with something to try. These are the ideas behind how we work. Each one takes a few minutes. Read it, try it, or both.</p>
+    <ul>
+      <li><strong><a href="/our-thinking/growing-at-the-same-pace/">Are you growing at the same pace?</a></strong> (Leadership and the organization · 3 minutes · Interactive) — Leadership and the organization each grow in stages. See how well yours fit.</li>
+      <li><strong><a href="/our-thinking/what-are-signals/">What are signals?</a></strong> (Signals · 4 minutes · Interactive) — How information changes on its way to the top, and why good decisions fail.</li>
+      <li><strong><a href="/our-thinking/how-small-tasks-add-up/">How one small task adds up</a></strong> (Waste · 3 minutes · Interactive) — A few minutes here and there can quietly cost you weeks a year.</li>
     </ul>
   </section>
 
@@ -1151,7 +1483,7 @@
   </section>
 </main>
 <div id="app"></div>
-<script src="/assets/js/runtime.js?v=20261126-01"></script>
-<script src="/assets/js/site.js?v=20261126-01"></script>
+<script src="/assets/js/runtime.js?v=20261126-06"></script>
+<script src="/assets/js/site.js?v=20261126-06"></script>
 </body>
 </html>
