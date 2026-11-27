@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261126-04">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126-05">
 <noscript><link rel="stylesheet" href="/.netlify/functions/form-guard"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -81,7 +81,7 @@
           "@type": "Service",
           "name": "The Alignment Assessment",
           "category": "Strategy",
-          "description": "Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand: We learn how your organization works today. Weeks 2 and 3 — Map: We map how the work really gets done. Week 4 — Deconstruct: We show you what we found, and what it costs. Includes a Productivity, Efficiency, Performance, and Health Report and a visual map of how your work gets done."
+          "description": "Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand. Weeks 2 and 3 — Map. Week 4 — Deconstruct. You get one report, with a map of how your work gets done, showing your productivity, efficiency, performance, and health, where you’re losing time and money, and the trade-offs to make."
         }
       },
       {
@@ -302,109 +302,20 @@
 <button type="button" class="np-hero-next" onClick="{{toGoingOn}}" data-hide="{{heroNextHide}}" data-bob="{{heroNextBob}}" aria-hidden="{{heroNextAriaHidden}}" tabindex="{{heroNextTabIndex}}">What’s really going on<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </section>
 
-<section id="going-on" class="go-sec" aria-labelledby="going-on-h">
+<section id="going-on" class="go-sec" data-lens="{{goLens}}" aria-labelledby="going-on-h">
 <div class="go-wrap">
 <h2 class="np-h go-h" id="going-on-h">What’s really going on</h2>
 <ul class="go-quotes" aria-label="What we keep hearing">
 <sc-for list="{{quotes}}" as="q" hint-placeholder-count="4">
-<li class="go-quote">{{q.t}}</li>
+<li class="go-quote">
+<span class="go-q-stuck" aria-hidden="{{q.stuckAria}}">{{q.stuckT}}</span>
+<span class="go-q-grow" aria-hidden="{{q.growAria}}">{{q.growT}}</span>
+</li>
 </sc-for>
 </ul>
 <div class="go-lines">
 <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
-<p>It builds up when leadership, management, and the people doing the work drift out of step.</p>
 </div>
-</div>
-<div id="gap" lang="en" class="gx-sec" data-i="0" data-open="0" role="region" aria-label="Why growth is hard">
-<div class="lv-track gx-track" ref="{{gxRef}}" tabindex="-1">
-<div class="lv-panel" data-k="pick">
-<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px)">
-<div class="gx-head">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
-<span class="np-trytag">Try it</span>
-<h2 class="np-h" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Why growth is hard, and staying stuck is easy.</h2>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p class="gx-pick-sub" style="margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55">Growth depends on two things moving together. One is how leaders decide and act. The other is how the organization operates and performs. When leadership asks for more than the organization can do, performance comes at the cost of health, and people burn out. When it asks for less, the organization’s potential goes to waste.</p>
-<p class="np-tap-cue">Tap to explore.</p>
-</div>
-</div>
-<div class="mx-try">
-<p class="gx-pick-lead" style="margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.5; font-weight: 600">Try it. Pick where you are today on each scale, then see how well they fit. Every stage is a starting point, not a score.</p>
-<button type="button" class="np-pill mx-listen" onClick="{{gapListen}}" aria-pressed="{{gapPlaying}}" title="{{gapListenTitle}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="{{gapListenIcon}}" fill="currentColor"></path></svg><span>{{gapListenLabel}}</span></button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p class="mx-says mx-lead-c" aria-live="polite">{{mxLeadSays}}</p>
-<p class="mx-scale-t mx-lead-c" style="margin: 0; font-size: 16px; font-weight: 700">How leadership decides and acts</p>
-<div role="radiogroup" aria-label="How leadership decides and acts" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
-<sc-for list="{{mxLead}}" as="o" hint-placeholder-count="5">
-<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span></button>
-</sc-for>
-</div>
-<div aria-hidden="true" style="position: relative; height: clamp(58px, 6vw, 84px)">
-<div style="{{mxBand}}"></div>
-<p style="{{mxBandLabel}}">{{mxGapLabel}}</p>
-</div>
-<div role="radiogroup" aria-label="How the organization runs and performs" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(4px, 1vw, 14px)">
-<sc-for list="{{mxOrg}}" as="o" hint-placeholder-count="5">
-<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.btn}}"><span style="{{o.bar}}"></span><span style="{{o.name}}">{{o.t}}</span><span class="mx-tag" style="{{o.tagStyle}}">{{o.tag}}</span></button>
-</sc-for>
-</div>
-<p class="mx-scale-t mx-org-c" style="margin: 0; font-size: 16px; font-weight: 700">How the organization runs and performs</p>
-<p class="mx-says mx-org-c" aria-live="polite">{{mxOrgSays}}</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
-<button type="button" class="np-pill gx-feel" data-flash="{{gxFeelFlash}}" onClick="{{gxOpen}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 28px; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Feel the gap<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg></button>
-<p class="gx-pick-note" aria-live="polite" style="margin: 0; font-size: 16px">{{mxTitle}}</p>
-</div>
-</div>
-</div>
-<div class="lv-panel gx-p" data-k="over" role="group" aria-label="Your gap, 1 of 5">
-<div class="gx-box">
-<p class="gx-k" style="color: #ECE8E1">Your gap<span>1 of 5</span></p>
-<p class="gx-big">{{mxTitle}}</p>
-<p class="gx-def">{{mxDefs}}</p>
-<p class="gx-tag" style="{{gxTagStyle}}">{{mxGapLabel}}</p>
-</div>
-</div>
-<div class="lv-panel gx-p" data-k="lead" role="group" aria-label="What the leader feels, 2 of 5">
-<div class="gx-box">
-<p class="gx-k" style="color: #F2A884">What the leader feels<span>2 of 5</span></p>
-<p class="gx-big">{{mxFeels}}</p>
-<p class="gx-ctx">{{mxTitle}}</p>
-</div>
-</div>
-<div class="lv-panel gx-p" data-k="org" role="group" aria-label="What the organization experiences, 3 of 5">
-<div class="gx-box">
-<p class="gx-k" style="color: #9ED6D9">What the organization experiences<span>3 of 5</span></p>
-<p class="gx-big">{{mxSenses}}</p>
-<p class="gx-ctx">{{mxTitle}}</p>
-</div>
-</div>
-<div class="lv-panel gx-p" data-k="gap" role="group" aria-label="The challenge, 4 of 5">
-<div class="gx-box">
-<p class="gx-k" style="color: #ECE8E1">The challenge<span>4 of 5</span></p>
-<p class="gx-big">{{mxChallenge}}</p>
-<p class="gx-ctx">{{mxTitle}}</p>
-</div>
-</div>
-<div class="lv-panel gx-p" data-k="start" role="group" aria-label="Where we come in, 5 of 5">
-<div class="gx-box">
-<p class="gx-k" style="color: #F2A884">Where we come in<span>5 of 5</span></p>
-<p class="gx-big">{{gxStart}}</p>
-<p class="gx-ctx">{{mxTitle}}</p>
-<div class="gx-acts">
-<button type="button" class="np-pill gx-feel" onClick="{{toContact}}" style="min-height: 52px; padding: 14px 26px; background: #E98973; color: #2B2B2B; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Talk to us about your gap</button>
-<button type="button" class="np-pill gx-restart" onClick="{{gxRestart}}" style="min-height: 52px; padding: 14px 26px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Start over</button>
-</div>
-</div>
-</div>
-</div>
-<div class="gx-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<button type="button" class="gx-spine" onClick="{{gxNext}}" aria-label="Next card" data-gx-spine="">
-<span class="lv-spine-t"><span class="gx-l gx-l0">Feel the gap</span><span class="gx-l gx-lm">Next</span><span class="gx-l gx-l4">Start over</span></span>
-<svg class="lv-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
-</button>
 </div>
 </section>
 
@@ -425,64 +336,31 @@
 <ol class="aa-notes">
 <li class="aa-nwrap aa-nw1">
 <span class="aa-mwk">Week 1</span>
-<div class="aa-note aa-n1"><b>Understand</b><span>We learn how your organization works today.</span></div>
+<div class="aa-note aa-n1"><b>Understand</b></div>
 </li>
 <li class="aa-nwrap aa-nw2">
 <span class="aa-mwk">Weeks 2 and 3</span>
-<div class="aa-note aa-n2"><b>Map</b><span>We map how the work really gets done.</span></div>
+<div class="aa-note aa-n2"><b>Map</b></div>
 </li>
 <li class="aa-nwrap aa-nw3">
 <span class="aa-mwk">Week 4</span>
-<div class="aa-note aa-n3"><b>Deconstruct</b><span>We show you what we found, and what it costs.</span></div>
+<div class="aa-note aa-n3"><b>Deconstruct</b></div>
 </li>
 </ol>
 </div>
 </div>
-<div class="aa-get-block">
-<p class="aa-kicker">What you get</p>
-<div class="aa-get-grid">
-<div class="aa-gcard">
-<h3 class="aa-gt">A Productivity, Efficiency, Performance, and Health Report</h3>
-<p class="aa-gd">It shows how well your organization really works, and what that’s costing you.</p>
-<ul class="aa-glist">
-<li><strong>Productivity.</strong> How much gets done.</li>
-<li><strong>Efficiency.</strong> How much time and effort it takes.</li>
-<li><strong>Performance.</strong> Whether it gets the results you want.</li>
-<li><strong>Health.</strong> Whether your people and systems can keep it up.</li>
-</ul>
+<div class="aa-get-one">
+<p class="aa-kicker">You get</p>
+<p class="aa-get-main"><strong>One report, with a map of how your work gets done.</strong></p>
+<p class="aa-get-sub">It shows your productivity, efficiency, performance, and health, where you’re losing time and money, and the trade-offs to make.</p>
 </div>
-<div class="aa-gcard">
-<h3 class="aa-gt">A visual map of how your work gets done</h3>
-<p class="aa-gd">You see where work slows down, and where time and money leak out.</p>
-</div>
-</div>
-</div>
-<div class="aa-cols">
-<article class="aa-card" data-on="{{aaStuckOn}}">
-<p class="aa-lens">If you’re stuck</p>
-<h3 class="aa-q">Find out what being stuck is costing you.</h3>
-<p class="aa-sub">You see where you lose time and money, and how much.</p>
-<p class="aa-sub aa-sub-last">You see the trade-offs. What to stop, so you can move in the right direction.</p>
-</article>
-<div class="aa-or" aria-hidden="true">or</div>
-<article class="aa-card" data-on="{{aaGrowOn}}">
-<p class="aa-lens">If you’re ready to grow</p>
-<h3 class="aa-q">Find out what growth will really cost you.</h3>
-<p class="aa-sub">You see where waste would grow as you grow, before you spend on it.</p>
-<p class="aa-sub aa-sub-last">You see the trade-offs. What to fix first, so growth costs less.</p>
-</article>
-</div>
-<div class="aa-find">
-<p class="aa-find-lbl">What we often find</p>
-<ul class="aa-find-grid">
-<sc-for list="{{aaOftenFind}}" as="af" hint-placeholder-count="4">
-<li>{{af.t}}</li>
-</sc-for>
-</ul>
+<div class="aa-lenses">
+<p class="aa-lline" data-on="{{aaStuckOn}}"><strong>If you’re stuck.</strong> See what being stuck is costing you.</p>
+<p class="aa-lline" data-on="{{aaGrowOn}}"><strong>If you’re ready to grow.</strong> See what growth will really cost you.</p>
 </div>
 <div class="aa-acts">
 <a href="{{aaContactHref}}" class="np-send-btn aa-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
-<p class="aa-risk">Fixed scope, fixed fee, agreed before we start. What we find is yours to keep.</p>
+<p class="aa-risk">Fixed scope, fixed fee. What we find is yours to keep.</p>
 <a href="#what" class="aa-next-link" onClick="{{toWhatNext}}">See what we do next <span aria-hidden="true">↓</span></a>
 </div>
 </div>
@@ -702,6 +580,26 @@
 </section>
 
 <section id="signals" class="sg" aria-labelledby="sg-h">
+<div class="sg-voices">
+<div class="sg-v-wrap">
+<p class="sg-v-kicker">What it sounds like</p>
+<div class="sg-v-grid" ref="{{sgVoicesRef}}">
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We need to grow faster.</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We can’t take on anything else.</p></div>
+</div>
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">Why does everything take so long?</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">Every decision needs three approvals.</p></div>
+</div>
+<div class="sg-v-pair">
+<div class="sg-v-msg sg-v-lead"><span class="sg-v-lbl">Leadership</span><p class="sg-v-bub">We hired more people.</p></div>
+<div class="sg-v-msg sg-v-team"><span class="sg-v-lbl">The team</span><p class="sg-v-bub">We’re still at full capacity.</p></div>
+</div>
+</div>
+<p class="sg-v-close"><strong>Both are right, from where they stand.</strong> Here’s why.</p>
+</div>
+</div>
 <div class="sg-wrap">
 <div class="sg-head">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
@@ -1118,13 +1016,13 @@
 
   <section>
     <h2>What’s really going on</h2>
-    <p>Leaders call us when their organization is <strong>stuck</strong> (“Revenue is up. Profit isn’t.”) or when they want their organization to <strong>grow</strong> (“We want to grow without our costs growing at the same rate.”).</p>
-    <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load. It builds up when leadership, management, and the people doing the work drift out of step.</p>
+    <p>If you’re stuck: “Revenue is up. Profit isn’t.” “We hired more people, and everyone is still at full capacity.” “Everything is a priority, so nothing is.” “My best people are burning out on workarounds.” If you’re ready to grow: “We’re ready to grow, but our systems aren’t.” “Every new client adds more work than it should.” “We want to scale without simply adding more people.” “We’re not sure our team can handle what’s next.”</p>
+    <p><strong>Extra steps, delays, rework, and unclear ownership slow everything down.</strong> We call it organizational load.</p>
   </section>
 
   <section>
     <h2>The Alignment Assessment</h2>
-    <p>The starting point. Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand: We learn how your organization works today. Weeks 2 and 3 — Map: We map how the work really gets done. Week 4 — Deconstruct: We show you what we found, and what it costs. What you get: A Productivity, Efficiency, Performance, and Health Report (Productivity, Efficiency, Performance, and Health) and a visual map of how your work gets done. If you’re stuck — Find out what being stuck is costing you. If you’re ready to grow — Find out what growth will really cost you. Fixed scope, fixed fee, agreed before we start. What we find is yours to keep. <a href="/lets-talk/?reason=assessment">Request your assessment</a>.</p>
+    <p>The starting point. Four weeks to see where you stand, and which direction to take. We check whether your leadership, your management, and the people doing the work are moving in the same direction. Week 1 — Understand. Weeks 2 and 3 — Map. Week 4 — Deconstruct. You get: <strong>One report, with a map of how your work gets done.</strong> It shows your productivity, efficiency, performance, and health, where you’re losing time and money, and the trade-offs to make. <strong>If you’re stuck.</strong> See what being stuck is costing you. <strong>If you’re ready to grow.</strong> See what growth will really cost you. Fixed scope, fixed fee. What we find is yours to keep. <a href="/lets-talk/?reason=assessment">Request your assessment</a>.</p>
   </section>
 
   <section>
@@ -1160,6 +1058,7 @@
     <p>We treat your organization as a living system. That’s why we don’t hand you answers. We build them with you. Every engagement starts at a whiteboard. We map the conversation, take the problem apart, and rebuild it with the people who live it, through six steps (Understand, Map, Deconstruct, Reconstruct, Deliver, and Reflect), then the loop starts again until it holds. Everything we do follows these six steps, from the first assessment to looking ahead.</p>
     <p>Our living-system principles: Everything is connected; Listen to the signals; Close the loop; Create conditions, not control; Leave room for what emerges.</p>
     <h3>Good decisions fail on the wrong signals</h3>
+    <p>What it sounds like — Leadership: “We need to grow faster.” The team: “We can’t take on anything else.” Leadership: “Why does everything take so long?” The team: “Every decision needs three approvals.” Leadership: “We hired more people.” The team: “We’re still at full capacity.” <strong>Both are right, from where they stand.</strong> Here’s why.</p>
     <p>We look at every organization through four layers, from strategy at the top to the foundations underneath. Signals start where the work is, and by the time a signal reaches the top, it has changed. Leaders aren’t making bad decisions. They’re deciding on signals that have shifted through the layers. Each layer hears a different version of the same problem, and the misalignment between them creates the load. We sense the signal where it starts and shape what happens next, in weeks, not months.</p>
     <h3>Two ways we can work together</h3>
     <p>You can lead the change with our support, or we can lead it for you. Either way, it follows the same six steps.</p>

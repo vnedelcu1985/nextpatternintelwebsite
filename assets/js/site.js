@@ -93,10 +93,10 @@ const LENS = {
     hear: 'Ready to grow sounds different. It’s ambition, with a question underneath.',
     foot: 'Ready to grow? Let’s find the way.',
     quotes: [
-      '“We want to grow without our costs growing at the same rate.”',
-      '“We know it’s time to grow. We don’t know where to start.”',
-      '“There’s waste in how we work, and I want it gone before we scale.”',
-      '“We have options. We’re not sure which one to bet on.”'
+      '“We’re ready to grow, but our systems aren’t.”',
+      '“Every new client adds more work than it should.”',
+      '“We want to scale without simply adding more people.”',
+      '“We’re not sure our team can handle what’s next.”'
     ]
   }
 };
@@ -214,7 +214,7 @@ const ROUTE_META = {
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk' }
 };
 const HASH_TAB = {
-  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what', gap: 'what',
+  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
@@ -1570,10 +1570,13 @@ class Component extends DCLogic {
       setStuck: () => this.setState({ lens: 'stuck', closed: true, lensInteracted: true }),
       setGrow: () => this.setState({ lens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
-      quotes: L.quotes.map((t) => ({
-        t: t,
-        style: `margin:0; max-width:30ch; font-size:clamp(24px, 2.7vw, 40px); line-height:1.08; font-weight:700; letter-spacing:-0.01em; color:${dark ? '#F2A884' : '#9E5139'}; transition:color 0.4s`
+      quotes: LENS.stuck.quotes.map((stTxt, i) => ({
+        stuckT: stTxt,
+        growT: LENS.grow.quotes[i],
+        stuckAria: grow ? 'true' : 'false',
+        growAria: grow ? 'false' : 'true'
       })),
+      goLens: grow ? 'grow' : 'stuck',
       who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
       aaOftenFind: AA_OFTEN_FIND.map((t) => ({ t: t })),
       aaStuckOn: stuck ? '1' : '0',
@@ -1830,6 +1833,31 @@ class Component extends DCLogic {
         if (!('IntersectionObserver' in window)) { this.setState({ drawn: true }); return; }
         this._io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { this.setState({ drawn: true }); this._io.disconnect(); } }, { threshold: 0.15 });
         this._io.observe(el);
+      }),
+      sgVoicesRef: this._sgvref || (this._sgvref = (el) => {
+        if (!el) return;
+        const pairs = el.querySelectorAll('.sg-v-pair');
+        const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) {
+          pairs.forEach((p) => p.setAttribute('data-v-in', '1'));
+          return;
+        }
+        if (this._sgvIo) this._sgvIo.disconnect();
+        if (!this._sgvSeen) this._sgvSeen = new WeakSet();
+        pairs.forEach((p) => {
+          if (this._sgvSeen.has(p)) p.setAttribute('data-v-in', '1');
+          else p.setAttribute('data-v-in', '0');
+        });
+        this._sgvIo = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.setAttribute('data-v-in', '1');
+              this._sgvSeen.add(e.target);
+              this._sgvIo.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        pairs.forEach((p) => { if (!this._sgvSeen.has(p)) this._sgvIo.observe(p); });
       }),
       steps: STEPS.map((s, i) => ({
         n: String(i + 1),
