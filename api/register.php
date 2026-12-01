@@ -4,21 +4,28 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib/form-utils.php';
 require_once __DIR__ . '/lib/nojs-pages.php';
 
+// Switch to true and add a date to NPI_SESSION_DATES if a second date opens later.
+const NPI_MULTI_DATE = false;
+const NPI_SESSION_DATES = ['Tuesday, February 9, 2027'];
+const NPI_EVENT_TIME = '8:30 a.m. to 4:30 p.m.';
+
 function npi_normalize_session_date($raw): string {
-    $s = strtolower(npi_clean_single_line($raw, 60));
-    if ($s === 'monday, february 8, 2027' || $s === 'february 8, 2027' || $s === 'feb-8') {
-        return 'Monday, February 8, 2027';
+    if (!NPI_MULTI_DATE) {
+        return NPI_SESSION_DATES[0];
     }
-    if ($s === 'tuesday, february 9, 2027' || $s === 'february 9, 2027' || $s === 'feb-9') {
+    $s = strtolower(npi_clean_single_line($raw, 60));
+    foreach (NPI_SESSION_DATES as $candidate) {
+        if (strtolower($candidate) === $s) {
+            return $candidate;
+        }
+    }
+    if ($s === 'february 9, 2027' || $s === 'feb-9') {
         return 'Tuesday, February 9, 2027';
     }
     return '';
 }
 
 function npi_date_slug(string $label): string {
-    if ($label === 'Monday, February 8, 2027') {
-        return 'feb-8';
-    }
     if ($label === 'Tuesday, February 9, 2027') {
         return 'feb-9';
     }
@@ -37,8 +44,8 @@ function npi_validate_registration(array $data): array {
     ];
 
     $fieldErrors = [];
-    if ($values['sessionDate'] === '') {
-        $fieldErrors['sessionDate'] = 'Select Monday, February 8 or Tuesday, February 9, 2027.';
+    if (NPI_MULTI_DATE && $values['sessionDate'] === '') {
+        $fieldErrors['sessionDate'] = 'Select an available date.';
     }
     if ($values['name'] === '') {
         $fieldErrors['name'] = 'Add your name.';
@@ -47,9 +54,6 @@ function npi_validate_registration(array $data): array {
         $fieldErrors['email'] = 'Add your email address.';
     } elseif (!npi_is_valid_email($values['email'])) {
         $fieldErrors['email'] = 'Check your email address (for example name@company.com).';
-    }
-    if ($values['organization'] === '') {
-        $fieldErrors['organization'] = 'Add your organization.';
     }
     if ($values['role'] === '') {
         $fieldErrors['role'] = 'Add your role and title.';
@@ -104,7 +108,7 @@ $teamText = implode("\n", [
     'New invitation request received via nextpatternintel.com',
     '',
     "Event: {$eventName}",
-    "Preferred day: {$values['sessionDate']} ({$eventLocation})",
+    "Date: {$values['sessionDate']}, " . NPI_EVENT_TIME . " ({$eventLocation})",
     "Name: {$values['name']}",
     "Email: {$values['email']}",
     "Organization: {$values['organization']}",
@@ -117,6 +121,8 @@ $teamText = implode("\n", [
     "Submitted: {$nowStr}",
 ]);
 
+$who = $values['organization'] !== '' ? "{$values['name']}, {$values['organization']}" : $values['name'];
+
 $oBooking = $config['oksanaBookingUrl'] !== ''
     ? $config['oksanaBookingUrl']
     : '[Online booking link coming soon — we will follow up by email]';
@@ -127,14 +133,14 @@ $vBooking = $config['valentinBookingUrl'] !== ''
 $visitorText = implode("\n", [
     "Hi {$values['name']},",
     '',
-    "Thank you for your interest in {$eventName}. Each session has eight seats, so we start with a short conversation to make sure it’s the right fit for you.",
+    "Thank you for your interest in {$eventName}. Seats are strictly limited to eight, so we start with a short conversation to make sure it’s the right fit for you.",
     '',
     'Book a 15-minute call with either of us:',
     '',
     "Book with Oksana: {$oBooking}",
     "Book with Valentin: {$vBooking}",
     '',
-    "If it’s a fit, we’ll send your invitation for {$values['sessionDate']}, with the invoice and payment instructions. The fee is \$1,800 plus HST, and nothing is charged until you’re invited.",
+    "If it’s a fit, we’ll send your invitation for {$values['sessionDate']} (" . NPI_EVENT_TIME . "), with the invoice and payment instructions. The fee is \$1,800 plus HST, and nothing is charged until you’re invited.",
     '',
     'Talk soon,',
     'Oksana Niedzielski and Valentin Nedelcu',
@@ -147,7 +153,7 @@ try {
         [
             'to' => $config['notifyEmails'],
             'replyTo' => $values['email'],
-            'subject' => "New invitation request: {$eventName} — {$values['name']}, {$values['organization']}",
+            'subject' => "New invitation request: {$eventName} — {$who}",
             'text' => $teamText,
         ],
         [

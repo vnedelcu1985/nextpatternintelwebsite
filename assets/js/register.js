@@ -2,6 +2,8 @@
   'use strict';
 
   var loadedAt = Date.now();
+  var MULTI_DATE = false; // Set to true and add another option to SESSION_DATES if a second session opens.
+  var SESSION_DATES = ['Tuesday, February 9, 2027'];
   var EVENT_TITLES = {
     'dialogue': 'The Architecture of Leadership',
     'architecture-of-leadership': 'The Architecture of Leadership'
@@ -9,7 +11,6 @@
 
   function byId(id) { return document.getElementById(id); }
 
-  // Event name from URL query (?event=...) on /register/
   var titleEl = byId('rg-event-title');
   try {
     var params = new URLSearchParams(window.location.search || '');
@@ -18,9 +19,8 @@
       if (titleEl) titleEl.textContent = EVENT_TITLES[evSlug];
     }
     var dateEl = byId('rg-thanks-date');
-    var dSlug = (params.get('date') || '').trim().toLowerCase();
-    if (dateEl && (dSlug === 'feb-8' || dSlug === 'feb-9')) {
-      dateEl.textContent = 'Preferred day: ' + (dSlug === 'feb-8' ? 'Monday, February 8, 2027' : 'Tuesday, February 9, 2027') + ' (one-day session) · Le Germain Hotel, Toronto';
+    if (dateEl) {
+      dateEl.textContent = SESSION_DATES[0] + ', 8:30 a.m. to 4:30 p.m. · Le Germain Hotel, Toronto';
       dateEl.hidden = false;
     }
   } catch (e) {}
@@ -48,22 +48,24 @@
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
   }
 
-  ['name', 'email', 'organization', 'role', 'message'].forEach(function (k) {
+  ['name', 'email', 'role', 'message'].forEach(function (k) {
     var el = byId('rg-' + k);
     if (el) el.addEventListener('input', function () { clearErr(k); });
   });
 
-  var dateRadios = form.querySelectorAll('input[name="sessionDate"]');
-  for (var i = 0; i < dateRadios.length; i++) {
-    dateRadios[i].addEventListener('change', function () { clearErr('sessionDate'); });
+  if (MULTI_DATE) {
+    var dateRadios = form.querySelectorAll('input[name="sessionDate"]');
+    for (var i = 0; i < dateRadios.length; i++) {
+      dateRadios[i].addEventListener('change', function () { clearErr('sessionDate'); });
+    }
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
 
-    var checkedDate = form.querySelector('input[name="sessionDate"]:checked');
-    var sessionDate = checkedDate ? checkedDate.value : '';
+    var checkedDate = MULTI_DATE ? form.querySelector('input[name="sessionDate"]:checked') : null;
+    var sessionDate = MULTI_DATE ? (checkedDate ? checkedDate.value : '') : SESSION_DATES[0];
     var name = String((byId('rg-name') || {}).value || '').trim();
     var email = String((byId('rg-email') || {}).value || '').trim();
     var organization = String((byId('rg-organization') || {}).value || '').trim();
@@ -73,17 +75,17 @@
     var hp = String((form.querySelector('input[name="company_website"]') || {}).value || '');
 
     var errs = {};
-    if (!sessionDate) errs.sessionDate = 'Select Monday, February 8 or Tuesday, February 9, 2027.';
+    if (MULTI_DATE && !sessionDate) errs.sessionDate = 'Select an available date.';
     if (!name) errs.name = 'Add your name.';
     if (!email) errs.email = 'Add your email address.';
     else if (!/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
       errs.email = 'Check your email address (for example name@company.com).';
     }
-    if (!organization) errs.organization = 'Add your organization.';
     if (!role) errs.role = 'Add your role and title.';
     if (!message) errs.message = 'Share a sentence or two about what’s top of mind for you.';
 
-    ['sessionDate', 'name', 'email', 'organization', 'role', 'message'].forEach(function (k) {
+    var errKeys = MULTI_DATE ? ['sessionDate', 'name', 'email', 'role', 'message'] : ['name', 'email', 'role', 'message'];
+    errKeys.forEach(function (k) {
       setErr(k, errs[k] || '');
     });
 
@@ -99,20 +101,22 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
 
+    var payload = {
+      name: name,
+      email: email,
+      organization: organization,
+      role: role,
+      phone: phone,
+      message: message,
+      company_website: hp,
+      loadedAt: loadedAt
+    };
+    if (MULTI_DATE) payload.sessionDate = sessionDate;
+
     fetch('/api/register.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        sessionDate: sessionDate,
-        name: name,
-        email: email,
-        organization: organization,
-        role: role,
-        phone: phone,
-        message: message,
-        company_website: hp,
-        loadedAt: loadedAt
-      })
+      body: JSON.stringify(payload)
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
@@ -127,7 +131,7 @@
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Request an invitation'; }
         var fe = (result.body && result.body.fieldErrors) || {};
-        ['sessionDate', 'name', 'email', 'organization', 'role', 'message'].forEach(function (k) {
+        errKeys.forEach(function (k) {
           setErr(k, fe[k] || '');
         });
         if (formErr) {

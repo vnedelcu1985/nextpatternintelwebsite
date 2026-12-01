@@ -163,8 +163,10 @@ function renderRegisterErrorHtml({ values, fieldErrors = {}, formError = '', eve
     <p class="rg-series" style="margin:0 0 10px">The Dialogue series</p>
     <h1 style="margin:0 0 14px;font-size:clamp(32px,3.8vw,48px);line-height:1.05;font-weight:650">${escapeHtml(eventName)}</h1>
     <dl class="rg-meta" style="margin-bottom:28px">
-      <div><dt>Dates</dt><dd>February 8 or February 9, 2027 (one-day session)</dd></div>
-      <div><dt>Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
+      <div><dt>Date</dt><dd>Tuesday, February 9, 2027</dd></div>
+      <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
+      <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
+      <div><dt>Seats</dt><dd>Strictly eight</dd></div>
       <div><dt>Fee</dt><dd>$1,800 plus HST, if invited</dd></div>
     </dl>
     <div class="np-card">
@@ -173,16 +175,8 @@ function renderRegisterErrorHtml({ values, fieldErrors = {}, formError = '', eve
         <p class="np-chat-bubble">Tell us a little about yourself, and we’ll reach out to book a short call.</p>
       </div>
       ${formError ? `<div role="alert" aria-live="polite" class="np-err" style="margin:0 0 24px;font-size:15px">${escapeHtml(formError)}</div>` : ''}
-      <form method="POST" action="/.netlify/functions/register" class="np-form" novalidate>
+      <form method="POST" action="/api/register.php" class="np-form" novalidate>
         <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
-        <fieldset style="margin:0;padding:0;border:none">
-          <legend class="np-label" style="margin-bottom:12px">Which day would you prefer?</legend>
-          <div class="np-date-grid">
-            <label class="np-date-opt"><input type="radio" name="sessionDate" value="Monday, February 8, 2027" required ${values.sessionDate === 'Monday, February 8, 2027' ? 'checked' : ''}><span>Monday, February 8, 2027</span></label>
-            <label class="np-date-opt"><input type="radio" name="sessionDate" value="Tuesday, February 9, 2027" required ${values.sessionDate === 'Tuesday, February 9, 2027' ? 'checked' : ''}><span>Tuesday, February 9, 2027</span></label>
-          </div>
-          ${errLine('sessionDate')}
-        </fieldset>
         <div class="np-form-row">
           <div>
             <label class="np-label" for="nj-r-name">Name</label>
@@ -197,9 +191,8 @@ function renderRegisterErrorHtml({ values, fieldErrors = {}, formError = '', eve
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-r-org">Organization</label>
-            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" required value="${escapeHtml(values.organization)}" aria-invalid="${fieldErrors.organization ? 'true' : 'false'}">
-            ${errLine('organization')}
+            <label class="np-label" for="nj-r-org">Organization <span class="np-opt">(optional)</span></label>
+            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" value="${escapeHtml(values.organization)}">
           </div>
           <div>
             <label class="np-label" for="nj-r-role">Role and title</label>

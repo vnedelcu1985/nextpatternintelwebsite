@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-01">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-02">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -223,10 +223,6 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         ? '<div role="alert" aria-live="polite" class="np-err" style="margin:0 0 24px;font-size:15px">' . npi_escape_html($formError) . '</div>'
         : '';
 
-    $date = (string)($values['sessionDate'] ?? '');
-    $c1 = $date === 'Monday, February 8, 2027' ? 'checked' : '';
-    $c2 = $date === 'Tuesday, February 9, 2027' ? 'checked' : '';
-
     $name = npi_escape_html($values['name'] ?? '');
     $email = npi_escape_html($values['email'] ?? '');
     $org = npi_escape_html($values['organization'] ?? '');
@@ -236,14 +232,11 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
 
     $invName = !empty($fieldErrors['name']) ? 'true' : 'false';
     $invEmail = !empty($fieldErrors['email']) ? 'true' : 'false';
-    $invOrg = !empty($fieldErrors['organization']) ? 'true' : 'false';
     $invRole = !empty($fieldErrors['role']) ? 'true' : 'false';
     $invMsg = !empty($fieldErrors['message']) ? 'true' : 'false';
 
-    $eDate = npi_err_line($fieldErrors, 'sessionDate');
     $eName = npi_err_line($fieldErrors, 'name');
     $eEmail = npi_err_line($fieldErrors, 'email');
-    $eOrg = npi_err_line($fieldErrors, 'organization');
     $eRole = npi_err_line($fieldErrors, 'role');
     $eMsg = npi_err_line($fieldErrors, 'message');
 
@@ -251,8 +244,10 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
     <p class="rg-series" style="margin:0 0 10px">The Dialogue series</p>
     <h1 style="margin:0 0 14px;font-size:clamp(32px,3.8vw,48px);line-height:1.05;font-weight:650">{$safeEvent}</h1>
     <dl class="rg-meta" style="margin-bottom:28px">
-      <div><dt>Dates</dt><dd>February 8 or February 9, 2027 (one-day session)</dd></div>
-      <div><dt>Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
+      <div><dt>Date</dt><dd>Tuesday, February 9, 2027</dd></div>
+      <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
+      <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
+      <div><dt>Seats</dt><dd>Strictly eight</dd></div>
       <div><dt>Fee</dt><dd>\$1,800 plus HST, if invited</dd></div>
     </dl>
     <div class="np-card">
@@ -263,14 +258,6 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
       {$formErrHtml}
       <form method="POST" action="/api/register.php" class="np-form" novalidate>
         <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
-        <fieldset style="margin:0;padding:0;border:none">
-          <legend class="np-label" style="margin-bottom:12px">Which day would you prefer?</legend>
-          <div class="np-date-grid">
-            <label class="np-date-opt"><input type="radio" name="sessionDate" value="Monday, February 8, 2027" required {$c1}><span>Monday, February 8, 2027</span></label>
-            <label class="np-date-opt"><input type="radio" name="sessionDate" value="Tuesday, February 9, 2027" required {$c2}><span>Tuesday, February 9, 2027</span></label>
-          </div>
-          {$eDate}
-        </fieldset>
         <div class="np-form-row">
           <div>
             <label class="np-label" for="nj-r-name">Name</label>
@@ -285,9 +272,8 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-r-org">Organization</label>
-            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" required value="{$org}" aria-invalid="{$invOrg}">
-            {$eOrg}
+            <label class="np-label" for="nj-r-org">Organization <span class="np-opt">(optional)</span></label>
+            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" value="{$org}">
           </div>
           <div>
             <label class="np-label" for="nj-r-role">Role and title</label>

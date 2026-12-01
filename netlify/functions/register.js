@@ -13,20 +13,24 @@ const {
 } = require('./lib/form-utils');
 const { renderRegisterErrorHtml } = require('./lib/nojs-pages');
 
+// Flip MULTI_DATE to true and add a second string to SESSION_DATES if a second date opens later.
+const MULTI_DATE = false;
 const SESSION_DATES = [
-  'Monday, February 8, 2027',
   'Tuesday, February 9, 2027'
 ];
+const EVENT_TIME = '8:30 a.m. to 4:30 p.m.';
 
 function normalizeSessionDate(raw) {
+  if (!MULTI_DATE) return SESSION_DATES[0];
   const s = cleanSingleLine(raw, 60).toLowerCase();
-  if (s === 'monday, february 8, 2027' || s === 'february 8, 2027' || s === 'feb-8') return 'Monday, February 8, 2027';
-  if (s === 'tuesday, february 9, 2027' || s === 'february 9, 2027' || s === 'feb-9') return 'Tuesday, February 9, 2027';
+  const match = SESSION_DATES.find((d) => d.toLowerCase() === s);
+  if (match) return match;
+  if (s === 'february 9, 2027' || s === 'feb-9') return 'Tuesday, February 9, 2027';
   return '';
 }
 
 function dateSlug(label) {
-  return label === 'Monday, February 8, 2027' ? 'feb-8' : label === 'Tuesday, February 9, 2027' ? 'feb-9' : '';
+  return label === 'Tuesday, February 9, 2027' ? 'feb-9' : '';
 }
 
 function validateRegistration(data) {
@@ -40,11 +44,10 @@ function validateRegistration(data) {
     message: cleanMultiLine(data.message, 500)
   };
   const fieldErrors = {};
-  if (!values.sessionDate) fieldErrors.sessionDate = 'Select Monday, February 8 or Tuesday, February 9, 2027.';
+  if (MULTI_DATE && !values.sessionDate) fieldErrors.sessionDate = 'Select an available date.';
   if (!values.name) fieldErrors.name = 'Add your name.';
   if (!values.email) fieldErrors.email = 'Add your email address.';
   else if (!isValidEmail(values.email)) fieldErrors.email = 'Check your email address (for example name@company.com).';
-  if (!values.organization) fieldErrors.organization = 'Add your organization.';
   if (!values.role) fieldErrors.role = 'Add your role and title.';
   if (!values.message) fieldErrors.message = 'Share a sentence or two about what’s top of mind for you.';
   return { values, fieldErrors, ok: Object.keys(fieldErrors).length === 0 };
@@ -90,7 +93,7 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
       'New invitation request received via nextpatternintel.com',
       '',
       `Event: ${eventName}`,
-      `Preferred day: ${values.sessionDate} (${eventLocation})`,
+      `Date: ${values.sessionDate}, ${EVENT_TIME} (${eventLocation})`,
       `Name: ${values.name}`,
       `Email: ${values.email}`,
       `Organization: ${values.organization}`,
@@ -103,20 +106,22 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
       `Submitted: ${nowStr}`
     ].join('\n');
 
+    const who = values.organization ? `${values.name}, ${values.organization}` : values.name;
+
     const oBooking = config.oksanaBookingUrl || '[Online booking link coming soon — we will follow up by email]';
     const vBooking = config.valentinBookingUrl || '[Online booking link coming soon — we will follow up by email]';
 
     const visitorText = [
       `Hi ${values.name},`,
       '',
-      `Thank you for your interest in ${eventName}. Each session has eight seats, so we start with a short conversation to make sure it’s the right fit for you.`,
+      `Thank you for your interest in ${eventName}. Seats are strictly limited to eight, so we start with a short conversation to make sure it’s the right fit for you.`,
       '',
       'Book a 15-minute call with either of us:',
       '',
       `Book with Oksana: ${oBooking}`,
       `Book with Valentin: ${vBooking}`,
       '',
-      `If it’s a fit, we’ll send your invitation for ${values.sessionDate}, with the invoice and payment instructions. The fee is $1,800 plus HST, and nothing is charged until you’re invited.`,
+      `If it’s a fit, we’ll send your invitation for ${values.sessionDate} (${EVENT_TIME}), with the invoice and payment instructions. The fee is $1,800 plus HST, and nothing is charged until you’re invited.`,
       '',
       'Talk soon,',
       'Oksana Niedzielski and Valentin Nedelcu',
@@ -130,7 +135,7 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
         teamMessage: {
           to: config.notifyEmails,
           replyTo: values.email,
-          subject: `New invitation request: ${eventName} — ${values.name}, ${values.organization}`,
+          subject: `New invitation request: ${eventName} — ${who}`,
           text: teamText
         },
         visitorMessage: {

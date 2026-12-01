@@ -43,9 +43,10 @@ RedirectMatch 404 ^/assets/audio/PUT-NARRATION-HERE\.txt$
   Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
 </If>
 
-# Serve clean top-level routes directly through index.html, and redirect legacy /about/.
+# Serve clean top-level routes directly through index.html, and redirect legacy /about/ and /architecture-of-leadership/.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^about/?$ /our-story/ [R=301,L]
+  RewriteRule ^architecture-of-leadership/?$ /register/ [R=301,L]
   RewriteRule ^(how-we-work|events|lets-talk)/?$ /index.html [L]
 </IfModule>

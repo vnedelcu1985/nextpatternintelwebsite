@@ -97,6 +97,18 @@
   force = true
 
 [[redirects]]
+  from = "/architecture-of-leadership"
+  to = "/register/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/architecture-of-leadership/"
+  to = "/register/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/how-we-work"
   to = "/index.html"
   status = 200

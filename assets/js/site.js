@@ -218,8 +218,8 @@ const ROUTE_META = {
 const THINKING_QUESTIONS = [
   'Why do good organizations get stuck?',
   'Why does growth always cost more than expected?',
-  'Where does the time go?',
-  'Why do good decisions fail?'
+  'Why is everyone busy, but nothing moves?',
+  'What isn’t reaching the top?'
 ];
 const THINKING_ARTICLES = [
   {
