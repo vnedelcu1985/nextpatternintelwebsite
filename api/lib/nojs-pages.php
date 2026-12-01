@@ -248,7 +248,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
       <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
       <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Maple Leaf Square, Toronto (View map)</a></dd></div>
       <div><dt>Seats</dt><dd>8</dd></div>
-      <div><dt>Fee</dt><dd>\$1,800 plus HST, if selected</dd></div>
+      <div><dt>Fee</dt><dd>\$1,800 plus HST</dd></div>
       <div><dt>Applications close</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
     </dl>
     <div class="np-card">

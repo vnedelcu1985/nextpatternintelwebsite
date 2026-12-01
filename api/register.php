@@ -140,7 +140,7 @@ $visitorText = implode("\n", [
     "Book with Oksana: {$oBooking}",
     "Book with Valentin: {$vBooking}",
     '',
-    "If it’s a fit, we’ll confirm your seat for {$values['sessionDate']} (" . NPI_EVENT_TIME . "), with the invoice and payment instructions. The fee is \$1,800 plus HST, if selected, and nothing is paid now.",
+    "If it’s a fit, we’ll confirm your seat for {$values['sessionDate']} (" . NPI_EVENT_TIME . "), with the invoice and payment instructions. The fee is \$1,800 plus HST, and nothing is paid now.",
     '',
     'Talk soon,',
     'Oksana Niedzielski and Valentin Nedelcu',
