@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-04">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-05">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -248,7 +248,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
       <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
       <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Maple Leaf Square, Toronto (View map)</a></dd></div>
       <div><dt>Seats</dt><dd>Up to 8</dd></div>
-      <div><dt>Fee</dt><dd>\$1,800 plus HST, if invited</dd></div>
+      <div><dt>Fee</dt><dd>\$1,800 plus HST</dd></div>
       <div><dt>Applications close</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
     </dl>
     <div class="np-card">
