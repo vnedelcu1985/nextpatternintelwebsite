@@ -41,16 +41,17 @@ return [
 This one-time setup makes every future push to `main` deploy automatically to SiteGround `public_html`.
 
 1. In **SiteGround Site Tools → Devs → SSH Keys Manager**:
-   - Under **Add New**, give it a name like `github-deploy` and click **Create** (leave passphrase empty so GitHub Actions can connect automatically).
+   - Under **Add New → GENERATE**, enter a Key Name (e.g. `github-deploy`), click **GENERATE** on Password (or type an 8+ character password and copy/save it), and click **CREATE**.
    - Under **Manage SSH Keys**, click the three dots (`⋮`) next to `github-deploy`:
-     - Click **SSH Credentials** and note your **Hostname** (or IP `35.209.193.6`), **Port** (`18765`), and **Username** (e.g. `u1234-xxxxxxxxxx`).
      - Click **Private Key** and copy the full private key (`-----BEGIN ...-----` to `-----END ...-----`).
+   - Note the **SSH Credentials** shown on the right: **Hostname**, **Username**, and **Port** (`18765`).
 2. In your GitHub repository (`https://github.com/vnedelcu1985/nextpatternintelwebsite`):
    - Go to **Settings → Secrets and variables → Actions → New repository secret**.
-   - Add these **3 required secrets**:
-     - `SG_SSH_HOST` = the Hostname (or IP `35.209.193.6`) from SiteGround SSH Credentials
-     - `SG_SSH_USER` = the Username from SiteGround SSH Credentials
+   - Add these **4 secrets**:
+     - `SG_SSH_HOST` = the Hostname from SiteGround SSH Credentials (e.g. `giow1027.siteground.us`)
+     - `SG_SSH_USER` = the Username from SiteGround SSH Credentials (e.g. `u2825-s4tdmbjua61g`)
      - `SG_SSH_KEY` = the full Private Key you copied
+     - `SG_SSH_PASSPHRASE` = the Password you entered/generated when creating the SSH key
    - *(Optional)* If your site folder path differs from `www/nextpatternintel.com/public_html/`, also add `SG_REMOTE_PATH`.
 3. Go to the **Actions** tab in your GitHub repo → click **Deploy to SiteGround** → click **Run workflow** to copy the entire website into SiteGround `public_html`.
 

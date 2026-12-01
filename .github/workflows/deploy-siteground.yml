@@ -41,12 +41,16 @@ jobs:
           SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
           SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
           SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
         run: |
           PORT="${SG_SSH_PORT:-18765}"
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_deploy_key
           chmod 600 ~/.ssh/sg_deploy_key
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_deploy_key >/dev/null
+          fi
           ssh-keyscan -p "$PORT" -H "$SG_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Sync files to SiteGround public_html
