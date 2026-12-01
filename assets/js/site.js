@@ -1388,7 +1388,6 @@ class Component extends DCLogic {
     else if (!/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
       fieldErrors.email = 'Check your email address (for example name@company.com).';
     }
-    if (!organization) fieldErrors.organization = 'Add your organization.';
     if (!reason) fieldErrors.reason = 'Choose what brings you here.';
     if (isAssessment && !assessmentLens) fieldErrors.assessmentLens = 'Choose which sounds like you.';
     if (!message) fieldErrors.message = 'Tell us a little about what’s on your mind.';
@@ -1549,19 +1548,16 @@ class Component extends DCLogic {
       onCPhone: onInput('phone'),
       errName: errs.name || '',
       errEmail: errs.email || '',
-      errOrg: errs.organization || '',
       errReason: errs.reason || '',
       errLens: errs.assessmentLens || '',
       errMsg: errs.message || '',
       hasErrName: !!errs.name,
       hasErrEmail: !!errs.email,
-      hasErrOrg: !!errs.organization,
       hasErrReason: !!errs.reason,
       hasErrLens: !!errs.assessmentLens,
       hasErrMsg: !!errs.message,
       badName: errs.name ? 'true' : 'false',
       badEmail: errs.email ? 'true' : 'false',
-      badOrg: errs.organization ? 'true' : 'false',
       badReason: errs.reason ? 'true' : 'false',
       badMsg: errs.message ? 'true' : 'false',
       isAssessment: isAssessment,

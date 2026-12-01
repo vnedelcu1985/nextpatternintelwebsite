@@ -68,9 +68,6 @@ function npi_validate_contact(array $data): array {
     } elseif (!npi_is_valid_email($values['email'])) {
         $fieldErrors['email'] = 'Check your email address (for example name@company.com).';
     }
-    if ($values['organization'] === '') {
-        $fieldErrors['organization'] = 'Add your organization.';
-    }
     if ($values['reason'] === '') {
         $fieldErrors['reason'] = 'Choose what brings you here.';
     }
@@ -102,7 +99,7 @@ function npi_build_contact_replies(array $values, array $config): array {
         '',
         'Your name: ' . $values['name'],
         'Email: ' . $values['email'],
-        'Organization: ' . $values['organization'],
+        'Organization: ' . ($values['organization'] !== '' ? $values['organization'] : '(not provided)'),
         'Role or title: ' . ($values['role'] !== '' ? $values['role'] : '(not provided)'),
         'Phone: ' . ($values['phone'] !== '' ? $values['phone'] : '(not provided)'),
         'What brings you here?: ' . $values['reason'],
@@ -116,9 +113,10 @@ function npi_build_contact_replies(array $values, array $config): array {
     $teamLines[] = '';
     $teamLines[] = 'Submitted: ' . $nowStr;
 
+    $who = $values['organization'] !== '' ? "{$values['name']}, {$values['organization']}" : $values['name'];
     $teamSubject = $isAssessment
-        ? "Assessment request ({$lensText}): {$values['name']}, {$values['organization']}"
-        : "New enquiry: {$values['reason']} — {$values['name']}, {$values['organization']}";
+        ? "Assessment request ({$lensText}): {$who}"
+        : "New enquiry: {$values['reason']} — {$who}";
 
     if ($isAssessment) {
         $visitorSubject = 'Your Alignment Assessment request';

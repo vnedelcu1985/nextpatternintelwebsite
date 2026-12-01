@@ -89,9 +89,8 @@ function renderContactErrorHtml({ values, fieldErrors = {}, formError = '' }) {
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-c-org">Organization</label>
-            <input id="nj-c-org" class="np-field" type="text" name="organization" maxlength="160" required value="${escapeHtml(values.organization)}" aria-invalid="${fieldErrors.organization ? 'true' : 'false'}">
-            ${errLine('organization')}
+            <label class="np-label" for="nj-c-org">Organization <span class="np-opt">(optional)</span></label>
+            <input id="nj-c-org" class="np-field" type="text" name="organization" maxlength="160" value="${escapeHtml(values.organization)}">
           </div>
           <div>
             <label class="np-label" for="nj-c-role">Role or title <span class="np-opt">(optional)</span></label>

@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261130-01">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-01">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -114,13 +114,11 @@ HTML;
 
     $invName = !empty($fieldErrors['name']) ? 'true' : 'false';
     $invEmail = !empty($fieldErrors['email']) ? 'true' : 'false';
-    $invOrg = !empty($fieldErrors['organization']) ? 'true' : 'false';
     $invReason = !empty($fieldErrors['reason']) ? 'true' : 'false';
     $invMsg = !empty($fieldErrors['message']) ? 'true' : 'false';
 
     $eName = npi_err_line($fieldErrors, 'name');
     $eEmail = npi_err_line($fieldErrors, 'email');
-    $eOrg = npi_err_line($fieldErrors, 'organization');
     $eReason = npi_err_line($fieldErrors, 'reason');
     $eMsg = npi_err_line($fieldErrors, 'message');
     $msgHint = $isAssessment
@@ -152,9 +150,8 @@ HTML;
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-c-org">Organization</label>
-            <input id="nj-c-org" class="np-field" type="text" name="organization" maxlength="160" required value="{$org}" aria-invalid="{$invOrg}">
-            {$eOrg}
+            <label class="np-label" for="nj-c-org">Organization <span class="np-opt">(optional)</span></label>
+            <input id="nj-c-org" class="np-field" type="text" name="organization" maxlength="160" value="{$org}">
           </div>
           <div>
             <label class="np-label" for="nj-c-role">Role or title <span class="np-opt">(optional)</span></label>

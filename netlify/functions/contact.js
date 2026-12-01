@@ -54,7 +54,6 @@ function validateContact(data) {
   if (!values.name) fieldErrors.name = 'Add your name.';
   if (!values.email) fieldErrors.email = 'Add your email so we can reply.';
   else if (!isValidEmail(values.email)) fieldErrors.email = 'Check your email address (for example name@company.com).';
-  if (!values.organization) fieldErrors.organization = 'Add your organization.';
   if (!values.reason) fieldErrors.reason = 'Choose what brings you here.';
   if (isAssessment && !values.assessmentLens) fieldErrors.assessmentLens = 'Choose which sounds like you.';
   if (!values.message) fieldErrors.message = 'Tell us a little about what’s on your mind.';
@@ -75,7 +74,7 @@ function buildReplies(values, config) {
     '',
     `Your name: ${values.name}`,
     `Email: ${values.email}`,
-    `Organization: ${values.organization}`,
+    `Organization: ${values.organization || '(not provided)'}`,
     `Role or title: ${values.role || '(not provided)'}`,
     `Phone: ${values.phone || '(not provided)'}`,
     `What brings you here?: ${values.reason}`
@@ -83,9 +82,10 @@ function buildReplies(values, config) {
   if (isAssessment) teamLines.push(`Which sounds like you?: ${lensDisplay}`);
   teamLines.push('', 'What’s on your mind?:', values.message, '', `Submitted: ${nowStr}`);
 
+  const who = values.organization ? `${values.name}, ${values.organization}` : values.name;
   const teamSubject = isAssessment
-    ? `Assessment request (${lensText}): ${values.name}, ${values.organization}`
-    : `New enquiry: ${values.reason} — ${values.name}, ${values.organization}`;
+    ? `Assessment request (${lensText}): ${who}`
+    : `New enquiry: ${values.reason} — ${who}`;
 
   let visitorSubject;
   let visitorText;
