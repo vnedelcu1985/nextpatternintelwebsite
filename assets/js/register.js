@@ -99,7 +99,7 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
 
-    fetch('/.netlify/functions/register', {
+    fetch('/api/register.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({

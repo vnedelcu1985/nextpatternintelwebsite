@@ -1407,7 +1407,7 @@ class Component extends DCLogic {
     this.setState({ sending: true, cError: '', cErrors: {} });
 
     if (typeof fetch !== 'function') return;
-    fetch('/.netlify/functions/contact', {
+    fetch('/api/contact.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({

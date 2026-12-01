@@ -1,0 +1,77 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: siteground-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint PHP files
+        run: |
+          find api -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Check SiteGround secrets
+        id: check_secrets
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+        run: |
+          if [ -z "$SG_SSH_HOST" ] || [ -z "$SG_SSH_USER" ] || [ -z "$SG_SSH_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "SiteGround SSH secrets are not set yet. See SITEGROUND-SETUP.md to enable automatic deploys."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure SSH key
+        if: steps.check_secrets.outputs.ready == 'true'
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+        run: |
+          PORT="${SG_SSH_PORT:-18765}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_deploy_key
+          chmod 600 ~/.ssh/sg_deploy_key
+          ssh-keyscan -p "$PORT" -H "$SG_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Sync files to SiteGround public_html
+        if: steps.check_secrets.outputs.ready == 'true'
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
+          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+          SG_REMOTE_PATH: ${{ secrets.SG_REMOTE_PATH }}
+        run: |
+          PORT="${SG_SSH_PORT:-18765}"
+          REMOTE_PATH="${SG_REMOTE_PATH:-www/nextpatternintel.com/public_html/}"
+          rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.well-known/' \
+            --exclude='netlify/' \
+            --exclude='netlify.toml' \
+            --exclude='README.md' \
+            --exclude='SITEGROUND-SETUP.md' \
+            --exclude='serve.py' \
+            --exclude='scratch/' \
+            --exclude='api/config.example.php' \
+            --exclude='npi-mail-config.php' \
+            --exclude='assets/audio/PUT-NARRATION-HERE.txt' \
+            -e "ssh -i ~/.ssh/sg_deploy_key -p $PORT -o StrictHostKeyChecking=yes" \
+            ./ "${SG_SSH_USER}@${SG_SSH_HOST}:${REMOTE_PATH}"

@@ -2,3 +2,5 @@ serve.py
 scratch/
 .DS_Store
 Thumbs.db
+npi-mail-config.php
+.env

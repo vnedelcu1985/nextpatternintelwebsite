@@ -7,23 +7,41 @@ AddType audio/mpeg .mp3
 # Don't list folder contents.
 Options -Indexes
 
-# Keep project notes and hidden files private (README.md, .git, .env and similar).
-<FilesMatch "^(README\.md|serve\.py|netlify\.toml|\..+)$">
+# Keep project notes, config templates, and hidden/internal files private.
+<FilesMatch "^(README\.md|SITEGROUND-SETUP\.md|serve\.py|netlify\.toml|config\.example\.php|npi-mail-config\.php|\..+)$">
   Require all denied
 </FilesMatch>
-RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(\.git|\.github|netlify|api/lib)(/|$)
+RedirectMatch 404 ^/assets/audio/PUT-NARRATION-HERE\.txt$
 
-# Standard security headers.
+# Standard security headers and caching rules.
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com https://nextpatternintel.com; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
   Header always unset X-Powered-By
+
+  # Revalidate CSS and JS immediately on updates; cache images for 7 days.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|svg|webp|ico|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.vcf$">
+    Header set Content-Type "text/vcard; charset=utf-8"
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  </FilesMatch>
 </IfModule>
+
+# Keep printed business-card pages out of search indexes.
+<If "%{REQUEST_URI} =~ m#^/(oksana|valentin)(/|$)#">
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+</If>
 
 # Serve clean top-level routes directly through index.html, and redirect legacy /about/.
 <IfModule mod_rewrite.c>

@@ -1,0 +1,342 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/smtp.php';
+
+const NPI_MIN_ELAPSED_MS = 3000;
+const NPI_MAX_CLOCK_DRIFT_MS = 7 * 24 * 60 * 60 * 1000;
+const NPI_RATE_WINDOW_SEC = 3600;
+const NPI_RATE_MAX = 5;
+
+class NpiMailNotConfiguredException extends RuntimeException {}
+
+function npi_load_file_config(): array {
+    static $cached = null;
+    if ($cached !== null) {
+        return $cached;
+    }
+
+    $candidates = [];
+    $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    if (is_string($docRoot) && $docRoot !== '') {
+        $candidates[] = dirname(rtrim($docRoot, '/\\')) . '/npi-mail-config.php';
+    }
+    // One level above public_html relative to /public_html/api/lib
+    $candidates[] = dirname(__DIR__, 3) . '/npi-mail-config.php';
+
+    foreach (array_unique($candidates) as $path) {
+        if (is_file($path) && is_readable($path)) {
+            $loaded = include $path;
+            if (is_array($loaded)) {
+                $cached = $loaded;
+                return $cached;
+            }
+        }
+    }
+
+    $cached = [];
+    return $cached;
+}
+
+function npi_env_val(string $key, string $default = ''): string {
+    $fileCfg = npi_load_file_config();
+    if (array_key_exists($key, $fileCfg) && $fileCfg[$key] !== null && $fileCfg[$key] !== '') {
+        return (string)$fileCfg[$key];
+    }
+    $env = getenv($key);
+    if ($env !== false && $env !== '') {
+        return (string)$env;
+    }
+    if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+        return (string)$_SERVER[$key];
+    }
+    return $default;
+}
+
+function npi_strip_html($val): string {
+    $s = (string)($val ?? '');
+    do {
+        $prev = $s;
+        $s = preg_replace('/<[^>]*>/', '', $s) ?? '';
+    } while ($s !== $prev);
+    return str_replace(['<', '>'], '', $s);
+}
+
+function npi_substr(string $str, int $maxLen): string {
+    if (function_exists('mb_substr')) {
+        return mb_substr($str, 0, $maxLen, 'UTF-8');
+    }
+    return substr($str, 0, $maxLen);
+}
+
+function npi_clean_single_line($val, int $maxLen): string {
+    $s = npi_strip_html($val);
+    $s = preg_replace('/[\r\n\t\0]+/', ' ', $s) ?? '';
+    $s = preg_replace('/\s{2,}/', ' ', $s) ?? '';
+    return npi_substr(trim($s), $maxLen);
+}
+
+function npi_clean_multi_line($val, int $maxLen): string {
+    $s = npi_strip_html($val);
+    $s = str_replace("\r\n", "\n", $s);
+    $s = preg_replace('/[\r\0]/', "\n", $s) ?? '';
+    $s = str_replace("\t", ' ', $s);
+    return npi_substr(trim($s), $maxLen);
+}
+
+function npi_is_valid_email($val): bool {
+    $s = trim((string)($val ?? ''));
+    if ($s === '' || strlen($s) > 254 || npi_has_control_chars($s)) {
+        return false;
+    }
+    return preg_match('/^[^\s@<>()\[\]\\\,;:"\']+@[^\s@<>()\[\]\\\,;:"\']+\.[^\s@<>()\[\]\\\,;:"\']{2,}$/', $s) === 1;
+}
+
+function npi_escape_html($val): string {
+    return htmlspecialchars((string)($val ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function npi_base64url_encode(string $bin): string {
+    return rtrim(strtr(base64_encode($bin), '+/', '-_'), '=');
+}
+
+function npi_get_signing_secret(): string {
+    $explicit = npi_env_val('FORM_SIGNING_SECRET');
+    if ($explicit !== '') {
+        return $explicit;
+    }
+    $smtpPass = npi_env_val('SMTP_PASS');
+    if ($smtpPass !== '') {
+        return hash_hmac('sha256', $smtpPass, 'npi-guard-v1');
+    }
+    $host = (string)($_SERVER['HTTP_HOST'] ?? 'nextpatternintel.com');
+    return hash('sha256', 'nextpatternintel-form-guard-v1:' . $host);
+}
+
+function npi_sign_timestamp(int $tsMs, string $secret): string {
+    $tsStr = (string)$tsMs;
+    $sig = substr(npi_base64url_encode(hash_hmac('sha256', $tsStr, $secret, true)), 0, 22);
+    return $tsStr . '.' . $sig;
+}
+
+function npi_verify_timestamp_token(?string $token, string $secret, ?int $nowMs = null): array {
+    $now = $nowMs ?? (int)round(microtime(true) * 1000);
+    if (!is_string($token) || trim($token) === '') {
+        return ['valid' => false, 'elapsedMs' => -1];
+    }
+    $parts = explode('.', trim($token));
+    if (count($parts) !== 2) {
+        return ['valid' => false, 'elapsedMs' => -1];
+    }
+    [$tsStr, $sig] = $parts;
+    if (preg_match('/^\d+$/', $tsStr) !== 1 || $sig === '') {
+        return ['valid' => false, 'elapsedMs' => -1];
+    }
+    $expected = substr(npi_base64url_encode(hash_hmac('sha256', $tsStr, $secret, true)), 0, 22);
+    if (!hash_equals($expected, $sig)) {
+        return ['valid' => false, 'elapsedMs' => -1];
+    }
+    return ['valid' => true, 'elapsedMs' => $now - (int)$tsStr];
+}
+
+function npi_parse_submission(): array {
+    $ctype = strtolower((string)($_SERVER['CONTENT_TYPE'] ?? ''));
+    $accept = strtolower((string)($_SERVER['HTTP_ACCEPT'] ?? ''));
+    $wantsJson = str_contains($ctype, 'application/json') || str_contains($accept, 'application/json');
+
+    $data = [];
+    if (str_contains($ctype, 'application/json')) {
+        $raw = file_get_contents('php://input');
+        if (is_string($raw) && $raw !== '') {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded)) {
+                $data = $decoded;
+            }
+        }
+    } else {
+        $data = $_POST;
+    }
+
+    return [
+        'data' => $data,
+        'wantsJson' => $wantsJson,
+    ];
+}
+
+function npi_get_client_ip(): string {
+    $candidates = [
+        $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
+        $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '',
+        $_SERVER['REMOTE_ADDR'] ?? '',
+    ];
+    foreach ($candidates as $raw) {
+        $s = trim((string)$raw);
+        if ($s !== '') {
+            $first = trim(explode(',', $s)[0]);
+            if ($first !== '') {
+                return $first;
+            }
+        }
+    }
+    return 'unknown';
+}
+
+function npi_check_and_record_rate_limit(string $ip, string $secret): bool {
+    $now = time();
+    $key = substr(hash_hmac('sha256', $ip, $secret), 0, 24);
+    $dir = rtrim(sys_get_temp_dir(), '/\\') . '/npi_rate_v1';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    $file = $dir . '/' . $key . '.json';
+    $fp = @fopen($file, 'c+');
+    if (!$fp) {
+        // Fail open if temp dir is somehow unavailable rather than blocking real leads
+        return true;
+    }
+    try {
+        if (!flock($fp, LOCK_EX)) {
+            return true;
+        }
+        $raw = stream_get_contents($fp);
+        $times = [];
+        if (is_string($raw) && $raw !== '') {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $t) {
+                    if (is_int($t) && ($now - $t) < NPI_RATE_WINDOW_SEC) {
+                        $times[] = $t;
+                    }
+                }
+            }
+        }
+        if (count($times) >= NPI_RATE_MAX) {
+            return false;
+        }
+        $times[] = $now;
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($times));
+        fflush($fp);
+        return true;
+    } finally {
+        @flock($fp, LOCK_UN);
+        @fclose($fp);
+    }
+}
+
+function npi_evaluate_spam_signals(array $data): array {
+    $hp = trim((string)($data['company_website'] ?? $data['bot-field'] ?? ''));
+    if ($hp !== '') {
+        return ['ok' => false, 'reason' => 'honeypot'];
+    }
+
+    $nowMs = (int)round(microtime(true) * 1000);
+    $secret = npi_get_signing_secret();
+    $cookieTok = isset($_COOKIE['npi_ft']) ? (string)$_COOKIE['npi_ft'] : null;
+    $tokenCheck = npi_verify_timestamp_token($cookieTok, $secret, $nowMs);
+
+    $elapsedOk = false;
+    if ($tokenCheck['valid']) {
+        $elapsedOk = $tokenCheck['elapsedMs'] >= NPI_MIN_ELAPSED_MS && $tokenCheck['elapsedMs'] <= NPI_MAX_CLOCK_DRIFT_MS;
+    } elseif (isset($data['loadedAt']) && trim((string)$data['loadedAt']) !== '' && is_numeric($data['loadedAt'])) {
+        $loadedAt = (int)$data['loadedAt'];
+        $elapsed = $nowMs - $loadedAt;
+        $elapsedOk = $elapsed >= NPI_MIN_ELAPSED_MS && $elapsed <= NPI_MAX_CLOCK_DRIFT_MS;
+    }
+
+    if (!$elapsedOk) {
+        return ['ok' => false, 'reason' => 'timing'];
+    }
+
+    $ip = npi_get_client_ip();
+    if (!npi_check_and_record_rate_limit($ip, $secret)) {
+        return ['ok' => false, 'reason' => 'ratelimit'];
+    }
+
+    return ['ok' => true];
+}
+
+function npi_get_mail_config(): array {
+    $smtpUser = trim(npi_env_val('SMTP_USER', 'info@nextpatternintel.com'));
+    $smtpPass = npi_env_val('SMTP_PASS', '');
+    $smtpHost = trim(npi_env_val('SMTP_HOST', 'mail.nextpatternintel.com'));
+    $smtpPort = (int)npi_env_val('SMTP_PORT', '465');
+    $secureRaw = npi_env_val('SMTP_SECURE', '');
+    $smtpSecure = $secureRaw !== '' ? (strtolower($secureRaw) === 'true' || $secureRaw === '1') : ($smtpPort === 465);
+
+    $rawFrom = trim(npi_env_val('MAIL_FROM', ''));
+    $fromEmail = ($rawFrom !== '' && npi_is_valid_email(npi_extract_address($rawFrom)))
+        ? $rawFrom
+        : 'Next Pattern Intel <' . $smtpUser . '>';
+
+    $notifyRaw = npi_env_val('NOTIFY_EMAILS', $smtpUser);
+    $notifyEmails = [];
+    foreach (explode(',', $notifyRaw) as $part) {
+        $item = trim($part);
+        if ($item !== '' && npi_is_valid_email(npi_extract_address($item))) {
+            $notifyEmails[] = $item;
+        }
+    }
+    if (count($notifyEmails) === 0) {
+        $notifyEmails = [$smtpUser];
+    }
+
+    $replyToTeam = implode(', ', $notifyEmails);
+
+    return [
+        'smtp' => [
+            'host' => $smtpHost,
+            'port' => $smtpPort,
+            'user' => $smtpUser,
+            'pass' => $smtpPass,
+            'secure' => $smtpSecure,
+        ],
+        'fromEmail' => $fromEmail,
+        'notifyEmails' => $notifyEmails,
+        'replyToTeam' => $replyToTeam,
+        'oksanaBookingUrl' => trim(npi_env_val('OKSANA_BOOKING_URL', '')),
+        'valentinBookingUrl' => trim(npi_env_val('VALENTIN_BOOKING_URL', '')),
+    ];
+}
+
+function npi_format_booking_lines(string $oksanaUrl, string $valentinUrl): string {
+    $oLine = $oksanaUrl !== ''
+        ? 'Book a 15-minute call with Oksana: ' . $oksanaUrl
+        : 'Book a 15-minute call with Oksana: [Online booking link coming soon — we will follow up by email]';
+    $vLine = $valentinUrl !== ''
+        ? 'Book a 15-minute call with Valentin: ' . $valentinUrl
+        : 'Book a 15-minute call with Valentin: [Online booking link coming soon — we will follow up by email]';
+    return $oLine . "\n" . $vLine;
+}
+
+function npi_deliver_mail_pair(array $config, array $teamMessage, array $visitorMessage): void {
+    if (($config['smtp']['pass'] ?? '') === '') {
+        throw new NpiMailNotConfiguredException('Email service not yet configured (SMTP_PASS missing).');
+    }
+    npi_send_via_smtp($config['smtp'], array_merge(['from' => $config['fromEmail']], $teamMessage));
+    npi_send_via_smtp($config['smtp'], array_merge(['from' => $config['fromEmail']], $visitorMessage));
+}
+
+function npi_send_json(int $status, array $payload): void {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+function npi_send_html(int $status, string $html): void {
+    http_response_code($status);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo $html;
+    exit;
+}
+
+function npi_send_redirect(string $location): void {
+    http_response_code(303);
+    header('Location: ' . $location);
+    header('Cache-Control: no-store');
+    exit;
+}
