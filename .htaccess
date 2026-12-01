@@ -25,7 +25,10 @@ RedirectMatch 404 ^/assets/audio/PUT-NARRATION-HERE\.txt$
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.nextpatternintel.com https://nextpatternintel.com; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
   Header always unset X-Powered-By
 
-  # Revalidate CSS and JS immediately on updates; cache images for 7 days.
+  # Always revalidate HTML (prevents SiteGround Nginx proxy from serving stale pages after deploys).
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "private, no-cache, must-revalidate"
+  </FilesMatch>
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
