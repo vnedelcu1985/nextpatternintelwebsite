@@ -20,12 +20,15 @@ function npi_load_file_config(): array {
     $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
     if (is_string($docRoot) && $docRoot !== '') {
         $candidates[] = dirname(rtrim($docRoot, '/\\')) . '/npi-mail-config.php';
+        $candidates[] = rtrim($docRoot, '/\\') . '/npi-mail-config.php';
     }
-    // One level above public_html relative to /public_html/api/lib
+    // One level above public_html (e.g. www/nextpatternintel.com/npi-mail-config.php)
     $candidates[] = dirname(__DIR__, 3) . '/npi-mail-config.php';
+    // Fallback inside public_html (protected by .htaccess and excluded from rsync --delete)
+    $candidates[] = dirname(__DIR__, 2) . '/npi-mail-config.php';
 
     foreach (array_unique($candidates) as $path) {
-        if (is_file($path) && is_readable($path)) {
+        if (@is_file($path) && @is_readable($path)) {
             $loaded = include $path;
             if (is_array($loaded)) {
                 $cached = $loaded;
