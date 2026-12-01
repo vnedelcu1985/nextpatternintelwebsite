@@ -197,19 +197,19 @@
           return;
         }
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'Request an invitation'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
         var fe = (result.body && result.body.fieldErrors) || {};
         errKeys.forEach(function (k) {
           setErr(k, fe[k] || '');
         });
         if (formErr) {
-          formErr.textContent = (result.body && result.body.error) || 'We couldn’t send your request right now. Please try again or email info@nextpatternintel.com.';
+          formErr.textContent = (result.body && result.body.error) || 'We couldn’t send your expression of interest right now. Please try again or email info@nextpatternintel.com.';
           formErr.hidden = false;
         }
       })
       .catch(function () {
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'Request an invitation'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
         if (formErr) {
           formErr.textContent = 'We couldn’t reach the server right now. Please try again or email info@nextpatternintel.com.';
           formErr.hidden = false;

@@ -105,7 +105,7 @@ if (!$validation['ok']) {
 
 $nowStr = gmdate('c');
 $teamText = implode("\n", [
-    'New invitation request received via nextpatternintel.com',
+    'New expression of interest received via nextpatternintel.com',
     '',
     "Event: {$eventName}",
     "Date: {$values['sessionDate']}, " . NPI_EVENT_TIME . " ({$eventLocation})",
@@ -133,14 +133,14 @@ $vBooking = $config['valentinBookingUrl'] !== ''
 $visitorText = implode("\n", [
     "Hi {$values['name']},",
     '',
-    "Thank you for your interest in {$eventName}. The table is limited to up to eight leaders, so we start with a short conversation to make sure it’s the right fit for you.",
+    "Thank you for your expression of interest in {$eventName}. There are eight seats at the table, so we review every submission and start with a short conversation to make sure it’s the right fit for you.",
     '',
-    'Book a 15-minute call with either of us:',
+    'We’ll be in touch within two business days to book your 15-minute introductory call:',
     '',
     "Book with Oksana: {$oBooking}",
     "Book with Valentin: {$vBooking}",
     '',
-    "If it’s a fit, we’ll send your invitation for {$values['sessionDate']} (" . NPI_EVENT_TIME . "), with the invoice and payment instructions. The fee is \$1,800 plus HST, and nothing is charged until you’re invited.",
+    "If it’s a fit, we’ll confirm your seat for {$values['sessionDate']} (" . NPI_EVENT_TIME . "), with the invoice and payment instructions. The fee is \$1,800 plus HST, if selected, and nothing is paid now.",
     '',
     'Talk soon,',
     'Oksana Niedzielski and Valentin Nedelcu',
@@ -153,18 +153,18 @@ try {
         [
             'to' => $config['notifyEmails'],
             'replyTo' => $values['email'],
-            'subject' => "New invitation request: {$eventName} — {$who}",
+            'subject' => "New expression of interest: {$eventName} — {$who}",
             'text' => $teamText,
         ],
         [
             'to' => $values['email'],
             'replyTo' => $config['replyToTeam'],
-            'subject' => "Thanks for your interest in {$eventName}",
+            'subject' => 'We’ve received your expression of interest',
             'text' => $visitorText,
         ]
     );
 } catch (NpiMailNotConfiguredException $e) {
-    $msg = 'Email delivery for invitation requests is still being connected. Please email info@nextpatternintel.com directly.';
+    $msg = 'Email delivery for expressions of interest is still being connected. Please email info@nextpatternintel.com directly.';
     if ($wantsJson) {
         npi_send_json(503, ['ok' => false, 'error' => $msg]);
     }

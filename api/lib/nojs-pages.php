@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-05">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-06">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -247,8 +247,8 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
       <div><dt>Date</dt><dd>Tuesday, February 9, 2027</dd></div>
       <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
       <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Maple Leaf Square, Toronto (View map)</a></dd></div>
-      <div><dt>Seats</dt><dd>Up to 8</dd></div>
-      <div><dt>Fee</dt><dd>\$1,800 plus HST</dd></div>
+      <div><dt>Seats</dt><dd>8</dd></div>
+      <div><dt>Fee</dt><dd>\$1,800 plus HST, if selected</dd></div>
       <div><dt>Applications close</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
     </dl>
     <div class="np-card">
@@ -293,12 +293,12 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
           {$eMsg}
         </div>
         <div class="np-form-act">
-          <button type="submit" class="np-send-btn">Request an invitation</button>
-          <p class="np-form-note">Nothing is paid now. Payment is arranged after your 15-minute introductory call.</p>
+          <button type="submit" class="np-send-btn">Send my expression of interest</button>
+          <p class="np-form-note">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
         </div>
       </form>
     </div>
 HTML;
 
-    return npi_render_shell("Request an Invitation — {$eventName} | Next Pattern Intel", $bodyHtml);
+    return npi_render_shell("Expression of Interest — {$eventName} | Next Pattern Intel", $bodyHtml);
 }

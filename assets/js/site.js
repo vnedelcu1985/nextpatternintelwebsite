@@ -325,7 +325,7 @@ const CONTACT_EMAIL = 'info@nextpatternintel.com';
 const NEXT_STEPS = [
   { n: '01', t: 'You reach out.', d: 'Request an assessment, ask about an event, or just tell us where you are.' },
   { n: '02', t: 'We understand who you are.', d: 'Your principles, your identity, and where you are today, before anything is proposed.' },
-  { n: '03', t: 'A clear next step.', d: 'Your assessment scope, your invitation, or an honest answer if we’re not the right fit.' }
+  { n: '03', t: 'A clear next step.', d: 'Your assessment scope, your confirmed seat, or an honest answer if we’re not the right fit.' }
 ];
 const MSG_HINT = {
   'The Alignment Assessment': 'Tell us a little about what’s happening in your organisation.',

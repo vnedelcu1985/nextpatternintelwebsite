@@ -950,7 +950,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
   .ab-t{opacity:1 !important;transform:none !important}
 }
 
-/* ---- Contact & Event Invitation Forms (NPI Card + Calm Underline) ---- */
+/* ---- Contact & Event Forms (NPI Card + Calm Underline) ---- */
 .ct-sec{background:#F2F3F5;color:#454545;border-top:1px solid #E3E6EA;border-bottom:1px solid #E3E6EA}
 .ct-wrap{max-width:1320px;margin:0 auto;padding:clamp(44px,5.5vw,84px) 5vw clamp(68px,7.5vw,108px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro form" "steps form" "email form";gap:28px 64px;align-items:start}
 .ct-intro{grid-area:intro;display:flex;flex-direction:column;gap:18px}
@@ -1024,7 +1024,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .np-thanks-p{color:#BDB8B0}
 .np-thanks-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
 
-/* ---- Register & Invitation Page (/register/ & /register/thanks/) ---- */
+/* ---- Register & Event Thanks Page (/register/ & /register/thanks/) ---- */
 .ab.rg-page{background:#F2F3F5}
 .ab.rg-page .ab-headwrap[data-sc="0"] .ab-header{background:rgba(242,243,245,0.92)}
 .rg-sec{background:#F2F3F5;border-top:1px solid #E3E6EA}
@@ -1355,7 +1355,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .al-hero-copy{display:flex;flex-direction:column;gap:16px;min-width:0}
 .al-h1{margin:0;font-size:clamp(38px,4.4vw,62px);line-height:1.0;font-weight:700;letter-spacing:-0.028em;color:#454545;max-width:15ch}
 .al-sub{margin:4px 0 0;font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-0.012em;color:#454545;max-width:34ch}
-.al-line1{margin:2px 0 0;font-size:20px;line-height:1.45;font-weight:500;color:#5B6270;max-width:44ch}
+.al-line1{margin:2px 0 0;font-size:20px;line-height:1.45;font-weight:600;color:#5B6270;max-width:44ch}
 .al-line2{margin:0;font-size:17px;line-height:1.55;color:#454545;max-width:52ch}
 .al-hero-act{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center}
 .al-cta-btn{min-height:52px;padding:15px 30px;font-size:17px;font-weight:650}
@@ -1386,6 +1386,12 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .al-step-t{margin:0;font-size:17.5px;font-weight:700;line-height:1.28;color:#454545}
 .al-step-p{margin:0;font-size:15.5px;line-height:1.48;color:#5B6270}
 .al-screen-note{margin:clamp(28px,3.2vw,38px) 0 0;padding-left:16px;border-left:3px solid #1F6F78;max-width:68ch;font-size:17px;font-weight:650;line-height:1.5;color:#454545}
+.al-inc-panel{margin-top:clamp(24px,2.8vw,34px);background:#F2F3F5;border-radius:12px;padding:22px 26px;box-sizing:border-box}
+.al-inc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;align-items:start}
+.al-inc-list li{display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.48;color:#454545}
+.al-inc-chk{flex:none;margin-top:3px;color:#E98973}
+.al-inc-org{margin:22px 0 0;font-size:17px;line-height:1.52;color:#454545;max-width:66ch}
+.al-inc-org strong{font-weight:700;color:#454545}
 .al-sec-head{display:flex;flex-direction:column;gap:12px;max-width:58ch}
 .al-sec-lead{margin:0;font-size:18px;line-height:1.5;color:#5B6270}
 .al-hosts-grid{margin-top:clamp(28px,3.2vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;align-items:stretch}
@@ -1413,6 +1419,8 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .al-step-num{background:#2F2F2F;border-color:#E98973;color:#ECE8E1}
 :root[data-theme="dark"] .al-arrow-h,:root[data-theme="dark"] .al-arrow-v{color:rgba(236,232,225,0.45)}
 :root[data-theme="dark"] .al-screen-note{border-left-color:#7FC3C8}
+:root[data-theme="dark"] .al-inc-panel{background:#2F2F2F}
+:root[data-theme="dark"] .al-inc-list li,:root[data-theme="dark"] .al-inc-org,:root[data-theme="dark"] .al-inc-org strong{color:#ECE8E1}
 :root[data-theme="dark"] .al-host{background:#2F2F2F;border-color:#3D3D3D;border-top-color:#ECE8E1}
 :root[data-theme="dark"] .al-host:nth-child(1){border-top-color:#7FC3C8}
 :root[data-theme="dark"] .al-host:nth-child(2){border-top-color:#E98973}
@@ -1441,8 +1449,10 @@ h2[id],h3[id]{scroll-margin-top:88px}
   .al-hero-sec{border-top:none;padding:36px 0 52px}
   .al-sec{padding:52px 0}
   .al-leave-list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:22px}
+  .al-inc-list{grid-template-columns:1fr;gap:14px}
   .al-fine-grid{grid-template-columns:1fr;gap:22px}
 }
 @media (max-width:600px){
   .rg-meta.al-meta{grid-template-columns:1fr;gap:16px;padding:20px 22px}
+  .al-inc-panel{padding:20px 22px}
 }

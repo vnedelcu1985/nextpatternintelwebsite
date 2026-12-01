@@ -73,5 +73,5 @@ This one-time setup makes every future push to `main` deploy automatically to Si
 3. In **Site Tools → Speed → Caching**, click **Flush Cache**.
 4. Wait ~15–30 minutes for DNS to update, then open `https://www.nextpatternintel.com/`:
    - Test `/lets-talk` (wait at least 3 seconds before clicking Send) and confirm both the team notification and visitor confirmation emails arrive.
-   - Test `/register/` and confirm the invitation request emails arrive.
+   - Test `/architecture-of-leadership/` and confirm the expression of interest emails arrive.
    - Once confirmed, you can safely delete the old site in Netlify.
