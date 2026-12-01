@@ -49,9 +49,25 @@ jobs:
           printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_deploy_key
           chmod 600 ~/.ssh/sg_deploy_key
           if [ -n "$SG_SSH_PASSPHRASE" ]; then
-            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_deploy_key >/dev/null
+            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_deploy_key
           fi
-          ssh-keyscan -p "$PORT" -H "$SG_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ok=0
+          for attempt in 1 2 3 4; do
+            if ssh-keyscan -T 15 -p "$PORT" -H "$SG_SSH_HOST" > ~/.ssh/known_hosts_tmp; then
+              if [ -s ~/.ssh/known_hosts_tmp ]; then
+                cat ~/.ssh/known_hosts_tmp >> ~/.ssh/known_hosts
+                rm -f ~/.ssh/known_hosts_tmp
+                ok=1
+                break
+              fi
+            fi
+            echo "ssh-keyscan attempt $attempt failed, retrying in 4s..."
+            sleep 4
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "Error: Could not verify host key for ${SG_SSH_HOST}:${PORT}"
+            exit 1
+          fi
 
       - name: Sync files to SiteGround public_html
         if: steps.check_secrets.outputs.ready == 'true'
@@ -77,5 +93,5 @@ jobs:
             --exclude='api/config.example.php' \
             --exclude='npi-mail-config.php' \
             --exclude='assets/audio/PUT-NARRATION-HERE.txt' \
-            -e "ssh -i ~/.ssh/sg_deploy_key -p $PORT -o StrictHostKeyChecking=yes" \
+            -e "ssh -i ~/.ssh/sg_deploy_key -p $PORT -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15" \
             ./ "${SG_SSH_USER}@${SG_SSH_HOST}:${REMOTE_PATH}"
