@@ -99,7 +99,7 @@ function npi_build_contact_replies(array $values, array $config): array {
         '',
         'Your name: ' . $values['name'],
         'Email: ' . $values['email'],
-        'Organization: ' . ($values['organization'] !== '' ? $values['organization'] : '(not provided)'),
+        'Organisation: ' . ($values['organization'] !== '' ? $values['organization'] : '(not provided)'),
         'Role or title: ' . ($values['role'] !== '' ? $values['role'] : '(not provided)'),
         'Phone: ' . ($values['phone'] !== '' ? $values['phone'] : '(not provided)'),
         'What brings you here?: ' . $values['reason'],
@@ -123,7 +123,7 @@ function npi_build_contact_replies(array $values, array $config): array {
         $visitorText = implode("\n", [
             "Hi {$values['name']},",
             '',
-            'Thank you for requesting the Alignment Assessment. Everything we do starts with understanding, so within one business day we’ll send you a short questionnaire about your organization.',
+            'Thank you for requesting the Alignment Assessment. Everything we do starts with understanding, so within one business day we’ll send you a short questionnaire about your organisation.',
             '',
             'Once it’s back, you’re welcome to book a free 15 to 30-minute conversation with us, and we’ll share the scope and fee for the four weeks.',
             '',

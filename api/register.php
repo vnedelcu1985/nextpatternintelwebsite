@@ -78,7 +78,7 @@ $data = $parsed['data'];
 $wantsJson = $parsed['wantsJson'];
 $config = npi_get_mail_config();
 $eventName = npi_clean_single_line(npi_env_val('EVENT_NAME', 'The Architecture of Leadership'), 120);
-$eventLocation = npi_clean_single_line(npi_env_val('EVENT_LOCATION', 'Le Germain Hotel, Toronto'), 120);
+$eventLocation = npi_clean_single_line(npi_env_val('EVENT_LOCATION', 'Le Germain Maple Leaf Square, Toronto'), 120);
 
 $spam = npi_evaluate_spam_signals($data);
 if (!$spam['ok']) {
@@ -111,7 +111,7 @@ $teamText = implode("\n", [
     "Date: {$values['sessionDate']}, " . NPI_EVENT_TIME . " ({$eventLocation})",
     "Name: {$values['name']}",
     "Email: {$values['email']}",
-    "Organization: {$values['organization']}",
+    "Organisation: {$values['organization']}",
     "Role and title: {$values['role']}",
     'Phone: ' . ($values['phone'] !== '' ? $values['phone'] : '(not provided)'),
     '',
@@ -133,7 +133,7 @@ $vBooking = $config['valentinBookingUrl'] !== ''
 $visitorText = implode("\n", [
     "Hi {$values['name']},",
     '',
-    "Thank you for your interest in {$eventName}. Seats are strictly limited to eight, so we start with a short conversation to make sure it’s the right fit for you.",
+    "Thank you for your interest in {$eventName}. The table is limited to up to eight leaders, so we start with a short conversation to make sure it’s the right fit for you.",
     '',
     'Book a 15-minute call with either of us:',
     '',

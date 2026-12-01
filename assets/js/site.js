@@ -38,8 +38,8 @@ const SG_STEPS = [
   { title: 'One level up, it’s a feeling.', body: 'The teams don’t report scattered information. They report being stretched. The cause has already dropped out of the message.' },
   { title: 'Two levels up, it’s a tools problem.', body: 'Managers hear that work is slow and reach for something they can buy, like new AI tools.' },
   { title: 'At the top, it’s a decision.', body: 'By the annual plan, the leadership team commits to going all in on AI. It’s a sensible call on the signal they received. The original signal never made the trip.' },
-  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework, and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardize the foundations first.' },
-  { title: 'With Next Pattern Intel, every layer sees the same signal.', body: 'We follow the signal from the work to the top with you, align the layers, and standardize the systems and information first. Then AI goes in where it pays off and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that reduces the load.' }
+  { title: 'Misaligned layers create the load.', body: 'Each layer acted on its own version of the problem. Workarounds, rework, and new tools pile up. That’s the load, and it’s where the money goes.', result: 'The AI budget went up, and the work didn’t get any faster. The answer was to align the layers and standardise the foundations first.' },
+  { title: 'With Next Pattern Intel, every layer sees the same signal.', body: 'We follow the signal from the work to the top with you, align the layers, and standardise the systems and information first. Then AI goes in where it pays off and brings the savings and the speed.', result: 'Lower costs, faster work, and AI that reduces the load.' }
 ];
 const SG_ARROW_R = 'M5 12h13M13 6l6 6-6 6';
 const SG_ARROW_U = 'M12 19V6M6 12l6-6 6 6';
@@ -78,7 +78,7 @@ const HERO_CHARTS_GROW = [
 ];
 const LENS = {
   stuck: {
-    text: 'You’re working harder for the same result. Revenue is up, but profit isn’t keeping pace, and no fix ever seems to be the right one. That’s the load your organization carries. We reduce it, so your people get their time back, and you have the room to move again.',
+    text: 'You’re working harder for the same result. Revenue is up, but profit isn’t keeping pace, and no fix ever seems to be the right one. That’s the load your organisation carries. We reduce it, so your people get their time back, and you have the room to move again.',
     hear: 'Stuck rarely looks like one big problem. It sounds like this.',
     foot: 'Stuck? Let’s find out why.',
     quotes: [
@@ -102,8 +102,8 @@ const LENS = {
 };
 const WHO = [
   { title: 'Founders and executives', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
-  { title: 'Organizations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
-  { title: 'Organizations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
+  { title: 'Organisations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
+  { title: 'Organisations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
 ];
 const AA_OFTEN_FIND = [
   'Approvals that pass through three people when one would do.',
@@ -127,17 +127,17 @@ const SERVICES = [
     color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139'
   },
   {
-    title: 'Optimization and waste reduction',
-    text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardize what works.',
+    title: 'Optimisation and waste reduction',
+    text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardise what works.',
     get: 'The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward.',
     getGrow: 'Processes built to scale, so growth adds output, not duplication, extra steps, or cost, and your team’s time goes into the work that grows the business.',
     color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78'
   },
   {
     title: 'Focused delivery',
-    text: 'We size your plan to what your organization can deliver, then carry it out with your team in short cycles.',
-    get: 'Your plan broken down into steps your organization can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering.',
-    getGrow: 'Your growth plan broken down into steps your organization can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.',
+    text: 'We size your plan to what your organisation can deliver, then carry it out with your team in short cycles.',
+    get: 'Your plan broken down into steps your organisation can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering.',
+    getGrow: 'Your growth plan broken down into steps your organisation can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.',
     color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78'
   },
   {
@@ -188,13 +188,13 @@ const NARRATION = {
   events: { src: '/assets/audio/events-narration.mp3', len: 'about 45 sec', title: 'Listen to a short walk-through of our events' }
 };
 const MX_TEXT = {
-  leadFar: { feels: 'Frustrated. They can see where the organization should go, but every push meets resistance, so they end up doing the work themselves.', senses: 'Overloaded. New priorities keep arriving before there’s room to absorb them, and people start to burn out.', challenge: 'Performance comes at the cost of health. Mistakes, rework, and turnover rise, and the strategy never quite lands.', start: 'build what the organization can do. Clear the waste and unnecessary steps, free up capacity, and pace the asks to match.' },
+  leadFar: { feels: 'Frustrated. They can see where the organisation should go, but every push meets resistance, so they end up doing the work themselves.', senses: 'Overloaded. New priorities keep arriving before there’s room to absorb them, and people start to burn out.', challenge: 'Performance comes at the cost of health. Mistakes, rework, and turnover rise, and the strategy never quite lands.', start: 'build what the organisation can do. Clear the waste and unnecessary steps, free up capacity, and pace the asks to match.' },
   leadNear: { feels: 'Impatient, but hopeful. Progress is real, just slower than they’d like.', senses: 'Stretched. Willing, but working a little beyond what their time and tools allow.', challenge: 'A healthy stretch that turns into strain if the next change arrives before the last one has settled.', start: 'focus the next step, with fewer priorities finished properly, while freeing up the capacity to carry the one after.' },
-  alignedLow: { feels: 'In control, with most decisions going through them.', senses: 'Busy, but clear on direction. Most of the time goes into keeping things running.', challenge: 'A solid starting point. It holds until growth asks for more than either side can do.', start: 'grow both together. Free up the organization’s time while the leader learns to hand off decisions.' },
-  alignedMid: { feels: 'Connected. The team is engaged and working together.', senses: 'Steady, with some room to improve how the work gets done.', challenge: 'Good alignment that can quietly plateau. Growth needs both sides to take the next step together.', start: 'pick one stretch move for the leader and one for the organization, and pace them together.' },
+  alignedLow: { feels: 'In control, with most decisions going through them.', senses: 'Busy, but clear on direction. Most of the time goes into keeping things running.', challenge: 'A solid starting point. It holds until growth asks for more than either side can do.', start: 'grow both together. Free up the organisation’s time while the leader learns to hand off decisions.' },
+  alignedMid: { feels: 'Connected. The team is engaged and working together.', senses: 'Steady, with some room to improve how the work gets done.', challenge: 'Good alignment that can quietly plateau. Growth needs both sides to take the next step together.', start: 'pick one stretch move for the leader and one for the organisation, and pace them together.' },
   alignedHigh: { feels: 'Free to look ahead instead of managing the day-to-day.', senses: 'Room to spare, and time to spend on what’s coming next.', challenge: 'Success can hide new signals. Staying here takes deliberate attention, especially when something unexpected arrives.', start: 'keep the signals flowing and the load light, so there’s room for what emerges.' },
-  orgNear: { feels: 'A little behind. Sometimes surprised by what the team could already handle.', senses: 'Ready to take on more than it’s being asked to. Some of its capacity sits idle.', challenge: 'The organization isn’t used to its full potential. Freed-up time drifts back into busywork.', start: 'put the organization’s spare capacity to work, with clear priorities and decisions handed closer to the work.' },
-  orgFar: { feels: 'Out of step. Still managing what no longer needs managing.', senses: 'Held back. Capable teams wait for permission, and the best people start to leave.', challenge: 'Potential goes to waste. Capacity the organization has built goes unused, and that cost is invisible from the top.', start: 'leadership alignment first, through one-on-one coaching and mapping who decides what, so the leader can draw on what the organization can do.' }
+  orgNear: { feels: 'A little behind. Sometimes surprised by what the team could already handle.', senses: 'Ready to take on more than it’s being asked to. Some of its capacity sits idle.', challenge: 'The organisation isn’t used to its full potential. Freed-up time drifts back into busywork.', start: 'put the organisation’s spare capacity to work, with clear priorities and decisions handed closer to the work.' },
+  orgFar: { feels: 'Out of step. Still managing what no longer needs managing.', senses: 'Held back. Capable teams wait for permission, and the best people start to leave.', challenge: 'Potential goes to waste. Capacity the organisation has built goes unused, and that cost is invisible from the top.', start: 'leadership alignment first, through one-on-one coaching and mapping who decides what, so the leader can draw on what the organisation can do.' }
 };
 const LEAD = ['Directing', 'Managing', 'Engaging', 'Empowering', 'Inspiring'];
 const ORG = ['Reactive', 'Stable', 'Efficient', 'Adaptive', 'Anticipating'];
@@ -209,14 +209,14 @@ const TABS = [
 ];
 const ROUTES = { what: '/', how: '/how-we-work', thinking: '/our-thinking/', events: '/events', story: '/our-story/', contact: '/lets-talk' };
 const ROUTE_META = {
-  what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/', desc: 'Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We find and remove the bottlenecks that slow growing businesses down, reduce the load through optimization and waste reduction, and help leaders find their next step.' },
+  what: { title: 'Next Pattern Intel — Make strategy, design, and execution work as one', path: '/', desc: 'Next Pattern Intel is an Ottawa-based boutique firm dedicated to strategy, design, and execution. We find and remove the bottlenecks that slow growing businesses down, reduce the load through optimisation and waste reduction, and help leaders find their next step.' },
   how: { title: 'How we work — Next Pattern Intel', path: '/how-we-work', desc: 'Our principles shape how we listen. The signals show us where to look. Our six-step process builds the answer with you.' },
-  thinking: { title: 'Our thinking | Next Pattern Intel', path: '/our-thinking/', desc: 'Short, interactive reads on why organizations get stuck, how signals change on the way up, and how small tasks add up.' },
+  thinking: { title: 'Our thinking | Next Pattern Intel', path: '/our-thinking/', desc: 'Short, interactive reads on why organisations get stuck, how signals change on the way up, and how small tasks add up.' },
   events: { title: 'Events — Next Pattern Intel', path: '/events', desc: 'The Dialogue series and the Sensing and Shaping series from Next Pattern Intel.' },
   contact: { title: 'Let’s talk — Next Pattern Intel', path: '/lets-talk', desc: 'Reach out to Next Pattern Intel in Ottawa and across Canada to request your Alignment Assessment or ask about an event.' }
 };
 const THINKING_QUESTIONS = [
-  'Why do good organizations get stuck?',
+  'Why do good organisations get stuck?',
   'Why does growth always cost more than expected?',
   'Why is everyone busy, but nothing moves?',
   'What isn’t reaching the top?'
@@ -235,8 +235,8 @@ const THINKING_ARTICLES = [
     kind: 'signals',
     body: [
       'A signal is anything that tells you how the work is really going. A delay, a workaround, a complaint, a number that doesn’t add up.',
-      'Every organization works in layers. Leadership decides where to go. Management turns that into plans. The people doing the work deliver it. Underneath sit the systems and information everyone relies on.',
-      'Signals start where the work happens. On their way to the top, they get summarized, softened, averaged, and delayed. Nobody does this on purpose. Each layer passes on what seems most important from where it stands.',
+      'Every organisation works in layers. Leadership decides where to go. Management turns that into plans. The people doing the work deliver it. Underneath sit the systems and information everyone relies on.',
+      'Signals start where the work happens. On their way to the top, they get summarised, softened, averaged, and delayed. Nobody does this on purpose. Each layer passes on what seems most important from where it stands.',
       'By the time a signal reaches leadership, it can look very different. Leaders aren’t making bad decisions. They’re making good decisions on signals that have changed on the way up.',
       'Follow one signal below and watch it change.'
     ],
@@ -248,7 +248,7 @@ const THINKING_ARTICLES = [
     slug: 'growing-at-the-same-pace',
     url: '/our-thinking/growing-at-the-same-pace/',
     topicKey: 'leadership',
-    topic: 'Leadership and the organization',
+    topic: 'Leadership and the organisation',
     title: 'Are you growing at the same pace?',
     summary: 'Each side grows in stages. See how well yours fit.',
     readTime: '3 minutes',
@@ -256,15 +256,15 @@ const THINKING_ARTICLES = [
     borderColor: '#E98973',
     kind: 'gap',
     body: [
-      'Every organization grows in stages. So does the way its leaders decide and act.',
+      'Every organisation grows in stages. So does the way its leaders decide and act.',
       'When the two move at the same pace, things work. Decisions land, people have room, and change sticks.',
-      'When leadership moves faster than the organization can follow, people feel stretched. Good ideas stall, and the best people start to burn out.',
-      'When the organization is ready for more than leadership is asking, its potential sits unused.',
+      'When leadership moves faster than the organisation can follow, people feel stretched. Good ideas stall, and the best people start to burn out.',
+      'When the organisation is ready for more than leadership is asking, its potential sits unused.',
       'Neither side is wrong. It’s about fit. Try it below.'
     ],
-    howToUse: 'Pick where your leadership is today, then where your organization is. Then see how well they fit.',
-    limits: 'This is a conversation starter, not a diagnosis. Real organizations are uneven. One team may be ahead while another is behind. The assessment looks at each part separately.',
-    takeaway: 'Growth works best when leadership and the organization move together.'
+    howToUse: 'Pick where your leadership is today, then where your organisation is. Then see how well they fit.',
+    limits: 'This is a conversation starter, not a diagnosis. Real organisations are uneven. One team may be ahead while another is behind. The assessment looks at each part separately.',
+    takeaway: 'Growth works best when leadership and the organisation move together.'
   },
   {
     slug: 'how-small-tasks-add-up',
@@ -328,7 +328,7 @@ const NEXT_STEPS = [
   { n: '03', t: 'A clear next step.', d: 'Your assessment scope, your invitation, or an honest answer if we’re not the right fit.' }
 ];
 const MSG_HINT = {
-  'The Alignment Assessment': 'Tell us a little about what’s happening in your organization.',
+  'The Alignment Assessment': 'Tell us a little about what’s happening in your organisation.',
   'The Dialogue series': 'For example, I’d like to hear about upcoming Dialogue series dates.',
   'The Sensing and Shaping series': 'For example, we’re planning a leadership offsite and want to map how our teams work together.',
   'General enquiry': 'Tell us what you’d like to talk about.'
@@ -349,7 +349,7 @@ const REASONS = [
 const FIELDS = [
   { name: 'name', label: 'Your name', type: 'text', auto: 'name' },
   { name: 'email', label: 'Email', type: 'email', auto: 'email' },
-  { name: 'org', label: 'Organization', type: 'text', auto: 'organization' },
+  { name: 'org', label: 'Organisation', type: 'text', auto: 'organization' },
   { name: 'role', label: 'Role', type: 'text', auto: 'organization-title' }
 ];
 class Component extends DCLogic {
@@ -1814,9 +1814,9 @@ class Component extends DCLogic {
         ? `position:absolute; top:0; bottom:0; left:calc(${(li + 0.5) * 20}% - 1.5px); width:3px; background:#ECE8E1; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`
         : `position:absolute; top:0; bottom:0; left:${(lo + 0.5) * 20}%; width:${(hi - lo) * 20}%; background:repeating-linear-gradient(135deg, ${bandColor} 0 2px, transparent 2px 10px); border-left:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; border-right:2px dashed ${diff > 0 ? '#F2A884' : '#9ED6D9'}; box-sizing:border-box; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
       mxBandLabel: `position:absolute; top:50%; left:${((lo + hi + 1) / 2) * 20}%; transform:translate(-50%, -50%); margin:0; padding:4px 10px; background:#1B2A44; white-space:nowrap; font-size:clamp(14px, 1.3vw, 18px); font-weight:650; color:${diff > 0 ? '#F2A884' : diff < 0 ? '#9ED6D9' : '#ECE8E1'}; transition:left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Leadership slightly ahead' : diff > 1 ? 'Leadership far ahead' : diff === -1 ? 'Organization slightly ahead' : 'Organization far ahead',
-      mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organization`,
-      mxDefs: `The leader ${MX_LEAD[li][1]}. The organization ${MX_ORG[oi][1]}.`,
+      mxGapLabel: diff === 0 ? 'In step' : diff === 1 ? 'Leadership slightly ahead' : diff > 1 ? 'Leadership far ahead' : diff === -1 ? 'Organisation slightly ahead' : 'Organisation far ahead',
+      mxTitle: `${art(MX_LEAD[li][0])}${MX_LEAD[li][0].toLowerCase()} leader in ${art(MX_ORG[oi][0]).trim().toLowerCase()} ${MX_ORG[oi][0].toLowerCase()} organisation`,
+      mxDefs: `The leader ${MX_LEAD[li][1]}. The organisation ${MX_ORG[oi][1]}.`,
       mxFeels: T.feels,
       mxSenses: T.senses,
       mxChallenge: T.challenge,

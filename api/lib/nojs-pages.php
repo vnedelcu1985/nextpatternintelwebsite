@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-03">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-04">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -55,7 +55,7 @@ function npi_render_booking_buttons_html(string $oksanaUrl, string $valentinUrl)
         ? '<a href="' . npi_escape_html($valentinUrl) . '" class="np-send-btn" target="_blank" rel="noopener noreferrer">Book a 15-min call with Valentin</a>'
         : '<button type="button" class="np-send-btn np-btn-placeholder" aria-disabled="true" disabled>Book a 15-min call with Valentin (coming soon)</button>';
     $note = ($oksanaUrl === '' || $valentinUrl === '')
-        ? '<p class="np-form-note" style="margin-top:12px">Online scheduling links are being finalized — we will follow up by email with available times.</p>'
+        ? '<p class="np-form-note" style="margin-top:12px">Online scheduling links are being finalised — we will follow up by email with available times.</p>'
         : '';
     return '<div class="np-thanks-btns">' . $oBtn . $vBtn . '</div>' . $note;
 }
@@ -122,7 +122,7 @@ HTML;
     $eReason = npi_err_line($fieldErrors, 'reason');
     $eMsg = npi_err_line($fieldErrors, 'message');
     $msgHint = $isAssessment
-        ? 'Tell us a little about what’s happening in your organization.'
+        ? 'Tell us a little about what’s happening in your organisation.'
         : 'A few sentences is plenty.';
 
     $bodyHtml = <<<HTML
@@ -150,7 +150,7 @@ HTML;
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-c-org">Organization <span class="np-opt">(optional)</span></label>
+            <label class="np-label" for="nj-c-org">Organisation <span class="np-opt">(optional)</span></label>
             <input id="nj-c-org" class="np-field" type="text" name="organization" maxlength="160" value="{$org}">
           </div>
           <div>
@@ -243,12 +243,13 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
     $bodyHtml = <<<HTML
     <p class="rg-series" style="margin:0 0 10px">The Dialogue series</p>
     <h1 style="margin:0 0 14px;font-size:clamp(32px,3.8vw,48px);line-height:1.05;font-weight:650">{$safeEvent}</h1>
-    <dl class="rg-meta" style="margin-bottom:28px">
+    <dl class="rg-meta al-meta" style="margin-top:0;margin-bottom:28px">
       <div><dt>Date</dt><dd>Tuesday, February 9, 2027</dd></div>
       <div><dt>Time</dt><dd>8:30 a.m. to 4:30 p.m.</dd></div>
-      <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Hotel, Toronto (View map)</a></dd></div>
-      <div><dt>Seats</dt><dd>Strictly eight</dd></div>
+      <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Maple Leaf Square, Toronto (View map)</a></dd></div>
+      <div><dt>Seats</dt><dd>Up to 8</dd></div>
       <div><dt>Fee</dt><dd>\$1,800 plus HST, if invited</dd></div>
+      <div><dt>Applications close</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
     </dl>
     <div class="np-card">
       <div class="np-card-chat">
@@ -272,7 +273,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         </div>
         <div class="np-form-row">
           <div>
-            <label class="np-label" for="nj-r-org">Organization <span class="np-opt">(optional)</span></label>
+            <label class="np-label" for="nj-r-org">Organisation <span class="np-opt">(optional)</span></label>
             <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" value="{$org}">
           </div>
           <div>
@@ -293,11 +294,11 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         </div>
         <div class="np-form-act">
           <button type="submit" class="np-send-btn">Request an invitation</button>
-          <p class="np-form-note">Nothing is paid now. Payment is arranged only if you’re invited.</p>
+          <p class="np-form-note">Nothing is paid now. Payment is arranged after your 15-minute introductory call.</p>
         </div>
       </form>
     </div>
 HTML;
 
-    return npi_render_shell("Request an Invitation: {$eventName} — Next Pattern Intel", $bodyHtml);
+    return npi_render_shell("Request an Invitation — {$eventName} | Next Pattern Intel", $bodyHtml);
 }

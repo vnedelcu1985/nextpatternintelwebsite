@@ -74,7 +74,7 @@ function buildReplies(values, config) {
     '',
     `Your name: ${values.name}`,
     `Email: ${values.email}`,
-    `Organization: ${values.organization || '(not provided)'}`,
+    `Organisation: ${values.organization || '(not provided)'}`,
     `Role or title: ${values.role || '(not provided)'}`,
     `Phone: ${values.phone || '(not provided)'}`,
     `What brings you here?: ${values.reason}`
@@ -94,7 +94,7 @@ function buildReplies(values, config) {
     visitorText = [
       `Hi ${values.name},`,
       '',
-      'Thank you for requesting the Alignment Assessment. Everything we do starts with understanding, so within one business day we’ll send you a short questionnaire about your organization.',
+      'Thank you for requesting the Alignment Assessment. Everything we do starts with understanding, so within one business day we’ll send you a short questionnaire about your organisation.',
       '',
       'Once it’s back, you’re welcome to book a free 15 to 30-minute conversation with us, and we’ll share the scope and fee for the four weeks.',
       '',

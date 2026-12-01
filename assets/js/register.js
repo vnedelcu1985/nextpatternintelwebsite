@@ -20,12 +20,26 @@
     }
     var dateEl = byId('rg-thanks-date');
     if (dateEl) {
-      dateEl.textContent = SESSION_DATES[0] + ', 8:30 a.m. to 4:30 p.m. · Le Germain Hotel, Toronto';
+      dateEl.textContent = SESSION_DATES[0] + ', 8:30 a.m. to 4:30 p.m. · Le Germain Maple Leaf Square, Toronto';
       dateEl.hidden = false;
     }
   } catch (e) {}
 
-  // Event poster carousel on /register/
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var scrollLinks = document.querySelectorAll('[data-scroll-form]');
+  for (var sl = 0; sl < scrollLinks.length; sl++) {
+    scrollLinks[sl].addEventListener('click', function (ev) {
+      var href = ev.currentTarget.getAttribute('href') || '';
+      if (href.charAt(0) !== '#') return;
+      var target = byId(href.slice(1));
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      try { history.replaceState(null, '', href); } catch (e2) {}
+    });
+  }
+
+  // Event poster carousel on /architecture-of-leadership/
   var carousel = byId('rg-carousel');
   var track = byId('rg-poster-track');
   if (carousel && track) {

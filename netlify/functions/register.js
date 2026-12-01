@@ -62,7 +62,7 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
     const { headers, data, wantsJson } = parseSubmission(event);
     const config = getMailConfig(process.env);
     const eventName = cleanSingleLine(process.env.EVENT_NAME || 'The Architecture of Leadership', 120);
-    const eventLocation = cleanSingleLine(process.env.EVENT_LOCATION || 'Le Germain Hotel, Toronto', 120);
+    const eventLocation = cleanSingleLine(process.env.EVENT_LOCATION || 'Le Germain Maple Leaf Square, Toronto', 120);
 
     const spam = evaluateSpamSignals({ data, headers, env: process.env, rateStore });
     if (!spam.ok) {
@@ -96,7 +96,7 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
       `Date: ${values.sessionDate}, ${EVENT_TIME} (${eventLocation})`,
       `Name: ${values.name}`,
       `Email: ${values.email}`,
-      `Organization: ${values.organization}`,
+      `Organisation: ${values.organization}`,
       `Role and title: ${values.role}`,
       `Phone: ${values.phone || '(not provided)'}`,
       '',
@@ -114,7 +114,7 @@ function createRegisterHandler({ mailer, rateStore } = {}) {
     const visitorText = [
       `Hi ${values.name},`,
       '',
-      `Thank you for your interest in ${eventName}. Seats are strictly limited to eight, so we start with a short conversation to make sure it’s the right fit for you.`,
+      `Thank you for your interest in ${eventName}. The table is limited to up to eight leaders, so we start with a short conversation to make sure it’s the right fit for you.`,
       '',
       'Book a 15-minute call with either of us:',
       '',
