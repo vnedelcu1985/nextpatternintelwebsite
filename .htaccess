@@ -8,10 +8,10 @@ AddType audio/mpeg .mp3
 Options -Indexes
 
 # Keep project notes, config templates, and hidden/internal files private.
-<FilesMatch "^(README\.md|SITEGROUND-SETUP\.md|serve\.py|netlify\.toml|config\.example\.php|npi-mail-config\.php|\..+)$">
+<FilesMatch "^(README\.md|SITEGROUND-SETUP\.md|serve\.py|config\.example\.php|npi-mail-config\.php|\..+)$">
   Require all denied
 </FilesMatch>
-RedirectMatch 404 ^/(\.git|\.github|netlify|api/lib)(/|$)
+RedirectMatch 404 ^/(\.git|\.github|api/lib)(/|$)
 RedirectMatch 404 ^/assets/audio/PUT-NARRATION-HERE\.txt$
 
 # Standard security headers and caching rules.

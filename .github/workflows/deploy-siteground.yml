@@ -84,8 +84,6 @@ jobs:
             --exclude='.github/' \
             --exclude='.gitignore' \
             --exclude='.well-known/' \
-            --exclude='netlify/' \
-            --exclude='netlify.toml' \
             --exclude='README.md' \
             --exclude='SITEGROUND-SETUP.md' \
             --exclude='serve.py' \
