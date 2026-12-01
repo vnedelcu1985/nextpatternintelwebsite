@@ -51,5 +51,6 @@ RedirectMatch 404 ^/assets/audio/PUT-NARRATION-HERE\.txt$
   RewriteEngine On
   RewriteRule ^about/?$ /our-story/ [R=301,L]
   RewriteRule ^register/?$ /architecture-of-leadership/ [R=301,L]
+  RewriteRule ^assets/docs/the-architecture-of-leadership\.pdf$ /assets/docs/Next_Leaders_Forum_NPIXLouisDumas.pdf [R=301,L]
   RewriteRule ^(how-we-work|events|lets-talk)/?$ /index.html [L]
 </IfModule>
