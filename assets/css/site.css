@@ -510,7 +510,10 @@ h2[id],h3[id]{scroll-margin-top:88px}
 :root[data-theme="dark"] .ab.rg-page .ab-headwrap[data-sc="0"] .ab-header{background:rgba(38,38,38,0.92)}
 :root[data-theme="dark"] .rg-sec{background:#262626;border-top-color:#3D3D3D}
 :root[data-theme="dark"] .rg-h1{color:#ECE8E1}
-:root[data-theme="dark"] .rg-poster img{border-color:#3D3D3D}
+:root[data-theme="dark"] .rg-poster-stage{border-color:#3D3D3D}
+:root[data-theme="dark"] .rg-poster-btn,:root[data-theme="dark"] .rg-poster-dot{background:#2F2F2F;border-color:rgba(236,232,225,0.28);color:#ECE8E1}
+:root[data-theme="dark"] .rg-poster-dot[aria-pressed="true"]{background:#ECE8E1;border-color:#ECE8E1;color:#262626}
+@media (hover: hover) and (pointer: fine){:root[data-theme="dark"] .rg-poster-btn:not(:disabled):hover,:root[data-theme="dark"] .rg-poster-dot[aria-pressed="false"]:hover{border-color:#ECE8E1}}
 :root[data-theme="dark"] .rg-series{color:#F2A884}
 :root[data-theme="dark"] .rg-meta{background:#2F2F2F;border-color:#3D3D3D;border-left-color:#7FC3C8}
 :root[data-theme="dark"] .rg-meta dt{color:#A8A39B}
@@ -1041,9 +1044,24 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .rg-map-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .rg-main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:32px 56px;align-items:start}
 .rg-form-col{display:flex;flex-direction:column;gap:24px;min-width:0}
-.rg-poster{position:sticky;top:104px;min-width:0}
-.rg-poster picture{display:block}
-.rg-poster img{display:block;width:100%;height:auto;border:1px solid #E3E6EA;box-shadow:none;box-sizing:border-box;background:#F6F0E4}
+.rg-poster{position:sticky;top:104px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rg-poster-stage{width:100%;overflow:hidden;border:1px solid #E3E6EA;box-shadow:none;box-sizing:border-box;background:#F6F0E4}
+.rg-poster-stage:focus-visible{outline:2px solid #1B2A44;outline-offset:3px}
+.rg-poster-track{display:flex;width:100%;transform:translateX(0);transition:transform 0.35s cubic-bezier(0.22,1,0.36,1)}
+.rg-poster-slide{flex:0 0 100%;min-width:0}
+.rg-poster-slide picture{display:block}
+.rg-poster-slide img{display:block;width:100%;height:auto;border:none}
+.rg-poster-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.rg-poster-nav{display:inline-flex;align-items:center;gap:8px}
+.rg-poster-btn{width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid #C3C8D0;background:#FFFFFF;color:#454545;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,background 0.2s,color 0.2s,opacity 0.2s}
+.rg-poster-btn:disabled{opacity:0.38;cursor:default}
+.rg-poster-dots{display:inline-flex;align-items:center;gap:6px}
+.rg-poster-dot{width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid #D5DAE1;background:#FFFFFF;color:#5B6270;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color 0.2s,background 0.2s,color 0.2s}
+.rg-poster-dot[aria-pressed="true"]{border-color:#1B2A44;background:#1B2A44;color:#FFFFFF}
+@media (hover: hover) and (pointer: fine){
+  .rg-poster-btn:not(:disabled):hover,.rg-poster-dot[aria-pressed="false"]:hover{border-color:#454545;color:#454545}
+}
+.rg-poster-dl{font-size:15px;font-weight:650;white-space:nowrap}
 .rg-preview-call{padding-top:18px;border-top:1px solid #D5DAE1;display:flex;flex-direction:column;gap:8px}
 .rg-call-t{margin:0;font-size:15px;font-weight:700;color:#454545}
 .rg-call-p{margin:0;font-size:15px;line-height:1.55;color:#5B6270}
@@ -1067,7 +1085,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .ab-focus{font-size:15.5px;font-weight:600;color:#454545;line-height:1.45}
 :root[data-theme="dark"] .ab-focus{color:#ECE8E1}
 :root[data-theme="dark"] .rg-preview-call{border-top-color:#3D3D3D}
-@media (prefers-reduced-motion: reduce){.np-field,.np-send-btn,.np-date-opt,.go-quote,.go-q-stuck,.go-q-grow,.aa-tl-seg,.aa-tl-stop,.aa-acc-item,.aa-acc-btn,.aa-acc-lbl,.aa-acc-q,.aa-acc-plus,.aa-acc-panel,.aa-acc-in,.sg-v-msg{transition:none !important}}
+@media (prefers-reduced-motion: reduce){.np-field,.np-send-btn,.np-date-opt,.rg-poster-track,.rg-poster-btn,.rg-poster-dot,.go-quote,.go-q-stuck,.go-q-grow,.aa-tl-seg,.aa-tl-stop,.aa-acc-item,.aa-acc-btn,.aa-acc-lbl,.aa-acc-q,.aa-acc-plus,.aa-acc-panel,.aa-acc-in,.sg-v-msg{transition:none !important}}
 
 /* ---- Static fallback lens pill conditional display ---- */
 #np-s-lens-wrap{display:none}

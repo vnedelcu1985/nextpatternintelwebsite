@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-02">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-03">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js"></script>
 <script type="application/ld+json">
@@ -203,10 +203,42 @@
           </div>
 
           <aside class="rg-poster" aria-label="Event poster">
-            <picture>
-              <source srcset="/assets/img/forum-poster.webp?v=20261201-02" type="image/webp">
-              <img src="/assets/img/forum-poster.jpg?v=20261201-02" loading="lazy" decoding="async" width="927" height="1200" alt="The Architecture of Leadership. A one-day Socratic forum for senior leaders. Tuesday, February 9, 2027, 8:30 a.m. to 4:30 p.m., Le Germain Hotel, Toronto. Eight seats, by invitation.">
-            </picture>
+            <div id="rg-carousel" class="rg-poster-stage" role="region" aria-roledescription="carousel" aria-label="Event poster pages" tabindex="0">
+              <div id="rg-poster-track" class="rg-poster-track">
+                <div class="rg-poster-slide" role="group" aria-roledescription="slide" aria-label="Page 1 of 4">
+                  <picture>
+                    <source srcset="/assets/img/forum-poster.webp?v=20261201-03" type="image/webp">
+                    <img src="/assets/img/forum-poster.jpg?v=20261201-03" loading="lazy" decoding="async" width="927" height="1200" alt="The Architecture of Leadership. A one-day Socratic forum for senior leaders. Tuesday, February 9, 2027, 8:30 a.m. to 4:30 p.m., Le Germain Hotel, Toronto. Eight seats, by invitation.">
+                  </picture>
+                </div>
+                <div class="rg-poster-slide" role="group" aria-roledescription="slide" aria-label="Page 2 of 4" aria-hidden="true">
+                  <img src="/assets/img/forum-page-2.jpg?v=20261201-03" loading="lazy" decoding="async" width="1440" height="1864" alt="Poster page 2: Shaping the leaders of 2027. Preparing the leaders who will carry the decisions next. What your leaders sharpen and four themes in one day.">
+                </div>
+                <div class="rg-poster-slide" role="group" aria-roledescription="slide" aria-label="Page 3 of 4" aria-hidden="true">
+                  <img src="/assets/img/forum-page-3.jpg?v=20261201-03" loading="lazy" decoding="async" width="1440" height="1864" alt="Poster page 3: Experience the Socratic difference. Every good decision begins with a conversation. Questions, conversation, reflection, decisions.">
+                </div>
+                <div class="rg-poster-slide" role="group" aria-roledescription="slide" aria-label="Page 4 of 4" aria-hidden="true">
+                  <img src="/assets/img/forum-page-4.jpg?v=20261201-03" loading="lazy" decoding="async" width="1440" height="1864" alt="Poster page 4: Who’s hosting the table? Louis Dumas, Oksana Niedzielski, and Valentin Nedelcu. Two practices, one forum. Tuesday, February 9, 2027.">
+                </div>
+              </div>
+            </div>
+            <div class="rg-poster-bar">
+              <div class="rg-poster-nav">
+                <button id="rg-prev" type="button" class="rg-poster-btn" aria-label="Previous poster page" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <div class="rg-poster-dots" role="tablist" aria-label="Choose poster page">
+                  <button type="button" class="rg-poster-dot" data-slide="0" aria-pressed="true" aria-label="Poster page 1">1</button>
+                  <button type="button" class="rg-poster-dot" data-slide="1" aria-pressed="false" aria-label="Poster page 2">2</button>
+                  <button type="button" class="rg-poster-dot" data-slide="2" aria-pressed="false" aria-label="Poster page 3">3</button>
+                  <button type="button" class="rg-poster-dot" data-slide="3" aria-pressed="false" aria-label="Poster page 4">4</button>
+                </div>
+                <button id="rg-next" type="button" class="rg-poster-btn" aria-label="Next poster page">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </div>
+              <a href="/assets/docs/the-architecture-of-leadership.pdf?v=20261201-03" download="The-Architecture-of-Leadership.pdf" target="_blank" rel="noopener noreferrer" class="rg-map-link rg-poster-dl">Download the PDF</a>
+            </div>
           </aside>
         </div>
       </div>
@@ -220,7 +252,7 @@
     </div>
   </footer>
 </div>
-<script src="/assets/js/page-chrome.js?v=20261201-02" defer></script>
-<script src="/assets/js/register.js?v=20261201-02" defer></script>
+<script src="/assets/js/page-chrome.js?v=20261201-03" defer></script>
+<script src="/assets/js/register.js?v=20261201-03" defer></script>
 </body>
 </html>

@@ -25,6 +25,60 @@
     }
   } catch (e) {}
 
+  // Event poster carousel on /register/
+  var carousel = byId('rg-carousel');
+  var track = byId('rg-poster-track');
+  if (carousel && track) {
+    var slides = track.querySelectorAll('.rg-poster-slide');
+    var dots = document.querySelectorAll('.rg-poster-dot');
+    var prevBtn = byId('rg-prev');
+    var nextBtn = byId('rg-next');
+    var curSlide = 0;
+    var maxSlide = Math.max(0, slides.length - 1);
+
+    function goSlide(idx) {
+      curSlide = Math.max(0, Math.min(maxSlide, idx));
+      track.style.transform = 'translateX(-' + (curSlide * 100) + '%)';
+      for (var s = 0; s < slides.length; s++) {
+        slides[s].setAttribute('aria-hidden', s === curSlide ? 'false' : 'true');
+      }
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].setAttribute('aria-pressed', d === curSlide ? 'true' : 'false');
+      }
+      if (prevBtn) prevBtn.disabled = curSlide === 0;
+      if (nextBtn) nextBtn.disabled = curSlide === maxSlide;
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goSlide(curSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goSlide(curSlide + 1); });
+    for (var d = 0; d < dots.length; d++) {
+      (function (btnEl) {
+        btnEl.addEventListener('click', function () {
+          var n = parseInt(btnEl.getAttribute('data-slide') || '0', 10);
+          if (!isNaN(n)) goSlide(n);
+        });
+      })(dots[d]);
+    }
+
+    carousel.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); goSlide(curSlide - 1); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); goSlide(curSlide + 1); }
+    });
+
+    var touchX = 0;
+    carousel.addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches.length === 1) touchX = ev.touches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener('touchend', function (ev) {
+      if (!touchX || !ev.changedTouches || ev.changedTouches.length !== 1) return;
+      var dx = ev.changedTouches[0].clientX - touchX;
+      touchX = 0;
+      if (Math.abs(dx) > 40) goSlide(dx < 0 ? curSlide + 1 : curSlide - 1);
+    }, { passive: true });
+
+    goSlide(0);
+  }
+
   var form = byId('rg-form');
   if (!form) return;
   form.setAttribute('novalidate', '');
