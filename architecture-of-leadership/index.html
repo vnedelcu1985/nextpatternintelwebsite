@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-09">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-10">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js"></script>
 <script type="application/ld+json">
@@ -374,58 +374,89 @@
         <div class="al-form-box">
           <h2 id="al-form-h" class="al-h2">Expression of interest</h2>
           <div class="np-card al-form-card">
-            <div class="np-card-chat">
-              <span class="np-chat-avatar" aria-hidden="true"><span class="npi-logo np-chat-logo"></span></span>
-              <p class="np-chat-bubble">Tell us a little about yourself, and we’ll reach out to book a short call.</p>
+            <div id="rg-form-wrap" class="al-form-wrap">
+              <div class="np-card-chat">
+                <span class="np-chat-avatar" aria-hidden="true"><span class="npi-logo np-chat-logo"></span></span>
+                <p class="np-chat-bubble">Tell us a little about yourself. We review every one, and we’ll be in touch within two business days.</p>
+              </div>
+
+              <form id="rg-form" method="POST" action="/api/register.php" class="np-form" novalidate>
+                <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
+
+                <div class="np-form-row">
+                  <div>
+                    <label class="np-label" for="rg-name">Name</label>
+                    <input id="rg-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="100" required aria-invalid="false">
+                    <div aria-live="polite"><p id="rg-err-name" class="np-err" hidden></p></div>
+                  </div>
+                  <div>
+                    <label class="np-label" for="rg-email">Email</label>
+                    <input id="rg-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required aria-invalid="false">
+                    <div aria-live="polite"><p id="rg-err-email" class="np-err" hidden></p></div>
+                  </div>
+                </div>
+
+                <div class="np-form-row">
+                  <div>
+                    <label class="np-label" for="rg-organization">Organisation <span class="np-opt">(optional)</span></label>
+                    <input id="rg-organization" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="150">
+                  </div>
+                  <div>
+                    <label class="np-label" for="rg-role">Role and title</label>
+                    <input id="rg-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="150" placeholder="e.g. Team lead, senior analyst, project manager" required aria-invalid="false">
+                    <div aria-live="polite"><p id="rg-err-role" class="np-err" hidden></p></div>
+                  </div>
+                </div>
+
+                <div class="np-form-row">
+                  <div>
+                    <label class="np-label" for="rg-career-stage">Career stage</label>
+                    <select id="rg-career-stage" class="np-field np-select" name="career_stage" data-empty="1" required aria-invalid="false">
+                      <option value="" disabled selected>Choose one</option>
+                      <option value="Emerging leader or high-potential individual contributor">Emerging leader or high-potential individual contributor</option>
+                      <option value="Team lead or first-time manager">Team lead or first-time manager</option>
+                      <option value="Mid-level manager or functional lead">Mid-level manager or functional lead</option>
+                      <option value="Senior leader or director">Senior leader or director</option>
+                      <option value="Founder or business owner">Founder or business owner</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div aria-live="polite"><p id="rg-err-career_stage" class="np-err" hidden></p></div>
+                  </div>
+                  <div>
+                    <label class="np-label" for="rg-linkedin">LinkedIn profile <span class="np-opt">(optional)</span></label>
+                    <input id="rg-linkedin" class="np-field" type="url" name="linkedin" autocomplete="url" maxlength="200" placeholder="linkedin.com/in/yourname" aria-invalid="false">
+                    <div aria-live="polite"><p id="rg-err-linkedin" class="np-err" hidden></p></div>
+                  </div>
+                </div>
+
+                <div class="np-form-half">
+                  <label class="np-label" for="rg-phone">Phone <span class="np-opt">(optional)</span></label>
+                  <input id="rg-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="30">
+                </div>
+
+                <div>
+                  <label class="np-label" for="rg-leadership-step">What leadership step are you preparing for?</label>
+                  <p id="rg-step-hint" class="np-hint al-step-hint">And what kind of pressure do you want to handle better? A sentence or two is plenty.</p>
+                  <textarea id="rg-leadership-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" aria-describedby="rg-step-hint" required aria-invalid="false"></textarea>
+                  <div aria-live="polite"><p id="rg-err-leadership_step" class="np-err" hidden></p></div>
+                </div>
+
+                <div class="al-form-err-wrap" aria-live="polite"><p id="rg-form-err" role="alert" class="np-err" style="margin: 0" hidden></p></div>
+
+                <div class="al-form-foot">
+                  <div class="np-form-act">
+                    <button id="rg-submit" type="submit" class="np-send-btn">Send my expression of interest</button>
+                    <p class="np-form-note">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
+                  </div>
+                  <p class="al-privacy-note">We use your details only to review your interest. We never share them.</p>
+                </div>
+              </form>
             </div>
 
-            <form id="rg-form" method="POST" action="/api/register.php" class="np-form">
-              <div class="np-form-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off" value=""></label></div>
-
-              <div class="np-form-row">
-                <div>
-                  <label class="np-label" for="rg-name">Name</label>
-                  <input id="rg-name" class="np-field" type="text" name="name" autocomplete="name" maxlength="120" required aria-invalid="false">
-                  <div aria-live="polite"><p id="rg-err-name" class="np-err" hidden></p></div>
-                </div>
-                <div>
-                  <label class="np-label" for="rg-email">Email</label>
-                  <input id="rg-email" class="np-field" type="email" name="email" autocomplete="email" maxlength="254" required aria-invalid="false">
-                  <div aria-live="polite"><p id="rg-err-email" class="np-err" hidden></p></div>
-                </div>
-              </div>
-
-              <div class="np-form-row">
-                <div>
-                  <label class="np-label" for="rg-organization">Organisation <span class="np-opt">(optional)</span></label>
-                  <input id="rg-organization" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="160">
-                </div>
-                <div>
-                  <label class="np-label" for="rg-role">Role and title</label>
-                  <input id="rg-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="120" required aria-invalid="false">
-                  <div aria-live="polite"><p id="rg-err-role" class="np-err" hidden></p></div>
-                </div>
-              </div>
-
-              <div class="np-form-half">
-                <label class="np-label" for="rg-phone">Phone <span class="np-opt">(optional)</span></label>
-                <input id="rg-phone" class="np-field" type="tel" name="phone" autocomplete="tel" maxlength="40">
-              </div>
-
-              <div>
-                <label class="np-label" for="rg-message">What’s top of mind for you?</label>
-                <textarea id="rg-message" class="np-field np-textarea" name="message" rows="4" maxlength="500" aria-describedby="rg-msg-hint" required aria-invalid="false"></textarea>
-                <p id="rg-msg-hint" class="np-hint">A sentence or two is plenty.</p>
-                <div aria-live="polite"><p id="rg-err-message" class="np-err" hidden></p></div>
-              </div>
-
-              <div class="al-form-err-wrap" aria-live="polite"><p id="rg-form-err" role="alert" class="np-err" style="margin: 0" hidden></p></div>
-
-              <div class="np-form-act">
-                <button id="rg-submit" type="submit" class="np-send-btn">Send my expression of interest</button>
-                <p class="np-form-note">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
-              </div>
-            </form>
+            <div id="rg-confirm" class="np-thanks-panel al-confirm" role="status" aria-live="polite" hidden>
+              <h3 id="rg-confirm-h" class="np-thanks-h" tabindex="-1">Thanks, we’ve received your expression of interest.</h3>
+              <p class="np-thanks-p">We review every one by hand, to build a balanced table of eight. We’ll be in touch within two business days. Nothing is paid now.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -463,6 +494,6 @@
   </footer>
 </div>
 <script src="/assets/js/page-chrome.js?v=20261201-06" defer></script>
-<script src="/assets/js/register.js?v=20261201-06" defer></script>
+<script src="/assets/js/register.js?v=20261201-10" defer></script>
 </body>
 </html>

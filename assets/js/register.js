@@ -2,28 +2,24 @@
   'use strict';
 
   var loadedAt = Date.now();
-  var MULTI_DATE = false; // Set to true and add another option to SESSION_DATES if a second session opens.
-  var SESSION_DATES = ['Tuesday, February 9, 2027'];
-  var EVENT_TITLES = {
-    'dialogue': 'The Architecture of Leadership',
-    'architecture-of-leadership': 'The Architecture of Leadership'
-  };
+  var EVENT_DATE_LINE = 'Tuesday, February 9, 2027, 8:30 a.m. to 4:30 p.m. · Le Germain Maple Leaf Square, Toronto';
+  var VALID_CAREER_STAGES = [
+    'Emerging leader or high-potential individual contributor',
+    'Team lead or first-time manager',
+    'Mid-level manager or functional lead',
+    'Senior leader or director',
+    'Founder or business owner',
+    'Other'
+  ];
+  var SEND_FAIL_MSG = 'Something went wrong and your expression of interest wasn’t sent. Please try again, or email info@nextpatternintel.com.';
 
   function byId(id) { return document.getElementById(id); }
 
-  var titleEl = byId('rg-event-title');
-  try {
-    var params = new URLSearchParams(window.location.search || '');
-    var evSlug = (params.get('event') || '').trim().toLowerCase();
-    if (evSlug && EVENT_TITLES[evSlug]) {
-      if (titleEl) titleEl.textContent = EVENT_TITLES[evSlug];
-    }
-    var dateEl = byId('rg-thanks-date');
-    if (dateEl) {
-      dateEl.textContent = SESSION_DATES[0] + ', 8:30 a.m. to 4:30 p.m. · Le Germain Maple Leaf Square, Toronto';
-      dateEl.hidden = false;
-    }
-  } catch (e) {}
+  var dateEl = byId('rg-thanks-date');
+  if (dateEl) {
+    dateEl.textContent = EVENT_DATE_LINE;
+    dateEl.hidden = false;
+  }
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var scrollLinks = document.querySelectorAll('[data-scroll-form]');
@@ -97,13 +93,35 @@
   if (!form) return;
   form.setAttribute('novalidate', '');
 
+  var FIELD_IDS = {
+    name: 'rg-name',
+    email: 'rg-email',
+    organization: 'rg-organization',
+    role: 'rg-role',
+    career_stage: 'rg-career-stage',
+    linkedin: 'rg-linkedin',
+    phone: 'rg-phone',
+    leadership_step: 'rg-leadership-step'
+  };
+  var VALIDATED_KEYS = ['name', 'email', 'role', 'career_stage', 'linkedin', 'leadership_step'];
+
   var btn = byId('rg-submit');
   var formErr = byId('rg-form-err');
+  var formWrap = byId('rg-form-wrap');
+  var confirmEl = byId('rg-confirm');
+  var confirmHeading = byId('rg-confirm-h');
+  var careerStageEl = byId(FIELD_IDS.career_stage);
   var sending = false;
+
+  function syncSelectEmpty() {
+    if (!careerStageEl) return;
+    careerStageEl.setAttribute('data-empty', careerStageEl.value === '' ? '1' : '0');
+  }
+  syncSelectEmpty();
 
   function setErr(fieldKey, msg) {
     var errEl = byId('rg-err-' + fieldKey);
-    var inputEl = byId('rg-' + fieldKey);
+    var inputEl = byId(FIELD_IDS[fieldKey]);
     if (errEl) {
       errEl.textContent = msg || '';
       errEl.hidden = !msg;
@@ -116,45 +134,91 @@
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
   }
 
-  ['name', 'email', 'role', 'message'].forEach(function (k) {
-    var el = byId('rg-' + k);
-    if (el) el.addEventListener('input', function () { clearErr(k); });
+  function normalizeLinkedin(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return { ok: true, value: '' };
+    if (/[\s<>"'`\r\n\0]/.test(s)) return { ok: false, value: '' };
+    var hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(s);
+    if (hasScheme && !/^https?:\/\//i.test(s)) return { ok: false, value: '' };
+    var candidate = hasScheme ? s : 'https://' + s;
+    if (candidate.length > 200) return { ok: false, value: '' };
+    try {
+      var u = new URL(candidate);
+      var host = u.hostname.toLowerCase();
+      var validHost = host === 'linkedin.com' || host.slice(-13) === '.linkedin.com';
+      var hasSlashAfterHost = /linkedin\.com\//i.test(candidate);
+      if (!validHost || !hasSlashAfterHost) return { ok: false, value: '' };
+      return { ok: true, value: candidate };
+    } catch (e) {
+      return { ok: false, value: '' };
+    }
+  }
+
+  VALIDATED_KEYS.forEach(function (k) {
+    var el = byId(FIELD_IDS[k]);
+    if (!el) return;
+    var evName = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evName, function () {
+      if (k === 'career_stage') syncSelectEmpty();
+      clearErr(k);
+    });
   });
 
-  if (MULTI_DATE) {
-    var dateRadios = form.querySelectorAll('input[name="sessionDate"]');
-    for (var i = 0; i < dateRadios.length; i++) {
-      dateRadios[i].addEventListener('change', function () { clearErr('sessionDate'); });
+  function showConfirmation() {
+    if (formWrap && confirmEl) {
+      formWrap.hidden = true;
+      confirmEl.hidden = false;
+      var sec = byId('expression-of-interest');
+      if (sec) {
+        var rect = sec.getBoundingClientRect();
+        if (rect.top < 80 || rect.top > window.innerHeight * 0.65) {
+          sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+      if (confirmHeading) {
+        try { confirmHeading.focus({ preventScroll: true }); } catch (e) { confirmHeading.focus(); }
+      }
+      return;
     }
+    window.location.assign('/register/thanks/');
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
 
-    var checkedDate = MULTI_DATE ? form.querySelector('input[name="sessionDate"]:checked') : null;
-    var sessionDate = MULTI_DATE ? (checkedDate ? checkedDate.value : '') : SESSION_DATES[0];
-    var name = String((byId('rg-name') || {}).value || '').trim();
-    var email = String((byId('rg-email') || {}).value || '').trim();
-    var organization = String((byId('rg-organization') || {}).value || '').trim();
-    var role = String((byId('rg-role') || {}).value || '').trim();
-    var phone = String((byId('rg-phone') || {}).value || '').trim();
-    var message = String((byId('rg-message') || {}).value || '').trim();
+    var name = String((byId(FIELD_IDS.name) || {}).value || '').trim();
+    var email = String((byId(FIELD_IDS.email) || {}).value || '').trim();
+    var organization = String((byId(FIELD_IDS.organization) || {}).value || '').trim();
+    var role = String((byId(FIELD_IDS.role) || {}).value || '').trim();
+    var careerStage = String((byId(FIELD_IDS.career_stage) || {}).value || '').trim();
+    var linkedinRaw = String((byId(FIELD_IDS.linkedin) || {}).value || '').trim();
+    var phone = String((byId(FIELD_IDS.phone) || {}).value || '').trim();
+    var leadershipStep = String((byId(FIELD_IDS.leadership_step) || {}).value || '').trim();
     var hp = String((form.querySelector('input[name="company_website"]') || {}).value || '');
 
-    var errs = {};
-    if (MULTI_DATE && !sessionDate) errs.sessionDate = 'Select an available date.';
-    if (!name) errs.name = 'Add your name.';
-    if (!email) errs.email = 'Add your email address.';
-    else if (!/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
-      errs.email = 'Check your email address (for example name@company.com).';
-    }
-    if (!role) errs.role = 'Add your role and title.';
-    if (!message) errs.message = 'Share a sentence or two about what’s top of mind for you.';
+    var linkedinCheck = normalizeLinkedin(linkedinRaw);
 
-    var errKeys = MULTI_DATE ? ['sessionDate', 'name', 'email', 'role', 'message'] : ['name', 'email', 'role', 'message'];
-    errKeys.forEach(function (k) {
+    var errs = {};
+    if (!name || name.length > 100) errs.name = 'Please enter your name.';
+    if (!email || email.length > 254 || !/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
+      errs.email = 'Please enter a valid email address.';
+    }
+    if (!role || role.length > 150) errs.role = 'Please enter your role and title.';
+    if (VALID_CAREER_STAGES.indexOf(careerStage) === -1) {
+      errs.career_stage = 'Please choose your career stage.';
+    }
+    if (!linkedinCheck.ok) {
+      errs.linkedin = 'Please enter a LinkedIn profile link, or leave this blank.';
+    }
+    if (!leadershipStep || leadershipStep.length > 2000) {
+      errs.leadership_step = 'Please tell us what step you’re preparing for.';
+    }
+
+    var firstInvalid = null;
+    VALIDATED_KEYS.forEach(function (k) {
       setErr(k, errs[k] || '');
+      if (errs[k] && !firstInvalid) firstInvalid = byId(FIELD_IDS[k]);
     });
 
     if (Object.keys(errs).length > 0) {
@@ -162,6 +226,7 @@
         formErr.textContent = 'Please check the highlighted fields below.';
         formErr.hidden = false;
       }
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
 
@@ -172,14 +237,15 @@
     var payload = {
       name: name,
       email: email,
-      organization: organization,
+      organization: organization.slice(0, 150),
       role: role,
-      phone: phone,
-      message: message,
+      career_stage: careerStage,
+      linkedin: linkedinCheck.value,
+      phone: phone.slice(0, 30),
+      leadership_step: leadershipStep,
       company_website: hp,
       loadedAt: loadedAt
     };
-    if (MULTI_DATE) payload.sessionDate = sessionDate;
 
     fetch('/api/register.php', {
       method: 'POST',
@@ -193,25 +259,30 @@
       })
       .then(function (result) {
         if (result.ok && result.body && result.body.ok) {
-          window.location.assign(result.body.redirect || '/register/thanks/');
+          sending = false;
+          if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
+          showConfirmation();
           return;
         }
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
         var fe = (result.body && result.body.fieldErrors) || {};
-        errKeys.forEach(function (k) {
+        var firstServerInvalid = null;
+        VALIDATED_KEYS.forEach(function (k) {
           setErr(k, fe[k] || '');
+          if (fe[k] && !firstServerInvalid) firstServerInvalid = byId(FIELD_IDS[k]);
         });
         if (formErr) {
-          formErr.textContent = (result.body && result.body.error) || 'We couldn’t send your expression of interest right now. Please try again or email info@nextpatternintel.com.';
+          formErr.textContent = (result.body && result.body.error) || SEND_FAIL_MSG;
           formErr.hidden = false;
         }
+        if (firstServerInvalid) firstServerInvalid.focus();
       })
       .catch(function () {
         sending = false;
         if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
         if (formErr) {
-          formErr.textContent = 'We couldn’t reach the server right now. Please try again or email info@nextpatternintel.com.';
+          formErr.textContent = SEND_FAIL_MSG;
           formErr.hidden = false;
         }
       });

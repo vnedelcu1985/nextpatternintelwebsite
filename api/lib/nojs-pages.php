@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-06">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-10">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -223,22 +223,42 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         ? '<div role="alert" aria-live="polite" class="np-err" style="margin:0 0 24px;font-size:15px">' . npi_escape_html($formError) . '</div>'
         : '';
 
+    $stages = [
+        'Emerging leader or high-potential individual contributor',
+        'Team lead or first-time manager',
+        'Mid-level manager or functional lead',
+        'Senior leader or director',
+        'Founder or business owner',
+        'Other',
+    ];
+    $stageVal = (string)($values['career_stage'] ?? '');
+    $stageOptions = '<option value="" disabled ' . ($stageVal === '' ? 'selected' : '') . '>Choose one</option>';
+    foreach ($stages as $s) {
+        $sel = $stageVal === $s ? 'selected' : '';
+        $stageOptions .= '<option value="' . npi_escape_html($s) . '" ' . $sel . '>' . npi_escape_html($s) . '</option>';
+    }
+
     $name = npi_escape_html($values['name'] ?? '');
     $email = npi_escape_html($values['email'] ?? '');
     $org = npi_escape_html($values['organization'] ?? '');
     $role = npi_escape_html($values['role'] ?? '');
+    $linkedin = npi_escape_html($values['linkedin'] ?? '');
     $phone = npi_escape_html($values['phone'] ?? '');
-    $msg = npi_escape_html($values['message'] ?? '');
+    $step = npi_escape_html($values['leadership_step'] ?? ($values['message'] ?? ''));
 
     $invName = !empty($fieldErrors['name']) ? 'true' : 'false';
     $invEmail = !empty($fieldErrors['email']) ? 'true' : 'false';
     $invRole = !empty($fieldErrors['role']) ? 'true' : 'false';
-    $invMsg = !empty($fieldErrors['message']) ? 'true' : 'false';
+    $invStage = !empty($fieldErrors['career_stage']) ? 'true' : 'false';
+    $invLinkedin = !empty($fieldErrors['linkedin']) ? 'true' : 'false';
+    $invStep = !empty($fieldErrors['leadership_step']) ? 'true' : 'false';
 
     $eName = npi_err_line($fieldErrors, 'name');
     $eEmail = npi_err_line($fieldErrors, 'email');
     $eRole = npi_err_line($fieldErrors, 'role');
-    $eMsg = npi_err_line($fieldErrors, 'message');
+    $eStage = npi_err_line($fieldErrors, 'career_stage');
+    $eLinkedin = npi_err_line($fieldErrors, 'linkedin');
+    $eStep = npi_err_line($fieldErrors, 'leadership_step');
 
     $bodyHtml = <<<HTML
     <p class="rg-series" style="margin:0 0 10px">The Dialogue series</p>
@@ -254,7 +274,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
     <div class="np-card">
       <div class="np-card-chat">
         <span class="np-chat-avatar" aria-hidden="true"><span class="npi-logo np-chat-logo"></span></span>
-        <p class="np-chat-bubble">Tell us a little about yourself, and we’ll reach out to book a short call.</p>
+        <p class="np-chat-bubble">Tell us a little about yourself. We review every one, and we’ll be in touch within two business days.</p>
       </div>
       {$formErrHtml}
       <form method="POST" action="/api/register.php" class="np-form" novalidate>
@@ -262,7 +282,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         <div class="np-form-row">
           <div>
             <label class="np-label" for="nj-r-name">Name</label>
-            <input id="nj-r-name" class="np-field" type="text" name="name" maxlength="120" required value="{$name}" aria-invalid="{$invName}">
+            <input id="nj-r-name" class="np-field" type="text" name="name" maxlength="100" required value="{$name}" aria-invalid="{$invName}">
             {$eName}
           </div>
           <div>
@@ -274,31 +294,46 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
         <div class="np-form-row">
           <div>
             <label class="np-label" for="nj-r-org">Organisation <span class="np-opt">(optional)</span></label>
-            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="160" value="{$org}">
+            <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="150" value="{$org}">
           </div>
           <div>
             <label class="np-label" for="nj-r-role">Role and title</label>
-            <input id="nj-r-role" class="np-field" type="text" name="role" maxlength="120" required value="{$role}" aria-invalid="{$invRole}">
+            <input id="nj-r-role" class="np-field" type="text" name="role" maxlength="150" placeholder="e.g. Team lead, senior analyst, project manager" required value="{$role}" aria-invalid="{$invRole}">
             {$eRole}
+          </div>
+        </div>
+        <div class="np-form-row">
+          <div>
+            <label class="np-label" for="nj-r-stage">Career stage</label>
+            <select id="nj-r-stage" class="np-field np-select" name="career_stage" required aria-invalid="{$invStage}">
+              {$stageOptions}
+            </select>
+            {$eStage}
+          </div>
+          <div>
+            <label class="np-label" for="nj-r-linkedin">LinkedIn profile <span class="np-opt">(optional)</span></label>
+            <input id="nj-r-linkedin" class="np-field" type="url" name="linkedin" maxlength="200" placeholder="linkedin.com/in/yourname" value="{$linkedin}" aria-invalid="{$invLinkedin}">
+            {$eLinkedin}
           </div>
         </div>
         <div class="np-form-half">
           <label class="np-label" for="nj-r-phone">Phone <span class="np-opt">(optional)</span></label>
-          <input id="nj-r-phone" class="np-field" type="tel" name="phone" maxlength="40" value="{$phone}">
+          <input id="nj-r-phone" class="np-field" type="tel" name="phone" maxlength="30" value="{$phone}">
         </div>
         <div>
-          <label class="np-label" for="nj-r-msg">What’s top of mind for you?</label>
-          <textarea id="nj-r-msg" class="np-field np-textarea" name="message" rows="4" maxlength="500" required aria-invalid="{$invMsg}">{$msg}</textarea>
-          <p class="np-hint">A sentence or two is plenty.</p>
-          {$eMsg}
+          <label class="np-label" for="nj-r-step">What leadership step are you preparing for?</label>
+          <p class="np-hint" style="margin:2px 0 8px">And what kind of pressure do you want to handle better? A sentence or two is plenty.</p>
+          <textarea id="nj-r-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" required aria-invalid="{$invStep}">{$step}</textarea>
+          {$eStep}
         </div>
         <div class="np-form-act">
           <button type="submit" class="np-send-btn">Send my expression of interest</button>
-          <p class="np-form-note">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
+          <p class="np-form-note" style="font-size:15px;color:#5B6270">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
         </div>
+        <p style="margin:-8px 0 0;font-size:14px;line-height:1.45;color:#5B6270">We use your details only to review your interest. We never share them.</p>
       </form>
     </div>
 HTML;
 
-    return npi_render_shell("Expression of Interest — {$eventName} | Next Pattern Intel", $bodyHtml);
+    return npi_render_shell("Expression of interest — {$eventName} | Next Pattern Intel", $bodyHtml);
 }

@@ -7,6 +7,7 @@ const NPI_MIN_ELAPSED_MS = 3000;
 const NPI_MAX_CLOCK_DRIFT_MS = 7 * 24 * 60 * 60 * 1000;
 const NPI_RATE_WINDOW_SEC = 3600;
 const NPI_RATE_MAX = 5;
+const NPI_ACK_WINDOW_SEC = 86400;
 
 class NpiMailNotConfiguredException extends RuntimeException {}
 
@@ -74,9 +75,18 @@ function npi_substr(string $str, int $maxLen): string {
 
 function npi_clean_single_line($val, int $maxLen): string {
     $s = npi_strip_html($val);
-    $s = preg_replace('/[\r\n\t\0]+/', ' ', $s) ?? '';
+    $s = preg_replace('/[\x00-\x1F\x7F]+/', ' ', $s) ?? '';
     $s = preg_replace('/\s{2,}/', ' ', $s) ?? '';
     return npi_substr(trim($s), $maxLen);
+}
+
+function npi_format_sender(string $displayName, string $email): string {
+    $addr = npi_extract_address($email);
+    $cleanName = str_replace(['"', '\\'], '', npi_clean_single_line($displayName, 80));
+    if ($cleanName === '') {
+        return $addr;
+    }
+    return '"' . $cleanName . '" <' . $addr . '>';
 }
 
 function npi_clean_multi_line($val, int $maxLen): string {
@@ -228,6 +238,48 @@ function npi_check_and_record_rate_limit(string $ip, string $secret): bool {
     }
 }
 
+function npi_check_and_record_ack_limit(string $email, string $secret): bool {
+    $now = time();
+    $norm = strtolower(trim($email));
+    if ($norm === '') {
+        return false;
+    }
+    $key = substr(hash_hmac('sha256', 'ack:' . $norm, $secret), 0, 24);
+    $dir = rtrim(sys_get_temp_dir(), '/\\') . '/npi_ack_v1';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+    }
+    $file = $dir . '/' . $key . '.json';
+    $fp = @fopen($file, 'c+');
+    if (!$fp) {
+        return true;
+    }
+    try {
+        if (!flock($fp, LOCK_EX)) {
+            return true;
+        }
+        $raw = stream_get_contents($fp);
+        $lastSent = 0;
+        if (is_string($raw) && $raw !== '') {
+            $decoded = json_decode($raw, true);
+            if (is_int($decoded)) {
+                $lastSent = $decoded;
+            }
+        }
+        if ($lastSent > 0 && ($now - $lastSent) < NPI_ACK_WINDOW_SEC) {
+            return false;
+        }
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($now));
+        fflush($fp);
+        return true;
+    } finally {
+        @flock($fp, LOCK_UN);
+        @fclose($fp);
+    }
+}
+
 function npi_evaluate_spam_signals(array $data): array {
     $hp = trim((string)($data['company_website'] ?? $data['bot-field'] ?? ''));
     if ($hp !== '') {
@@ -271,9 +323,9 @@ function npi_get_mail_config(): array {
     $rawFrom = trim(npi_env_val('MAIL_FROM', ''));
     $fromEmail = ($rawFrom !== '' && npi_is_valid_email(npi_extract_address($rawFrom)))
         ? $rawFrom
-        : 'Next Pattern Intel <' . $smtpUser . '>';
+        : npi_format_sender('Next Pattern Intel', $smtpUser);
 
-    $notifyRaw = npi_env_val('NOTIFY_EMAILS', $smtpUser);
+    $notifyRaw = npi_env_val('NOTIFY_EMAILS', 'valentin@nextpatternintel.com, oksana@nextpatternintel.com');
     $notifyEmails = [];
     foreach (explode(',', $notifyRaw) as $part) {
         $item = trim($part);
@@ -282,7 +334,7 @@ function npi_get_mail_config(): array {
         }
     }
     if (count($notifyEmails) === 0) {
-        $notifyEmails = [$smtpUser];
+        $notifyEmails = ['valentin@nextpatternintel.com', 'oksana@nextpatternintel.com'];
     }
 
     $replyToTeam = implode(', ', $notifyEmails);
@@ -313,12 +365,14 @@ function npi_format_booking_lines(string $oksanaUrl, string $valentinUrl): strin
     return $oLine . "\n" . $vLine;
 }
 
-function npi_deliver_mail_pair(array $config, array $teamMessage, array $visitorMessage): void {
+function npi_deliver_mail_pair(array $config, array $teamMessage, ?array $visitorMessage = null): void {
     if (($config['smtp']['pass'] ?? '') === '') {
         throw new NpiMailNotConfiguredException('Email service not yet configured (SMTP_PASS missing).');
     }
     npi_send_via_smtp($config['smtp'], array_merge(['from' => $config['fromEmail']], $teamMessage));
-    npi_send_via_smtp($config['smtp'], array_merge(['from' => $config['fromEmail']], $visitorMessage));
+    if ($visitorMessage !== null) {
+        npi_send_via_smtp($config['smtp'], array_merge(['from' => $config['fromEmail']], $visitorMessage));
+    }
 }
 
 function npi_send_json(int $status, array $payload): void {

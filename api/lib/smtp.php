@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 
 function npi_has_control_chars(string $str): bool {
-    return preg_match('/[\r\n\0]/', $str) === 1;
+    return preg_match('/[\x00-\x1F\x7F]/', $str) === 1;
 }
 
 function npi_encode_header_utf8(string $str): string {
@@ -68,7 +68,7 @@ function npi_build_mime_message(array $message): string {
 
     $text = str_replace(["\r\n", "\r"], "\n", (string)($message['text'] ?? ''));
     $text = str_replace("\n", "\r\n", $text);
-    $b64Body = rtrim(chunk_split(base64_encode($text), 76, "\r\n"), "\r\n");
+    $html = (string)($message['html'] ?? '');
 
     $headers = [
         'Date: ' . gmdate('D, d M Y H:i:s') . ' +0000',
@@ -81,11 +81,37 @@ function npi_build_mime_message(array $message): string {
     $headers[] = 'Subject: ' . npi_encode_header_utf8($cleanSubject);
     $headers[] = 'Message-ID: ' . $msgId;
     $headers[] = 'MIME-Version: 1.0';
-    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
-    $headers[] = 'Content-Transfer-Encoding: base64';
+
+    if ($html !== '') {
+        $htmlNorm = str_replace(["\r\n", "\r"], "\n", $html);
+        $htmlNorm = str_replace("\n", "\r\n", $htmlNorm);
+        $boundary = 'npi_alt_' . bin2hex(random_bytes(12));
+        $headers[] = 'Content-Type: multipart/alternative; boundary="' . $boundary . '"';
+
+        $b64Text = rtrim(chunk_split(base64_encode($text), 76, "\r\n"), "\r\n");
+        $b64Html = rtrim(chunk_split(base64_encode($htmlNorm), 76, "\r\n"), "\r\n");
+
+        $body = implode("\r\n", [
+            '--' . $boundary,
+            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+            '',
+            $b64Text,
+            '--' . $boundary,
+            'Content-Type: text/html; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+            '',
+            $b64Html,
+            '--' . $boundary . '--',
+        ]);
+    } else {
+        $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+        $headers[] = 'Content-Transfer-Encoding: base64';
+        $body = rtrim(chunk_split(base64_encode($text), 76, "\r\n"), "\r\n");
+    }
 
     // RFC 5321 dot-stuffing safety (base64 never starts with '.', but kept for protocol compliance)
-    $data = implode("\r\n", $headers) . "\r\n\r\n" . $b64Body;
+    $data = implode("\r\n", $headers) . "\r\n\r\n" . $body;
     $data = preg_replace('/(^|\r\n)\./', '$1..', $data) ?? $data;
     return $data . "\r\n.\r\n";
 }
