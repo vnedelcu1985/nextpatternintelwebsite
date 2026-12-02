@@ -2190,7 +2190,7 @@ class Component extends DCLogic {
     const scheduleShowAfterDelay = () => {
       if (shown || delayT != null) return;
       clearTimeout(fallbackT); fallbackT = null;
-      delayT = setTimeout(showNow, 400);
+      delayT = setTimeout(showNow, 100);
     };
 
     const onDone = (e) => {
@@ -2203,7 +2203,7 @@ class Component extends DCLogic {
       if (shown || delayT != null) return;
       const rem = remainingAnimMs();
       if (rem > 30) {
-        fallbackT = setTimeout(onFallback, Math.ceil(rem) + 400);
+        fallbackT = setTimeout(onFallback, Math.ceil(rem) + 100);
         return;
       }
       showNow();
@@ -2219,7 +2219,7 @@ class Component extends DCLogic {
         scheduleShowAfterDelay();
         return;
       }
-      fallbackT = setTimeout(onFallback, Math.ceil(totalEndMs) + 400);
+      fallbackT = setTimeout(onFallback, Math.ceil(totalEndMs) + 100);
     });
 
     this._thOff = cleanup;
