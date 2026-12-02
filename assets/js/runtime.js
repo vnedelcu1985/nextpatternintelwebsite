@@ -44,31 +44,40 @@
   function isDynamic(s) { return s.indexOf('{{') !== -1; }
 
   // ---- compile the template once into a light description ----
-  function compileChildren(parent) {
+  function compileChildren(parent, defs) {
     var out = [];
     var nodes = parent.childNodes;
     for (var i = 0; i < nodes.length; i++) {
-      var d = compileNode(nodes[i]);
+      var d = compileNode(nodes[i], defs);
       if (d) out.push(d);
     }
     return out;
   }
 
-  function compileNode(n) {
+  function compileNode(n, defs) {
     if (n.nodeType === 3) {
       return isDynamic(n.nodeValue) ? { k: 'text', t: n.nodeValue } : { k: 'stext', t: n.nodeValue };
     }
     if (n.nodeType !== 1) return null;
     var name = n.localName;
-    if (name === 'sc-for') return { k: 'for', list: n.getAttribute('list'), as: n.getAttribute('as'), kids: compileChildren(n) };
-    if (name === 'sc-if') return { k: 'if', val: n.getAttribute('value'), kids: compileChildren(n) };
+    if (name === 'sc-def') {
+      var defName = n.getAttribute('name');
+      if (defName && defs) defs[defName] = compileChildren(n, defs);
+      return null;
+    }
+    if (name === 'sc-use') {
+      var useName = n.getAttribute('name');
+      return { k: 'frag', kids: (useName && defs && defs[useName]) ? defs[useName] : [] };
+    }
+    if (name === 'sc-for') return { k: 'for', list: n.getAttribute('list'), as: n.getAttribute('as'), kids: compileChildren(n, defs) };
+    if (name === 'sc-if') return { k: 'if', val: n.getAttribute('value'), kids: compileChildren(n, defs) };
     var attrs = [];
     for (var i = 0; i < n.attributes.length; i++) {
       var a = n.attributes[i];
       if (a.name.indexOf('hint-placeholder') === 0) continue;
       attrs.push({ name: a.name, v: a.value, dyn: isDynamic(a.value) });
     }
-    return { k: 'el', tag: n.localName, ns: n.namespaceURI, attrs: attrs, kids: compileChildren(n) };
+    return { k: 'el', tag: n.localName, ns: n.namespaceURI, attrs: attrs, kids: compileChildren(n, defs) };
   }
 
   // ---- mounting and updating ----
@@ -99,6 +108,13 @@
       var s = document.createTextNode(d.t);
       parent.insertBefore(s, before);
       return { update: function () {}, destroy: function (detach) { if (detach) s.remove(); } };
+    }
+    if (d.k === 'frag') {
+      var fk = mountList(d.kids, scope, parent, before, ctx);
+      return {
+        update: function (sc) { for (var j = 0; j < fk.length; j++) fk[j].update(sc); },
+        destroy: function (detach) { for (var j = 0; j < fk.length; j++) fk[j].destroy(detach); }
+      };
     }
     if (d.k === 'text') return mountText(d, scope, parent, before);
     if (d.k === 'el') return mountEl(d, scope, parent, before, ctx);
@@ -212,7 +228,7 @@
   window.startSite = function (Component, props) {
     var tpl = document.getElementById('app-template');
     var root = document.getElementById('app');
-    var descs = compileChildren(tpl.content);
+    var descs = compileChildren(tpl.content, {});
     var c = new Component();
     c.state = c.state || {};
     c.props = Object.assign({}, props || {}, c.props || {});
@@ -240,7 +256,8 @@
 
     render();
     if (typeof c.componentDidMount === 'function') c.componentDidMount();
-    window.addEventListener('pagehide', function () {
+    window.addEventListener('pagehide', function (e) {
+      if (e && e.persisted) return;
       if (typeof c.componentWillUnmount === 'function') c.componentWillUnmount();
     });
     return c;

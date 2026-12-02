@@ -229,8 +229,8 @@ const THINKING_ARTICLES = [
     topic: 'Signals',
     title: 'What are signals?',
     summary: 'How information changes on its way to the top, and why good decisions fail.',
-    readTime: '4 minutes',
-    readShort: '4 min',
+    readTime: '4-minute read',
+    readShort: '4-minute read',
     borderColor: '#1B2A44',
     kind: 'signals',
     body: [
@@ -252,8 +252,8 @@ const THINKING_ARTICLES = [
     topic: 'Leadership and the organisation',
     title: 'Are you growing at the same pace?',
     summary: 'Each side grows in stages. See how well yours fit.',
-    readTime: '3 minutes',
-    readShort: '3 min',
+    readTime: '3-minute read',
+    readShort: '3-minute read',
     borderColor: '#E98973',
     kind: 'gap',
     body: [
@@ -274,8 +274,8 @@ const THINKING_ARTICLES = [
     topic: 'Waste',
     title: 'How one small task adds up',
     summary: 'A few minutes here and there can quietly cost you weeks a year.',
-    readTime: '3 minutes',
-    readShort: '3 min',
+    readTime: '3-minute read',
+    readShort: '3-minute read',
     borderColor: '#1F6F78',
     kind: 'calc',
     body: [
@@ -297,7 +297,7 @@ const CALC_BOUNDS = {
 const HASH_TAB = {
   'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
-  'thinking-list': 'thinking', 'our-thinking': 'thinking', gap: 'thinking',
+  articles: 'thinking', 'thinking-list': 'thinking', 'our-thinking': 'thinking', gap: 'thinking',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
 };
 const HASH_ALIAS = {
@@ -313,6 +313,7 @@ const HASH_ALIAS = {
   'how-it-fits-together': 'how-map',
   howmap: 'how-map',
   roadmap: 'how-map',
+  'thinking-list': 'articles',
   people: 'principles',
   'living-system': 'principles',
   process: 'method',
@@ -451,6 +452,14 @@ class Component extends DCLogic {
     const desc = document.querySelector('meta[name="description"]');
     if (desc && m.desc) desc.setAttribute('content', m.desc);
   }
+  saveHistoryScroll() {
+    if (typeof window === 'undefined' || !window.history || location.protocol === 'file:') return;
+    try {
+      const prev = (window.history.state && typeof window.history.state === 'object') ? window.history.state : {};
+      const y = Math.round(window.scrollY || window.pageYOffset || 0);
+      if (prev.npiScrollY !== y) window.history.replaceState(Object.assign({}, prev, { npiScrollY: y }), '');
+    } catch (e) {}
+  }
   pushRoute(t, hash, replace, customUrl) {
     if (typeof window === 'undefined' || !window.history || location.protocol === 'file:') return;
     const base = customUrl || (ROUTES[t] || '/');
@@ -458,6 +467,7 @@ class Component extends DCLogic {
     const nextUrl = base + h;
     const curUrl = (location.pathname || '/') + (location.search || '') + (location.hash || '');
     if (curUrl === nextUrl) return;
+    if (!replace) this.saveHistoryScroll();
     try { window.history[replace ? 'replaceState' : 'pushState']({ tab: t, hash: h }, '', nextUrl); } catch (e) {}
   }
   scrollToHash(hash, instant) {
@@ -472,7 +482,16 @@ class Component extends DCLogic {
     const sm = parseFloat(getComputedStyle(el).scrollMarginTop);
     const off = !isNaN(sm) ? sm : (/^(SECTION|FOOTER)$/i.test(el.tagName) ? 0 : 88);
     const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
-    window.scrollTo({ top: y, behavior: instant ? 'instant' : 'smooth' });
+    if (instant) {
+      const rootEl = document.documentElement;
+      const prev = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = 'auto';
+      this._lastY = y;
+      window.scrollTo(0, y);
+      rootEl.style.scrollBehavior = prev;
+    } else {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
     return true;
   }
   isPlainNav(e) {
@@ -501,7 +520,9 @@ class Component extends DCLogic {
   backToThinking(e) {
     if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
     if (e && e.preventDefault) e.preventDefault();
-    this.setTab('thinking', { menuOpen: false, articleSlug: '' }, '', '/our-thinking/');
+    this.setTab('thinking', { menuOpen: false, articleSlug: '' }, '#articles', '/our-thinking/');
+    requestAnimationFrame(() => this.scrollToHash('#articles', true));
+    setTimeout(() => this.scrollToHash('#articles', true), 60);
   }
   goHomeLogo(e) {
     if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
@@ -514,6 +535,12 @@ class Component extends DCLogic {
     if (t === 'thinking' && a) return '';
     return (t === 'what' || t === 'how' || t === 'thinking' || t === 'events' || t === 'contact') ? t : '';
   }
+  isBackForwardNav() {
+    try {
+      const nav = typeof performance !== 'undefined' && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return !!(nav && nav.type === 'back_forward');
+    } catch (e) { return false; }
+  }
   readHeroSeen(key) {
     if (!key) return false;
     try { return sessionStorage.getItem('npi-hero-' + key) === '1'; } catch (e) { return false; }
@@ -525,7 +552,7 @@ class Component extends DCLogic {
   enterHero(key) {
     this._heroVisitSeen = this._heroVisitSeen || {};
     if (!key) return false;
-    const seen = !!this._reduce || this.readHeroSeen(key);
+    const seen = !!this._reduce || this.isBackForwardNav() || this.readHeroSeen(key);
     this._heroVisitSeen[key] = seen;
     this.writeHeroSeen(key);
     return seen;
@@ -576,9 +603,25 @@ class Component extends DCLogic {
       if (sc !== !!st.scrolled || hide !== !!st.hideHead || nextHide !== !!st.heroNextHide || clearBob) {
         this.setState({ scrolled: sc, hideHead: hide, heroNextHide: nextHide, heroNextBob: clearBob ? false : st.heroNextBob });
       }
+      clearTimeout(this._saveScrollT);
+      this._saveScrollT = setTimeout(() => this.saveHistoryScroll(), 120);
       this.parallaxSoon();
       this.fabScroll();
     };
+    this._onPageHideSave = () => { this.saveHistoryScroll(); };
+    window.addEventListener('pagehide', this._onPageHideSave);
+    this._onPageShow = (e) => {
+      if (e && e.persisted) {
+        const hk = this.currentHeroKey();
+        if (hk && !this.isHeroSeen(hk)) {
+          this._heroVisitSeen = this._heroVisitSeen || {};
+          this._heroVisitSeen[hk] = true;
+          this.writeHeroSeen(hk);
+          this.setState({});
+        }
+      }
+    };
+    window.addEventListener('pageshow', this._onPageShow);
     this._onMouse = (e) => { this._mx = (e.clientX / window.innerWidth - 0.5) * 2; this._my = (e.clientY / window.innerHeight - 0.5) * 2; this.parallaxSoon(); };
     if (!this._reduce) window.addEventListener('mousemove', this._onMouse, { passive: true });
     window.addEventListener('scroll', this._onScroll, { passive: true });
@@ -586,7 +629,7 @@ class Component extends DCLogic {
     document.addEventListener('scroll', this._onTrack, { passive: true, capture: true });
     this._onKey = this._onKey || ((e) => { const st = this.state || {}; if (e.key === 'Escape' && (st.menuOpen || st.posterOpen)) { this.setState({ menuOpen: false, posterOpen: false }); requestAnimationFrame(() => this.fabScroll()); } });
     document.addEventListener('keydown', this._onKey);
-    this._onPop = () => {
+    this._onPop = (e) => {
       const prevTab = (this.state || {}).tab;
       const nextTab = this.tabFromLoc();
       const nextArticle = this.articleFromLoc();
@@ -607,18 +650,33 @@ class Component extends DCLogic {
         popHeroPatch.started = true;
         popHeroPatch.howDemo = 'done';
       }
-      this.setState(Object.assign({ tab: nextTab, articleSlug: nextArticle, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre, popHeroPatch));
+      const savedY = (e && e.state && typeof e.state.npiScrollY === 'number') ? e.state.npiScrollY : null;
+      const vh = window.innerHeight || 800;
+      const restoredSc = savedY !== null ? savedY > 54 : false;
+      const restoredHideNext = savedY !== null ? savedY > vh * 0.4 : false;
+      this.setState(Object.assign({ tab: nextTab, articleSlug: nextArticle, menuOpen: false, scrolled: restoredSc, hideHead: false, heroNextHide: restoredHideNext, heroNextBob: false }, popPre, popHeroPatch));
       if (nextTab === 'what' && !popHeroPatch.closed) {
         this._t = setTimeout(() => this.setState({ closed: true }), 350);
       }
       const h = window.location.hash;
-      if (h && h !== '#') {
+      if (savedY !== null) {
+        const restore = () => {
+          const rootEl = document.documentElement;
+          const prev = rootEl.style.scrollBehavior;
+          rootEl.style.scrollBehavior = 'auto';
+          this._lastY = savedY;
+          window.scrollTo(0, savedY);
+          rootEl.style.scrollBehavior = prev;
+        };
+        restore();
+        requestAnimationFrame(() => { restore(); this.fabScroll(); this.parallaxSoon(); });
+        setTimeout(() => { restore(); this.fabScroll(); this.parallaxSoon(); }, 50);
+      } else if (h && h !== '#') {
+        requestAnimationFrame(() => this.scrollToHash(h, true));
         setTimeout(() => this.scrollToHash(h, true), 60);
       } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        this.startHeroBob();
+        requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
       }
-      requestAnimationFrame(() => { this.fabScroll(); this.parallaxSoon(); });
     };
     window.addEventListener('popstate', this._onPop);
     this._onHash = () => {
@@ -656,12 +714,16 @@ class Component extends DCLogic {
     };
     window.addEventListener('hashchange', this._onHash);
     const initHash = typeof window !== 'undefined' ? window.location.hash : '';
+    const initSavedY = (typeof window !== 'undefined' && window.history && window.history.state && typeof window.history.state.npiScrollY === 'number') ? window.history.state.npiScrollY : null;
+    const isBF = this.isBackForwardNav();
     setTimeout(() => {
       this.parallaxSoon();
       this.fabScroll();
-      if (initHash && initHash !== '#') this.scrollToHash(initHash, true);
+      if (isBF && initSavedY !== null) { this._lastY = initSavedY; window.scrollTo(0, initSavedY); }
+      else if (initHash && initHash !== '#') this.scrollToHash(initHash, true);
     }, 60);
-    if (initHash && initHash !== '#') setTimeout(() => this.scrollToHash(initHash, true), 260);
+    if (isBF && initSavedY !== null) setTimeout(() => { this._lastY = initSavedY; window.scrollTo(0, initSavedY); }, 260);
+    else if (initHash && initHash !== '#') setTimeout(() => this.scrollToHash(initHash, true), 260);
   }
   fabScroll() {
     if (window.innerWidth > 760) return;
@@ -998,7 +1060,7 @@ class Component extends DCLogic {
       }, 450);
     }, 2600);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._guideT1); clearTimeout(this._guideT2); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); window.removeEventListener('pageshow', this._onPageShow); window.removeEventListener('pagehide', this._onPageHideSave); clearTimeout(this._saveScrollT); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._guideT1); clearTimeout(this._guideT2); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
   startHeroBob() {
     clearTimeout(this._heroBobT);
     if (this._reduce) return;
@@ -2281,11 +2343,11 @@ class Component extends DCLogic {
       thChatStyle: `--th-chat-d:${this._thChatDelay}`,
       thinkingQuestions: this._thQ,
       thinkingCards: cards,
-      toThinkingList: this._ttl || (this._ttl = () => this.scrollToId('thinking-list')),
+      toThinkingList: this._ttl || (this._ttl = () => this.scrollToId('articles')),
       backToThinking: this._btt || (this._btt = (e) => this.backToThinking(e)),
       artTopic: art ? art.topic : '',
       artTitle: art ? art.title : '',
-      artReadTime: art ? `${art.readTime} read · Interactive` : '',
+      artReadTime: art ? `${art.readTime} · Interactive` : '',
       artParas: art ? art.body.map((p) => ({ p: p })) : [],
       artHowToUse: art ? art.howToUse : '',
       artIsGap: !!(art && art.kind === 'gap'),
