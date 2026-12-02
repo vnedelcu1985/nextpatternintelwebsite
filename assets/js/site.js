@@ -217,8 +217,8 @@ const ROUTE_META = {
 };
 const THINKING_QUESTIONS = [
   'Why do good organisations get stuck?',
-  'Why does growth always cost more than expected?',
-  'Why is everyone busy, but nothing moves?',
+  'Why does growth always cost more than planned?',
+  'Why does all the effort never move the organisation forward?',
   'What isn’t reaching the top?'
 ];
 const THINKING_ARTICLES = [

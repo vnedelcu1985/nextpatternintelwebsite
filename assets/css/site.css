@@ -1185,15 +1185,13 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .th-hero{--th-k:1;--th-q-start:#E98973;--th-q-end:#454545;background:#FBFBFA;color:#454545}
 :root[data-theme="dark"] .th-hero{--th-q-start:#F2A884;--th-q-end:#ECE8E1;background:#262626;color:#ECE8E1;border-top-color:#3D3D3D !important}
 @media (max-width:760px){.th-hero{--th-k:0.3}}
-.th-hero-in{width:100%;max-width:1320px;margin:0 auto;padding:clamp(32px,4vw,56px) 5vw clamp(84px,7vw,108px);box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(22px,2.8vw,34px)}
+.th-hero-in{width:100%;max-width:1320px;margin:0 auto;padding:clamp(32px,4vw,56px) 5vw 104px;box-sizing:border-box;display:flex;flex-direction:column;gap:0}
 .th-q-list{display:flex;flex-direction:column;gap:32px}
 @media (max-width:760px){
-  .th-hero{justify-content:center;padding:28px 0 88px}
-  .th-hero-in{padding:0 5vw;gap:20px}
+  .th-hero{justify-content:center;padding:0}
+  .th-hero-in{padding:28px 5vw 104px}
   .th-q-list{gap:22px}
   .th-q{font-size:clamp(31px,7.6vw,40px) !important}
-  .th-hero .np-hero-next{position:static;align-self:center;transform:none;margin-top:26px}
-  .th-hero .np-hero-next[data-hide="1"]{transform:translateY(8px)}
 }
 @keyframes thQColorFade{
   0%{color:var(--th-q-start)}
@@ -1204,16 +1202,13 @@ h2[id],h3[id]{scroll-margin-top:88px}
   0%{opacity:0;transform:translateY(calc(var(--th-dy, 14px) * var(--th-k, 1)))}
   100%{opacity:1;transform:translateY(0)}
 }
-@keyframes thSubIn{
-  0%{opacity:0;transform:translateY(10px)}
-  100%{opacity:1;transform:translateY(0)}
-}
 .th-w{display:inline-block;opacity:0;animation:thWordSettle 0.85s cubic-bezier(0.22,1,0.36,1) forwards;animation-delay:var(--th-d, 0s)}
-.th-hero-sub{margin:clamp(8px,1.2vw,16px) 0 0;font-size:clamp(19px,1.65vw,24px);line-height:1.45;font-weight:500;color:#5B6270;opacity:0;animation:thSubIn 0.8s cubic-bezier(0.22,1,0.36,1) 6.1s forwards}
-:root[data-theme="dark"] .th-hero-sub{color:#BDB8B0}
+.th-chat{display:flex;max-width:min(100%,600px);margin-top:32px;align-self:flex-start;animation:npFade 0.6s ease 0.5s both}
+.th-chat .np-q-bubble{min-width:0;font-weight:400;white-space:normal}
 @media (prefers-reduced-motion: reduce){
   .th-q{animation:none !important;color:var(--th-q-end) !important}
-  .th-w,.th-hero-sub{animation:none !important;opacity:1 !important;transform:none !important}
+  .th-w{animation:none !important;opacity:1 !important;transform:none !important}
+  .th-chat{animation:none !important}
 }
 
 .th-list-sec{background:#FBFBFA;border-top:1px solid #E3E6EA}
