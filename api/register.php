@@ -199,7 +199,7 @@ function npi_build_eoi_ack_email(array $values): array {
         '',
         'Thank you for your interest in The Architecture of Leadership, on Tuesday, February 9, 2027, in Toronto.',
         '',
-        'We review every expression of interest by hand, to build a balanced table of eight. We\'ll be in touch within two business days.',
+        'We\'ll be in touch within two business days.',
         '',
         'Nothing is paid now. If it\'s a fit, we\'ll send you a link to book a 15-minute introductory call, and payment is arranged after that.',
         '',
