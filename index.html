@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-12">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-13">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -1052,71 +1052,19 @@
 <sc-if value="{{artIsCalc}}" hint-placeholder-val="{{false}}">
 <div id="waste-calc" class="wc-sec" role="region" aria-label="Small-task calculator">
 <div class="wc-wrap">
-<div class="wc-grid">
-<div class="wc-inputs">
-<div class="wc-field-group">
-<p class="wc-lbl" id="wc-task-lbl">Pick a small task</p>
-<div class="wc-pills" role="group" aria-labelledby="wc-task-lbl">
-<sc-for list="{{calcTasks}}" as="ct" hint-placeholder-count="5">
-<button type="button" class="wc-pill" aria-pressed="{{ct.pressed}}" onClick="{{ct.pick}}">{{ct.label}}</button>
-</sc-for>
+<div class="wc-card-simple">
+<p class="wc-sentence">Every day, <span class="wc-phrase"><span class="wc-stepper"><button type="button" class="wc-step-btn" aria-label="Fewer people" aria-disabled="{{calcPeopleMinDisabled}}" onClick="{{calcPeopleDec}}"><span aria-hidden="true">−</span></button><span class="wc-val-wrap"><input id="wc-people" class="wc-num-input" type="text" inputmode="numeric" aria-label="Number of people" value="{{calcPeopleVal}}" style="{{calcPeopleW}}" onInput="{{onCalcPeopleInput}}" onBlur="{{onCalcPeopleBlur}}" onKeyDown="{{onCalcPeopleKey}}"></span><button type="button" class="wc-step-btn" aria-label="More people" aria-disabled="{{calcPeopleMaxDisabled}}" onClick="{{calcPeopleInc}}"><span aria-hidden="true">+</span></button></span> {{calcPeopleUnit}}</span> <span class="wc-phrase"><span class="wc-stepper"><button type="button" class="wc-step-btn" aria-label="Fewer minutes" aria-disabled="{{calcMinMinDisabled}}" onClick="{{calcMinDec}}"><span aria-hidden="true">−</span></button><span class="wc-val-wrap"><input id="wc-min" class="wc-num-input" type="text" inputmode="numeric" aria-label="Minutes a day" value="{{calcMinVal}}" style="{{calcMinW}}" onInput="{{onCalcMinInput}}" onBlur="{{onCalcMinBlur}}" onKeyDown="{{onCalcMinKey}}"></span><button type="button" class="wc-step-btn" aria-label="More minutes" aria-disabled="{{calcMinMaxDisabled}}" onClick="{{calcMinInc}}"><span aria-hidden="true">+</span></button></span> minutes</span> on something that could be simpler.</p>
+<div class="wc-result" aria-live="polite" aria-atomic="true">
+<p class="wc-res-line1">That’s about {{calcHoursFmt}} hours a year.</p>
+<p class="wc-res-line2">{{calcSubResult}}</p>
 </div>
+<div class="wc-cost-area">
+<button type="button" class="wc-cost-toggle" aria-expanded="{{calcCostExpanded}}" aria-controls="wc-cost-panel" onClick="{{toggleCalcCost}}">{{calcCostToggleLabel}}</button>
+<sc-if value="{{calcShowCost}}" hint-placeholder-val="{{false}}">
+<div id="wc-cost-panel" class="wc-cost-sentence">At <span class="wc-stepper"><button type="button" class="wc-step-btn" aria-label="Lower hourly cost" aria-disabled="{{calcRateMinDisabled}}" onClick="{{calcRateDec}}"><span aria-hidden="true">−</span></button><span class="wc-val-wrap"><span class="wc-prefix" aria-hidden="true">$</span><input id="wc-rate" class="wc-num-input" type="text" inputmode="numeric" aria-label="Hourly cost in dollars" value="{{calcRateVal}}" style="{{calcRateW}}" onInput="{{onCalcRateInput}}" onBlur="{{onCalcRateBlur}}" onKeyDown="{{onCalcRateKey}}"></span><button type="button" class="wc-step-btn" aria-label="Higher hourly cost" aria-disabled="{{calcRateMaxDisabled}}" onClick="{{calcRateInc}}"><span aria-hidden="true">+</span></button></span> an hour, that’s <strong class="wc-cost-out" aria-live="polite">about ${{calcCostFmt}} a year.</strong></div>
+</sc-if>
 </div>
-<div class="wc-slider-group">
-<div class="wc-slider-head">
-<label class="wc-lbl" for="wc-min">Minutes each time</label>
-<span class="wc-val">{{calcMinText}}</span>
-</div>
-<input id="wc-min" class="wc-range" type="range" min="1" max="60" step="1" value="{{calcMin}}" aria-valuetext="{{calcMinText}}" onInput="{{onCalcMin}}" onChange="{{onCalcMin}}">
-</div>
-<div class="wc-slider-group">
-<div class="wc-slider-head">
-<label class="wc-lbl" for="wc-freq">Times a week, per person</label>
-<span class="wc-val">{{calcFreqText}}</span>
-</div>
-<input id="wc-freq" class="wc-range" type="range" min="1" max="50" step="1" value="{{calcFreq}}" aria-valuetext="{{calcFreqText}}" onInput="{{onCalcFreq}}" onChange="{{onCalcFreq}}">
-</div>
-<div class="wc-slider-group">
-<div class="wc-slider-head">
-<label class="wc-lbl" for="wc-people">How many people do it</label>
-<span class="wc-val">{{calcPeopleText}}</span>
-</div>
-<input id="wc-people" class="wc-range" type="range" min="1" max="200" step="1" value="{{calcPeople}}" aria-valuetext="{{calcPeopleText}}" onInput="{{onCalcPeople}}" onChange="{{onCalcPeople}}">
-</div>
-<div class="wc-slider-group">
-<div class="wc-slider-head">
-<label class="wc-lbl" for="wc-rate">Cost of an hour of someone’s time</label>
-<span class="wc-val">{{calcRateText}}</span>
-</div>
-<input id="wc-rate" class="wc-range" type="range" min="30" max="150" step="5" value="{{calcRate}}" aria-valuetext="{{calcRateText}}" aria-describedby="wc-rate-hint" onInput="{{onCalcRate}}" onChange="{{onCalcRate}}">
-<p id="wc-rate-hint" class="wc-hint">Salary, benefits, and overhead together. Use a rough average.</p>
-</div>
-</div>
-<div class="wc-results" aria-live="polite">
-<div class="wc-big-stat">
-<span class="wc-big-num">{{calcHoursFmt}}</span>
-<span class="wc-stat-lbl">hours a year</span>
-</div>
-<div class="wc-sub-stats">
-<div class="wc-sub-stat">
-<span class="wc-sub-num">{{calcCostFmt}}</span>
-<span class="wc-stat-lbl">a year in people’s time</span>
-</div>
-<div class="wc-sub-stat">
-<span class="wc-sub-num">{{calcFteFmt}}</span>
-<span class="wc-stat-lbl">people’s worth of time</span>
-</div>
-</div>
-<p class="wc-plain">{{calcFteLead}}<strong>{{calcFteBold}}</strong>{{calcFteTail}}</p>
-<div class="wc-extra">
-<p class="wc-extra-lbl">And that’s only the time you can see</p>
-<div class="wc-chips">
-<div class="wc-chip"><strong>Waiting.</strong> Other people sit idle while it happens.</div>
-<div class="wc-chip"><strong>Mistakes.</strong> Repeated work creates errors that need fixing later.</div>
-<div class="wc-chip"><strong>Focus.</strong> Switching tasks costs more time than the task itself.</div>
-</div>
-</div>
-</div>
+<p class="wc-assumptions">Based on 5 days a week, 46 working weeks a year, and 37.5-hour weeks. It’s an estimate, not a measurement.</p>
 </div>
 </div>
 </div>
@@ -1576,6 +1524,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-06"></script>
-<script src="/assets/js/site.js?v=20261201-12"></script>
+<script src="/assets/js/site.js?v=20261201-13"></script>
 </body>
 </html>

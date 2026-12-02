@@ -235,7 +235,8 @@ const THINKING_ARTICLES = [
     kind: 'signals',
     body: [
       'A signal is anything that tells you how the work is really going. A delay, a workaround, a complaint, a number that doesn’t add up.',
-      'Every organisation works in layers. Leadership decides where to go. Management turns that into plans. The people doing the work deliver it. Underneath sit the systems and information everyone relies on.',
+      'Every organisation works in layers. Leadership sets the direction. Management organises and oversees the work. The people doing the work deliver it. Underneath sit the systems and information everyone relies on.',
+      'Direction travels down through those layers. Signals travel back up.',
       'Signals start where the work happens. On their way to the top, they get summarised, softened, averaged, and delayed. Nobody does this on purpose. Each layer passes on what seems most important from where it stands.',
       'By the time a signal reaches leadership, it can look very different. Leaders aren’t making bad decisions. They’re making good decisions on signals that have changed on the way up.',
       'Follow one signal below and watch it change.'
@@ -283,18 +284,16 @@ const THINKING_ARTICLES = [
       'But small tasks repeat. They repeat every week, for every person who does them. Add it up, and a few minutes can turn into weeks of work a year.',
       'Try it with a task from your own week.'
     ],
-    howToUse: 'Pick a small task, then set how long it takes, how often, and how many people do it.',
+    howToUse: 'Set how many people, and how many minutes a day.',
     limits: 'These numbers are a rough guide, not an audit. Not every repeated task is waste. Some checks protect you, and removing them would cost more. And fixing one task rarely fixes the problem. Small tasks usually come from how the work is set up, so the real gains come from fixing the flow, not just one step. The goal isn’t to cut people. It’s to give their time back to the work that matters.',
     takeaway: 'Small tasks are rarely small. They’re a sign of how the work is set up.'
   }
 ];
-const CALC_TASKS = [
-  { key: 'reenter', label: 'Re-entering the same information', min: 10, freq: 10 },
-  { key: 'approval', label: 'Waiting for an approval', min: 20, freq: 4 },
-  { key: 'handoff', label: 'Fixing a mistake from a handoff', min: 30, freq: 3 },
-  { key: 'status', label: 'A status update nobody reads', min: 15, freq: 5 },
-  { key: 'other', label: 'Something else', min: 10, freq: 5 }
-];
+const CALC_BOUNDS = {
+  calcPeople: { rawKey: 'calcPeopleRaw', min: 1, max: 500, step: 1, def: 12 },
+  calcMin: { rawKey: 'calcMinRaw', min: 5, max: 120, step: 5, def: 10 },
+  calcRate: { rawKey: 'calcRateRaw', min: 20, max: 300, step: 5, def: 50 }
+};
 const HASH_TAB = {
   'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
@@ -367,11 +366,13 @@ class Component extends DCLogic {
       lens: 'stuck',
       flow: 'asis',
       theme: th,
-      calcTask: 'reenter',
-      calcMin: 10,
-      calcFreq: 10,
       calcPeople: 12,
-      calcRate: 65
+      calcMin: 10,
+      calcRate: 50,
+      calcShowCost: false,
+      calcPeopleRaw: null,
+      calcMinRaw: null,
+      calcRateRaw: null
     }, pre);
   }
   articleFromLoc(loc) {
@@ -2033,6 +2034,73 @@ class Component extends DCLogic {
       }))
     };
   }
+  _calcVal(key) {
+    const b = CALC_BOUNDS[key];
+    const v = (this.state || {})[key];
+    return typeof v === 'number' && !isNaN(v) ? Math.max(b.min, Math.min(b.max, v)) : b.def;
+  }
+  _calcStep(key, dir) {
+    const b = CALC_BOUNDS[key];
+    const cur = this._calcVal(key);
+    let next;
+    if (b.step <= 1) {
+      next = cur + dir;
+    } else if (cur % b.step !== 0) {
+      next = dir > 0 ? Math.ceil(cur / b.step) * b.step : Math.floor(cur / b.step) * b.step;
+    } else {
+      next = cur + dir * b.step;
+    }
+    next = Math.max(b.min, Math.min(b.max, next));
+    if (next !== cur || (this.state || {})[b.rawKey] != null) {
+      this.setState({ [key]: next, [b.rawKey]: null });
+    }
+  }
+  _calcInput(key, e) {
+    const b = CALC_BOUNDS[key];
+    const target = e && e.target;
+    const raw0 = String((target && target.value) || '');
+    const cleaned = raw0.replace(/\D+/g, '');
+    if (cleaned !== raw0 && target) target.value = cleaned;
+    if (cleaned === '') {
+      this.setState({ [b.rawKey]: '' });
+      return;
+    }
+    const parsed = parseInt(cleaned, 10);
+    const clamped = Math.max(b.min, Math.min(b.max, parsed));
+    this.setState({ [key]: clamped, [b.rawKey]: cleaned });
+  }
+  _calcBlur(key, e) {
+    const b = CALC_BOUNDS[key];
+    const raw0 = String((e && e.target && e.target.value) || '').replace(/\D+/g, '');
+    let next = this._calcVal(key);
+    if (raw0 !== '') {
+      next = Math.max(b.min, Math.min(b.max, parseInt(raw0, 10)));
+    }
+    if (e && e.target && e.target.value !== String(next)) e.target.value = String(next);
+    this.setState({ [key]: next, [b.rawKey]: null });
+  }
+  _calcKey(key, e) {
+    if (!e) return;
+    if (e.key === 'ArrowUp') { e.preventDefault(); this._calcStep(key, 1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); this._calcStep(key, -1); }
+    else if (e.key === 'Enter') { e.preventDefault(); this._calcBlur(key, e); }
+  }
+  _calcHandlers() {
+    if (this._ch) return this._ch;
+    const ch = {};
+    Object.keys(CALC_BOUNDS).forEach((key) => {
+      ch[key] = {
+        dec: () => this._calcStep(key, -1),
+        inc: () => this._calcStep(key, 1),
+        input: (e) => this._calcInput(key, e),
+        blur: (e) => this._calcBlur(key, e),
+        key: (e) => this._calcKey(key, e)
+      };
+    });
+    ch.toggleCost = () => this.setState({ calcShowCost: !(this.state || {}).calcShowCost });
+    this._ch = ch;
+    return ch;
+  }
   thinkingVals() {
     const st = this.state || {};
     const slug = st.articleSlug || '';
@@ -2079,40 +2147,33 @@ class Component extends DCLogic {
       open: this._openArtFns[a.slug]
     }));
 
-    const taskKey = st.calcTask || 'reenter';
-    const min = typeof st.calcMin === 'number' ? st.calcMin : 10;
-    const freq = typeof st.calcFreq === 'number' ? st.calcFreq : 10;
-    const people = typeof st.calcPeople === 'number' ? st.calcPeople : 12;
-    const rate = typeof st.calcRate === 'number' ? st.calcRate : 65;
+    const ch = this._calcHandlers();
+    const people = this._calcVal('calcPeople');
+    const min = this._calcVal('calcMin');
+    const rate = this._calcVal('calcRate');
+    const showCost = !!st.calcShowCost;
 
-    const rawHours = (min * freq * people * 46) / 60;
+    const peopleVal = st.calcPeopleRaw != null ? st.calcPeopleRaw : String(people);
+    const minVal = st.calcMinRaw != null ? st.calcMinRaw : String(min);
+    const rateVal = st.calcRateRaw != null ? st.calcRateRaw : String(rate);
+
+    const rawHours = (people * min * 5 * 46) / 60;
     const hours = Math.round(rawHours / 10) * 10;
-    const cost = Math.round((hours * rate) / 1000) * 1000;
-    const fteNum = hours / 1650;
-    const fteStr = fteNum.toFixed(1);
-    let fteLead = 'That’s like having ';
-    let fteBold = `${fteStr} people`;
-    let fteTail = ' doing nothing but this task.';
-    if (fteNum < 0.1) {
-      const days = Math.max(1, Math.round(hours / 7.5));
-      fteBold = days === 1 ? 'about 1 day' : `a few days (${days} days)`;
-      fteTail = ' spent doing nothing but this task.';
-    } else if (fteNum >= 0.8 && fteNum <= 1.2) {
-      fteBold = 'about one person';
+    const rawWeeks = rawHours / 37.5;
+    const weeks = Math.round(rawWeeks);
+    let subResult;
+    if (rawWeeks < 1) {
+      subResult = 'Less than one working week, gone.';
+    } else if (weeks === 1) {
+      subResult = 'About one working week, gone.';
+    } else if (weeks >= 46) {
+      subResult = `Roughly ${(rawHours / 1725).toFixed(1)} working years, gone.`;
+    } else {
+      subResult = `Roughly ${weeks} working weeks, gone.`;
     }
 
-    if (!this._calcTaskFns) {
-      this._calcTaskFns = {};
-      CALC_TASKS.forEach((ct) => {
-        this._calcTaskFns[ct.key] = () => this.setState({ calcTask: ct.key, calcMin: ct.min, calcFreq: ct.freq });
-      });
-    }
-    const calcTasks = CALC_TASKS.map((ct) => ({
-      key: ct.key,
-      label: ct.label,
-      pressed: ct.key === taskKey ? 'true' : 'false',
-      pick: this._calcTaskFns[ct.key]
-    }));
+    const rawCost = rawHours * rate;
+    const cost = rawCost < 10000 ? Math.round(rawCost / 100) * 100 : Math.round(rawCost / 1000) * 1000;
 
     return {
       isThinkingIndex: (st.tab === 'thinking') && !art,
@@ -2134,25 +2195,41 @@ class Component extends DCLogic {
       nextArtTitle: nextArt ? nextArt.title : '',
       nextArtUrl: nextArt ? nextArt.url : '/our-thinking/',
       goNextArt: nextArt ? this._openArtFns[nextArt.slug] : (this._btt || (this._btt = (e) => this.backToThinking(e))),
-      calcTasks: calcTasks,
-      calcMin: String(min),
-      calcMinText: min === 1 ? '1 minute' : `${min} minutes`,
-      onCalcMin: this._ocm || (this._ocm = (e) => this.setState({ calcMin: Math.max(1, Math.min(60, parseInt(e.target.value, 10) || 1)) })),
-      calcFreq: String(freq),
-      calcFreqText: freq === 1 ? '1 time a week' : `${freq} times a week`,
-      onCalcFreq: this._ocf || (this._ocf = (e) => this.setState({ calcFreq: Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1)) })),
-      calcPeople: String(people),
-      calcPeopleText: people === 1 ? '1 person' : `${people} people`,
-      onCalcPeople: this._ocp || (this._ocp = (e) => this.setState({ calcPeople: Math.max(1, Math.min(200, parseInt(e.target.value, 10) || 1)) })),
-      calcRate: String(rate),
-      calcRateText: `$${rate} an hour`,
-      onCalcRate: this._ocr || (this._ocr = (e) => this.setState({ calcRate: Math.max(30, Math.min(150, parseInt(e.target.value, 10) || 65)) })),
+      calcPeopleVal: peopleVal,
+      calcPeopleUnit: people === 1 ? 'person spends' : 'people spend',
+      calcPeopleW: `width:${Math.max(2, peopleVal.length) + 0.6}ch`,
+      calcPeopleMinDisabled: people <= CALC_BOUNDS.calcPeople.min ? 'true' : 'false',
+      calcPeopleMaxDisabled: people >= CALC_BOUNDS.calcPeople.max ? 'true' : 'false',
+      calcPeopleDec: ch.calcPeople.dec,
+      calcPeopleInc: ch.calcPeople.inc,
+      onCalcPeopleInput: ch.calcPeople.input,
+      onCalcPeopleBlur: ch.calcPeople.blur,
+      onCalcPeopleKey: ch.calcPeople.key,
+      calcMinVal: minVal,
+      calcMinW: `width:${Math.max(2, minVal.length) + 0.6}ch`,
+      calcMinMinDisabled: min <= CALC_BOUNDS.calcMin.min ? 'true' : 'false',
+      calcMinMaxDisabled: min >= CALC_BOUNDS.calcMin.max ? 'true' : 'false',
+      calcMinDec: ch.calcMin.dec,
+      calcMinInc: ch.calcMin.inc,
+      onCalcMinInput: ch.calcMin.input,
+      onCalcMinBlur: ch.calcMin.blur,
+      onCalcMinKey: ch.calcMin.key,
       calcHoursFmt: hours.toLocaleString('en-CA'),
-      calcCostFmt: '$' + cost.toLocaleString('en-CA'),
-      calcFteFmt: fteStr,
-      calcFteLead: fteLead,
-      calcFteBold: fteBold,
-      calcFteTail: fteTail
+      calcSubResult: subResult,
+      calcShowCost: showCost,
+      calcCostExpanded: showCost ? 'true' : 'false',
+      calcCostToggleLabel: showCost ? 'Hide the cost' : 'Add an hourly cost',
+      toggleCalcCost: ch.toggleCost,
+      calcRateVal: rateVal,
+      calcRateW: `width:${Math.max(2, rateVal.length) + 0.6}ch`,
+      calcRateMinDisabled: rate <= CALC_BOUNDS.calcRate.min ? 'true' : 'false',
+      calcRateMaxDisabled: rate >= CALC_BOUNDS.calcRate.max ? 'true' : 'false',
+      calcRateDec: ch.calcRate.dec,
+      calcRateInc: ch.calcRate.inc,
+      onCalcRateInput: ch.calcRate.input,
+      onCalcRateBlur: ch.calcRate.blur,
+      onCalcRateKey: ch.calcRate.key,
+      calcCostFmt: cost.toLocaleString('en-CA')
     };
   }
   renderVals() {
