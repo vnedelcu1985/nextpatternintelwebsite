@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-10">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-11">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js"></script>
 </head>
@@ -297,7 +297,7 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
             <input id="nj-r-org" class="np-field" type="text" name="organization" maxlength="150" value="{$org}">
           </div>
           <div>
-            <label class="np-label" for="nj-r-role">Role and title</label>
+            <label class="np-label" for="nj-r-role">Role / title</label>
             <input id="nj-r-role" class="np-field" type="text" name="role" maxlength="150" placeholder="e.g. Team lead, senior analyst, project manager" required value="{$role}" aria-invalid="{$invRole}">
             {$eRole}
           </div>
@@ -321,9 +321,9 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
           <input id="nj-r-phone" class="np-field" type="tel" name="phone" maxlength="30" value="{$phone}">
         </div>
         <div>
-          <label class="np-label" for="nj-r-step">What leadership step are you preparing for?</label>
-          <p class="np-hint" style="margin:2px 0 8px">And what kind of pressure do you want to handle better? A sentence or two is plenty.</p>
-          <textarea id="nj-r-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" required aria-invalid="{$invStep}">{$step}</textarea>
+          <label class="np-label" for="nj-r-step">Where do you feel the most pressure in your role right now?</label>
+          <p class="np-hint" style="margin:2px 0 8px">A sentence or two is plenty.</p>
+          <textarea id="nj-r-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" placeholder="Your answer here" required aria-invalid="{$invStep}">{$step}</textarea>
           {$eStep}
         </div>
         <div class="np-form-act">

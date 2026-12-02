@@ -204,7 +204,7 @@
     if (!email || email.length > 254 || !/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/.test(email)) {
       errs.email = 'Please enter a valid email address.';
     }
-    if (!role || role.length > 150) errs.role = 'Please enter your role and title.';
+    if (!role || role.length > 150) errs.role = 'Please enter your role or title.';
     if (VALID_CAREER_STAGES.indexOf(careerStage) === -1) {
       errs.career_stage = 'Please choose your career stage.';
     }
@@ -212,7 +212,7 @@
       errs.linkedin = 'Please enter a LinkedIn profile link, or leave this blank.';
     }
     if (!leadershipStep || leadershipStep.length > 2000) {
-      errs.leadership_step = 'Please tell us what step you’re preparing for.';
+      errs.leadership_step = 'Please tell us where you feel the most pressure.';
     }
 
     var firstInvalid = null;

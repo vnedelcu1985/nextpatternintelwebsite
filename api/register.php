@@ -100,7 +100,7 @@ function npi_validate_registration(array $data): array {
         $fieldErrors['email'] = 'Please enter a valid email address.';
     }
     if ($values['role'] === '') {
-        $fieldErrors['role'] = 'Please enter your role and title.';
+        $fieldErrors['role'] = 'Please enter your role or title.';
     }
     if ($values['career_stage'] === '') {
         $fieldErrors['career_stage'] = 'Please choose your career stage.';
@@ -109,7 +109,7 @@ function npi_validate_registration(array $data): array {
         $fieldErrors['linkedin'] = 'Please enter a LinkedIn profile link, or leave this blank.';
     }
     if ($values['leadership_step'] === '') {
-        $fieldErrors['leadership_step'] = 'Please tell us what step you’re preparing for.';
+        $fieldErrors['leadership_step'] = 'Please tell us where you feel the most pressure.';
     }
 
     return [
@@ -129,14 +129,14 @@ function npi_build_eoi_team_email(array $values, string $submittedToronto): arra
     $subject = preg_replace('/[\x00-\x1F\x7F]+/', ' ', $subject) ?? $subject;
 
     $text = implode("\n", [
-        'What leadership step are you preparing for?',
+        'Where they feel the most pressure',
         $values['leadership_step'],
         '',
         '---',
         'Name: ' . $values['name'],
         'Email: ' . $values['email'],
         'Organisation: ' . $orgDisplay,
-        'Role and title: ' . $values['role'],
+        'Role / title: ' . $values['role'],
         'Career stage: ' . $values['career_stage'],
         'Phone: ' . $phoneDisplay,
         'LinkedIn profile: ' . $linkedinDisplay,
@@ -166,13 +166,13 @@ function npi_build_eoi_team_email(array $values, string $submittedToronto): arra
 <head><meta charset="utf-8"></head>
 <body style="margin:0;padding:24px;background:#FBFBFA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#454545;font-size:15px;line-height:1.55">
   <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #E3E6EA;border-top:4px solid #E98973;padding:24px 28px">
-    <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#5B6270">What leadership step are you preparing for?</p>
+    <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#5B6270">Where they feel the most pressure</p>
     <div style="margin:0 0 24px;padding:16px 20px;background:#F2F3F5;border-radius:8px;color:#2B2F36;font-size:16px;line-height:1.55">{$escStep}</div>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:15px">
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Name</td><td style="padding:7px 0;color:#2B2F36">{$escName}</td></tr>
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Email</td><td style="padding:7px 0;color:#2B2F36"><a href="mailto:{$escEmail}" style="color:#1F6F78;text-decoration:underline">{$escEmail}</a></td></tr>
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Organisation</td><td style="padding:7px 0;color:#2B2F36">{$escOrg}</td></tr>
-      <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Role and title</td><td style="padding:7px 0;color:#2B2F36">{$escRole}</td></tr>
+      <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Role / title</td><td style="padding:7px 0;color:#2B2F36">{$escRole}</td></tr>
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Career stage</td><td style="padding:7px 0;color:#2B2F36">{$escStage}</td></tr>
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">Phone</td><td style="padding:7px 0;color:#2B2F36">{$escPhone}</td></tr>
       <tr><td style="padding:7px 14px 7px 0;color:#5B6270;font-weight:600;vertical-align:top;white-space:nowrap">LinkedIn profile</td><td style="padding:7px 0;color:#2B2F36;word-break:break-all">{$linkedinHtml}</td></tr>

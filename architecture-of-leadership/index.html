@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-10">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-11">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js"></script>
 <script type="application/ld+json">
@@ -402,7 +402,7 @@
                     <input id="rg-organization" class="np-field" type="text" name="organization" autocomplete="organization" maxlength="150">
                   </div>
                   <div>
-                    <label class="np-label" for="rg-role">Role and title</label>
+                    <label class="np-label" for="rg-role">Role / title</label>
                     <input id="rg-role" class="np-field" type="text" name="role" autocomplete="organization-title" maxlength="150" placeholder="e.g. Team lead, senior analyst, project manager" required aria-invalid="false">
                     <div aria-live="polite"><p id="rg-err-role" class="np-err" hidden></p></div>
                   </div>
@@ -435,9 +435,9 @@
                 </div>
 
                 <div>
-                  <label class="np-label" for="rg-leadership-step">What leadership step are you preparing for?</label>
-                  <p id="rg-step-hint" class="np-hint al-step-hint">And what kind of pressure do you want to handle better? A sentence or two is plenty.</p>
-                  <textarea id="rg-leadership-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" aria-describedby="rg-step-hint" required aria-invalid="false"></textarea>
+                  <label class="np-label" for="rg-leadership-step">Where do you feel the most pressure in your role right now?</label>
+                  <p id="rg-step-hint" class="np-hint al-step-hint">A sentence or two is plenty.</p>
+                  <textarea id="rg-leadership-step" class="np-field np-textarea" name="leadership_step" rows="4" maxlength="2000" placeholder="Your answer here" aria-describedby="rg-step-hint" required aria-invalid="false"></textarea>
                   <div aria-live="polite"><p id="rg-err-leadership_step" class="np-err" hidden></p></div>
                 </div>
 
@@ -494,6 +494,6 @@
   </footer>
 </div>
 <script src="/assets/js/page-chrome.js?v=20261201-06" defer></script>
-<script src="/assets/js/register.js?v=20261201-10" defer></script>
+<script src="/assets/js/register.js?v=20261201-11" defer></script>
 </body>
 </html>
