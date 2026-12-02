@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-14">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-16">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -166,7 +166,7 @@
 <div class="np-hn-w" data-speed="{{hn.speed}}" data-depth="{{hn.depth}}" style="{{hn.wrap}}"><div class="np-note" style="{{hn.style}}"><span>{{hn.t}}</span><svg class="np-note-svg" aria-hidden="true" viewBox="0 0 44 16" width="44" height="16"><path d="{{hn.stuckD}}" pathLength="1" fill="none" stroke="{{hn.chartStroke}}" stroke-width="1.5" stroke-linecap="round" style="{{hn.stuckChartStyle}}"></path><path d="{{hn.growD}}" pathLength="1" fill="none" stroke="{{hn.chartStroke}}" stroke-width="1.5" stroke-linecap="round" style="{{hn.growChartStyle}}"></path></svg></div></div>
 </sc-for>
 </div>
-<div class="np-hero-in" style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 2.6vw, 42px) 5vw clamp(78px, 6vw, 94px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 28px)">
+<div class="np-hero-in" style="gap: clamp(16px, 1.8vw, 28px)">
 <h1 style="margin: 0; font-weight: 400">
 <span class="np-hero-kicker" style="display: block; white-space: nowrap; font-size: clamp(14.5px, 1.8vw, 25px); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; color: #5B6270"><span style="color: #9E5139; font-weight: 650">Leaders</span> call us when {{leadMid}}<span style="color: #1F6F78; font-weight: 650">organisation</span>{{leadEnd}}</span>
 <span ref="{{heroBoxRef}}" style="position: relative; display: grid; margin-top: clamp(8px, 1vw, 16px); min-height: clamp(150px, 22vw, 320px); align-items: end">
@@ -417,9 +417,9 @@
 </sc-if>
 <sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
 <section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E3E6EA; background-color: #FBFBFA; background-image: radial-gradient(#D5DAE1 1.2px, transparent 1.6px); background-size: 26px 26px; overflow: hidden">
-<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(12px, 1.5vw, 24px) 5vw 104px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div class="np-hero-in" style="align-items: center; gap: 10px">
 <h1 aria-label="We don’t hand you answers. We build them with you." style="margin: 0; width: 100%; font-weight: 400">
-<div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(385px, 49vh, 520px); --nw: clamp(96px, 12vw, 172px)">
+<div ref="{{boardRef}}" style="position: relative; width: 100%; height: clamp(360px, 46vh, 520px); --nw: clamp(96px, 12vw, 172px)">
 <sc-for list="{{slots}}" as="sl" hint-placeholder-count="6">
 <div aria-hidden="true" style="{{sl.style}}"></div>
 </sc-for>
@@ -665,7 +665,7 @@
 <sc-if value="{{isThinking}}" hint-placeholder-val="{{false}}">
 <sc-if value="{{isThinkingIndex}}" hint-placeholder-val="{{true}}">
 <section id="top" class="np-hero th-hero" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
-<div class="th-hero-in" ref="{{thHeroRef}}">
+<div class="np-hero-in th-hero-in" ref="{{thHeroRef}}">
 <div class="th-q-list" role="region" aria-label="The questions we keep asking">
 <sc-for list="{{thinkingQuestions}}" as="tq" hint-placeholder-count="4">
 <p class="th-q" style="{{tq.qStyle}}"><span class="sr-only">{{tq.q}}</span><span aria-hidden="true"><sc-for list="{{tq.words}}" as="tw" hint-placeholder-count="6"><span class="th-w" style="{{tw.style}}">{{tw.w}}</span><sc-if value="{{tw.notLast}}" hint-placeholder-val="{{true}}"> </sc-if></sc-for></span></p>
@@ -940,7 +940,7 @@
 </sc-if>
 <sc-if value="{{isEvents}}" hint-placeholder-val="{{false}}">
 <section id="top" class="np-hero" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
-<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: clamp(24px, 3vw, 44px) 5vw clamp(84px, 6vw, 98px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(20px, 2.5vw, 40px)">
+<div class="np-hero-in" style="padding-bottom: 44px; gap: clamp(20px, 2.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 4vw">
 <h1 style="margin: 0; flex: 1 1 320px; max-width: 12ch; font-size: clamp(36px, 4.2vw, 72px); line-height: 0.92; font-weight: 650; letter-spacing: -0.025em">Change starts with a conversation.</h1>
 <div class="np-introcol" style="flex: 1 1 360px; max-width: 50ch; gap: 14px">
