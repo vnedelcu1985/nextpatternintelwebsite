@@ -927,7 +927,7 @@ class Component extends DCLogic {
       }, 450);
     }, 2600);
   }
-  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._guideT1); clearTimeout(this._guideT2); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); }
+  componentWillUnmount() { this.audioStop(); window.removeEventListener('scroll', this._onScroll); document.removeEventListener('scroll', this._onTrack, true); document.removeEventListener('keydown', this._onKey); window.removeEventListener('popstate', this._onPop); window.removeEventListener('hashchange', this._onHash); clearTimeout(this._copyT); window.removeEventListener('mousemove', this._onMouse); cancelAnimationFrame(this._parRaf); if (this._ro) this._ro.disconnect(); if (this._mo) this._mo.disconnect(); clearTimeout(this._t); clearTimeout(this._introT); clearTimeout(this._boardIntroT); clearTimeout(this._demoT1); clearTimeout(this._demoT2); clearTimeout(this._demoT3); clearTimeout(this._demoT4); clearTimeout(this._guideT1); clearTimeout(this._guideT2); clearTimeout(this._gxDemoT1); clearTimeout(this._gxDemoT2); clearTimeout(this._gxDemoT3); clearTimeout(this._gxDemoT4); clearTimeout(this._sgDemoT1); clearTimeout(this._sgDemoT2); clearTimeout(this._heroBobT); clearTimeout(this._flipT1); clearTimeout(this._flipT2); if (this._io) this._io.disconnect(); window.removeEventListener('resize', this._onResize); if (this._lvOff) this._lvOff(); if (this._gxOff) this._gxOff(); if (this._sgOff) this._sgOff(); if (this._thOff) this._thOff(); }
   startHeroBob() {
     clearTimeout(this._heroBobT);
     if (this._reduce) return;
@@ -2101,6 +2101,129 @@ class Component extends DCLogic {
     this._ch = ch;
     return ch;
   }
+  thHeroAttach(el) {
+    if (this._thOff) { this._thOff(); this._thOff = null; }
+    if (!el || typeof window === 'undefined') return;
+    const chat = el.querySelector('.th-chat');
+    if (!chat) return;
+    const qs = el.querySelectorAll('.th-q');
+    const lastQ = qs.length ? qs[qs.length - 1] : null;
+    const reduce = !!this._reduce || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || !lastQ) {
+      chat.classList.add('is-shown');
+      return;
+    }
+
+    let shown = false;
+    let delayT = null;
+    let fallbackT = null;
+    let rafId = null;
+
+    const parseTimeList = (s) => String(s || '0s').split(',').map((part) => {
+      const t = part.trim();
+      if (!t) return 0;
+      if (t.endsWith('ms')) return parseFloat(t) || 0;
+      if (t.endsWith('s')) return (parseFloat(t) || 0) * 1000;
+      return parseFloat(t) || 0;
+    });
+    const maxCssEndMs = (node) => {
+      const cs = window.getComputedStyle(node);
+      const aDur = parseTimeList(cs.animationDuration);
+      const aDel = parseTimeList(cs.animationDelay);
+      const tDur = parseTimeList(cs.transitionDuration);
+      const tDel = parseTimeList(cs.transitionDelay);
+      let maxMs = 0;
+      for (let i = 0; i < Math.max(aDur.length, aDel.length); i++) {
+        const dur = aDur[i % aDur.length] || 0;
+        const del = aDel[i % aDel.length] || 0;
+        if (dur > 0) maxMs = Math.max(maxMs, Math.max(0, del + dur));
+      }
+      for (let i = 0; i < Math.max(tDur.length, tDel.length); i++) {
+        const dur = tDur[i % tDur.length] || 0;
+        const del = tDel[i % tDel.length] || 0;
+        if (dur > 0) maxMs = Math.max(maxMs, Math.max(0, del + dur));
+      }
+      return maxMs;
+    };
+
+    const words = lastQ.querySelectorAll('.th-w');
+    let lastTarget = lastQ;
+    let totalEndMs = maxCssEndMs(lastQ);
+    for (let i = 0; i < words.length; i++) {
+      const wMs = maxCssEndMs(words[i]);
+      if (wMs > totalEndMs) {
+        totalEndMs = wMs;
+        lastTarget = words[i];
+      }
+    }
+
+    const remainingAnimMs = () => {
+      if (typeof lastQ.getAnimations !== 'function') return 0;
+      let rem = 0;
+      const anims = lastQ.getAnimations({ subtree: true });
+      for (let i = 0; i < anims.length; i++) {
+        const a = anims[i];
+        if (a.playState !== 'running' || !a.effect || typeof a.effect.getComputedTiming !== 'function') continue;
+        const ct = a.effect.getComputedTiming();
+        const end = typeof ct.endTime === 'number' && isFinite(ct.endTime) ? ct.endTime : 0;
+        const cur = typeof a.currentTime === 'number' && isFinite(a.currentTime) ? a.currentTime : 0;
+        if (end - cur > rem) rem = end - cur;
+      }
+      return rem;
+    };
+
+    const cleanup = () => {
+      if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
+      clearTimeout(delayT); delayT = null;
+      clearTimeout(fallbackT); fallbackT = null;
+      lastQ.removeEventListener('animationend', onDone);
+      lastQ.removeEventListener('transitionend', onDone);
+    };
+
+    const showNow = () => {
+      if (shown) return;
+      shown = true;
+      cleanup();
+      chat.classList.add('is-shown');
+    };
+
+    const scheduleShowAfterDelay = () => {
+      if (shown || delayT != null) return;
+      clearTimeout(fallbackT); fallbackT = null;
+      delayT = setTimeout(showNow, 400);
+    };
+
+    const onDone = (e) => {
+      if (shown || !e || e.target !== lastTarget) return;
+      if (remainingAnimMs() > 30) return;
+      scheduleShowAfterDelay();
+    };
+
+    const onFallback = () => {
+      if (shown || delayT != null) return;
+      const rem = remainingAnimMs();
+      if (rem > 30) {
+        fallbackT = setTimeout(onFallback, Math.ceil(rem) + 400);
+        return;
+      }
+      showNow();
+    };
+
+    lastQ.addEventListener('animationend', onDone);
+    lastQ.addEventListener('transitionend', onDone);
+
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      if (shown) return;
+      if (totalEndMs <= 0) {
+        scheduleShowAfterDelay();
+        return;
+      }
+      fallbackT = setTimeout(onFallback, Math.ceil(totalEndMs) + 400);
+    });
+
+    this._thOff = cleanup;
+  }
   thinkingVals() {
     const st = this.state || {};
     const slug = st.articleSlug || '';
@@ -2178,6 +2301,7 @@ class Component extends DCLogic {
     return {
       isThinkingIndex: (st.tab === 'thinking') && !art,
       isThinkingArticle: (st.tab === 'thinking') && !!art,
+      thHeroRef: this._thref || (this._thref = (el) => this.thHeroAttach(el)),
       thinkingQuestions: this._thQ,
       thinkingCards: cards,
       toThinkingList: this._ttl || (this._ttl = () => this.scrollToId('thinking-list')),

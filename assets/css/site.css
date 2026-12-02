@@ -59,8 +59,11 @@ h2[id],h3[id]{scroll-margin-top:88px}
 @media (min-width: 761px) and (max-width: 960px){.np-hero-notes{top:16px !important;transform:scale(0.56)}}
 .np-q-wrap{display:flex;flex-direction:column;align-items:stretch;gap:10px;flex:none;margin-left:auto}
 .np-q-ask{display:inline-flex;align-items:flex-end;gap:8px;flex:none;align-self:flex-start}
-.np-q-avatar{flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid #E3E6EA;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
-.np-q-avatar img{display:block;width:21px;height:auto}
+.np-q-avatar{flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid #E3E6EA;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;opacity:1}
+.np-q-avatar img{display:block;width:21px;height:auto;opacity:1}
+.np-q-avatar .np-av-dark{display:none}
+:root[data-theme="dark"] .np-q-avatar .np-av-light,.ab-trade .np-q-avatar .np-av-light{display:none}
+:root[data-theme="dark"] .np-q-avatar .np-av-dark,.ab-trade .np-q-avatar .np-av-dark{display:block}
 .np-q-bubble{margin:0;padding:10px 15px;border-radius:18px 18px 18px 5px;background:#F2F3F5;border:none;font-size:16px;font-weight:600;line-height:1.25;color:#2B2F36;white-space:nowrap}
 .np-lens-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 .np-lens-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border-radius:18px 18px 5px 18px;border:1.5px solid #AEB6C2;background:#FFFFFF;color:#454545;font-family:inherit;font-size:16px;font-weight:650;line-height:1.15;cursor:pointer;white-space:nowrap;transition:border-color 0.15s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease}
@@ -982,8 +985,9 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .np-card{background:#FFFFFF;border-top:4px solid #E98973;border-bottom:1px solid #E3E6EA;padding:40px 44px 44px;box-sizing:border-box;box-shadow:none}
 @media (max-width:760px){.np-card{padding:28px 22px 32px}}
 .np-card-chat{display:flex;align-items:flex-end;gap:10px;margin:0 0 34px}
-.np-chat-avatar{flex:none;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid #E3E6EA;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
-.np-chat-logo{display:block;width:24px;height:14px;background-position:center}
+.np-chat-avatar{flex:none;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid #E3E6EA;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;opacity:1}
+.np-chat-avatar .np-chat-logo{display:block;width:24px;height:14px;background-image:url(../img/npi-avatar-light.svg);background-position:center;background-size:contain;background-repeat:no-repeat;opacity:1}
+:root[data-theme="dark"] .np-chat-avatar .np-chat-logo{background-image:url(../img/npi-mark-light.png)}
 .np-chat-bubble{margin:0;padding:11px 16px;border-radius:18px 18px 18px 5px;background:#F2F3F5;font-size:17px;font-weight:600;line-height:1.35;color:#2B2F36}
 .np-form{display:flex;flex-direction:column;gap:30px;margin:0;padding:0;background:transparent;border:none;box-shadow:none}
 .np-form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -1203,12 +1207,13 @@ h2[id],h3[id]{scroll-margin-top:88px}
   100%{opacity:1;transform:translateY(0)}
 }
 .th-w{display:inline-block;opacity:0;animation:thWordSettle 0.85s cubic-bezier(0.22,1,0.36,1) forwards;animation-delay:var(--th-d, 0s)}
-.th-chat{display:flex;max-width:min(100%,600px);margin-top:32px;align-self:flex-start;animation:npFade 0.6s ease 0.5s both}
+.th-chat{display:flex;max-width:min(100%,600px);margin-top:32px;align-self:flex-start;opacity:0;transition:opacity 0.6s ease}
+.th-chat.is-shown{opacity:1}
 .th-chat .np-q-bubble{min-width:0;font-weight:400;white-space:normal}
 @media (prefers-reduced-motion: reduce){
   .th-q{animation:none !important;color:var(--th-q-end) !important}
   .th-w{animation:none !important;opacity:1 !important;transform:none !important}
-  .th-chat{animation:none !important}
+  .th-chat{opacity:1 !important;transition:none !important;animation:none !important}
 }
 
 .th-list-sec{background:#FBFBFA;border-top:1px solid #E3E6EA}
