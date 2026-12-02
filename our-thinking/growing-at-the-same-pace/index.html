@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-17">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-18">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -645,13 +645,13 @@
 <sc-if value="{{isThinking}}" hint-placeholder-val="{{false}}">
 <sc-if value="{{isThinkingIndex}}" hint-placeholder-val="{{true}}">
 <section id="top" class="np-hero th-hero" data-seen="{{thinkingHeroSeen}}" style="position: relative; border-top: 1px solid #E3E6EA; overflow: hidden">
-<div class="np-hero-in th-hero-in" ref="{{thHeroRef}}">
+<div class="np-hero-in th-hero-in">
 <div class="th-q-list" role="region" aria-label="The questions we keep asking">
 <sc-for list="{{thinkingQuestions}}" as="tq" hint-placeholder-count="4">
 <p class="th-q" style="{{tq.qStyle}}"><span class="sr-only">{{tq.q}}</span><span aria-hidden="true"><sc-for list="{{tq.words}}" as="tw" hint-placeholder-count="6"><span class="th-w" style="{{tw.style}}">{{tw.w}}</span><sc-if value="{{tw.notLast}}" hint-placeholder-val="{{true}}"> </sc-if></sc-for></span></p>
 </sc-for>
 </div>
-<div class="np-q-ask th-chat">
+<div class="np-q-ask th-chat" style="{{thChatStyle}}">
 <span class="np-q-avatar" aria-hidden="true"><img class="np-av-light" src="/assets/img/npi-avatar-light.svg" alt="" width="21" height="11"><img class="np-av-dark" src="/assets/img/npi-mark-light.png" alt="" width="21" height="11"></span>
 <p class="np-q-bubble">You’ve probably asked similar questions. Here’s how we think about them.</p>
 </div>
@@ -1057,7 +1057,7 @@
 </section>
 </sc-if>
 <sc-if value="{{isContact}}" hint-placeholder-val="{{false}}">
-<section id="top" class="ct-sec">
+<section id="top" class="ct-sec" data-seen="{{contactHeroSeen}}">
 <div class="ct-wrap">
 <div class="ct-intro">
 <h1 style="margin: 0; font-size: clamp(54px, 6.4vw, 104px); line-height: 0.88; font-weight: 650; letter-spacing: -0.03em">Let’s talk.</h1>
@@ -1228,6 +1228,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-06"></script>
-<script src="/assets/js/site.js?v=20261201-17"></script>
+<script src="/assets/js/site.js?v=20261201-18"></script>
 </body>
 </html>
