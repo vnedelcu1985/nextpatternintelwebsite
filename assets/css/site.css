@@ -26,6 +26,7 @@ h2[id],h3[id]{scroll-margin-top:88px}
 @keyframes npFade{from{opacity:0}to{opacity:1}}
 #panel{overflow-anchor:none}
 #panel > section,#panel > footer{animation:npFade .6s ease both}
+#panel > section.np-hero[data-seen="1"],.np-hero[data-seen="1"] .np-hero-notes{animation:none !important}
 :root{--np-hdr-h:92px}
 .np-hero{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding-bottom:28px}
 @media (min-width: 761px){.np-hero{min-height:calc(100vh - var(--np-hdr-h, 92px));min-height:calc(100svh - var(--np-hdr-h, 92px))}}
@@ -808,6 +809,9 @@ h2[id],h3[id]{scroll-margin-top:88px}
 @keyframes ab-tag-stay{from{opacity:0}to{opacity:1}}
 @keyframes ab-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ab-next-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+:root[data-story-seen="1"] .ab-hero .ab-mark,:root[data-story-seen="1"] .ab-hero .ab-r1,:root[data-story-seen="1"] .ab-hero .ab-r2,:root[data-story-seen="1"] .ab-hero .ab-tag,:root[data-story-seen="1"] .ab-hero .ab-h1,:root[data-story-seen="1"] .ab-hero .ab-sub,:root[data-story-seen="1"] .ab-hero .ab-next-in{animation:none !important;transition:none !important}
+:root[data-story-seen="1"] .ab-hero .ab-r1,:root[data-story-seen="1"] .ab-hero .ab-r2{stroke-dashoffset:0 !important}
+:root[data-story-seen="1"] .ab-hero .ab-tag{opacity:1 !important}
 .ab-sec{padding:clamp(84px,7.6vw,112px) 0 clamp(56px,5.5vw,84px);scroll-margin-top:0}
 .ab-h2{font-size:clamp(34px,3.86vw,56px);line-height:1.02;font-weight:700;letter-spacing:-0.02em;max-width:18ch}
 .ab-h2-wide{max-width:26ch}
@@ -1206,6 +1210,9 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .th-chat{display:flex;max-width:min(100%,600px);margin-top:32px;align-self:flex-start;opacity:0;transition:opacity 0.6s ease}
 .th-chat.is-shown{opacity:1}
 .th-chat .np-q-bubble{min-width:0;font-weight:400;white-space:normal}
+.th-hero[data-seen="1"] .th-q{animation:none !important;color:var(--th-q-end) !important}
+.th-hero[data-seen="1"] .th-w{animation:none !important;opacity:1 !important;transform:none !important}
+.th-hero[data-seen="1"] .th-chat{opacity:1 !important;transition:none !important;animation:none !important}
 @media (prefers-reduced-motion: reduce){
   .th-q{animation:none !important;color:var(--th-q-end) !important}
   .th-w{animation:none !important;opacity:1 !important;transform:none !important}

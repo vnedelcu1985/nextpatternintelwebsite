@@ -1,7 +1,15 @@
 (function () {
   'use strict';
 
-  try { sessionStorage.setItem('npi-intro-d', '1'); } catch (e) {}
+  var storySeen = document.documentElement.getAttribute('data-story-seen') === '1';
+  try {
+    if (!storySeen && sessionStorage.getItem('npi-hero-story') === '1') {
+      storySeen = true;
+      document.documentElement.setAttribute('data-story-seen', '1');
+    }
+    sessionStorage.setItem('npi-intro-d', '1');
+    sessionStorage.setItem('npi-hero-story', '1');
+  } catch (e) {}
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var btn = document.querySelector('.np-hero-next');
   var teachEl = document.querySelector('.ab-teach-wrap');
@@ -55,7 +63,7 @@
   window.addEventListener('resize', syncScroll, { passive: true });
   syncScroll();
 
-  if (btn && !reduce && (window.scrollY || 0) <= 4 && !bobbed) {
+  if (btn && !reduce && !storySeen && (window.scrollY || 0) <= 4 && !bobbed) {
     bobTimer = setTimeout(function () {
       bobTimer = null;
       if ((window.scrollY || 0) <= 4) {

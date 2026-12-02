@@ -357,6 +357,11 @@ class Component extends DCLogic {
     this._reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const initTab = this.tabFromLoc();
     const initArticle = this.articleFromLoc();
+    const initHeroKey = this.currentHeroKey(initTab, initArticle);
+    const initHeroSeen = initHeroKey ? this.enterHero(initHeroKey) : false;
+    const howInitPatch = (initTab === 'how' && initHeroSeen) ? { placed: [true, false, false, false, false, false], started: true, howDemo: 'done' } : null;
+    if (howInitPatch) this._introSet = true;
+    const initClosed = !!this._reduce || (initTab === 'what' && initHeroSeen);
     const pre = initTab === 'contact' ? this.contactPrefillFromLoc(null, {}) : {};
     let th = 'light';
     try { th = localStorage.getItem('npi-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
@@ -365,6 +370,8 @@ class Component extends DCLogic {
       articleSlug: initArticle,
       lens: 'stuck',
       flow: 'asis',
+      closed: initClosed,
+      lensInteracted: false,
       theme: th,
       calcPeople: 12,
       calcMin: 10,
@@ -373,7 +380,7 @@ class Component extends DCLogic {
       calcPeopleRaw: null,
       calcMinRaw: null,
       calcRateRaw: null
-    }, pre);
+    }, pre, howInitPatch || {});
   }
   articleFromLoc(loc) {
     const l = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -501,6 +508,31 @@ class Component extends DCLogic {
     if (e && e.preventDefault) e.preventDefault();
     this.setTab('what', { menuOpen: false });
   }
+  currentHeroKey(tab, art) {
+    const t = tab || (this.state || {}).tab || 'what';
+    const a = art !== undefined ? art : ((this.state || {}).articleSlug || '');
+    if (t === 'thinking' && a) return '';
+    return (t === 'what' || t === 'how' || t === 'thinking' || t === 'events') ? t : '';
+  }
+  readHeroSeen(key) {
+    if (!key) return false;
+    try { return sessionStorage.getItem('npi-hero-' + key) === '1'; } catch (e) { return false; }
+  }
+  writeHeroSeen(key) {
+    if (!key) return;
+    try { sessionStorage.setItem('npi-hero-' + key, '1'); } catch (e) {}
+  }
+  enterHero(key) {
+    this._heroVisitSeen = this._heroVisitSeen || {};
+    if (!key) return false;
+    const seen = !!this._reduce || this.readHeroSeen(key);
+    this._heroVisitSeen[key] = seen;
+    this.writeHeroSeen(key);
+    return seen;
+  }
+  isHeroSeen(key) {
+    return !!(key && this._heroVisitSeen && this._heroVisitSeen[key]);
+  }
   componentDidMount() {
     this._t0 = performance.now();
     let th = 'light';
@@ -517,9 +549,16 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && (window.location.pathname || '/') === '/' && window.location.hash && initTab !== 'what') {
       this.pushRoute(initTab, window.location.hash, true);
     }
-    this.setState(Object.assign({ tab: initTab, articleSlug: initArticle, lens: 'stuck', flow: 'asis', closed: !!this._reduce, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() }, initPre));
+    const initHeroKey = this.currentHeroKey(initTab, initArticle);
+    const initHeroSeen = initHeroKey ? this.isHeroSeen(initHeroKey) : false;
     const im = this.introMode();
-    if (!this._reduce) this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
+    const howInitPatch = (initTab === 'how' && initHeroSeen) ? { placed: [true, false, false, false, false, false], started: true, howDemo: 'done' } : null;
+    if (howInitPatch) this._introSet = true;
+    const initClosed = !!this._reduce || (initTab === 'what' && initHeroSeen);
+    this.setState(Object.assign({ tab: initTab, articleSlug: initArticle, lens: 'stuck', flow: 'asis', closed: initClosed, lensInteracted: false, theme: th, heroNextHide: false, heroNextBob: false, contactLoadedAt: Date.now() }, initPre, howInitPatch || {}));
+    if (initTab === 'what' && !initClosed) {
+      this._t = setTimeout(() => this.setState({ closed: true }), im === 'm' ? 6100 : im === 'd' ? 6050 : 350);
+    }
     this._t0 = performance.now();
     if (im) this._introT = setTimeout(() => { this.setState({ introDone: true }); if (this._board) this.boardStart(); }, im === 'm' ? 5850 : 5800);
     if (im === 'd') { this.introPlace(); requestAnimationFrame(() => this.introPlace()); }
@@ -554,8 +593,24 @@ class Component extends DCLogic {
       if (prevTab === 'how' && nextTab !== 'how') this.stopHowDemo();
       this.syncHead(nextTab, nextArticle);
       this.audioStop();
+      const popHeroKey = this.currentHeroKey(nextTab, nextArticle);
+      const popHeroSeen = popHeroKey ? this.enterHero(popHeroKey) : false;
       const popPre = nextTab === 'contact' ? this.contactPrefillFromLoc(null, this.state) : {};
-      this.setState(Object.assign({ tab: nextTab, articleSlug: nextArticle, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre));
+      const popHeroPatch = {};
+      if (nextTab === 'what') {
+        clearTimeout(this._t);
+        popHeroPatch.closed = !!this._reduce || popHeroSeen;
+        popHeroPatch.lensInteracted = false;
+      } else if (nextTab === 'how' && popHeroSeen && !this._introSet) {
+        this._introSet = true;
+        popHeroPatch.placed = [true, false, false, false, false, false];
+        popHeroPatch.started = true;
+        popHeroPatch.howDemo = 'done';
+      }
+      this.setState(Object.assign({ tab: nextTab, articleSlug: nextArticle, menuOpen: false, heroNextHide: false, heroNextBob: false }, popPre, popHeroPatch));
+      if (nextTab === 'what' && !popHeroPatch.closed) {
+        this._t = setTimeout(() => this.setState({ closed: true }), 350);
+      }
       const h = window.location.hash;
       if (h && h !== '#') {
         setTimeout(() => this.scrollToHash(h, true), 60);
@@ -574,7 +629,23 @@ class Component extends DCLogic {
       const targetTab = HASH_TAB[id];
       if (targetTab && targetTab !== (this.state || {}).tab) {
         this.syncHead(targetTab);
-        this.setState({ tab: targetTab, menuOpen: false });
+        const hashHeroKey = this.currentHeroKey(targetTab, '');
+        const hashHeroSeen = hashHeroKey ? this.enterHero(hashHeroKey) : false;
+        const hashPatch = { tab: targetTab, menuOpen: false };
+        if (targetTab === 'what') {
+          clearTimeout(this._t);
+          hashPatch.closed = !!this._reduce || hashHeroSeen;
+          hashPatch.lensInteracted = false;
+        } else if (targetTab === 'how' && hashHeroSeen && !this._introSet) {
+          this._introSet = true;
+          hashPatch.placed = [true, false, false, false, false, false];
+          hashPatch.started = true;
+          hashPatch.howDemo = 'done';
+        }
+        this.setState(hashPatch);
+        if (targetTab === 'what' && !hashPatch.closed) {
+          this._t = setTimeout(() => this.setState({ closed: true }), 350);
+        }
         setTimeout(() => { this.pushRoute(targetTab, '#' + id, true); this.scrollToHash(id, true); }, 90);
       } else {
         if (targetTab && targetTab !== 'what' && (window.location.pathname || '/') === '/') {
@@ -931,6 +1002,8 @@ class Component extends DCLogic {
   startHeroBob() {
     clearTimeout(this._heroBobT);
     if (this._reduce) return;
+    const hk = this.currentHeroKey();
+    if (hk && this.isHeroSeen(hk)) return;
     const st = this.state || {};
     if (typeof window !== 'undefined' && window.scrollY > 4) return;
     if (st.heroNextBob) this.setState({ heroNextBob: false });
@@ -953,6 +1026,13 @@ class Component extends DCLogic {
     if (this.introMode() && !(this.state || {}).introDone) return;
     this._introSet = true;
     this._demoAbort = false;
+    if (this.isHeroSeen('how') && !this._reduce) {
+      this.measureSoon();
+      if (!(this.state || {}).started) {
+        this.setState({ placed: [true, false, false, false, false, false], started: true, howDemo: 'done' });
+      }
+      return;
+    }
     if (this._reduce) {
       this._boardIntroT = setTimeout(() => {
         this.measureSoon();
@@ -998,14 +1078,10 @@ class Component extends DCLogic {
       if (typeof window !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         let seen = false;
         try {
-          const nav = typeof performance !== 'undefined' && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-          const isHomeReload = !!(nav && nav.type === 'reload' && ((window.location.pathname || '/').replace(/\/+$/, '') || '/') === '/');
-          if (!isHomeReload) {
-            seen = sessionStorage.getItem('npi-intro-d') === '1';
-            if (!seen && typeof document !== 'undefined' && document.referrer) {
-              const refHost = new URL(document.referrer, window.location.href).host;
-              if (refHost && refHost === window.location.host) seen = true;
-            }
+          seen = sessionStorage.getItem('npi-intro-d') === '1';
+          if (!seen && typeof document !== 'undefined' && document.referrer) {
+            const refHost = new URL(document.referrer, window.location.href).host;
+            if (refHost && refHost === window.location.host) seen = true;
           }
           sessionStorage.setItem('npi-intro-d', '1');
         } catch (e) {}
@@ -1325,8 +1401,24 @@ class Component extends DCLogic {
     const go = () => {
       if (curTab === 'how' && t !== 'how') this.stopHowDemo();
       if (!hash) snapTop();
+      const nextHeroKey = this.currentHeroKey(t, nextArt);
+      const nextHeroSeen = nextHeroKey ? this.enterHero(nextHeroKey) : false;
+      const heroPatch = {};
+      if (t === 'what') {
+        clearTimeout(this._t);
+        heroPatch.closed = !!this._reduce || nextHeroSeen;
+        heroPatch.lensInteracted = false;
+      } else if (t === 'how' && nextHeroSeen && !this._introSet) {
+        this._introSet = true;
+        heroPatch.placed = [true, false, false, false, false, false];
+        heroPatch.started = true;
+        heroPatch.howDemo = 'done';
+      }
       const contactPatch = t === 'contact' ? { contactLoadedAt: Date.now(), sent: false, cError: '', cErrors: {}, sending: false } : null;
-      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false, heroNextHide: false, heroNextBob: false }, contactPatch || {}, extra || {}));
+      this.setState(Object.assign({ tab: t, menuOpen: false, scrolled: false, hideHead: false, heroNextHide: false, heroNextBob: false }, heroPatch, contactPatch || {}, extra || {}));
+      if (t === 'what' && !heroPatch.closed) {
+        this._t = setTimeout(() => this.setState({ closed: true }), 350);
+      }
       requestAnimationFrame(() => {
         if (!hash) { snapTop(); this.startHeroBob(); }
         this.fabScroll();
@@ -1637,6 +1729,8 @@ class Component extends DCLogic {
     const ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
     const hm = st.heroM;
     const shut = stuck && closed;
+    const homeSeen = this.isHeroSeen('what');
+    const instantHome = homeSeen && !st.lensInteracted;
     const wall = (side) => {
       let left, tx = side === 'left' ? '0' : '-100%', op = 1;
       const isMobile = (hm && hm.vw < 760) || (typeof window !== 'undefined' && window.innerWidth < 760);
@@ -1652,7 +1746,8 @@ class Component extends DCLogic {
         // Desktop: bars on the sides with 36px breathing room framing ready to grow
         left = side === 'left' ? '-36px' : 'calc(100% + 36px)';
       }
-      return `position:absolute; z-index:0; top:6%; bottom:2%; left:${left}; width:clamp(6px, 0.8vw, 12px); background:#E98973; opacity:${op}; transform:translateX(${tx}); transition:left 1.15s ${ease}, opacity 0.6s ease`;
+      const wallTrans = instantHome ? 'none' : `left 1.15s ${ease}, opacity 0.6s ease`;
+      return `position:absolute; z-index:0; top:6%; bottom:2%; left:${left}; width:clamp(6px, 0.8vw, 12px); background:#E98973; opacity:${op}; transform:translateX(${tx}); transition:${wallTrans}`;
     };
     const nWaste = FLOW.filter((f) => !f.v).length;
     const nValue = FLOW.length - nWaste;
@@ -1683,14 +1778,14 @@ class Component extends DCLogic {
       };
     };
     return {
-      heroBoxRef: this._hbr || (this._hbr = (el) => { this._heroBox = el; if (el) setTimeout(() => this.measureHero(), 30); }),
-      stuckWrapRef: this._swr || (this._swr = (el) => { this._stuckWrapEl = el; if (el) setTimeout(() => this.measureHero(), 30); }),
+      heroBoxRef: this._hbr || (this._hbr = (el) => { this._heroBox = el; if (el) { this.measureHero(); setTimeout(() => this.measureHero(), 30); } }),
+      stuckWrapRef: this._swr || (this._swr = (el) => { this._stuckWrapEl = el; if (el) { this.measureHero(); setTimeout(() => this.measureHero(), 30); } }),
       growLiftRef: this._glr || (this._glr = (el) => { this._growLiftEl = el; }),
       stuckShown: stuck ? 'false' : 'true',
       growShown: stuck ? 'true' : 'false',
       stuckWrap: `grid-area:1 / 1; justify-self:start; position:relative; z-index:1; display:inline-block; padding:0 clamp(18px, 2.4vw, 36px); opacity:${stuck ? 1 : 0}; transition:opacity 0.5s ease ${stuck ? '0.25s' : '0s'}`,
       stuckWord: `display:block; white-space:nowrap; font-size:clamp(94px, 16.2vw, 234px); line-height:0.82; font-weight:700; letter-spacing:-0.075em; color:#454545`,
-      sqState: shut ? 'on' : stuck ? 'pre' : 'off',
+      sqState: shut ? (instantHome ? 'done' : 'on') : stuck ? 'pre' : 'off',
       wallL: wall('left'),
       wallR: wall('right'),
       leadMid: stuck ? 'their ' : 'they want their ',
@@ -2109,13 +2204,12 @@ class Component extends DCLogic {
     const qs = el.querySelectorAll('.th-q');
     const lastQ = qs.length ? qs[qs.length - 1] : null;
     const reduce = !!this._reduce || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (reduce || !lastQ) {
+    if (reduce || !lastQ || this.isHeroSeen('thinking')) {
       chat.classList.add('is-shown');
       return;
     }
 
     let shown = false;
-    let delayT = null;
     let fallbackT = null;
     let rafId = null;
 
@@ -2174,7 +2268,6 @@ class Component extends DCLogic {
 
     const cleanup = () => {
       if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
-      clearTimeout(delayT); delayT = null;
       clearTimeout(fallbackT); fallbackT = null;
       lastQ.removeEventListener('animationend', onDone);
       lastQ.removeEventListener('transitionend', onDone);
@@ -2187,23 +2280,17 @@ class Component extends DCLogic {
       chat.classList.add('is-shown');
     };
 
-    const scheduleShowAfterDelay = () => {
-      if (shown || delayT != null) return;
-      clearTimeout(fallbackT); fallbackT = null;
-      delayT = setTimeout(showNow, 100);
-    };
-
     const onDone = (e) => {
       if (shown || !e || e.target !== lastTarget) return;
       if (remainingAnimMs() > 30) return;
-      scheduleShowAfterDelay();
+      showNow();
     };
 
     const onFallback = () => {
-      if (shown || delayT != null) return;
+      if (shown) return;
       const rem = remainingAnimMs();
       if (rem > 30) {
-        fallbackT = setTimeout(onFallback, Math.ceil(rem) + 100);
+        fallbackT = setTimeout(onFallback, Math.ceil(rem));
         return;
       }
       showNow();
@@ -2216,10 +2303,10 @@ class Component extends DCLogic {
       rafId = null;
       if (shown) return;
       if (totalEndMs <= 0) {
-        scheduleShowAfterDelay();
+        showNow();
         return;
       }
-      fallbackT = setTimeout(onFallback, Math.ceil(totalEndMs) + 100);
+      fallbackT = setTimeout(onFallback, Math.ceil(totalEndMs));
     });
 
     this._thOff = cleanup;
@@ -2367,6 +2454,10 @@ class Component extends DCLogic {
     const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FBFBFA'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
     return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.thinkingVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
+      homeHeroSeen: this.isHeroSeen('what') ? '1' : '0',
+      howHeroSeen: this.isHeroSeen('how') ? '1' : '0',
+      thinkingHeroSeen: this.isHeroSeen('thinking') ? '1' : '0',
+      eventsHeroSeen: this.isHeroSeen('events') ? '1' : '0',
       heroNextHide: st.heroNextHide ? '1' : '0',
       heroNextAriaHidden: st.heroNextHide ? 'true' : 'false',
       heroNextTabIndex: st.heroNextHide ? '-1' : '0',

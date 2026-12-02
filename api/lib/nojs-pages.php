@@ -15,9 +15,9 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-16">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-17">
 <link rel="stylesheet" href="/api/form-guard.php">
-<script src="/assets/js/boot.js"></script>
+<script src="/assets/js/boot.js?v=20261201-17"></script>
 </head>
 <body>
 <div class="ab rg-page">
