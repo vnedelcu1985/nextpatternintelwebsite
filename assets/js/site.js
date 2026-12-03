@@ -289,6 +289,27 @@ const THINKING_ARTICLES = [
     takeaway: 'Small tasks are rarely small. They’re a sign of how the work is set up.'
   }
 ];
+function splitArticleParas(body) {
+  if (!Array.isArray(body) || !body.length) return { col1: [], col2: [] };
+  if (body.length === 1) return { col1: [], col2: [{ p: body[0] }] };
+  const lens = body.map((s) => s.length);
+  const total = lens.reduce((a, b) => a + b, 0);
+  let bestK = 1;
+  let bestDiff = Infinity;
+  let acc = 0;
+  for (let k = 1; k < body.length; k++) {
+    acc += lens[k - 1];
+    const diff = Math.abs(total - 2 * acc);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestK = k;
+    }
+  }
+  return {
+    col1: body.slice(0, bestK).map((p) => ({ p: p })),
+    col2: body.slice(bestK).map((p) => ({ p: p }))
+  };
+}
 const CALC_BOUNDS = {
   calcPeople: { rawKey: 'calcPeopleRaw', min: 1, max: 500, step: 1, def: 12 },
   calcMin: { rawKey: 'calcMinRaw', min: 5, max: 120, step: 5, def: 10 },
@@ -2337,6 +2358,7 @@ class Component extends DCLogic {
     const rawCost = rawHours * rate;
     const cost = rawCost < 10000 ? Math.round(rawCost / 100) * 100 : Math.round(rawCost / 1000) * 1000;
 
+    const artCols = art ? splitArticleParas(art.body) : { col1: [], col2: [] };
     return {
       isThinkingIndex: (st.tab === 'thinking') && !art,
       isThinkingArticle: (st.tab === 'thinking') && !!art,
@@ -2348,6 +2370,8 @@ class Component extends DCLogic {
       artTopic: art ? art.topic : '',
       artTitle: art ? art.title : '',
       artReadTime: art ? `${art.readTime} · Interactive` : '',
+      artCol1: artCols.col1,
+      artCol2: artCols.col2,
       artParas: art ? art.body.map((p) => ({ p: p })) : [],
       artHowToUse: art ? art.howToUse : '',
       artIsGap: !!(art && art.kind === 'gap'),

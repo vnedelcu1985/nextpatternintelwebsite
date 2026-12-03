@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-23">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-24">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -841,10 +841,17 @@
 <h1 class="th-art-h" id="th-art-h">{{artTitle}}</h1>
 <p class="th-art-meta">{{artReadTime}}</p>
 </div>
-<div class="th-art-body">
-<sc-for list="{{artParas}}" as="ap" hint-placeholder-count="5">
-<p>{{ap.p}}</p>
+<div class="th-art-body ab-cols-2">
+<div class="ab-copy-stack">
+<sc-for list="{{artCol1}}" as="ap" hint-placeholder-count="3">
+<p class="ab-p">{{ap.p}}</p>
 </sc-for>
+</div>
+<div class="ab-copy-stack">
+<sc-for list="{{artCol2}}" as="ap" hint-placeholder-count="3">
+<p class="ab-p">{{ap.p}}</p>
+</sc-for>
+</div>
 </div>
 </div>
 
@@ -853,11 +860,13 @@
 <sc-if value="{{artIsCalc}}" hint-placeholder-val="{{false}}"><sc-use name="mod-calc"></sc-use></sc-if>
 
 <div class="th-art-bottom">
+<div class="th-art-after ab-cols-2">
 <div class="th-limits" role="note" aria-label="What this doesn’t show">
 <p class="th-limits-h">What this doesn’t show</p>
 <p class="th-limits-p">{{artLimits}}</p>
 </div>
 <p class="th-takeaway"><strong>{{artTakeaway}}</strong></p>
+</div>
 <div class="th-next-row">
 <a href="{{aaContactHref}}" class="np-send-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
 <a href="{{nextArtUrl}}" class="th-next-art" onClick="{{goNextArt}}">Next article: {{nextArtTitle}} <span aria-hidden="true">→</span></a>
@@ -1174,6 +1183,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-19"></script>
-<script src="/assets/js/site.js?v=20261201-19"></script>
+<script src="/assets/js/site.js?v=20261201-20"></script>
 </body>
 </html>
