@@ -25,6 +25,9 @@ return [
     // Optional: set a long random string to sign the anti-spam cookie
     'FORM_SIGNING_SECRET' => '',
 
+    // Introductory call booking link for The Architecture of Leadership
+    'BOOKING_URL' => 'https://calendly.com/valentin-nextpatternintel/15mins',
+
     // Optional: online booking links included in event enquiry & registration auto-replies
     'OKSANA_BOOKING_URL' => '',
     'VALENTIN_BOOKING_URL' => '',

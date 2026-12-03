@@ -26,6 +26,9 @@ return [
     'MAIL_FROM' => 'Next Pattern Intel <info@nextpatternintel.com>',
     'NOTIFY_EMAILS' => 'oksana@nextpatternintel.com, valentin@nextpatternintel.com',
 
+    // Introductory call booking link for The Architecture of Leadership
+    'BOOKING_URL' => 'https://calendly.com/valentin-nextpatternintel/15mins',
+
     // Optional: booking links shown in Dialogue/Sensing event enquiry & registration auto-replies
     'OKSANA_BOOKING_URL' => '',
     'VALENTIN_BOOKING_URL' => '',
@@ -73,5 +76,5 @@ This one-time setup makes every future push to `main` deploy automatically to Si
 3. In **Site Tools → Speed → Caching**, click **Flush Cache**.
 4. Wait ~15–30 minutes for DNS to update, then open `https://www.nextpatternintel.com/`:
    - Test `/lets-talk` (wait at least 3 seconds before clicking Send) and confirm both the team notification and visitor confirmation emails arrive.
-   - Test `/architecture-of-leadership/` and confirm the expression of interest emails arrive.
+   - Test `/architecture-of-leadership/` and confirm the Join the table and introductory call booking emails arrive.
    - Once confirmed, you can safely delete the old site in Netlify.

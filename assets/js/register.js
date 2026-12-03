@@ -11,7 +11,7 @@
     'Founder or business owner',
     'Other'
   ];
-  var SEND_FAIL_MSG = 'Something went wrong and your expression of interest wasn’t sent. Please try again, or email info@nextpatternintel.com.';
+  var SEND_FAIL_MSG = 'Something went wrong and your details weren’t sent. Please try again, or email info@nextpatternintel.com.';
 
   function byId(id) { return document.getElementById(id); }
 
@@ -110,6 +110,7 @@
   var formWrap = byId('rg-form-wrap');
   var confirmEl = byId('rg-confirm');
   var confirmHeading = byId('rg-confirm-h');
+  var bookBtn = byId('rg-book-btn');
   var careerStageEl = byId(FIELD_IDS.career_stage);
   var sending = false;
 
@@ -164,11 +165,20 @@
     });
   });
 
-  function showConfirmation() {
+  function showConfirmation(bookingUrl) {
     if (formWrap && confirmEl) {
+      if (bookBtn) {
+        if (typeof bookingUrl === 'string' && /^https:\/\//i.test(bookingUrl)) {
+          bookBtn.setAttribute('href', bookingUrl);
+          bookBtn.hidden = false;
+        } else {
+          bookBtn.removeAttribute('href');
+          bookBtn.hidden = true;
+        }
+      }
       formWrap.hidden = true;
       confirmEl.hidden = false;
-      var sec = byId('expression-of-interest');
+      var sec = byId('join-the-table') || byId('expression-of-interest');
       if (sec) {
         var rect = sec.getBoundingClientRect();
         if (rect.top < 80 || rect.top > window.innerHeight * 0.65) {
@@ -260,12 +270,12 @@
       .then(function (result) {
         if (result.ok && result.body && result.body.ok) {
           sending = false;
-          if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
-          showConfirmation();
+          if (btn) { btn.disabled = false; btn.textContent = 'Join the table'; }
+          showConfirmation(result.body.bookingUrl || '');
           return;
         }
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Join the table'; }
         var fe = (result.body && result.body.fieldErrors) || {};
         var firstServerInvalid = null;
         VALIDATED_KEYS.forEach(function (k) {
@@ -280,7 +290,7 @@
       })
       .catch(function () {
         sending = false;
-        if (btn) { btn.disabled = false; btn.textContent = 'Send my expression of interest'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Join the table'; }
         if (formErr) {
           formErr.textContent = SEND_FAIL_MSG;
           formErr.hidden = false;

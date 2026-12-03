@@ -15,7 +15,7 @@ function npi_render_shell(string $title, string $bodyHtml, string $robots = 'noi
 <title>{$t}</title>
 <meta name="robots" content="{$r}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-20">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-21">
 <link rel="stylesheet" href="/api/form-guard.php">
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 </head>
@@ -269,12 +269,12 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
       <div><dt>Place</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Germain+Hotel+Toronto" class="rg-map-link" target="_blank" rel="noopener noreferrer">Le Germain Maple Leaf Square, Toronto (View map)</a></dd></div>
       <div><dt>Seats</dt><dd>8</dd></div>
       <div><dt>Fee</dt><dd>\$1,800 plus HST</dd></div>
-      <div><dt>Applications close</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
+      <div><dt>Last day to join</dt><dd>Friday, January 29, 2027, or sooner if the table fills</dd></div>
     </dl>
     <div class="np-card">
       <div class="np-card-chat">
         <span class="np-chat-avatar" aria-hidden="true"><span class="npi-logo np-chat-logo"></span></span>
-        <p class="np-chat-bubble">Tell us a little about yourself. We review every one, and we’ll be in touch within two business days.</p>
+        <p class="np-chat-bubble">Tell us a little about yourself. Then you’ll choose a time for a short call.</p>
       </div>
       {$formErrHtml}
       <form method="POST" action="/api/register.php" class="np-form" novalidate>
@@ -327,13 +327,36 @@ function npi_render_register_error_html(array $values, array $fieldErrors = [], 
           {$eStep}
         </div>
         <div class="np-form-act">
-          <button type="submit" class="np-send-btn">Send my expression of interest</button>
-          <p class="np-form-note" style="font-size:15px;color:#5B6270">Nothing is paid now. Every expression of interest is reviewed, and payment is arranged after your 15-minute introductory call.</p>
+          <button type="submit" class="np-send-btn">Join the table</button>
+          <p class="np-form-note" style="font-size:15px;color:#5B6270">Nothing is paid now. Payment is arranged after your 15-minute introductory call.</p>
         </div>
-        <p style="margin:-8px 0 0;font-size:14px;line-height:1.45;color:#5B6270">We use your details only to review your interest. We never share them.</p>
+        <p style="margin:-8px 0 0;font-size:14px;line-height:1.45;color:#5B6270">We use your details only to arrange your seat. We never share them.</p>
       </form>
     </div>
 HTML;
 
-    return npi_render_shell("Expression of interest — {$eventName} | Next Pattern Intel", $bodyHtml);
+    return npi_render_shell("Join the table — {$eventName} | Next Pattern Intel", $bodyHtml);
+}
+
+function npi_render_register_thanks_html(string $bookingUrl, string $eventName = 'The Architecture of Leadership'): string {
+    $safeEvent = npi_escape_html($eventName);
+    $safeUrl = npi_escape_html($bookingUrl);
+    $btnHtml = $safeUrl !== ''
+        ? '<div class="al-confirm-act" style="margin-top:8px"><a href="' . $safeUrl . '" class="np-send-btn" target="_blank" rel="noopener">Book your 15-minute call</a></div>'
+        : '';
+
+    $bodyHtml = <<<HTML
+    <div class="np-card">
+      <div class="np-thanks-panel" role="status" aria-live="polite">
+        <p class="rg-series">The Dialogue series — {$safeEvent}</p>
+        <h1 class="rg-h1">Thanks, you’re on your way to the table.</h1>
+        <p class="np-thanks-p">The next step is a 15-minute introductory call. Choose a time that suits you.</p>
+        {$btnHtml}
+        <p class="al-confirm-note" style="margin:4px 0 0;font-size:14px;line-height:1.5;color:#5B6270">Nothing is paid now. Payment is arranged after the call.</p>
+        <p style="margin:12px 0 0;font-size:16px"><a href="/architecture-of-leadership/" class="rg-map-link">Back to {$safeEvent}</a></p>
+      </div>
+    </div>
+HTML;
+
+    return npi_render_shell("You’re on your way to the table — {$eventName} | Next Pattern Intel", $bodyHtml);
 }

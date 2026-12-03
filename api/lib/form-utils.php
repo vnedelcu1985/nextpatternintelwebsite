@@ -350,9 +350,31 @@ function npi_get_mail_config(): array {
         'fromEmail' => $fromEmail,
         'notifyEmails' => $notifyEmails,
         'replyToTeam' => $replyToTeam,
+        'bookingUrl' => trim(npi_env_val('BOOKING_URL', 'https://calendly.com/valentin-nextpatternintel/15mins')),
         'oksanaBookingUrl' => trim(npi_env_val('OKSANA_BOOKING_URL', '')),
         'valentinBookingUrl' => trim(npi_env_val('VALENTIN_BOOKING_URL', '')),
     ];
+}
+
+function npi_clean_booking_name($raw): string {
+    $s = str_replace(['’', '‘'], "'", npi_strip_html($raw));
+    $s = preg_replace("/[^\\p{L} '\\-]/u", '', $s) ?? '';
+    $s = preg_replace('/\s{2,}/', ' ', $s) ?? '';
+    return npi_substr(trim($s), 100);
+}
+
+function npi_build_booking_url(string $baseUrl, string $rawName, string $email): string {
+    $base = trim($baseUrl);
+    if ($base === '' || preg_match('/^https:\/\//i', $base) !== 1) {
+        return '';
+    }
+    $cleanName = npi_clean_booking_name($rawName);
+    $cleanEmail = trim($email);
+    if ($cleanName === '' || !npi_is_valid_email($cleanEmail)) {
+        return $base;
+    }
+    $sep = str_contains($base, '?') ? '&' : '?';
+    return $base . $sep . 'name=' . rawurlencode($cleanName) . '&email=' . rawurlencode($cleanEmail);
 }
 
 function npi_format_booking_lines(string $oksanaUrl, string $valentinUrl): string {
