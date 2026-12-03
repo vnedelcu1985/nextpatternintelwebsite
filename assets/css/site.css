@@ -1461,8 +1461,21 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .al-page .al-confirm{gap:14px}
 .al-page .al-confirm-act{margin-top:8px}
 .al-page .al-confirm-note{margin:0;font-size:14px;line-height:1.5;color:#5B6270}
+.al-page .al-confirm-note strong{font-weight:700;color:#454545}
+.al-page .al-confirm-links{margin-top:2px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.al-page .al-confirm-meta{margin-top:4px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.al-page .al-text-btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;border:none;background:transparent;font-family:inherit;font-size:15px;font-weight:650;color:#1F6F78;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+@media (hover: hover) and (pointer: fine){.al-page .al-text-btn:hover{color:#17565E}}
+.al-page .al-text-btn:focus-visible{outline:2px solid #1B2A44;outline-offset:3px}
 .al-page .al-confirm .np-thanks-h:focus{outline:none}
 .al-page .al-confirm .np-thanks-h:focus-visible{outline:2px solid #1B2A44;outline-offset:4px}
+.al-booked-page{display:flex;flex-direction:column}
+.al-booked-page main{flex:1 0 auto;display:flex;flex-direction:column}
+.al-booked-page .rg-sec{flex:1 0 auto}
+.al-booked-page .rg-wrap-single{max-width:760px}
+.al-booked-date{margin:2px 0 0;font-size:16px;font-weight:650;line-height:1.5;color:#454545}
+.al-booked-back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:650;color:#1F6F78;text-decoration:none}
+@media (hover: hover) and (pointer: fine){.al-booked-back:hover{text-decoration:underline;text-underline-offset:4px}}
 .al-page .al-fine-sec{background:#F2F3F5;border-top:1px solid #E3E6EA;padding:clamp(32px,3.8vw,52px) 0;font-size:15px;line-height:1.55;color:#5B6270}
 .al-page .al-fine-h{margin:0 0 16px;font-size:18px;font-weight:700;line-height:1.25;color:#454545}
 .al-page .al-fine-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);gap:24px 6vw;align-items:start}
@@ -1472,9 +1485,11 @@ h2[id],h3[id]{scroll-margin-top:88px}
 .al-page .al-fine-list li::before{content:"";position:absolute;left:0;top:0.58em;width:6px;height:6px;border-radius:50%;background:#E98973}
 .al-page .al-fine-p{margin:0;font-size:15px;line-height:1.55;color:#5B6270}
 :root[data-theme="dark"] .al-page .al-hero-sec{background:#262626;border-top-color:#3D3D3D}
-:root[data-theme="dark"] .al-page .al-h1,:root[data-theme="dark"] .al-page .al-sub,:root[data-theme="dark"] .al-page .al-line2,:root[data-theme="dark"] .al-page .al-h2,:root[data-theme="dark"] .al-page .al-copy p,:root[data-theme="dark"] .al-page .al-leave-t,:root[data-theme="dark"] .al-page .al-step-t,:root[data-theme="dark"] .al-page .al-screen-note,:root[data-theme="dark"] .al-page .al-host-name,:root[data-theme="dark"] .al-page .al-fine-h,:root[data-theme="dark"] .al-page .al-fine-t{color:#ECE8E1}
+:root[data-theme="dark"] .al-page .al-h1,:root[data-theme="dark"] .al-page .al-sub,:root[data-theme="dark"] .al-page .al-line2,:root[data-theme="dark"] .al-page .al-h2,:root[data-theme="dark"] .al-page .al-copy p,:root[data-theme="dark"] .al-page .al-leave-t,:root[data-theme="dark"] .al-page .al-step-t,:root[data-theme="dark"] .al-page .al-screen-note,:root[data-theme="dark"] .al-page .al-host-name,:root[data-theme="dark"] .al-page .al-fine-h,:root[data-theme="dark"] .al-page .al-fine-t,:root[data-theme="dark"] .al-page .al-confirm-note strong,:root[data-theme="dark"] .al-booked-date{color:#ECE8E1}
 :root[data-theme="dark"] .al-page .al-line1,:root[data-theme="dark"] .al-page .al-leave-p,:root[data-theme="dark"] .al-page .al-step-p,:root[data-theme="dark"] .al-page .al-sec-lead,:root[data-theme="dark"] .al-page .al-host-bio,:root[data-theme="dark"] .al-page .al-fine-sec,:root[data-theme="dark"] .al-page .al-fine-list,:root[data-theme="dark"] .al-page .al-fine-p,:root[data-theme="dark"] .al-page .np-form-note,:root[data-theme="dark"] .al-page .al-privacy-note,:root[data-theme="dark"] .al-page .al-confirm-note{color:#BDB8B0}
-:root[data-theme="dark"] .al-page .al-confirm .np-thanks-h:focus-visible{outline-color:#ECE8E1}
+:root[data-theme="dark"] .al-page .al-text-btn,:root[data-theme="dark"] .al-booked-back{color:#7FC3C8}
+@media (hover: hover) and (pointer: fine){:root[data-theme="dark"] .al-page .al-text-btn:hover{color:#9ED6D9}}
+:root[data-theme="dark"] .al-page .al-text-btn:focus-visible,:root[data-theme="dark"] .al-page .al-confirm .np-thanks-h:focus-visible{outline-color:#ECE8E1}
 :root[data-theme="dark"] .al-page .np-field::placeholder,:root[data-theme="dark"] .al-page .np-select[data-empty="1"]{color:#A8A39B;opacity:1}
 :root[data-theme="dark"] .al-page .al-grey,:root[data-theme="dark"] .al-page .al-fine-sec{background:#2B2B2B;border-color:#3D3D3D}
 :root[data-theme="dark"] .al-page .al-divider{border-bottom-color:#3D3D3D}

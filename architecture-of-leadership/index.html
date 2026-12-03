@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-21">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-23">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <script type="application/ld+json">
@@ -463,7 +463,21 @@
                 <a id="rg-book-btn" class="np-send-btn" target="_blank" rel="noopener" hidden>Book your 15-minute call</a>
               </div>
               <p class="al-confirm-note">Nothing is paid now. Payment is arranged after the call.</p>
+              <div class="al-confirm-links">
+                <button id="rg-mark-booked" type="button" class="al-text-btn">I’ve booked my call</button>
+              </div>
             </div>
+
+            <div id="rg-booked" class="np-thanks-panel al-confirm" role="status" aria-live="polite" hidden>
+              <h3 id="rg-booked-h" class="np-thanks-h" tabindex="-1">You’re all set.</h3>
+              <p class="np-thanks-p">Calendly has emailed you the time and the Zoom link. We look forward to talking with you. Nothing is paid before the call.</p>
+              <div class="al-confirm-meta">
+                <p class="al-confirm-note"><strong>Need to change your time?</strong> Use the link in your Calendly email.</p>
+                <button id="rg-join-another" type="button" class="al-text-btn">Join for someone else</button>
+              </div>
+            </div>
+
+            <p id="rg-sr-status" class="sr-only" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -501,6 +515,6 @@
   </footer>
 </div>
 <script src="/assets/js/page-chrome.js?v=20261201-06" defer></script>
-<script src="/assets/js/register.js?v=20261201-12" defer></script>
+<script src="/assets/js/register.js?v=20261201-13" defer></script>
 </body>
 </html>

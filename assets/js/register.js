@@ -3,6 +3,7 @@
 
   var loadedAt = Date.now();
   var EVENT_DATE_LINE = 'Tuesday, February 9, 2027, 8:30 a.m. to 4:30 p.m. · Le Germain Maple Leaf Square, Toronto';
+  var STORAGE_KEY = 'npi-forum-booking-state';
   var VALID_CAREER_STAGES = [
     'Emerging leader or high-potential individual contributor',
     'Team lead or first-time manager',
@@ -14,6 +15,45 @@
   var SEND_FAIL_MSG = 'Something went wrong and your details weren’t sent. Please try again, or email info@nextpatternintel.com.';
 
   function byId(id) { return document.getElementById(id); }
+
+  function isSafeHttpsUrl(val) {
+    return typeof val === 'string' && /^https:\/\//i.test(val);
+  }
+
+  function readSessionState() {
+    try {
+      if (typeof sessionStorage === 'undefined') return null;
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      if (parsed.state === 'booked') return { state: 'booked' };
+      if (parsed.state === 'joined') {
+        return { state: 'joined', bookingUrl: isSafeHttpsUrl(parsed.bookingUrl) ? parsed.bookingUrl : '' };
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSessionState(obj) {
+    try {
+      if (typeof sessionStorage === 'undefined') return;
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function clearSessionState() {
+    try {
+      if (typeof sessionStorage === 'undefined') return;
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  if (document.body && document.body.getAttribute('data-forum-booked') === '1') {
+    writeSessionState({ state: 'booked' });
+  }
 
   var dateEl = byId('rg-thanks-date');
   if (dateEl) {
@@ -110,7 +150,12 @@
   var formWrap = byId('rg-form-wrap');
   var confirmEl = byId('rg-confirm');
   var confirmHeading = byId('rg-confirm-h');
+  var bookedEl = byId('rg-booked');
+  var bookedHeading = byId('rg-booked-h');
   var bookBtn = byId('rg-book-btn');
+  var markBookedBtn = byId('rg-mark-booked');
+  var joinAnotherBtn = byId('rg-join-another');
+  var srStatus = byId('rg-sr-status');
   var careerStageEl = byId(FIELD_IDS.career_stage);
   var sending = false;
 
@@ -133,6 +178,102 @@
   function clearErr(fieldKey) {
     setErr(fieldKey, '');
     if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
+  }
+
+  function announceStatus(msg) {
+    if (!srStatus) return;
+    srStatus.textContent = '';
+    setTimeout(function () { srStatus.textContent = msg || ''; }, 20);
+  }
+
+  function focusQuiet(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+
+  function scrollFormSectionIntoView() {
+    var sec = byId('join-the-table') || byId('expression-of-interest');
+    if (!sec) return;
+    var rect = sec.getBoundingClientRect();
+    if (rect.top < 80 || rect.top > window.innerHeight * 0.65) {
+      sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function applyState(stateName, bookingUrl, opts) {
+    opts = opts || {};
+    if (stateName === 'joined') {
+      if (formWrap && confirmEl) {
+        if (bookBtn) {
+          if (isSafeHttpsUrl(bookingUrl)) {
+            bookBtn.setAttribute('href', bookingUrl);
+            bookBtn.hidden = false;
+          } else {
+            bookBtn.removeAttribute('href');
+            bookBtn.hidden = true;
+          }
+        }
+        formWrap.hidden = true;
+        if (bookedEl) bookedEl.hidden = true;
+        confirmEl.hidden = false;
+        if (opts.scroll) scrollFormSectionIntoView();
+        if (opts.focus) focusQuiet(confirmHeading);
+        if (opts.announce) announceStatus('Thanks, you’re on your way to the table. The next step is a 15-minute introductory call.');
+        return;
+      }
+      window.location.assign('/register/thanks/');
+      return;
+    }
+    if (stateName === 'booked') {
+      if (formWrap && bookedEl) {
+        formWrap.hidden = true;
+        if (confirmEl) confirmEl.hidden = true;
+        bookedEl.hidden = false;
+        if (opts.scroll) scrollFormSectionIntoView();
+        if (opts.focus) focusQuiet(bookedHeading);
+        if (opts.announce) announceStatus('You’re all set. Calendly has emailed you the time and the Zoom link.');
+      }
+      return;
+    }
+    // State 0: empty form
+    if (confirmEl) confirmEl.hidden = true;
+    if (bookedEl) bookedEl.hidden = true;
+    if (formWrap) formWrap.hidden = false;
+    form.reset();
+    syncSelectEmpty();
+    VALIDATED_KEYS.forEach(function (k) { setErr(k, ''); });
+    if (formErr) { formErr.textContent = ''; formErr.hidden = true; }
+    loadedAt = Date.now();
+    if (opts.focus) focusQuiet(byId(FIELD_IDS.name));
+    if (opts.announce) announceStatus('Form cleared. Join the table for someone else.');
+  }
+
+  function restoreFromSession() {
+    var saved = readSessionState();
+    if (saved && saved.state === 'booked') {
+      applyState('booked', '', { focus: false, scroll: false, announce: false });
+    } else if (saved && saved.state === 'joined') {
+      applyState('joined', saved.bookingUrl, { focus: false, scroll: false, announce: false });
+    }
+  }
+
+  restoreFromSession();
+  window.addEventListener('pageshow', function (ev) {
+    if (ev && ev.persisted) restoreFromSession();
+  });
+
+  if (markBookedBtn) {
+    markBookedBtn.addEventListener('click', function () {
+      writeSessionState({ state: 'booked' });
+      applyState('booked', '', { focus: true, scroll: false, announce: true });
+    });
+  }
+
+  if (joinAnotherBtn) {
+    joinAnotherBtn.addEventListener('click', function () {
+      clearSessionState();
+      applyState('form', '', { focus: true, scroll: false, announce: true });
+    });
   }
 
   function normalizeLinkedin(raw) {
@@ -166,31 +307,9 @@
   });
 
   function showConfirmation(bookingUrl) {
-    if (formWrap && confirmEl) {
-      if (bookBtn) {
-        if (typeof bookingUrl === 'string' && /^https:\/\//i.test(bookingUrl)) {
-          bookBtn.setAttribute('href', bookingUrl);
-          bookBtn.hidden = false;
-        } else {
-          bookBtn.removeAttribute('href');
-          bookBtn.hidden = true;
-        }
-      }
-      formWrap.hidden = true;
-      confirmEl.hidden = false;
-      var sec = byId('join-the-table') || byId('expression-of-interest');
-      if (sec) {
-        var rect = sec.getBoundingClientRect();
-        if (rect.top < 80 || rect.top > window.innerHeight * 0.65) {
-          sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        }
-      }
-      if (confirmHeading) {
-        try { confirmHeading.focus({ preventScroll: true }); } catch (e) { confirmHeading.focus(); }
-      }
-      return;
-    }
-    window.location.assign('/register/thanks/');
+    var safeUrl = isSafeHttpsUrl(bookingUrl) ? bookingUrl : '';
+    writeSessionState({ state: 'joined', bookingUrl: safeUrl });
+    applyState('joined', safeUrl, { focus: true, scroll: true, announce: true });
   }
 
   form.addEventListener('submit', function (e) {
