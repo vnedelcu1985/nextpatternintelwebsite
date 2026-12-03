@@ -113,20 +113,6 @@ const AA_OFTEN_FIND = [
 ];
 const SERVICES = [
   {
-    title: 'A tailored plan',
-    text: 'We turn what the assessment found into a clear plan for your next step, with the priorities set and the order to tackle them.',
-    get: 'Your way forward, built on what the assessment found, with clear priorities and the order to tackle them.',
-    getGrow: 'Your growth plan, built on what the assessment found, with the trade-offs made clear, the priorities set, and the order to grow in.',
-    color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545'
-  },
-  {
-    title: 'Leadership alignment',
-    text: 'Our core work. One-on-one coaching for the leaders who set the direction.',
-    get: 'A leadership team pulling in the same direction again, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.',
-    getGrow: 'A leadership team ready for the next stage, with clear ownership as you add people and decisions made closer to the work, built through coaching, group sessions, and mapping who decides what.',
-    color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139'
-  },
-  {
     title: 'Optimisation and waste reduction',
     text: 'We map how the work really flows with the people who do it, cut what adds nothing, and standardise what works.',
     get: 'The duplication and unnecessary steps taken out of your processes, typically improving work efficiency by 20 to 30%, with the time and money back to put into the work that moves you forward.',
@@ -134,11 +120,25 @@ const SERVICES = [
     color: '#1F6F78', photo: 'Mapping the process together at the whiteboard', img: '/assets/img/service-process.jpg', tint: '#D9EBDF', side: 'Design and execution', sideC: '#1F6F78'
   },
   {
+    title: 'A tailored plan',
+    text: 'Before delivery starts, we decide what your organisation can actually deliver, what comes first, and the signals that will show it’s working. We de-risk the strategy before it fails, not after.',
+    get: 'Before delivery starts, we decide what your organisation can actually deliver, what comes first, and the signals that will show it’s working. We de-risk the strategy before it fails, not after.',
+    getGrow: 'Before delivery starts, we decide what your organisation can actually deliver, what comes first, and the signals that will show it’s working. We de-risk the strategy before it fails, not after.',
+    color: '#454545', photo: 'Hands arranging sticky notes into a sequence of steps on a whiteboard', img: '/assets/img/service-plan.jpg?v=20261121-5', tint: '#DCE3E8', side: 'Strategy', sideC: '#454545'
+  },
+  {
     title: 'Focused delivery',
-    text: 'We size your plan to what your organisation can deliver, then carry it out with your team in short cycles.',
-    get: 'Your plan broken down into steps your organisation can deliver well, matched to the pace and size of your team. No overpromising, no underdelivering.',
-    getGrow: 'Your growth plan broken down into steps your organisation can deliver well, matched to the pace and size of your team as it grows. No overpromising, no underdelivering.',
+    text: 'Once the work starts, we keep it focused. We track time and cost against the value you expected, so if delivery starts costing more than it returns, we catch it early and adjust.',
+    get: 'Once the work starts, we keep it focused. We track time and cost against the value you expected, so if delivery starts costing more than it returns, we catch it early and adjust.',
+    getGrow: 'Once the work starts, we keep it focused. We track time and cost against the value you expected, so if delivery starts costing more than it returns, we catch it early and adjust.',
     color: '#454545', photo: 'The team working through a sprint review', img: '/assets/img/service-delivery.jpg', tint: '#C2D6C3', side: 'Execution', sideC: '#1F6F78'
+  },
+  {
+    title: 'Leadership alignment',
+    text: 'Our core work. One-on-one coaching for the leaders who set the direction.',
+    get: 'A leadership team pulling in the same direction again, with clear ownership and faster decisions, built through one-on-one coaching, facilitated group sessions, and mapping who decides what.',
+    getGrow: 'A leadership team ready for the next stage, with clear ownership as you add people and decisions made closer to the work, built through coaching, group sessions, and mapping who decides what.',
+    color: '#9E5139', photo: 'A one-on-one coaching conversation', img: '/assets/img/service-leadership.jpg', tint: '#F0C2B4', side: 'Design', sideC: '#9E5139'
   },
   {
     title: 'Strategic foresight',
@@ -316,7 +316,7 @@ const CALC_BOUNDS = {
   calcRate: { rawKey: 'calcRateRaw', min: 20, max: 300, step: 5, def: 50 }
 };
 const HASH_TAB = {
-  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
+  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', 'what-you-get': 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
   articles: 'thinking', 'thinking-list': 'thinking', 'our-thinking': 'thinking', gap: 'thinking',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
