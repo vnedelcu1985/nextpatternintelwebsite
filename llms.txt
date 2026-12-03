@@ -85,6 +85,7 @@ Short reads, with something to try. The ideas behind how we work. A few minutes 
 - What are signals? (Signals · 4 min · Try it · https://www.nextpatternintel.com/our-thinking/what-are-signals/): How information changes on its way to the top, and why good decisions fail. Better decisions start with signals that reach the top unchanged.
 - Are you growing at the same pace? (Leadership and the organisation · 3 min · Try it · https://www.nextpatternintel.com/our-thinking/growing-at-the-same-pace/): Each side grows in stages. See how well yours fit. Growth works best when leadership and the organisation move together.
 - How one small task adds up (Waste · 3 min · Try it · https://www.nextpatternintel.com/our-thinking/how-small-tasks-add-up/): A few minutes here and there can quietly cost you weeks a year. Small tasks are rarely small. They’re a sign of how the work is set up.
+- Every organisation has a production line (Workflow · 3 min · Try it · https://www.nextpatternintel.com/our-thinking/every-organisation-has-a-production-line/): You may not make anything, but work still moves through your organisation like a line. Here’s how it breaks under pressure, and what changes when it’s redesigned. Performance and people’s health aren’t a trade-off. Find the workflow, design it around what people can carry, and both improve.
 
 ## Events
 - The Dialogue Series: Leaders at every stage, including executives, senior leaders, and future leaders, questioning how they decide and how they act. A small circle in the Socratic tradition, built on questions rather than presentations.
@@ -98,6 +99,7 @@ Short reads, with something to try. The ideas behind how we work. A few minutes 
   - [Are you growing at the same pace?](https://www.nextpatternintel.com/our-thinking/growing-at-the-same-pace/)
   - [What are signals?](https://www.nextpatternintel.com/our-thinking/what-are-signals/)
   - [How one small task adds up](https://www.nextpatternintel.com/our-thinking/how-small-tasks-add-up/)
+  - [Every organisation has a production line](https://www.nextpatternintel.com/our-thinking/every-organisation-has-a-production-line/)
 - [Events](https://www.nextpatternintel.com/events)
   - [The Architecture of Leadership](https://www.nextpatternintel.com/architecture-of-leadership/)
 - [Let’s talk](https://www.nextpatternintel.com/lets-talk)

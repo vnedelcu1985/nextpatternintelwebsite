@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-26">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-27">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -74,6 +74,16 @@
       "headline": "How one small task adds up",
       "url": "https://www.nextpatternintel.com/our-thinking/how-small-tasks-add-up/",
       "datePublished": "2026-11-26",
+      "author": {
+        "@type": "Organization",
+        "name": "Next Pattern Intel"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "Every organisation has a production line",
+      "url": "https://www.nextpatternintel.com/our-thinking/every-organisation-has-a-production-line/",
+      "datePublished": "2026-12-03",
       "author": {
         "@type": "Organization",
         "name": "Next Pattern Intel"
@@ -280,6 +290,115 @@
 </div>
 </div>
 <p class="tm-small wc-assumptions">Based on 5 days a week, 46 working weeks a year, and 37.5-hour weeks. It’s an estimate, not a measurement.</p>
+</div>
+</div>
+</sc-def>
+
+<sc-def name="mod-line">
+<div id="prod-line" class="pl-sec tm-band" role="region" aria-labelledby="pl-h">
+<div class="tm-wrap">
+<div class="tm-head">
+<div class="tm-head-l">
+<span class="np-trytag">Try it</span>
+<h2 class="tm-h np-h" id="pl-h">Push your production line</h2>
+</div>
+<div class="tm-intro">
+<p class="tm-intro-p">Every workflow has a step where work piles up. Add more work and watch what happens, then see what changes when the line is redesigned.</p>
+<p class="np-tap-cue">Tap to explore.</p>
+</div>
+</div>
+<div class="tm-instr-row">
+<p class="tm-instr">Pick a kind of work, then turn up the pressure.</p>
+</div>
+<div class="tm-tool pl-tool">
+<div class="pl-controls">
+<div class="pl-ctl-group">
+<span id="pl-kind-lbl" class="pl-ctl-lbl">Kind of work</span>
+<div class="pl-chips" role="radiogroup" aria-labelledby="pl-kind-lbl">
+<sc-for list="{{plKinds}}" as="pk" hint-placeholder-count="5">
+<button type="button" class="pl-chip" role="radio" aria-checked="{{pk.on}}" onClick="{{pk.pick}}" onKeyDown="{{pk.key}}">{{pk.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="pl-ctl-group">
+<span id="pl-press-lbl" class="pl-ctl-lbl">Pressure</span>
+<div class="pl-seg" role="radiogroup" aria-labelledby="pl-press-lbl">
+<sc-for list="{{plPressures}}" as="pp" hint-placeholder-count="3">
+<button type="button" class="pl-seg-btn" role="radio" aria-checked="{{pp.on}}" onClick="{{pp.pick}}" onKeyDown="{{pp.key}}">{{pp.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="pl-ctl-group">
+<span id="pl-line-lbl" class="pl-ctl-lbl">The line</span>
+<div class="pl-switch" role="group" aria-labelledby="pl-line-lbl">
+<button type="button" class="pl-sw-btn" aria-pressed="{{plTodayPressed}}" onClick="{{plPickToday}}">Today’s line</button>
+<button type="button" class="pl-sw-btn" aria-pressed="{{plRedesignPressed}}" onClick="{{plPickRedesign}}">Redesigned line</button>
+</div>
+</div>
+</div>
+
+<div class="pl-picture" aria-hidden="true" data-line="{{plLineKey}}">
+<div class="pl-row" data-cols="{{plStationCount}}">
+<sc-for list="{{plStations}}" as="st" hint-placeholder-count="4">
+<div class="pl-node" data-focus="{{st.isFocus}}">
+<div class="pl-col">
+<div class="sg-note pl-note" style="{{st.noteStyle}}">
+<span class="sg-stamp pl-stamp">{{st.tabText}}</span>
+<span class="pl-note-name">{{st.name}}</span>
+</div>
+<div class="pl-qstack-slot" data-has="{{st.hasStack}}">
+<div class="pl-qstack">
+<sc-for list="{{st.minis}}" as="mn" hint-placeholder-count="12">
+<i class="pl-mini" style="{{mn.style}}"></i>
+</sc-for>
+<sc-if value="{{st.hasMore}}" hint-placeholder-val="{{false}}">
+<span class="pl-more">{{st.moreText}}</span>
+</sc-if>
+</div>
+</div>
+</div>
+<sc-if value="{{st.hasArrow}}" hint-placeholder-val="{{true}}">
+<span class="pl-arrow pl-arrow-h"><svg viewBox="0 0 36 16" width="36" height="16"><path d="M2 8h28M24 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span class="pl-arrow pl-arrow-v"><svg viewBox="0 0 16 28" width="16" height="28"><path d="M8 2v20M3 17l5 6 5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div class="pl-rework" data-faint="{{plReworkFaint}}">
+<svg class="pl-rework-svg" viewBox="0 0 1000 68" preserveAspectRatio="none">
+<path d="{{plReworkPath}}" fill="none" stroke="#F2A884" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path>
+<path d="{{plReworkHead}}" fill="none" stroke="#F2A884" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span class="sg-stamp pl-rework-tab" style="{{plReworkTabStyle}}">{{plSentBackTab}}</span>
+</div>
+<p class="pl-rework-mob" data-faint="{{plReworkFaint}}">{{plSentBackMob}}</p>
+
+<div class="pl-meter-wrap">
+<div class="pl-meter-head">
+<span class="pl-meter-lbl">Team load</span>
+<span class="pl-meter-val" data-over="{{plLoadOver}}">{{plLoadPct}}</span>
+</div>
+<div class="pl-bars-area">
+<div class="pl-bars">
+<sc-for list="{{plBars}}" as="b" hint-placeholder-count="13">
+<i class="pl-bar" data-idx="{{b.idx}}" style="{{b.style}}"></i>
+</sc-for>
+</div>
+<div class="pl-carry-mark">
+<span class="pl-carry-line"></span>
+<span class="pl-carry-lbl">What people can carry</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="pl-summary-live" aria-live="polite" aria-atomic="true">
+<p class="pl-result">{{plResult}}</p>
+<p class="sr-only">{{plSrSummary}}</p>
+</div>
+</div>
+<p class="tm-small pl-small">An illustration, not a measurement. Every workflow is different, and the assessment maps yours.</p>
 </div>
 </div>
 </sc-def>
@@ -904,12 +1023,12 @@
 <div class="th-art-body ab-cols-2">
 <div class="ab-copy-stack">
 <sc-for list="{{artCol1}}" as="ap" hint-placeholder-count="3">
-<p class="ab-p">{{ap.p}}</p>
+<p class="ab-p"><sc-if value="{{ap.hasLead}}" hint-placeholder-val="{{false}}"><strong class="th-art-lead">{{ap.lead}} </strong></sc-if>{{ap.p}}</p>
 </sc-for>
 </div>
 <div class="ab-copy-stack">
 <sc-for list="{{artCol2}}" as="ap" hint-placeholder-count="3">
-<p class="ab-p">{{ap.p}}</p>
+<p class="ab-p"><sc-if value="{{ap.hasLead}}" hint-placeholder-val="{{false}}"><strong class="th-art-lead">{{ap.lead}} </strong></sc-if>{{ap.p}}</p>
 </sc-for>
 </div>
 </div>
@@ -918,6 +1037,7 @@
 <sc-if value="{{artIsGap}}" hint-placeholder-val="{{false}}"><sc-use name="mod-gap"></sc-use></sc-if>
 <sc-if value="{{artIsSignals}}" hint-placeholder-val="{{false}}"><sc-use name="mod-signals"></sc-use></sc-if>
 <sc-if value="{{artIsCalc}}" hint-placeholder-val="{{false}}"><sc-use name="mod-calc"></sc-use></sc-if>
+<sc-if value="{{artIsLine}}" hint-placeholder-val="{{false}}"><sc-use name="mod-line"></sc-use></sc-if>
 
 <div class="th-art-bottom">
 <div class="th-art-after ab-cols-2">
@@ -1246,6 +1366,11 @@
         <h3><a href="/our-thinking/how-small-tasks-add-up/">How one small task adds up</a></h3>
         <p>A few minutes here and there can quietly cost you weeks a year.</p>
       </li>
+      <li>
+        <p>Workflow · 3-minute read · Try it</p>
+        <h3><a href="/our-thinking/every-organisation-has-a-production-line/">Every organisation has a production line</a></h3>
+        <p>You may not make anything, but work still moves like a line.</p>
+      </li>
     </ul>
   </section>
   <section>
@@ -1255,6 +1380,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-19"></script>
-<script src="/assets/js/site.js?v=20261201-22"></script>
+<script src="/assets/js/site.js?v=20261201-23"></script>
 </body>
 </html>

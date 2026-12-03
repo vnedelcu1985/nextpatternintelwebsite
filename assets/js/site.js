@@ -287,18 +287,44 @@ const THINKING_ARTICLES = [
     howToUse: 'Set how many people, and how many minutes a day.',
     limits: 'These numbers are a rough guide, not an audit. Not every repeated task is waste. Some checks protect you, and removing them would cost more. And fixing one task rarely fixes the problem. Small tasks usually come from how the work is set up, so the real gains come from fixing the flow, not just one step. The goal isn’t to cut people. It’s to give their time back to the work that matters.',
     takeaway: 'Small tasks are rarely small. They’re a sign of how the work is set up.'
+  },
+  {
+    slug: 'every-organisation-has-a-production-line',
+    url: '/our-thinking/every-organisation-has-a-production-line/',
+    topicKey: 'workflow',
+    topic: 'Workflow',
+    title: 'Every organisation has a production line',
+    pageTitle: 'Every organisation has a production line | Next Pattern Intel',
+    summary: 'You may not make anything, but work still moves like a line.',
+    metaDesc: 'You may not make anything, but work still moves through your organisation like a line. Here’s how it breaks under pressure, and what changes when it’s redesigned.',
+    readTime: '3-minute read',
+    readShort: '3-minute read',
+    borderColor: '#8A6A2F',
+    kind: 'line',
+    body: [
+      'You may not make anything. But work still arrives, gets checked, gets decided, and gets passed on: a request, an application, an invoice, a client file, a new hire. That’s a workflow. And like any production line, it has bottlenecks, rework, and a limit to what people can carry.',
+      'Most organisations never look at it that way. So the waste stays invisible, and the answer becomes more people, more hours, or more pressure.',
+      { lead: 'One example.', p: 'In an operation Valentin led before co-founding Next Pattern Intel, a small, stretched team was carrying a heavy, high-stakes workload with constant turnover. By redesigning the workflow with the people who did the work, about a quarter of the operating cost was freed up, errors fell by more than 90%, output more than doubled in a shorter working day, and new staff became productive in a quarter of the time.' },
+      'Then a sudden surge hit, with a backlog expected to take more than a week of overtime. The team cleared it in a single shift, without a single error.',
+      'Push a line of your own below, and watch where it breaks.'
+    ],
+    howToUse: 'Pick a kind of work, then turn up the pressure.',
+    limits: 'This is a simple line with four steps. Real workflows branch, loop, and overlap, and the bottleneck isn’t always where you expect. That’s why we map yours with the people who do the work.',
+    takeaway: 'Performance and people’s health aren’t a trade-off. Find the workflow, design it around what people can carry, and both improve.'
   }
 ];
 function splitArticleParas(body) {
   if (!Array.isArray(body) || !body.length) return { col1: [], col2: [] };
-  if (body.length === 1) return { col1: [], col2: [{ p: body[0] }] };
-  const lens = body.map((s) => s.length);
-  const total = lens.reduce((a, b) => a + b, 0);
+  const norm = body.map((item) => (typeof item === 'string'
+    ? { hasLead: false, lead: '', p: item, len: item.length }
+    : { hasLead: !!item.lead, lead: item.lead || '', p: item.p || '', len: (item.lead ? item.lead.length + 1 : 0) + (item.p || '').length }));
+  if (norm.length === 1) return { col1: [], col2: norm };
+  const total = norm.reduce((a, b) => a + b.len, 0);
   let bestK = 1;
   let bestDiff = Infinity;
   let acc = 0;
-  for (let k = 1; k < body.length; k++) {
-    acc += lens[k - 1];
+  for (let k = 1; k < norm.length; k++) {
+    acc += norm[k - 1].len;
     const diff = Math.abs(total - 2 * acc);
     if (diff < bestDiff) {
       bestDiff = diff;
@@ -306,10 +332,36 @@ function splitArticleParas(body) {
     }
   }
   return {
-    col1: body.slice(0, bestK).map((p) => ({ p: p })),
-    col2: body.slice(bestK).map((p) => ({ p: p }))
+    col1: norm.slice(0, bestK),
+    col2: norm.slice(bestK)
   };
 }
+const PL_KINDS = [
+  { key: 'requests', label: 'Requests', today: ['Received', 'Reviewed', 'Approved', 'Done'], redesigned: ['Received', 'Reviewed and approved', 'Done'] },
+  { key: 'invoices', label: 'Invoices', today: ['Received', 'Checked', 'Approved', 'Paid'], redesigned: ['Received', 'Checked and approved', 'Paid'] },
+  { key: 'files', label: 'Client files', today: ['Opened', 'Checked', 'Decided', 'Closed'], redesigned: ['Opened', 'Checked and decided', 'Closed'] },
+  { key: 'hires', label: 'New hires', today: ['Offer', 'Paperwork', 'Set-up', 'Start'], redesigned: ['Offer', 'Paperwork and set-up', 'Start'] },
+  { key: 'approvals', label: 'Approvals', today: ['Submitted', 'Reviewed', 'Signed off', 'Actioned'], redesigned: ['Submitted', 'Reviewed and signed off', 'Actioned'] }
+];
+const PL_PRESSURES = [
+  { key: 'normal', label: 'Normal' },
+  { key: 'busy', label: 'Busy' },
+  { key: 'surge', label: 'Surge' }
+];
+const PL_STATES = {
+  today: {
+    normal: { queues: [1, 1, 2, 0], sentBack: '1 in 30', load: 85, result: () => 'It works, just.' },
+    busy: { queues: [2, 3, 9, 0], sentBack: '1 in 12', load: 105, result: (b) => `Work waits at the ${b} step, and errors start sending work back.` },
+    surge: { queues: [4, 8, 24, 1], sentBack: '1 in 6', load: 130, result: () => 'The backlog grows faster than you can clear it. Overtime is the only answer.' }
+  },
+  redesigned: {
+    normal: { queues: [0, 0, 0], sentBack: '1 in 200', load: 60, result: () => 'Work flows, with time to spare for improvement.' },
+    busy: { queues: [1, 2, 0], sentBack: '1 in 150', load: 80, result: () => 'Still flowing: fewer handoffs, fewer errors.' },
+    surge: { queues: [2, 5, 0], sentBack: '1 in 100', load: 105, result: () => 'The surge clears in a day, without errors.' }
+  }
+};
+const PL_TILTS = [-1.5, 1, -1, 1.5];
+const PL_MINI_TILTS = [-8, 6, -5, 9, -7, 4, -9, 7, -4, 8, -6, 5];
 const CALC_BOUNDS = {
   calcPeople: { rawKey: 'calcPeopleRaw', min: 1, max: 500, step: 1, def: 12 },
   calcMin: { rawKey: 'calcMinRaw', min: 5, max: 120, step: 5, def: 10 },
@@ -401,7 +453,10 @@ class Component extends DCLogic {
       calcShowCost: false,
       calcPeopleRaw: null,
       calcMinRaw: null,
-      calcRateRaw: null
+      calcRateRaw: null,
+      plKind: 'invoices',
+      plPressure: 'normal',
+      plLine: 'today'
     }, pre, howInitPatch || {});
   }
   articleFromLoc(loc) {
@@ -459,11 +514,11 @@ class Component extends DCLogic {
     const slug = typeof articleSlug === 'string' ? articleSlug : ((this.state || {}).articleSlug || '');
     const art = tab === 'thinking' && slug ? THINKING_ARTICLES.find((a) => a.slug === slug) : null;
     if (art) {
-      document.title = art.title + ' | Our thinking | Next Pattern Intel';
+      document.title = art.pageTitle || (art.title + ' | Our thinking | Next Pattern Intel');
       const can = document.querySelector('link[rel="canonical"]');
       if (can) can.setAttribute('href', 'https://www.nextpatternintel.com' + art.url);
       const desc = document.querySelector('meta[name="description"]');
-      if (desc) desc.setAttribute('content', art.summary);
+      if (desc) desc.setAttribute('content', art.metaDesc || art.summary);
       return;
     }
     const m = ROUTE_META[tab] || ROUTE_META.what;
@@ -2377,6 +2432,7 @@ class Component extends DCLogic {
       artIsGap: !!(art && art.kind === 'gap'),
       artIsSignals: !!(art && art.kind === 'signals'),
       artIsCalc: !!(art && art.kind === 'calc'),
+      artIsLine: !!(art && art.kind === 'line'),
       artLimits: art ? art.limits : '',
       artTakeaway: art ? art.takeaway : '',
       nextArtTitle: nextArt ? nextArt.title : '',
@@ -2419,6 +2475,127 @@ class Component extends DCLogic {
       calcCostFmt: cost.toLocaleString('en-CA')
     };
   }
+  prodLineVals() {
+    const st = this.state || {};
+    const kindKey = st.plKind || 'invoices';
+    const pressure = st.plPressure || 'normal';
+    const lineKey = st.plLine === 'redesigned' ? 'redesigned' : 'today';
+    const isRedesign = lineKey === 'redesigned';
+    const kind = PL_KINDS.find((k) => k.key === kindKey) || PL_KINDS[1];
+    const spec = (PL_STATES[lineKey] && PL_STATES[lineKey][pressure]) || PL_STATES.today.normal;
+    const names = isRedesign ? kind.redesigned : kind.today;
+    const bottleneckName = (kind.today[2] || '').toLowerCase();
+    const mergedName = (kind.redesigned[1] || '').toLowerCase();
+    const resultText = spec.result(bottleneckName, mergedName);
+
+    if (!this._plH) {
+      const moveRadio = (e, list, prop, curIdx) => {
+        const key = e && e.key;
+        if (key !== 'ArrowRight' && key !== 'ArrowDown' && key !== 'ArrowLeft' && key !== 'ArrowUp') return;
+        e.preventDefault();
+        const delta = (key === 'ArrowRight' || key === 'ArrowDown') ? 1 : -1;
+        const nextIdx = (curIdx + delta + list.length) % list.length;
+        this.setState({ [prop]: list[nextIdx].key });
+        const grp = e.currentTarget && e.currentTarget.parentElement;
+        if (grp) {
+          const btns = grp.querySelectorAll('[role="radio"]');
+          if (btns[nextIdx]) btns[nextIdx].focus();
+        }
+      };
+      this._plH = {
+        kinds: PL_KINDS.map((k, idx) => ({
+          pick: () => this.setState({ plKind: k.key }),
+          key: (e) => moveRadio(e, PL_KINDS, 'plKind', idx)
+        })),
+        pressures: PL_PRESSURES.map((p, idx) => ({
+          pick: () => this.setState({ plPressure: p.key }),
+          key: (e) => moveRadio(e, PL_PRESSURES, 'plPressure', idx)
+        })),
+        today: () => this.setState({ plLine: 'today' }),
+        redesign: () => this.setState({ plLine: 'redesigned' })
+      };
+    }
+
+    const focusIdx = isRedesign ? 1 : 2;
+    const stations = names.map((name, i) => {
+      const q = spec.queues[i] || 0;
+      const isFocus = i === focusIdx;
+      const isBottleneckLit = !isRedesign && i === 2 && q > 3;
+      const isMerged = isRedesign && i === 1;
+      const hasOutline = isBottleneckLit || (isMerged && pressure === 'surge');
+      const bg = isBottleneckLit ? '#E98973' : (isMerged ? '#E9C97F' : '#B5A98A');
+      const rot = PL_TILTS[i] || 0;
+      const showCount = isFocus ? Math.min(q, 12) : 0;
+      const minis = [];
+      for (let m = 0; m < showCount; m++) {
+        minis.push({ style: `transform:rotate(${PL_MINI_TILTS[m % PL_MINI_TILTS.length]}deg)` });
+      }
+      const moreCount = isFocus && q > 12 ? q - 12 : 0;
+      return {
+        name: name,
+        tabText: q === 0 ? 'Clear' : `${q} waiting`,
+        isFocus: isFocus ? '1' : '0',
+        hasStack: showCount > 0 ? '1' : '0',
+        minis: minis,
+        hasMore: moreCount > 0,
+        moreText: moreCount > 0 ? `+${moreCount}` : '',
+        hasArrow: i < names.length - 1,
+        noteStyle: `background:${bg}; color:#2B2B2B; transform:rotate(${rot}deg); outline-color:${hasOutline ? '#F2A884' : 'transparent'}`
+      };
+    });
+
+    const bars = [];
+    for (let i = 1; i <= 13; i++) {
+      const hi = i * 10;
+      const lo = hi - 10;
+      const fillCol = i <= 10 ? '#7FC3C8' : '#E98973';
+      const emptyCol = 'rgba(236,232,225,0.22)';
+      let bg;
+      if (spec.load >= hi) bg = fillCol;
+      else if (spec.load > lo) {
+        const pct = Math.round(((spec.load - lo) / 10) * 100);
+        bg = `linear-gradient(to right, ${fillCol} ${pct}%, ${emptyCol} ${pct}%)`;
+      } else bg = emptyCol;
+      bars.push({ idx: String(i), style: `background:${bg}` });
+    }
+
+    const stationDesc = names.map((n, i) => `${n}: ${spec.queues[i] === 0 ? 'clear' : `${spec.queues[i]} waiting`}`).join(', ');
+    const carryStatus = spec.load > 100 ? 'above what people can carry' : 'within what people can carry';
+    const srSummary = `${kind.label}, ${isRedesign ? 'Redesigned line' : 'Today’s line'}, ${pressure} pressure. ${stationDesc}. ${spec.sentBack} sent back to the start. Team load: ${spec.load}%, ${carryStatus}.`;
+
+    return {
+      plLineKey: lineKey,
+      plStationCount: String(names.length),
+      plKinds: PL_KINDS.map((k, idx) => ({
+        label: k.label,
+        on: k.key === kind.key ? 'true' : 'false',
+        pick: this._plH.kinds[idx].pick,
+        key: this._plH.kinds[idx].key
+      })),
+      plPressures: PL_PRESSURES.map((p, idx) => ({
+        label: p.label,
+        on: p.key === pressure ? 'true' : 'false',
+        pick: this._plH.pressures[idx].pick,
+        key: this._plH.pressures[idx].key
+      })),
+      plTodayPressed: !isRedesign ? 'true' : 'false',
+      plRedesignPressed: isRedesign ? 'true' : 'false',
+      plPickToday: this._plH.today,
+      plPickRedesign: this._plH.redesign,
+      plStations: stations,
+      plReworkFaint: isRedesign ? '1' : '0',
+      plReworkPath: isRedesign ? 'M 500 2 C 500 56, 155 56, 155 10' : 'M 630 2 C 630 56, 115 56, 115 10',
+      plReworkHead: isRedesign ? 'M 149 16 L 155 7 L 161 16' : 'M 109 16 L 115 7 L 121 16',
+      plReworkTabStyle: isRedesign ? 'left:32.75%' : 'left:37.25%',
+      plSentBackTab: `${spec.sentBack} sent back`,
+      plSentBackMob: `${spec.sentBack} sent back to the start`,
+      plLoadPct: `${spec.load}%`,
+      plLoadOver: spec.load > 100 ? '1' : '0',
+      plBars: bars,
+      plResult: resultText,
+      plSrSummary: srSummary
+    };
+  }
   renderVals() {
     const st = this.state || {};
     const tab = st.tab || 'what';
@@ -2428,7 +2605,7 @@ class Component extends DCLogic {
     TABS.forEach((t) => { if (!this._go[t.key]) this._go[t.key] = (e) => this.goRoute(t.key, e); });
     const sc = !!st.scrolled;
     const ctaStyle = (on) => `display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; min-height:44px; padding:10px 20px; border:none; border-radius:9999px; background:${on ? (dark ? '#EE9A78' : '#9E5139') : (dark ? '#EE9A78' : '#454545')}; color:${dark ? '#262626' : '#FBFBFA'}; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background 0.3s, color 0.3s, border-radius 0.45s cubic-bezier(0.2, 0.7, 0.2, 1)`;
-    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.thinkingVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
+    return Object.assign({}, this.howVals(), this.sgVals(), this.whatVals(), this.mxVals(), this.thinkingVals(), this.prodLineVals(), this.eventsVals(), this.contactVals(), this.listenVals('gap', 'gap'), this.listenVals('signals', 'sg'), this.listenVals('events', 'ev'), {
       rootRef: this._rref || (this._rref = (el) => { this._root = el; if (el) this.setupReveal(el); }),
       homeHeroSeen: this.isHeroSeen('what') ? '1' : '0',
       howHeroSeen: this.isHeroSeen('how') ? '1' : '0',
