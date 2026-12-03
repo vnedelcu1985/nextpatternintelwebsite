@@ -316,7 +316,7 @@ const CALC_BOUNDS = {
   calcRate: { rawKey: 'calcRateRaw', min: 20, max: 300, step: 5, def: 50 }
 };
 const HASH_TAB = {
-  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', 'what-you-get': 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
+  'going-on': 'what', 'going-on-h': 'what', 'whats-really-going-on': 'what', 'who-we-are': 'what', 'whoare-h': 'what', 'hear-h': 'what', hearing: 'what', whoare: 'what', 'what-you-get': 'what', 'what-changes': 'what', what: 'what', 'what-we-do-next': 'what', assessment: 'what', 'alignment-assessment': 'what', 'the-alignment-assessment': 'what', tailored: 'what', who: 'what',
   'how-map': 'how', 'how-it-fits-together': 'how', howmap: 'how', roadmap: 'how', 'map-h': 'how', principles: 'how', 'living-system': 'how', 'people-h': 'how', people: 'how', signals: 'how', 'sg-h': 'how', method: 'how', process: 'how', 'two-ways': 'how', 'two-ways-to-work-with-us': 'how', 'two-ways-we-can-work-together': 'how', ways: 'how', 'ways-h': 'how',
   articles: 'thinking', 'thinking-list': 'thinking', 'our-thinking': 'thinking', gap: 'thinking',
   dialogue: 'events', workshops: 'events', upcoming: 'events', 'upcoming-h': 'events', footer: 'events'
@@ -2441,7 +2441,7 @@ class Component extends DCLogic {
       heroNextBob: st.heroNextBob ? '1' : '0',
       toGoingOn: this._ngo || (this._ngo = () => this.scrollToId('going-on')),
       toWhoWeAre: this._nh1 || (this._nh1 = () => this.scrollToId('who-we-are')),
-      toAssessment: this._nha || (this._nha = () => this.scrollToId('assessment')),
+      toAssessment: this._nha || (this._nha = (e) => { if (e && e.preventDefault) e.preventDefault(); this.scrollToId('assessment'); }),
       toHowMap: this._nh2 || (this._nh2 = () => this.scrollToId('how-map')),
       heroToDialogue: this._nh3 || (this._nh3 = () => this.scrollToId('dialogue')),
       menuOpen: !!st.menuOpen,
