@@ -337,83 +337,91 @@ function splitArticleParas(body) {
     col2: norm.slice(bestK)
   };
 }
-const PL_LINES = {
-  today: {
-    steps: [
-      { name: 'Received', slotKey: 'start' },
-      { name: 'Checked', slotKey: 'check' },
-      { name: 'Approved', slotKey: 'approve', isApproval: true },
-      { name: 'Paid', slotKey: 'end' }
-    ],
-    focusIdx: 2
+const PL_TILTS = [-1.2, 0.8, -0.8, 1.1];
+const PL_STATES = {
+  1: {
+    line: 'today',
+    load: 85,
+    result: 'A normal week. It works, just.',
+    second: '',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'check', name: 'Checked', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'approve', name: 'Approved', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: 'A few invoices wait for sign-off.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' }
+    ]
   },
-  ai: {
-    steps: [
-      { name: 'Received', slotKey: 'start' },
-      { name: 'AI checks', slotKey: 'check', isAiStep: true },
-      { name: 'Approved', slotKey: 'approve', isApproval: true },
-      { name: 'Paid', slotKey: 'end' }
-    ],
-    focusIdx: 2
+  2: {
+    line: 'today',
+    load: 105,
+    result: 'A busy week. Work piles up at approval.',
+    second: '',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Rework', tagKind: 'waste', desc: '1 in 12 invoices come back here.' },
+      { slotKey: 'check', name: 'Checked', tone: 'normal', tag: 'Handoffs', tagKind: 'waste', desc: 'Checked work waits to be passed on.' },
+      { slotKey: 'approve', name: 'Approved', tone: 'bottleneck', tag: 'Waiting', tagKind: 'waste', desc: '9 invoices wait for sign-off.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Idle', tagKind: 'waste', desc: 'Little to pay. Suppliers start to chase.' }
+    ]
   },
-  redesigned: {
-    steps: [
-      { name: 'Received', slotKey: 'start' },
-      { name: 'Checked and approved', slotKey: 'merged', isMerged: true },
-      { name: 'Paid', slotKey: 'end' }
-    ],
-    focusIdx: 1
+  3: {
+    line: 'today',
+    load: 130,
+    result: 'A surge. The backlog grows faster than you can clear it.',
+    second: 'What do you do?',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Rework', tagKind: 'waste', desc: '1 in 6 come back here.' },
+      { slotKey: 'check', name: 'Checked', tone: 'normal', tag: 'Overtime', tagKind: 'waste', desc: 'Checkers stay late to keep up.' },
+      { slotKey: 'approve', name: 'Approved', tone: 'bottleneck', tag: 'Bottleneck', tagKind: 'waste', desc: '24 invoices wait for sign-off.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Late payments', tagKind: 'waste', desc: 'Suppliers chase, and some charge fees.' }
+    ]
   },
-  'redesigned-ai': {
-    steps: [
-      { name: 'Received', slotKey: 'start' },
-      { name: 'Checked and approved', slotKey: 'merged', isMerged: true, hasAiTab: true },
-      { name: 'Paid', slotKey: 'end' }
-    ],
-    focusIdx: 1
+  4: {
+    line: 'today',
+    load: 115,
+    result: 'More people, same bottleneck.',
+    second: 'Costs go up, and the pile is still stuck at approval.',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'check', name: 'Checked', tone: 'normal', tag: 'Faster', tagKind: 'good', desc: 'New people check quickly.' },
+      { slotKey: 'approve', name: 'Approved', tone: 'bottleneck', tag: 'Bottleneck', tagKind: 'waste', desc: '22 still waiting. The new people can’t approve.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Late payments', tagKind: 'waste', desc: 'Suppliers are still paid late.' }
+    ]
+  },
+  5: {
+    line: 'ai',
+    load: 125,
+    result: 'AI checks faster, so work reaches approval even faster.',
+    second: 'The pile grows, and you’re paying for the tools.',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'check', name: 'AI checks', tone: 'ai', tag: 'Faster', tagKind: 'good', desc: 'Routine invoices checked in seconds.' },
+      { slotKey: 'approve', name: 'Approved', tone: 'bottleneck', tag: 'Bottleneck', tagKind: 'waste', desc: '31 wait for sign-off, plus the unusual cases AI passed on.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Late payments', tagKind: 'waste', desc: 'Suppliers are paid later still.' }
+    ]
+  },
+  6: {
+    line: 'redesigned',
+    load: 105,
+    result: 'Same surge, redesigned. It clears in a day.',
+    second: 'Two steps became one: fewer handoffs, fewer errors.',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'merged', name: 'Checked and approved', tone: 'merged', tag: 'One step', tagKind: 'good', desc: '5 waiting, cleared by tomorrow.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: 'Suppliers paid on time.' }
+    ]
+  },
+  7: {
+    line: 'redesigned-ai',
+    load: 80,
+    result: 'Now AI helps, because it’s built into a step that already flows.',
+    second: 'Redesign first, then build AI in.',
+    rows: [
+      { slotKey: 'start', name: 'Received', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: '' },
+      { slotKey: 'merged', name: 'Checked and approved', tone: 'merged', hasAiTab: true, tag: 'Flowing', tagKind: 'good', desc: 'AI prepares, people decide.' },
+      { slotKey: 'end', name: 'Paid', tone: 'normal', tag: 'Flowing', tagKind: 'good', desc: 'Suppliers paid on time.' }
+    ]
   }
 };
-const PL_FIXES = [
-  { key: 'asis', label: 'As it is', captionLabel: 'as it is' },
-  { key: 'people', label: 'More people', captionLabel: 'more people' },
-  { key: 'ai', label: 'Add AI', captionLabel: 'add AI' },
-  { key: 'redesign', label: 'Redesign', captionLabel: 'redesign' },
-  { key: 'redesign-ai', label: 'Redesign + AI', captionLabel: 'redesign + AI' }
-];
-const PL_WEEKS = [
-  { key: 'normal', label: 'Normal', captionLabel: 'Normal week', ariaLabel: 'normal week' },
-  { key: 'busy', label: 'Busy', captionLabel: 'Busy week', ariaLabel: 'busy week' },
-  { key: 'surge', label: 'Surge', captionLabel: 'Surge week', ariaLabel: 'surge week' }
-];
-const PL_SCENARIOS = {
-  asis: {
-    normal: { line: 'today', queues: [0, 0, 1, 0], load: 85, outcome: 'Flows', outcomeKey: 'flows', result: 'A normal week. It works, just.', second: '' },
-    busy: { line: 'today', queues: [1, 2, 9, 0], load: 105, outcome: 'Stalls', outcomeKey: 'stalls', result: 'A busy week. Work piles up at approval.', second: '1 in 12 invoices sent back to the start.' },
-    surge: { line: 'today', queues: [3, 6, 24, 0], load: 130, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'A surge. The backlog grows faster than you can clear it.', second: 'Overtime becomes the only answer.' }
-  },
-  people: {
-    normal: { line: 'today', queues: [0, 0, 0, 0], load: 65, outcome: 'Flows', outcomeKey: 'flows', result: 'Calm, but you’re paying for people you don’t need yet.', second: '' },
-    busy: { line: 'today', queues: [0, 1, 6, 0], load: 90, outcome: 'Stalls', outcomeKey: 'stalls', result: 'A little better. The pile still forms at approval.', second: 'The new people can’t approve.' },
-    surge: { line: 'today', queues: [0, 1, 22, 0], load: 115, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'More people, same bottleneck.', second: 'Costs go up, and the pile is still stuck at approval.' }
-  },
-  ai: {
-    normal: { line: 'ai', queues: [0, 0, 2, 0], load: 75, outcome: 'Flows', outcomeKey: 'flows', result: 'On a quiet week, AI saves time.', second: 'Its mistakes are easy to catch.' },
-    busy: { line: 'ai', queues: [0, 0, 16, 0], load: 110, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'AI pushes work to approval faster than people can approve it.', second: '' },
-    surge: { line: 'ai', queues: [0, 0, 31, 0], load: 125, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'AI checks faster, so work reaches approval even faster.', second: 'The pile grows, its mistakes come back too, and you’re paying for the tools.' }
-  },
-  redesign: {
-    normal: { line: 'redesigned', queues: [0, 0, 0], load: 55, outcome: 'Flows', outcomeKey: 'flows', result: 'Calm, with time to spare for improvement.', second: '' },
-    busy: { line: 'redesigned', queues: [0, 1, 0], load: 80, outcome: 'Flows', outcomeKey: 'flows', result: 'Busy, and still flowing.', second: '' },
-    surge: { line: 'redesigned', queues: [2, 5, 0], load: 105, outcome: 'Stalls', outcomeKey: 'stalls', result: 'Same surge, redesigned. It clears in a day.', second: 'Two steps became one: fewer handoffs, fewer errors.' }
-  },
-  'redesign-ai': {
-    normal: { line: 'redesigned-ai', queues: [0, 0, 0], load: 45, outcome: 'Flows', outcomeKey: 'flows', result: 'Time freed for the work that matters.', second: '' },
-    busy: { line: 'redesigned-ai', queues: [0, 0, 0], load: 65, outcome: 'Flows', outcomeKey: 'flows', result: 'A busy week feels like a normal one.', second: '' },
-    surge: { line: 'redesigned-ai', queues: [0, 1, 0], load: 80, outcome: 'Flows', outcomeKey: 'flows', result: 'Now AI helps, because it’s built into a step that already flows.', second: 'Redesign first, then build AI in.' }
-  }
-};
-const PL_TILTS = [-1.5, 1, -1, 1.5];
-const PL_MINI_TILTS = [-8, 6, -5, 9, -7, 4, -9, 7, -4, 8, -6, 5];
 const CALC_BOUNDS = {
   calcPeople: { rawKey: 'calcPeopleRaw', min: 1, max: 500, step: 1, def: 12 },
   calcMin: { rawKey: 'calcMinRaw', min: 5, max: 120, step: 5, def: 10 },
@@ -506,11 +514,8 @@ class Component extends DCLogic {
       calcPeopleRaw: null,
       calcMinRaw: null,
       calcRateRaw: null,
-      plStep: 1,
-      plFix: 'asis',
-      plWeek: 'normal',
-      plSource: 'story',
-      plGridOpen: false
+      plState: 1,
+      plSeenFix: false
     }, pre, howInitPatch || {});
   }
   articleFromLoc(loc) {
@@ -2534,28 +2539,29 @@ class Component extends DCLogic {
       return !!(this._reduce || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     } catch (e) { return !!this._reduce; }
   }
-  plUpdate(patch, focusMode) {
+  plUpdate(nextState, seenFixPatch) {
     const cur = this.state || {};
-    const curSpec = (PL_SCENARIOS[cur.plFix || 'asis'] && PL_SCENARIOS[cur.plFix || 'asis'][cur.plWeek || 'normal']) || PL_SCENARIOS.asis.normal;
-    const nextFix = patch.plFix !== undefined ? patch.plFix : (cur.plFix || 'asis');
-    const nextWeek = patch.plWeek !== undefined ? patch.plWeek : (cur.plWeek || 'normal');
-    const nextSpec = (PL_SCENARIOS[nextFix] && PL_SCENARIOS[nextFix][nextWeek]) || PL_SCENARIOS.asis.normal;
-    const oldCount = (PL_LINES[curSpec.line] || PL_LINES.today).steps.length;
-    const newCount = (PL_LINES[nextSpec.line] || PL_LINES.today).steps.length;
+    const curState = PL_STATES[cur.plState] ? cur.plState : 1;
+    const targetState = PL_STATES[nextState] ? nextState : 1;
+    const curSpec = PL_STATES[curState];
+    const nextSpec = PL_STATES[targetState];
+    const shapeChanged = curSpec.rows.length !== nextSpec.rows.length;
     let oldRects = null;
-    if (oldCount !== newCount && this._plRowEl && !this.plReducedMotion()) {
+    if (shapeChanged && this._plRowEl && !this.plReducedMotion()) {
       oldRects = {};
-      const nodes = this._plRowEl.querySelectorAll('.pl-node');
+      const nodes = this._plRowEl.querySelectorAll('.pl-step-row');
       for (let i = 0; i < nodes.length; i++) {
         const slot = nodes[i].getAttribute('data-slot');
         if (slot) oldRects[slot] = nodes[i].getBoundingClientRect();
       }
     }
+    const patch = { plState: targetState };
+    if (typeof seenFixPatch === 'boolean') patch.plSeenFix = seenFixPatch;
     this.setState(patch);
     Promise.resolve().then(() => {
       if (oldRects && this._plRowEl && !this.plReducedMotion()) {
         const row = this._plRowEl;
-        const nodes = row.querySelectorAll('.pl-node');
+        const nodes = row.querySelectorAll('.pl-step-row');
         const moving = [];
         for (let i = 0; i < nodes.length; i++) {
           const el = nodes[i];
@@ -2595,160 +2601,78 @@ class Component extends DCLogic {
           }, 340);
         }
       }
-      if (focusMode === 'action' && this._plActionsEl) {
+      if (this._plActionsEl) {
         const btn = this._plActionsEl.querySelector('button');
         if (btn) btn.focus();
-      } else if (focusMode === 'grid' && this._plGridEl) {
-        const cell = this._plGridEl.querySelector('.pl-cell[aria-pressed="true"]') || this._plGridEl.querySelector('.pl-cell');
-        if (cell) cell.focus();
       }
     });
   }
   prodLineVals() {
     const st = this.state || {};
-    const step = st.plStep || 1;
-    const fixKey = PL_SCENARIOS[st.plFix] ? st.plFix : 'asis';
-    const weekKey = (PL_SCENARIOS[fixKey] && PL_SCENARIOS[fixKey][st.plWeek]) ? st.plWeek : 'normal';
-    const source = st.plSource === 'grid' ? 'grid' : 'story';
-    const gridOpen = !!st.plGridOpen;
-    const spec = PL_SCENARIOS[fixKey][weekKey];
-    const lineDef = PL_LINES[spec.line] || PL_LINES.today;
-    const fixObj = PL_FIXES.find((f) => f.key === fixKey) || PL_FIXES[0];
-    const weekObj = PL_WEEKS.find((w) => w.key === weekKey) || PL_WEEKS[0];
+    const curState = PL_STATES[st.plState] ? st.plState : 1;
+    const seenFix = !!st.plSeenFix;
+    const spec = PL_STATES[curState];
 
     if (!this._plH) {
       this._plH = {
         rowRef: (el) => { this._plRowEl = el; },
         actionsRef: (el) => { this._plActionsEl = el; },
-        gridRef: (el) => { this._plGridEl = el; },
         addWork: () => {
-          const curStep = (this.state && this.state.plStep) || 1;
-          if (curStep === 1) this.plUpdate({ plStep: 2, plFix: 'asis', plWeek: 'busy', plSource: 'story' }, 'action');
-          else this.plUpdate({ plStep: 3, plFix: 'asis', plWeek: 'surge', plSource: 'story' }, 'action');
+          const cur = (this.state && this.state.plState) || 1;
+          this.plUpdate(cur === 1 ? 2 : 3);
         },
-        morePeople: () => this.plUpdate({ plStep: 4, plFix: 'people', plWeek: 'surge', plSource: 'story' }, 'action'),
-        addAi: () => this.plUpdate({ plStep: 4, plFix: 'ai', plWeek: 'surge', plSource: 'story' }, 'action'),
-        redesign: () => this.plUpdate({ plStep: 4, plFix: 'redesign', plWeek: 'surge', plSource: 'story' }, 'action'),
-        nowAddAi: () => this.plUpdate({ plStep: 4, plFix: 'redesign-ai', plWeek: 'surge', plSource: 'story' }, 'action'),
-        tryAnother: () => this.plUpdate({ plStep: 3, plFix: 'asis', plWeek: 'surge', plSource: 'story', plGridOpen: false }, 'action'),
-        openGrid: () => this.plUpdate({ plGridOpen: true }, 'grid'),
-        startAgain: () => this.plUpdate({ plStep: 1, plFix: 'asis', plWeek: 'normal', plSource: 'story', plGridOpen: false }, 'action'),
-        cells: {}
+        morePeople: () => this.plUpdate(4, true),
+        addAi: () => this.plUpdate(5, true),
+        redesign: () => this.plUpdate(6, true),
+        nowAddAi: () => this.plUpdate(7, true),
+        tryAnother: () => this.plUpdate(3),
+        startAgain: () => this.plUpdate(1, false)
       };
-      PL_FIXES.forEach((f) => {
-        PL_WEEKS.forEach((w) => {
-          const ck = `${f.key}__${w.key}`;
-          this._plH.cells[ck] = () => this.plUpdate({ plFix: f.key, plWeek: w.key, plSource: 'grid', plGridOpen: true }, 'keep');
-        });
-      });
     }
 
-    const stations = lineDef.steps.map((stepDef, i) => {
-      const q = spec.queues[i] || 0;
-      const isFocus = i === lineDef.focusIdx;
-      const isBottleneckLit = !!stepDef.isApproval && q > 3;
-      const isAiStep = !!stepDef.isAiStep;
-      const isMerged = !!stepDef.isMerged;
-      const tone = isBottleneckLit ? 'bottleneck' : (isAiStep ? 'ai' : (isMerged ? 'merged' : 'normal'));
-      const rot = PL_TILTS[i] || 0;
-      const showCount = isFocus ? Math.min(q, 12) : 0;
-      const minis = [];
-      for (let m = 0; m < showCount; m++) {
-        minis.push({ style: `transform:rotate(${PL_MINI_TILTS[m % PL_MINI_TILTS.length]}deg)` });
-      }
-      const moreCount = isFocus && q > 12 ? q - 12 : 0;
-      return {
-        name: stepDef.name,
-        slotKey: stepDef.slotKey,
-        tone: tone,
-        hasAiTab: !!stepDef.hasAiTab,
-        tabText: q === 0 ? 'Clear' : `${q} waiting`,
-        isFocus: isFocus ? '1' : '0',
-        hasStack: showCount > 0 ? '1' : '0',
-        minis: minis,
-        hasMore: moreCount > 0,
-        moreText: moreCount > 0 ? `+${moreCount}` : '',
-        hasArrow: i < lineDef.steps.length - 1,
-        noteStyle: `transform:rotate(${rot}deg)`
-      };
-    });
-
-    const bars = [];
-    for (let i = 1; i <= 13; i++) {
-      const hi = i * 10;
-      const lo = hi - 10;
-      const fillCol = i <= 10 ? '#7FC3C8' : '#E98973';
-      const emptyCol = 'rgba(236,232,225,0.22)';
-      let bg;
-      if (spec.load >= hi) bg = fillCol;
-      else if (spec.load > lo) {
-        const pct = Math.round(((spec.load - lo) / 10) * 100);
-        bg = `linear-gradient(to right, ${fillCol} ${pct}%, ${emptyCol} ${pct}%)`;
-      } else bg = emptyCol;
-      bars.push({ idx: String(i), style: `background:${bg}` });
-    }
-
-    const caption = source === 'grid'
-      ? `${weekObj.captionLabel}, ${fixObj.captionLabel}`
-      : 'An invoice moves through your organisation';
-    const secondText = (source === 'story' && step === 3) ? 'What do you do?' : (spec.second || '');
-    const stationDesc = lineDef.steps.map((s, i) => {
-      const q = spec.queues[i] || 0;
-      const aiNote = s.hasAiTab ? ' (AI assists)' : '';
-      return `${s.name}${aiNote}: ${q === 0 ? 'clear' : `${q} waiting`}`;
-    }).join(', ');
-    const carryStatus = spec.load > 100 ? 'above what people can carry' : 'within what people can carry';
-    const srSummary = `${caption}. ${stationDesc}. Team load: ${spec.load}%, ${carryStatus}. Outcome: ${spec.outcome}.`;
-
-    const grid = PL_FIXES.map((f) => ({
-      key: f.key,
-      label: f.label,
-      cells: PL_WEEKS.map((w) => {
-        const sc = PL_SCENARIOS[f.key][w.key];
-        const ck = `${f.key}__${w.key}`;
-        return {
-          key: ck,
-          outcome: sc.outcome,
-          outcomeKey: sc.outcomeKey,
-          selected: (f.key === fixKey && w.key === weekKey) ? 'true' : 'false',
-          aria: `${f.label}, ${w.ariaLabel}: ${sc.outcome.toLowerCase()}`,
-          pick: this._plH.cells[ck]
-        };
-      })
+    const stations = spec.rows.map((r, i) => ({
+      slotKey: r.slotKey,
+      name: r.name,
+      tone: r.tone,
+      hasAiTab: !!r.hasAiTab,
+      tag: r.tag,
+      tagKind: r.tagKind,
+      hasDesc: !!r.desc,
+      desc: r.desc || '',
+      noteStyle: `transform:rotate(${PL_TILTS[i] || 0}deg)`
     }));
+
+    const okPct = (Math.min(spec.load, 100) / 150) * 100;
+    const overPct = spec.load > 100 ? (Math.min(spec.load - 100, 50) / 150) * 100 : 0;
+    const loadSr = `Team load: ${spec.load}%, ${spec.load > 100 ? 'above what people can carry' : 'within what people can carry'}.`;
 
     return {
       plLineKey: spec.line,
-      plStationCount: String(lineDef.steps.length),
-      plStepStr: String(step),
-      plCaption: caption,
+      plStateStr: String(curState),
       plRowRef: this._plH.rowRef,
       plActionsRef: this._plH.actionsRef,
-      plGridRef: this._plH.gridRef,
       plStations: stations,
       plLoadPct: `${spec.load}%`,
       plLoadOver: spec.load > 100 ? '1' : '0',
-      plBars: bars,
+      plLoadOkStyle: `width:${okPct.toFixed(2)}%`,
+      plLoadOverStyle: `width:${overPct.toFixed(2)}%`,
+      plLoadSr: loadSr,
       plResult: spec.result,
-      plHasSecond: !!secondText,
-      plSecond: secondText,
-      plSrSummary: srSummary,
-      plShowAddWork: !gridOpen && (step === 1 || step === 2),
-      plShowChoices: !gridOpen && step === 3,
-      plShowNowAddAi: step === 4 && source === 'story' && fixKey === 'redesign' && weekKey === 'surge',
-      plShowTryAnother: !gridOpen && step === 4,
-      plShowSeeGrid: !gridOpen && step === 4,
-      plGridOpen: gridOpen,
+      plHasSecond: !!spec.second,
+      plSecond: spec.second || '',
+      plShowAddWork: curState === 1 || curState === 2,
+      plShowChoices: curState === 3,
+      plShowNowAddAi: curState === 6,
+      plShowTryAnother: curState === 4 || curState === 5 || curState === 6 || curState === 7,
+      plShowStartAgain: curState === 4 || curState === 5 || curState === 7,
+      plSeenFix: seenFix,
       plOnAddWork: this._plH.addWork,
       plOnMorePeople: this._plH.morePeople,
       plOnAddAi: this._plH.addAi,
       plOnRedesign: this._plH.redesign,
       plOnNowAddAi: this._plH.nowAddAi,
       plOnTryAnother: this._plH.tryAnother,
-      plOnOpenGrid: this._plH.openGrid,
-      plOnStartAgain: this._plH.startAgain,
-      plWeeks: PL_WEEKS,
-      plGrid: grid
+      plOnStartAgain: this._plH.startAgain
     };
   }
   renderVals() {
