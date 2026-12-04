@@ -306,9 +306,10 @@ const THINKING_ARTICLES = [
       'Most organisations never look at it that way. So the waste stays invisible, and the answer becomes more people, more hours, or more pressure.',
       { lead: 'One example.', p: 'In an operation Valentin led before co-founding Next Pattern Intel, a small, stretched team was carrying a heavy, high-stakes workload with constant turnover. By redesigning the workflow with the people who did the work, about a quarter of the operating cost was freed up, errors fell by more than 90%, output more than doubled in a shorter working day, and new staff became productive in a quarter of the time.' },
       'Then a sudden surge hit, with a backlog expected to take more than a week of overtime. The team cleared it in a single shift, without a single error.',
-      'Push a line of your own below, and watch where it breaks.'
+      'It’s a well-known pattern in operations: speed up any step except the slowest one, and you just move the pile.',
+      'Push the line below, and decide how you’d fix it.'
     ],
-    howToUse: 'Pick a kind of work, then turn up the pressure.',
+    howToUse: 'Follow one invoice through the line.',
     limits: 'This is a simple line with four steps. Real workflows branch, loop, and overlap, and the bottleneck isn’t always where you expect. That’s why we map yours with the people who do the work.',
     takeaway: 'Performance and people’s health aren’t a trade-off. Find the workflow, design it around what people can carry, and both improve.'
   }
@@ -336,28 +337,79 @@ function splitArticleParas(body) {
     col2: norm.slice(bestK)
   };
 }
-const PL_KINDS = [
-  { key: 'requests', label: 'Requests', today: ['Received', 'Reviewed', 'Approved', 'Done'], redesigned: ['Received', 'Reviewed and approved', 'Done'] },
-  { key: 'invoices', label: 'Invoices', today: ['Received', 'Checked', 'Approved', 'Paid'], redesigned: ['Received', 'Checked and approved', 'Paid'] },
-  { key: 'files', label: 'Client files', today: ['Opened', 'Checked', 'Decided', 'Closed'], redesigned: ['Opened', 'Checked and decided', 'Closed'] },
-  { key: 'hires', label: 'New hires', today: ['Offer', 'Paperwork', 'Set-up', 'Start'], redesigned: ['Offer', 'Paperwork and set-up', 'Start'] },
-  { key: 'approvals', label: 'Approvals', today: ['Submitted', 'Reviewed', 'Signed off', 'Actioned'], redesigned: ['Submitted', 'Reviewed and signed off', 'Actioned'] }
-];
-const PL_PRESSURES = [
-  { key: 'normal', label: 'Normal' },
-  { key: 'busy', label: 'Busy' },
-  { key: 'surge', label: 'Surge' }
-];
-const PL_STATES = {
+const PL_LINES = {
   today: {
-    normal: { queues: [1, 1, 2, 0], sentBack: '1 in 30', load: 85, result: () => 'It works, just.' },
-    busy: { queues: [2, 3, 9, 0], sentBack: '1 in 12', load: 105, result: (b) => `Work waits at the ${b} step, and errors start sending work back.` },
-    surge: { queues: [4, 8, 24, 1], sentBack: '1 in 6', load: 130, result: () => 'The backlog grows faster than you can clear it. Overtime is the only answer.' }
+    steps: [
+      { name: 'Received', slotKey: 'start' },
+      { name: 'Checked', slotKey: 'check' },
+      { name: 'Approved', slotKey: 'approve', isApproval: true },
+      { name: 'Paid', slotKey: 'end' }
+    ],
+    focusIdx: 2
+  },
+  ai: {
+    steps: [
+      { name: 'Received', slotKey: 'start' },
+      { name: 'AI checks', slotKey: 'check', isAiStep: true },
+      { name: 'Approved', slotKey: 'approve', isApproval: true },
+      { name: 'Paid', slotKey: 'end' }
+    ],
+    focusIdx: 2
   },
   redesigned: {
-    normal: { queues: [0, 0, 0], sentBack: '1 in 200', load: 60, result: () => 'Work flows, with time to spare for improvement.' },
-    busy: { queues: [1, 2, 0], sentBack: '1 in 150', load: 80, result: () => 'Still flowing: fewer handoffs, fewer errors.' },
-    surge: { queues: [2, 5, 0], sentBack: '1 in 100', load: 105, result: () => 'The surge clears in a day, without errors.' }
+    steps: [
+      { name: 'Received', slotKey: 'start' },
+      { name: 'Checked and approved', slotKey: 'merged', isMerged: true },
+      { name: 'Paid', slotKey: 'end' }
+    ],
+    focusIdx: 1
+  },
+  'redesigned-ai': {
+    steps: [
+      { name: 'Received', slotKey: 'start' },
+      { name: 'Checked and approved', slotKey: 'merged', isMerged: true, hasAiTab: true },
+      { name: 'Paid', slotKey: 'end' }
+    ],
+    focusIdx: 1
+  }
+};
+const PL_FIXES = [
+  { key: 'asis', label: 'As it is', captionLabel: 'as it is' },
+  { key: 'people', label: 'More people', captionLabel: 'more people' },
+  { key: 'ai', label: 'Add AI', captionLabel: 'add AI' },
+  { key: 'redesign', label: 'Redesign', captionLabel: 'redesign' },
+  { key: 'redesign-ai', label: 'Redesign + AI', captionLabel: 'redesign + AI' }
+];
+const PL_WEEKS = [
+  { key: 'normal', label: 'Normal', captionLabel: 'Normal week', ariaLabel: 'normal week' },
+  { key: 'busy', label: 'Busy', captionLabel: 'Busy week', ariaLabel: 'busy week' },
+  { key: 'surge', label: 'Surge', captionLabel: 'Surge week', ariaLabel: 'surge week' }
+];
+const PL_SCENARIOS = {
+  asis: {
+    normal: { line: 'today', queues: [0, 0, 1, 0], load: 85, outcome: 'Flows', outcomeKey: 'flows', result: 'A normal week. It works, just.', second: '' },
+    busy: { line: 'today', queues: [1, 2, 9, 0], load: 105, outcome: 'Stalls', outcomeKey: 'stalls', result: 'A busy week. Work piles up at approval.', second: '1 in 12 invoices sent back to the start.' },
+    surge: { line: 'today', queues: [3, 6, 24, 0], load: 130, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'A surge. The backlog grows faster than you can clear it.', second: 'Overtime becomes the only answer.' }
+  },
+  people: {
+    normal: { line: 'today', queues: [0, 0, 0, 0], load: 65, outcome: 'Flows', outcomeKey: 'flows', result: 'Calm, but you’re paying for people you don’t need yet.', second: '' },
+    busy: { line: 'today', queues: [0, 1, 6, 0], load: 90, outcome: 'Stalls', outcomeKey: 'stalls', result: 'A little better. The pile still forms at approval.', second: 'The new people can’t approve.' },
+    surge: { line: 'today', queues: [0, 1, 22, 0], load: 115, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'More people, same bottleneck.', second: 'Costs go up, and the pile is still stuck at approval.' }
+  },
+  ai: {
+    normal: { line: 'ai', queues: [0, 0, 2, 0], load: 75, outcome: 'Flows', outcomeKey: 'flows', result: 'On a quiet week, AI saves time.', second: 'Its mistakes are easy to catch.' },
+    busy: { line: 'ai', queues: [0, 0, 16, 0], load: 110, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'AI pushes work to approval faster than people can approve it.', second: '' },
+    surge: { line: 'ai', queues: [0, 0, 31, 0], load: 125, outcome: 'Backs up', outcomeKey: 'backs-up', result: 'AI checks faster, so work reaches approval even faster.', second: 'The pile grows, its mistakes come back too, and you’re paying for the tools.' }
+  },
+  redesign: {
+    normal: { line: 'redesigned', queues: [0, 0, 0], load: 55, outcome: 'Flows', outcomeKey: 'flows', result: 'Calm, with time to spare for improvement.', second: '' },
+    busy: { line: 'redesigned', queues: [0, 1, 0], load: 80, outcome: 'Flows', outcomeKey: 'flows', result: 'Busy, and still flowing.', second: '' },
+    surge: { line: 'redesigned', queues: [2, 5, 0], load: 105, outcome: 'Stalls', outcomeKey: 'stalls', result: 'Same surge, redesigned. It clears in a day.', second: 'Two steps became one: fewer handoffs, fewer errors.' }
+  },
+  'redesign-ai': {
+    normal: { line: 'redesigned-ai', queues: [0, 0, 0], load: 45, outcome: 'Flows', outcomeKey: 'flows', result: 'Time freed for the work that matters.', second: '' },
+    busy: { line: 'redesigned-ai', queues: [0, 0, 0], load: 65, outcome: 'Flows', outcomeKey: 'flows', result: 'A busy week feels like a normal one.', second: '' },
+    surge: { line: 'redesigned-ai', queues: [0, 1, 0], load: 80, outcome: 'Flows', outcomeKey: 'flows', result: 'Now AI helps, because it’s built into a step that already flows.', second: 'Redesign first, then build AI in.' }
   }
 };
 const PL_TILTS = [-1.5, 1, -1, 1.5];
@@ -454,9 +506,11 @@ class Component extends DCLogic {
       calcPeopleRaw: null,
       calcMinRaw: null,
       calcRateRaw: null,
-      plKind: 'invoices',
-      plPressure: 'normal',
-      plLine: 'today'
+      plStep: 1,
+      plFix: 'asis',
+      plWeek: 'normal',
+      plSource: 'story',
+      plGridOpen: false
     }, pre, howInitPatch || {});
   }
   articleFromLoc(loc) {
@@ -2475,55 +2529,127 @@ class Component extends DCLogic {
       calcCostFmt: cost.toLocaleString('en-CA')
     };
   }
+  plReducedMotion() {
+    try {
+      return !!(this._reduce || (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+    } catch (e) { return !!this._reduce; }
+  }
+  plUpdate(patch, focusMode) {
+    const cur = this.state || {};
+    const curSpec = (PL_SCENARIOS[cur.plFix || 'asis'] && PL_SCENARIOS[cur.plFix || 'asis'][cur.plWeek || 'normal']) || PL_SCENARIOS.asis.normal;
+    const nextFix = patch.plFix !== undefined ? patch.plFix : (cur.plFix || 'asis');
+    const nextWeek = patch.plWeek !== undefined ? patch.plWeek : (cur.plWeek || 'normal');
+    const nextSpec = (PL_SCENARIOS[nextFix] && PL_SCENARIOS[nextFix][nextWeek]) || PL_SCENARIOS.asis.normal;
+    const oldCount = (PL_LINES[curSpec.line] || PL_LINES.today).steps.length;
+    const newCount = (PL_LINES[nextSpec.line] || PL_LINES.today).steps.length;
+    let oldRects = null;
+    if (oldCount !== newCount && this._plRowEl && !this.plReducedMotion()) {
+      oldRects = {};
+      const nodes = this._plRowEl.querySelectorAll('.pl-node');
+      for (let i = 0; i < nodes.length; i++) {
+        const slot = nodes[i].getAttribute('data-slot');
+        if (slot) oldRects[slot] = nodes[i].getBoundingClientRect();
+      }
+    }
+    this.setState(patch);
+    Promise.resolve().then(() => {
+      if (oldRects && this._plRowEl && !this.plReducedMotion()) {
+        const row = this._plRowEl;
+        const nodes = row.querySelectorAll('.pl-node');
+        const moving = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          const slot = el.getAttribute('data-slot');
+          const nr = el.getBoundingClientRect();
+          let from = oldRects[slot] || null;
+          let fade = false;
+          if (!from && slot === 'merged' && oldRects.check && oldRects.approve) {
+            from = {
+              left: (oldRects.check.left + oldRects.approve.left) / 2,
+              top: (oldRects.check.top + oldRects.approve.top) / 2
+            };
+          } else if (!from && (slot === 'check' || slot === 'approve') && oldRects.merged) {
+            from = oldRects.merged;
+            fade = true;
+          }
+          if (!from) continue;
+          const dx = from.left - nr.left;
+          const dy = from.top - nr.top;
+          if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && !fade) continue;
+          el.style.transition = 'none';
+          el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          if (fade) el.style.opacity = '0.35';
+          moving.push(el);
+        }
+        if (moving.length) {
+          void row.offsetWidth;
+          for (let i = 0; i < moving.length; i++) {
+            moving[i].style.transition = 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease';
+            moving[i].style.transform = '';
+            moving[i].style.opacity = '';
+          }
+          setTimeout(() => {
+            for (let i = 0; i < moving.length; i++) {
+              moving[i].style.transition = '';
+            }
+          }, 340);
+        }
+      }
+      if (focusMode === 'action' && this._plActionsEl) {
+        const btn = this._plActionsEl.querySelector('button');
+        if (btn) btn.focus();
+      } else if (focusMode === 'grid' && this._plGridEl) {
+        const cell = this._plGridEl.querySelector('.pl-cell[aria-pressed="true"]') || this._plGridEl.querySelector('.pl-cell');
+        if (cell) cell.focus();
+      }
+    });
+  }
   prodLineVals() {
     const st = this.state || {};
-    const kindKey = st.plKind || 'invoices';
-    const pressure = st.plPressure || 'normal';
-    const lineKey = st.plLine === 'redesigned' ? 'redesigned' : 'today';
-    const isRedesign = lineKey === 'redesigned';
-    const kind = PL_KINDS.find((k) => k.key === kindKey) || PL_KINDS[1];
-    const spec = (PL_STATES[lineKey] && PL_STATES[lineKey][pressure]) || PL_STATES.today.normal;
-    const names = isRedesign ? kind.redesigned : kind.today;
-    const bottleneckName = (kind.today[2] || '').toLowerCase();
-    const mergedName = (kind.redesigned[1] || '').toLowerCase();
-    const resultText = spec.result(bottleneckName, mergedName);
+    const step = st.plStep || 1;
+    const fixKey = PL_SCENARIOS[st.plFix] ? st.plFix : 'asis';
+    const weekKey = (PL_SCENARIOS[fixKey] && PL_SCENARIOS[fixKey][st.plWeek]) ? st.plWeek : 'normal';
+    const source = st.plSource === 'grid' ? 'grid' : 'story';
+    const gridOpen = !!st.plGridOpen;
+    const spec = PL_SCENARIOS[fixKey][weekKey];
+    const lineDef = PL_LINES[spec.line] || PL_LINES.today;
+    const fixObj = PL_FIXES.find((f) => f.key === fixKey) || PL_FIXES[0];
+    const weekObj = PL_WEEKS.find((w) => w.key === weekKey) || PL_WEEKS[0];
 
     if (!this._plH) {
-      const moveRadio = (e, list, prop, curIdx) => {
-        const key = e && e.key;
-        if (key !== 'ArrowRight' && key !== 'ArrowDown' && key !== 'ArrowLeft' && key !== 'ArrowUp') return;
-        e.preventDefault();
-        const delta = (key === 'ArrowRight' || key === 'ArrowDown') ? 1 : -1;
-        const nextIdx = (curIdx + delta + list.length) % list.length;
-        this.setState({ [prop]: list[nextIdx].key });
-        const grp = e.currentTarget && e.currentTarget.parentElement;
-        if (grp) {
-          const btns = grp.querySelectorAll('[role="radio"]');
-          if (btns[nextIdx]) btns[nextIdx].focus();
-        }
-      };
       this._plH = {
-        kinds: PL_KINDS.map((k, idx) => ({
-          pick: () => this.setState({ plKind: k.key }),
-          key: (e) => moveRadio(e, PL_KINDS, 'plKind', idx)
-        })),
-        pressures: PL_PRESSURES.map((p, idx) => ({
-          pick: () => this.setState({ plPressure: p.key }),
-          key: (e) => moveRadio(e, PL_PRESSURES, 'plPressure', idx)
-        })),
-        today: () => this.setState({ plLine: 'today' }),
-        redesign: () => this.setState({ plLine: 'redesigned' })
+        rowRef: (el) => { this._plRowEl = el; },
+        actionsRef: (el) => { this._plActionsEl = el; },
+        gridRef: (el) => { this._plGridEl = el; },
+        addWork: () => {
+          const curStep = (this.state && this.state.plStep) || 1;
+          if (curStep === 1) this.plUpdate({ plStep: 2, plFix: 'asis', plWeek: 'busy', plSource: 'story' }, 'action');
+          else this.plUpdate({ plStep: 3, plFix: 'asis', plWeek: 'surge', plSource: 'story' }, 'action');
+        },
+        morePeople: () => this.plUpdate({ plStep: 4, plFix: 'people', plWeek: 'surge', plSource: 'story' }, 'action'),
+        addAi: () => this.plUpdate({ plStep: 4, plFix: 'ai', plWeek: 'surge', plSource: 'story' }, 'action'),
+        redesign: () => this.plUpdate({ plStep: 4, plFix: 'redesign', plWeek: 'surge', plSource: 'story' }, 'action'),
+        nowAddAi: () => this.plUpdate({ plStep: 4, plFix: 'redesign-ai', plWeek: 'surge', plSource: 'story' }, 'action'),
+        tryAnother: () => this.plUpdate({ plStep: 3, plFix: 'asis', plWeek: 'surge', plSource: 'story', plGridOpen: false }, 'action'),
+        openGrid: () => this.plUpdate({ plGridOpen: true }, 'grid'),
+        startAgain: () => this.plUpdate({ plStep: 1, plFix: 'asis', plWeek: 'normal', plSource: 'story', plGridOpen: false }, 'action'),
+        cells: {}
       };
+      PL_FIXES.forEach((f) => {
+        PL_WEEKS.forEach((w) => {
+          const ck = `${f.key}__${w.key}`;
+          this._plH.cells[ck] = () => this.plUpdate({ plFix: f.key, plWeek: w.key, plSource: 'grid', plGridOpen: true }, 'keep');
+        });
+      });
     }
 
-    const focusIdx = isRedesign ? 1 : 2;
-    const stations = names.map((name, i) => {
+    const stations = lineDef.steps.map((stepDef, i) => {
       const q = spec.queues[i] || 0;
-      const isFocus = i === focusIdx;
-      const isBottleneckLit = !isRedesign && i === 2 && q > 3;
-      const isMerged = isRedesign && i === 1;
-      const hasOutline = isBottleneckLit || (isMerged && pressure === 'surge');
-      const bg = isBottleneckLit ? '#E98973' : (isMerged ? '#E9C97F' : '#B5A98A');
+      const isFocus = i === lineDef.focusIdx;
+      const isBottleneckLit = !!stepDef.isApproval && q > 3;
+      const isAiStep = !!stepDef.isAiStep;
+      const isMerged = !!stepDef.isMerged;
+      const tone = isBottleneckLit ? 'bottleneck' : (isAiStep ? 'ai' : (isMerged ? 'merged' : 'normal'));
       const rot = PL_TILTS[i] || 0;
       const showCount = isFocus ? Math.min(q, 12) : 0;
       const minis = [];
@@ -2532,15 +2658,18 @@ class Component extends DCLogic {
       }
       const moreCount = isFocus && q > 12 ? q - 12 : 0;
       return {
-        name: name,
+        name: stepDef.name,
+        slotKey: stepDef.slotKey,
+        tone: tone,
+        hasAiTab: !!stepDef.hasAiTab,
         tabText: q === 0 ? 'Clear' : `${q} waiting`,
         isFocus: isFocus ? '1' : '0',
         hasStack: showCount > 0 ? '1' : '0',
         minis: minis,
         hasMore: moreCount > 0,
         moreText: moreCount > 0 ? `+${moreCount}` : '',
-        hasArrow: i < names.length - 1,
-        noteStyle: `background:${bg}; color:#2B2B2B; transform:rotate(${rot}deg); outline-color:${hasOutline ? '#F2A884' : 'transparent'}`
+        hasArrow: i < lineDef.steps.length - 1,
+        noteStyle: `transform:rotate(${rot}deg)`
       };
     });
 
@@ -2559,41 +2688,67 @@ class Component extends DCLogic {
       bars.push({ idx: String(i), style: `background:${bg}` });
     }
 
-    const stationDesc = names.map((n, i) => `${n}: ${spec.queues[i] === 0 ? 'clear' : `${spec.queues[i]} waiting`}`).join(', ');
+    const caption = source === 'grid'
+      ? `${weekObj.captionLabel}, ${fixObj.captionLabel}`
+      : 'An invoice moves through your organisation';
+    const secondText = (source === 'story' && step === 3) ? 'What do you do?' : (spec.second || '');
+    const stationDesc = lineDef.steps.map((s, i) => {
+      const q = spec.queues[i] || 0;
+      const aiNote = s.hasAiTab ? ' (AI assists)' : '';
+      return `${s.name}${aiNote}: ${q === 0 ? 'clear' : `${q} waiting`}`;
+    }).join(', ');
     const carryStatus = spec.load > 100 ? 'above what people can carry' : 'within what people can carry';
-    const srSummary = `${kind.label}, ${isRedesign ? 'Redesigned line' : 'Today’s line'}, ${pressure} pressure. ${stationDesc}. ${spec.sentBack} sent back to the start. Team load: ${spec.load}%, ${carryStatus}.`;
+    const srSummary = `${caption}. ${stationDesc}. Team load: ${spec.load}%, ${carryStatus}. Outcome: ${spec.outcome}.`;
+
+    const grid = PL_FIXES.map((f) => ({
+      key: f.key,
+      label: f.label,
+      cells: PL_WEEKS.map((w) => {
+        const sc = PL_SCENARIOS[f.key][w.key];
+        const ck = `${f.key}__${w.key}`;
+        return {
+          key: ck,
+          outcome: sc.outcome,
+          outcomeKey: sc.outcomeKey,
+          selected: (f.key === fixKey && w.key === weekKey) ? 'true' : 'false',
+          aria: `${f.label}, ${w.ariaLabel}: ${sc.outcome.toLowerCase()}`,
+          pick: this._plH.cells[ck]
+        };
+      })
+    }));
 
     return {
-      plLineKey: lineKey,
-      plStationCount: String(names.length),
-      plKinds: PL_KINDS.map((k, idx) => ({
-        label: k.label,
-        on: k.key === kind.key ? 'true' : 'false',
-        pick: this._plH.kinds[idx].pick,
-        key: this._plH.kinds[idx].key
-      })),
-      plPressures: PL_PRESSURES.map((p, idx) => ({
-        label: p.label,
-        on: p.key === pressure ? 'true' : 'false',
-        pick: this._plH.pressures[idx].pick,
-        key: this._plH.pressures[idx].key
-      })),
-      plTodayPressed: !isRedesign ? 'true' : 'false',
-      plRedesignPressed: isRedesign ? 'true' : 'false',
-      plPickToday: this._plH.today,
-      plPickRedesign: this._plH.redesign,
+      plLineKey: spec.line,
+      plStationCount: String(lineDef.steps.length),
+      plStepStr: String(step),
+      plCaption: caption,
+      plRowRef: this._plH.rowRef,
+      plActionsRef: this._plH.actionsRef,
+      plGridRef: this._plH.gridRef,
       plStations: stations,
-      plReworkFaint: isRedesign ? '1' : '0',
-      plReworkPath: isRedesign ? 'M 500 2 C 500 56, 155 56, 155 10' : 'M 630 2 C 630 56, 115 56, 115 10',
-      plReworkHead: isRedesign ? 'M 149 16 L 155 7 L 161 16' : 'M 109 16 L 115 7 L 121 16',
-      plReworkTabStyle: isRedesign ? 'left:32.75%' : 'left:37.25%',
-      plSentBackTab: `${spec.sentBack} sent back`,
-      plSentBackMob: `${spec.sentBack} sent back to the start`,
       plLoadPct: `${spec.load}%`,
       plLoadOver: spec.load > 100 ? '1' : '0',
       plBars: bars,
-      plResult: resultText,
-      plSrSummary: srSummary
+      plResult: spec.result,
+      plHasSecond: !!secondText,
+      plSecond: secondText,
+      plSrSummary: srSummary,
+      plShowAddWork: !gridOpen && (step === 1 || step === 2),
+      plShowChoices: !gridOpen && step === 3,
+      plShowNowAddAi: step === 4 && source === 'story' && fixKey === 'redesign' && weekKey === 'surge',
+      plShowTryAnother: !gridOpen && step === 4,
+      plShowSeeGrid: !gridOpen && step === 4,
+      plGridOpen: gridOpen,
+      plOnAddWork: this._plH.addWork,
+      plOnMorePeople: this._plH.morePeople,
+      plOnAddAi: this._plH.addAi,
+      plOnRedesign: this._plH.redesign,
+      plOnNowAddAi: this._plH.nowAddAi,
+      plOnTryAnother: this._plH.tryAnother,
+      plOnOpenGrid: this._plH.openGrid,
+      plOnStartAgain: this._plH.startAgain,
+      plWeeks: PL_WEEKS,
+      plGrid: grid
     };
   }
   renderVals() {

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-28">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-29">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -273,48 +273,29 @@
 <h2 class="tm-h np-h" id="pl-h">Push your production line</h2>
 </div>
 <div class="tm-intro">
-<p class="tm-intro-p">Every workflow has a step where work piles up. Add more work and watch what happens, then see what changes when the line is redesigned.</p>
+<p class="tm-intro-p">Every workflow has a step where work piles up. Add more work and watch what happens, then decide how you’d fix it.</p>
 <p class="np-tap-cue">Tap to explore.</p>
 </div>
 </div>
 <div class="tm-instr-row">
-<p class="tm-instr">Pick a kind of work, then turn up the pressure.</p>
+<p class="tm-instr">Follow one invoice through the line.</p>
 </div>
 <div class="tm-tool pl-tool">
-<div class="pl-controls">
-<div class="pl-ctl-group">
-<span id="pl-kind-lbl" class="pl-ctl-lbl">Kind of work</span>
-<div class="pl-chips" role="radiogroup" aria-labelledby="pl-kind-lbl">
-<sc-for list="{{plKinds}}" as="pk" hint-placeholder-count="5">
-<button type="button" class="pl-chip" role="radio" aria-checked="{{pk.on}}" onClick="{{pk.pick}}" onKeyDown="{{pk.key}}">{{pk.label}}</button>
-</sc-for>
-</div>
-</div>
-<div class="pl-ctl-group">
-<span id="pl-press-lbl" class="pl-ctl-lbl">Pressure</span>
-<div class="pl-seg" role="radiogroup" aria-labelledby="pl-press-lbl">
-<sc-for list="{{plPressures}}" as="pp" hint-placeholder-count="3">
-<button type="button" class="pl-seg-btn" role="radio" aria-checked="{{pp.on}}" onClick="{{pp.pick}}" onKeyDown="{{pp.key}}">{{pp.label}}</button>
-</sc-for>
-</div>
-</div>
-<div class="pl-ctl-group">
-<span id="pl-line-lbl" class="pl-ctl-lbl">The line</span>
-<div class="pl-switch" role="group" aria-labelledby="pl-line-lbl">
-<button type="button" class="pl-sw-btn" aria-pressed="{{plTodayPressed}}" onClick="{{plPickToday}}">Today’s line</button>
-<button type="button" class="pl-sw-btn" aria-pressed="{{plRedesignPressed}}" onClick="{{plPickRedesign}}">Redesigned line</button>
-</div>
-</div>
-</div>
+<p class="pl-caption">{{plCaption}}</p>
 
 <div class="pl-picture" aria-hidden="true" data-line="{{plLineKey}}">
-<div class="pl-row" data-cols="{{plStationCount}}">
+<div class="pl-row" data-cols="{{plStationCount}}" ref="{{plRowRef}}">
 <sc-for list="{{plStations}}" as="st" hint-placeholder-count="4">
-<div class="pl-node" data-focus="{{st.isFocus}}">
+<div class="pl-node" data-focus="{{st.isFocus}}" data-slot="{{st.slotKey}}">
 <div class="pl-col">
-<div class="sg-note pl-note" style="{{st.noteStyle}}">
+<div class="sg-note pl-note" data-tone="{{st.tone}}" style="{{st.noteStyle}}">
 <span class="sg-stamp pl-stamp">{{st.tabText}}</span>
+<span class="pl-note-body">
 <span class="pl-note-name">{{st.name}}</span>
+<sc-if value="{{st.hasAiTab}}" hint-placeholder-val="{{false}}">
+<span class="pl-ai-tab">AI assists</span>
+</sc-if>
+</span>
 </div>
 <div class="pl-qstack-slot" data-has="{{st.hasStack}}">
 <div class="pl-qstack">
@@ -334,15 +315,6 @@
 </div>
 </sc-for>
 </div>
-
-<div class="pl-rework" data-faint="{{plReworkFaint}}">
-<svg class="pl-rework-svg" viewBox="0 0 1000 68" preserveAspectRatio="none">
-<path d="{{plReworkPath}}" fill="none" stroke="#F2A884" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path>
-<path d="{{plReworkHead}}" fill="none" stroke="#F2A884" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
-</svg>
-<span class="sg-stamp pl-rework-tab" style="{{plReworkTabStyle}}">{{plSentBackTab}}</span>
-</div>
-<p class="pl-rework-mob" data-faint="{{plReworkFaint}}">{{plSentBackMob}}</p>
 
 <div class="pl-meter-wrap">
 <div class="pl-meter-head">
@@ -365,10 +337,93 @@
 
 <div class="pl-summary-live" aria-live="polite" aria-atomic="true">
 <p class="pl-result">{{plResult}}</p>
+<sc-if value="{{plHasSecond}}" hint-placeholder-val="{{false}}">
+<p class="pl-second">{{plSecond}}</p>
+</sc-if>
 <p class="sr-only">{{plSrSummary}}</p>
 </div>
+
+<div class="pl-actions" data-step="{{plStepStr}}" ref="{{plActionsRef}}">
+<sc-if value="{{plShowAddWork}}" hint-placeholder-val="{{true}}">
+<button type="button" class="pl-pill" onClick="{{plOnAddWork}}">Add more work</button>
+</sc-if>
+<sc-if value="{{plShowChoices}}" hint-placeholder-val="{{false}}">
+<div class="pl-choice-row">
+<button type="button" class="pl-pill" onClick="{{plOnMorePeople}}">More people</button>
+<button type="button" class="pl-pill" onClick="{{plOnAddAi}}">Add AI</button>
+<button type="button" class="pl-pill" onClick="{{plOnRedesign}}">Redesign the line</button>
 </div>
-<p class="tm-small pl-small">An illustration, not a measurement. Every workflow is different, and the assessment maps yours.</p>
+</sc-if>
+<sc-if value="{{plShowNowAddAi}}" hint-placeholder-val="{{false}}">
+<button type="button" class="pl-pill" onClick="{{plOnNowAddAi}}">Now add AI</button>
+</sc-if>
+<sc-if value="{{plShowTryAnother}}" hint-placeholder-val="{{false}}">
+<button type="button" class="pl-link-btn" onClick="{{plOnTryAnother}}">Try another</button>
+</sc-if>
+<sc-if value="{{plShowSeeGrid}}" hint-placeholder-val="{{false}}">
+<button type="button" class="pl-link-btn" onClick="{{plOnOpenGrid}}">See the full comparison</button>
+</sc-if>
+<sc-if value="{{plGridOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" class="pl-link-btn" onClick="{{plOnStartAgain}}">Start again</button>
+</sc-if>
+</div>
+
+<sc-if value="{{plGridOpen}}" hint-placeholder-val="{{false}}">
+<div class="pl-grid-wrap" ref="{{plGridRef}}">
+<h3 class="pl-grid-h">Every fix, every kind of week</h3>
+<p class="pl-grid-sub">How each fix holds up as the work grows. Select any box to see it above.</p>
+<table class="pl-grid-tbl">
+<caption class="sr-only">Every fix, every kind of week: how each fix holds up as the work grows.</caption>
+<thead>
+<tr>
+<th scope="col" class="pl-th-fix"><span class="sr-only">Fix</span></th>
+<th scope="col" class="pl-th-wk">{{plWeeks.0.label}}</th>
+<th scope="col" class="pl-th-wk">{{plWeeks.1.label}}</th>
+<th scope="col" class="pl-th-wk">{{plWeeks.2.label}}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="pl-row-h">{{plGrid.0.label}}</th>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.0.cells.0.outcomeKey}}" data-key="{{plGrid.0.cells.0.key}}" aria-pressed="{{plGrid.0.cells.0.selected}}" aria-label="{{plGrid.0.cells.0.aria}}" onClick="{{plGrid.0.cells.0.pick}}">{{plGrid.0.cells.0.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.0.cells.1.outcomeKey}}" data-key="{{plGrid.0.cells.1.key}}" aria-pressed="{{plGrid.0.cells.1.selected}}" aria-label="{{plGrid.0.cells.1.aria}}" onClick="{{plGrid.0.cells.1.pick}}">{{plGrid.0.cells.1.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.0.cells.2.outcomeKey}}" data-key="{{plGrid.0.cells.2.key}}" aria-pressed="{{plGrid.0.cells.2.selected}}" aria-label="{{plGrid.0.cells.2.aria}}" onClick="{{plGrid.0.cells.2.pick}}">{{plGrid.0.cells.2.outcome}}</button></td>
+</tr>
+<tr>
+<th scope="row" class="pl-row-h">{{plGrid.1.label}}</th>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.1.cells.0.outcomeKey}}" data-key="{{plGrid.1.cells.0.key}}" aria-pressed="{{plGrid.1.cells.0.selected}}" aria-label="{{plGrid.1.cells.0.aria}}" onClick="{{plGrid.1.cells.0.pick}}">{{plGrid.1.cells.0.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.1.cells.1.outcomeKey}}" data-key="{{plGrid.1.cells.1.key}}" aria-pressed="{{plGrid.1.cells.1.selected}}" aria-label="{{plGrid.1.cells.1.aria}}" onClick="{{plGrid.1.cells.1.pick}}">{{plGrid.1.cells.1.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.1.cells.2.outcomeKey}}" data-key="{{plGrid.1.cells.2.key}}" aria-pressed="{{plGrid.1.cells.2.selected}}" aria-label="{{plGrid.1.cells.2.aria}}" onClick="{{plGrid.1.cells.2.pick}}">{{plGrid.1.cells.2.outcome}}</button></td>
+</tr>
+<tr>
+<th scope="row" class="pl-row-h">{{plGrid.2.label}}</th>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.2.cells.0.outcomeKey}}" data-key="{{plGrid.2.cells.0.key}}" aria-pressed="{{plGrid.2.cells.0.selected}}" aria-label="{{plGrid.2.cells.0.aria}}" onClick="{{plGrid.2.cells.0.pick}}">{{plGrid.2.cells.0.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.2.cells.1.outcomeKey}}" data-key="{{plGrid.2.cells.1.key}}" aria-pressed="{{plGrid.2.cells.1.selected}}" aria-label="{{plGrid.2.cells.1.aria}}" onClick="{{plGrid.2.cells.1.pick}}">{{plGrid.2.cells.1.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.2.cells.2.outcomeKey}}" data-key="{{plGrid.2.cells.2.key}}" aria-pressed="{{plGrid.2.cells.2.selected}}" aria-label="{{plGrid.2.cells.2.aria}}" onClick="{{plGrid.2.cells.2.pick}}">{{plGrid.2.cells.2.outcome}}</button></td>
+</tr>
+<tr>
+<th scope="row" class="pl-row-h">{{plGrid.3.label}}</th>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.3.cells.0.outcomeKey}}" data-key="{{plGrid.3.cells.0.key}}" aria-pressed="{{plGrid.3.cells.0.selected}}" aria-label="{{plGrid.3.cells.0.aria}}" onClick="{{plGrid.3.cells.0.pick}}">{{plGrid.3.cells.0.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.3.cells.1.outcomeKey}}" data-key="{{plGrid.3.cells.1.key}}" aria-pressed="{{plGrid.3.cells.1.selected}}" aria-label="{{plGrid.3.cells.1.aria}}" onClick="{{plGrid.3.cells.1.pick}}">{{plGrid.3.cells.1.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.3.cells.2.outcomeKey}}" data-key="{{plGrid.3.cells.2.key}}" aria-pressed="{{plGrid.3.cells.2.selected}}" aria-label="{{plGrid.3.cells.2.aria}}" onClick="{{plGrid.3.cells.2.pick}}">{{plGrid.3.cells.2.outcome}}</button></td>
+</tr>
+<tr>
+<th scope="row" class="pl-row-h">{{plGrid.4.label}}</th>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.4.cells.0.outcomeKey}}" data-key="{{plGrid.4.cells.0.key}}" aria-pressed="{{plGrid.4.cells.0.selected}}" aria-label="{{plGrid.4.cells.0.aria}}" onClick="{{plGrid.4.cells.0.pick}}">{{plGrid.4.cells.0.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.4.cells.1.outcomeKey}}" data-key="{{plGrid.4.cells.1.key}}" aria-pressed="{{plGrid.4.cells.1.selected}}" aria-label="{{plGrid.4.cells.1.aria}}" onClick="{{plGrid.4.cells.1.pick}}">{{plGrid.4.cells.1.outcome}}</button></td>
+<td class="pl-td"><button type="button" class="pl-cell" data-outcome="{{plGrid.4.cells.2.outcomeKey}}" data-key="{{plGrid.4.cells.2.key}}" aria-pressed="{{plGrid.4.cells.2.selected}}" aria-label="{{plGrid.4.cells.2.aria}}" onClick="{{plGrid.4.cells.2.pick}}">{{plGrid.4.cells.2.outcome}}</button></td>
+</tr>
+</tbody>
+</table>
+<div class="pl-legend" aria-hidden="true">
+<span class="pl-leg-item"><i class="pl-leg-sw" data-outcome="flows"></i>Flows</span>
+<span class="pl-leg-item"><i class="pl-leg-sw" data-outcome="stalls"></i>Stalls</span>
+<span class="pl-leg-item"><i class="pl-leg-sw" data-outcome="backs-up"></i>Backs up</span>
+</div>
+</div>
+</sc-if>
+</div>
+<p class="tm-small pl-small">Assumes approval is the slowest step, and only a few people can approve. An illustration, not a measurement. Every workflow is different, and the assessment maps yours.</p>
 </div>
 </div>
 </sc-def>
@@ -540,20 +595,6 @@
 <p class="vp-prom-p">Growth that stays on cost, with an eye on what’s coming next.</p>
 </li>
 </ul>
-<dl class="vp-commit">
-<div class="vp-commit-item">
-<dt>Led by the founders.</dt>
-<dd>Small by design.</dd>
-</div>
-<div class="vp-commit-item">
-<dt>Evidence first.</dt>
-<dd>We study how the work really runs before we recommend anything.</dd>
-</div>
-<div class="vp-commit-item">
-<dt>Built around what you can carry.</dt>
-<dd>No plan your organisation can’t absorb.</dd>
-</div>
-</dl>
 <p class="vp-handoff"><a href="#assessment" class="vp-handoff-link" onClick="{{toAssessment}}">It all starts with a four-week Alignment Assessment.</a></p>
 </div>
 </section>
@@ -637,9 +678,18 @@
 </div>
 </div>
 </div>
+<dl class="aa-commit">
+<div class="aa-commit-item">
+<dt>Evidence first.</dt>
+<dd>We don’t stop at what people tell us. We test it against your data, so every finding is backed by numbers.</dd>
+</div>
+<div class="aa-commit-item">
+<dt>Built around what you can carry.</dt>
+<dd>No plan your organisation can’t absorb.</dd>
+</div>
+</dl>
 <div class="aa-acts">
 <a href="{{aaContactHref}}" class="np-send-btn aa-btn" onClick="{{toAssessmentContact}}">Request your assessment</a>
-<p class="aa-risk">Fixed scope, fixed fee. What we find is yours to keep.</p>
 <a href="#what" class="aa-next-link" onClick="{{toWhatNext}}">See what we do next <span aria-hidden="true">↓</span></a>
 </div>
 </div>
@@ -1334,6 +1384,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-19"></script>
-<script src="/assets/js/site.js?v=20261201-23"></script>
+<script src="/assets/js/site.js?v=20261201-24"></script>
 </body>
 </html>
