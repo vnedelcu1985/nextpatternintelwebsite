@@ -101,9 +101,9 @@ const LENS = {
   }
 };
 const WHO = [
-  { title: 'Founders and executives', text: 'You own the outcome, and you feel the gap between the plan and the work.', color: '#454545' },
-  { title: 'Organisations ready to grow', text: 'You know where you want to go. We make sure the way you work can carry you there, without the inefficiencies growing with you.', color: '#9E5139' },
-  { title: 'Organisations that feel stuck', text: 'You’re working harder for the same result. We find the bottlenecks and misalignment holding you back, and reduce the load.', color: '#1F6F78' }
+  { title: 'Organisations', text: 'For established organisations that are stuck, or ready to grow. We take you from where you are to your next step.', color: '#454545', startLabel: 'the Alignment Assessment', startHref: '#assessment', startKind: 'assessment' },
+  { title: 'Leaders', text: 'For executives, founders, and boards. We help you get clear on direction and align your leadership team.', color: '#9E5139', startLabel: 'a conversation', startHref: '/lets-talk/?reason=general', startKind: 'general' },
+  { title: 'Teams', text: 'For teams that need one specific thing done well. A process mapped, a workflow cleared of waste, a bottleneck fixed.', color: '#1F6F78', startLabel: 'a conversation', startHref: '/lets-talk/?reason=general', startKind: 'general' }
 ];
 const AA_OFTEN_FIND = [
   'Approvals that pass through three people when one would do.',
@@ -1646,6 +1646,11 @@ class Component extends DCLogic {
     const lens = st.lens === 'grow' ? 'grow' : 'stuck';
     this.setTab('contact', { reason: 'The Alignment Assessment', assessmentLens: lens }, '', '/lets-talk/?reason=assessment&lens=' + lens);
   }
+  openGeneralContact(e) {
+    if (e && e.currentTarget && e.currentTarget.tagName === 'A' && !this.isPlainNav(e)) return;
+    if (e && e.preventDefault) e.preventDefault();
+    this.setTab('contact', { reason: 'General enquiry', assessmentLens: '' }, '', '/lets-talk/?reason=general');
+  }
   openContactFromPage(e) {
     if (e && e.preventDefault) e.preventDefault();
     const st = this.state || {};
@@ -2007,7 +2012,16 @@ class Component extends DCLogic {
         growAria: grow ? 'false' : 'true'
       })),
       goLens: grow ? 'grow' : 'stuck',
-      who: WHO.map((w) => ({ title: w.title, text: w.text, bar: `width:56px; height:6px; background:${w.color}` })),
+      who: WHO.map((w) => ({
+        title: w.title,
+        text: w.text,
+        bar: `width:56px; height:6px; background:${w.color}`,
+        startLabel: w.startLabel,
+        startHref: w.startHref,
+        startGo: w.startKind === 'assessment'
+          ? (this._wAss || (this._wAss = (e) => { if (e && e.preventDefault) e.preventDefault(); this.scrollToId('assessment'); }))
+          : (this._wGen || (this._wGen = (e) => this.openGeneralContact(e)))
+      })),
       aaOftenFind: AA_OFTEN_FIND.map((t) => ({ t: t })),
       aaTlRef: this._aatlref || (this._aatlref = (el) => {
         if (!el) return;

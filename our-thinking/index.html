@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;family=Allison&amp;family=Caveat:wght@500;600&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201-30">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-31">
 <noscript><link rel="stylesheet" href="/api/form-guard.php"></noscript>
 <script src="/assets/js/boot.js?v=20261201-17"></script>
 <style>.js #np-static{display:none}#np-static{max-width:920px;margin:0 auto;padding:48px 5vw 80px;font-family:'Inter Tight',system-ui,sans-serif;color:#454545;line-height:1.55}</style>
@@ -723,14 +723,15 @@
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(80px, 9vw, 140px) 5vw 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 6vw">
 <h2 class="np-h" data-speed="0.07" style="margin: 0; max-width: 16ch; font-size: clamp(34px, 3.86vw, 60px); line-height: 0.98; font-weight: 650; letter-spacing: -0.02em">Who we work with</h2>
-<p style="margin: 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #454545">Businesses with over $5 million in revenue and the leaders who run them.</p>
+<p style="margin: 0; max-width: 44ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #454545">What we do works wherever you start: with the whole organisation, with its leaders, or with one team.</p>
 </div>
-<div class="np-s" data-par="" style="display: flex; flex-wrap: wrap; gap: 40px 5vw">
+<div class="np-s who-grid" data-par="" style="display: flex; flex-wrap: wrap; gap: 40px 5vw">
 <sc-for list="{{who}}" as="w" hint-placeholder-count="3">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+<div class="who-col" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
 <div aria-hidden="true" style="{{w.bar}}"></div>
 <h3 style="margin: 0; font-size: clamp(22px, 1.93vw, 28px); line-height: 1.1; font-weight: 700; ">{{w.title}}</h3>
 <p style="margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: #5B6270">{{w.text}}</p>
+<p class="who-start"><span class="who-start-lbl">Start with:</span> <a href="{{w.startHref}}" class="who-start-link" onClick="{{w.startGo}}">{{w.startLabel}}<span aria-hidden="true"> →</span></a></p>
 </div>
 </sc-for>
 </div>
@@ -1368,6 +1369,6 @@
 </main>
 <div id="app"></div>
 <script src="/assets/js/runtime.js?v=20261201-19"></script>
-<script src="/assets/js/site.js?v=20261201-25"></script>
+<script src="/assets/js/site.js?v=20261201-26"></script>
 </body>
 </html>
