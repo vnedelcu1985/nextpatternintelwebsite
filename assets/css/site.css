@@ -748,7 +748,6 @@ h2[id],h3[id]{scroll-margin-top:88px}
 /* ---- Homepage Value Section (What changes — Brief 50) ---- */
 .vp-sec{position:relative;background:#FBFBFA;color:#454545;border-top:1px solid #E3E6EA}
 :root[data-theme="dark"] .vp-sec{background:#2B2B2B;color:#ECE8E1;border-top-color:#3D3D3D}
-.vp-sec::after{content:"";position:absolute;left:calc(max(0px,(100% - var(--np-max)) / 2) + var(--np-pad));bottom:0;width:2px;height:48px;background:#E98973;pointer-events:none}
 .vp-wrap{max-width:var(--np-max);margin:0 auto;padding:64px var(--np-pad);box-sizing:border-box;display:flex;flex-direction:column}
 .vp-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw;row-gap:0;align-items:start}
 .vp-kicker{grid-column:1;grid-row:1;margin:0 0 24px;font-size:15px;font-weight:650;line-height:1.3;color:#9E5139}
@@ -782,7 +781,6 @@ h2[id],h3[id]{scroll-margin-top:88px}
   .vp-kicker,.vp-h,.vp-lead{grid-column:1;grid-row:auto;margin:0}
 }
 @media (max-width:760px){
-  .vp-sec::after{display:none}
   .vp-promises{grid-template-columns:1fr;gap:32px;margin-top:48px}
   .vp-commit{grid-template-columns:1fr;gap:20px;margin-top:40px;padding-top:24px}
   .vp-handoff{margin-top:48px;font-size:20px}
