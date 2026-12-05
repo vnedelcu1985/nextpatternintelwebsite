@@ -82,14 +82,13 @@ const LENS = {
     hear: 'Stuck rarely looks like one big problem. It sounds like this.',
     foot: 'Stuck? Let’s find out why.',
     quotes: [
-      '“Revenue is up. Profit isn’t.”',
       '“We hired more people, and everyone is still at full capacity.”',
       '“Everything is a priority, so nothing is.”',
       '“My best people are burning out on workarounds.”'
     ]
   },
   grow: {
-    text: 'You know where you want to go, but the next step isn’t clear. Growing on top of today’s load only makes it heavier. We reduce the load first, so your people, your processes, and your leadership can carry the growth.',
+    text: 'You know where you want to go, but the next step isn’t clear. Growth adds to the load your organisation carries. We help you make room for it, so your people, your processes, and your leadership can carry the growth.',
     hear: 'Ready to grow sounds different. It’s ambition, with a question underneath.',
     foot: 'Ready to grow? Let’s find the way.',
     quotes: [
@@ -101,8 +100,8 @@ const LENS = {
   }
 };
 const WHO = [
-  { title: 'Organisations', text: 'For established organisations that are stuck, or ready to grow. We take you from where you are to your next step.', color: '#454545', startLabel: 'the Alignment Assessment', startHref: '#assessment', startKind: 'assessment' },
-  { title: 'Leaders', text: 'For executives, founders, and boards. We help you get clear on direction and align your leadership team.', color: '#9E5139', startLabel: 'a conversation', startHref: '/lets-talk/?reason=general', startKind: 'general' },
+  { title: 'Organisations', text: 'For established organisations looking to improve how they work, or get ready to grow.', color: '#454545', startLabel: 'the Alignment Assessment', startHref: '#assessment', startKind: 'assessment' },
+  { title: 'Leaders', text: 'For executives, founders, and boards working through difficult decisions, setting direction, or bringing their leadership team together.', color: '#9E5139', startLabel: 'a conversation', startHref: '/lets-talk/?reason=general', startKind: 'general' },
   { title: 'Teams', text: 'For teams that need one specific thing done well. A process mapped, a workflow cleared of waste, a bottleneck fixed.', color: '#1F6F78', startLabel: 'a conversation', startHref: '/lets-talk/?reason=general', startKind: 'general' }
 ];
 const AA_OFTEN_FIND = [
@@ -2005,12 +2004,18 @@ class Component extends DCLogic {
       setStuck: () => this.setState({ lens: 'stuck', aaOpenLens: 'stuck', closed: true, lensInteracted: true }),
       setGrow: () => this.setState({ lens: 'grow', aaOpenLens: 'grow', lensInteracted: true }),
       hearIntro: L.hear,
-      quotes: LENS.stuck.quotes.map((stTxt, i) => ({
-        stuckT: stTxt,
-        growT: LENS.grow.quotes[i],
-        stuckAria: grow ? 'true' : 'false',
-        growAria: grow ? 'false' : 'true'
-      })),
+      quotes: Array.from({ length: Math.max(LENS.stuck.quotes.length, LENS.grow.quotes.length) }, (_, i) => {
+        const stTxt = LENS.stuck.quotes[i] || '';
+        const grTxt = LENS.grow.quotes[i] || '';
+        return {
+          stuckT: stTxt,
+          growT: grTxt,
+          onlyGrow: !stTxt ? '1' : '0',
+          liHidden: (!grow && !stTxt) ? 'true' : 'false',
+          stuckAria: (grow || !stTxt) ? 'true' : 'false',
+          growAria: (grow && !!grTxt) ? 'false' : 'true'
+        };
+      }),
       goLens: grow ? 'grow' : 'stuck',
       who: WHO.map((w) => ({
         title: w.title,
